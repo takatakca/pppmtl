@@ -67,32 +67,33 @@ export function Rewards() {
                 PPP Rewards
               </p>
               <h2 className="mt-2 font-display text-5xl uppercase leading-[0.9] text-primary-foreground lg:text-7xl">
-                {t("Order.", "Commandez.")}
+                {t("PPP", "Les", "Las")}
                 <br />
-                {t("Earn.", "Gagnez.")}
+                {t("rewards", "récompenses", "recompensas")}
                 <br />
-                {t("Come back for more.", "Revenez pour plus.")}
+                {t("are coming.", "s'en viennent.", "llegan pronto.")}
               </h2>
             </div>
           </div>
           <p className="mt-4 max-w-md text-sm text-primary-foreground/85">
             {t(
-              "Earn on eligible direct orders, track your rewards and unlock member offers. Marketplace orders don't earn points.",
-              "Gagnez sur les commandes directes admissibles, suivez vos récompenses et débloquez des offres membres. Les commandes sur les applications tierces ne donnent pas de points.",
+              "PPP Rewards is in preparation. Points are not being earned or tracked yet, and registration is not available.",
+              "Les récompenses PPP sont en préparation. Aucun point n'est actuellement accumulé ou comptabilisé et l'inscription n'est pas disponible.",
+              "PPP Rewards está en preparación. Todavía no se acumulan ni registran puntos y la inscripción no está disponible.",
             )}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <a
-              href="#account"
+              href="/rewards"
               className="press-tap cta-glow bg-background px-6 py-3 font-display text-lg uppercase leading-none focus-ppp"
             >
-              {t("Join rewards", "Rejoindre")}
+              {t("Learn more", "En savoir plus", "Más información")}
             </a>
             <button
               onClick={openOrderSheet}
               className="press-tap border border-primary-foreground/40 px-6 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("Order & earn", "Commander et gagner")}
+              {t("Order food", "Commander", "Pedir comida")}
             </button>
           </div>
           <Star className="pointer-events-none absolute -bottom-8 -right-6 h-48 w-48 text-primary-foreground/10" />
@@ -129,10 +130,10 @@ export function Rewards() {
               )}
             </p>
             <a
-              href="#account"
+              href="/order"
               className="mt-3 inline-block text-[0.65rem] font-bold uppercase tracking-[0.25em] text-accent focus-ppp"
             >
-              {t("Get the app", "Obtenir l'app")}
+              {t("Order online", "Commander en ligne", "Pedir en línea")}
             </a>
           </Reveal>
         </div>

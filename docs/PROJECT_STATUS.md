@@ -1,5 +1,10 @@
 # PPPMTL — project status
 
+## 2026-12-05 — Priority navigation repair (source in PR branch)
+
+The homepage Deals nav fragment `#deals` had no matching element (conditional promo section is `#offers`), while Rewards `#rewards` did not open a dedicated functional page; both fragments failed to navigate properly when clicked from interior routes. Verified existing public `/offers` responds with real data and the honest "No discounts" empty state. Branch `fix/home-deals-rewards-20261205` updates header desktop/mobile Deals to `/offers`, adds a public `/rewards` status route for the inactive loyalty program, updates the footer and homepage CTAs, and adds navigation regression cases. Rewards do **not** earn or accrue points yet: `backendEnabled=false`. Source PR CI and production deployment verification must precede declaring this fix live.
+
+
 Historical baseline: 2026-10-15 · branch: `main` · [repository](https://github.com/takatakca/pppmtl)
 
 ## Current update — 2026-12-05 (supersedes historical October readiness lines)
