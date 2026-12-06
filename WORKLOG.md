@@ -1,7 +1,7 @@
 # Work log
 
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
-- 2026-12-05 | Codex | codex/ppp-storefront-verification | active | Verify the customer journey, PPP brand link, account copy and deployed revision | next: run CI and production checks.
+- 2026-12-05 | Codex | codex/ppp-storefront-verification → PR #32 (0e2f03e) | PR #32 | Fixed the PPP brand link and closed-account copy, exposed the build revision; CI 47588614878 passed | next: verify merged SHA, live storefront and guest cart; first paid pickup/refund needs owner.
 - 2026-11-26 | Claude (MontrealHub store app) | claude/montrealhub-hide-accounts → PR #30 (c46bdd3) | done | Hid every sign-up/sign-in entry while backendEnabled=false; pppmtl.com verified live. Amazon resubmitted, MontrealHub LIVE on Amazon Appstore 2026-11-26; Google Play last published 2026-11-26 (checked 2026-12-01) | next: native Expo app (PR #28) as v2; Huawei/Samsung/Microsoft/Apple listings later
 - 2026-11-21 | Claude (MontrealHub native app) | claude/montrealhub-native → PR #28 | done (CI green: site, Android APK, iOS simulator; code ca6da3f) | Native Expo app (iOS + Android) in mobile/ + app API /api/mobile/v1 + app-return.html; same package com.pppmtl.montrealhub v2.0.0 (code 100) to replace the wrapper later | deploy main to pppmtl.com so /api/mobile/v1 is live; owner tests the APK (run 44924258624 artifact montrealhub-android); store upload only after wrapper review
 - 2026-11-21 | Claude (MontrealHub store app) | claude/montrealhub-play-signing → PR | done | assetlinks.json: added Google Play app-signing SHA-256 (12:9A:…:BA:17) next to the upload key | owner: Play declarations + send for review; Amazon export compliance + Submit
