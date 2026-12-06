@@ -1,5 +1,15 @@
 # PPPMTL — AGENT HANDOFF (read first)
 
+## 2026-12-05 — Customer storefront verification (Codex)
+
+Base main was `ebcad495`. Production returned 200 on the storefront, menu, health and mobile
+catalog. The catalog advertised 173 items in 17 categories, card enabled and Interac disabled.
+The PPP brand alias returned 404 and the homepage promoted closed accounts. This branch fixes
+both and adds the build revision to the public health response (`null` if unavailable).
+Implementation `0e2f03e` passed [PPPMTL CI 47588614878](https://github.com/takatakca/pppmtl/actions/runs/47588614878). Follow [PR #32](https://github.com/takatakca/pppmtl/pull/32) for deployment and subsequent checks.
+Check the merged SHA against `/healthz` and follow the PR for CI and live checkout evidence.
+A card-enabled catalog alone does not attest a payment, printed ticket or refund.
+
 ## 2026-11-21 (later) — Native MontrealHub app in mobile/ (Claude, branch claude/montrealhub-native)
 
 Real native app (Expo SDK 57, React Native) for iOS + Android in `mobile/`, same recipe as BesoinAvocat's
