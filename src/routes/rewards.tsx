@@ -39,11 +39,13 @@ function RewardsPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <section className="max-w-4xl border border-border bg-card p-6 sm:p-10">
-          <p className="font-display text-xs uppercase tracking-[0.3em] text-accent">
-            PPP Rewards
-          </p>
+          <p className="font-display text-xs uppercase tracking-[0.3em] text-accent">PPP Rewards</p>
           <h1 className="mt-3 font-display text-5xl uppercase leading-[0.9] sm:text-7xl">
-            {t("Rewards are on the way", "Les récompenses s'en viennent", "Las recompensas vienen pronto")}
+            {t(
+              "Rewards are on the way",
+              "Les récompenses s'en viennent",
+              "Las recompensas vienen pronto",
+            )}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
             {t(
