@@ -5,7 +5,10 @@ const header = readFileSync(new URL("../ppp-header.tsx", import.meta.url), "utf8
 const footer = readFileSync(new URL("../ppp-footer.tsx", import.meta.url), "utf8");
 const rewardsPage = readFileSync(new URL("../../../routes/rewards.tsx", import.meta.url), "utf8");
 const rewardsHome = readFileSync(new URL("../../home/rewards.tsx", import.meta.url), "utf8");
-const promoTicker = readFileSync(new URL("../../marketing/promo-ticker.tsx", import.meta.url), "utf8");
+const promoTicker = readFileSync(
+  new URL("../../marketing/promo-ticker.tsx", import.meta.url),
+  "utf8",
+);
 
 describe("PPP Deals and Rewards public navigation", () => {
   it("routes both desktop and mobile Deals links to the existing /offers page", () => {
