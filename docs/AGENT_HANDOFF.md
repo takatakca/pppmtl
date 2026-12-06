@@ -1,5 +1,9 @@
 # PPPMTL — AGENT HANDOFF (read first)
 
+## 2026-12-05 — Production release identity (Codex)
+
+PR #32 merged at `389d7112` and its 39 hashed homepage assets match CI. The live storefront serves the guest copy. The checkout journey reached the Clover payment option, total $19.49. The owner requested verification up to checkout only. The newly deployed health response reported a null build SHA, so the server now checks Coolify's `SOURCE_COMMIT` at runtime when the build lacks a revision. Follow the release PR for the actual public response after merge.
+
 ## 2026-12-05 — Customer storefront verification (Codex)
 
 Base main was `ebcad495`. Production returned 200 on the storefront, menu, health and mobile

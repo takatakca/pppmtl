@@ -8,16 +8,21 @@ declare const __PPP_BUILD_COMMIT__: string | null;
 export const Route = createFileRoute("/healthz")({
   server: {
     handlers: {
-      GET: async () =>
-        Response.json(
-          { status: "ok", service: "pppmtl", commit: __PPP_BUILD_COMMIT__ },
+      GET: async () => {
+        // Coolify can supply the deployed revision only to the running container.
+        const runtime = process.env["SOURCE_COMMIT"]?.trim();
+        const commit =
+          __PPP_BUILD_COMMIT__ ?? (runtime && /^[a-f0-9]{40}$/i.test(runtime) ? runtime : null);
+        return Response.json(
+          { status: "ok", service: "pppmtl", commit },
           {
             headers: {
               "Cache-Control": "no-store",
               "X-Robots-Tag": "noindex, nofollow",
             },
           },
-        ),
+        );
+      },
     },
   },
 });
