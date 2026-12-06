@@ -1,8 +1,12 @@
 # PPPMTL — project status
 
-## 2026-12-05 — Priority navigation repair (source in PR branch)
+## 2026-12-05, 21:29 HE — Homepage Deals and Rewards LIVE (owner verified)
 
-The homepage Deals nav fragment `#deals` had no matching element (conditional promo section is `#offers`), while Rewards `#rewards` did not open a dedicated functional page; both fragments failed to navigate properly when clicked from interior routes. Verified existing public `/offers` responds with real data and the honest "No discounts" empty state. Branch `fix/home-deals-rewards-20261205` updates header desktop/mobile Deals to `/offers`, adds a public `/rewards` status route for the inactive loyalty program, updates the footer and homepage CTAs, and adds navigation regression cases. Rewards do **not** earn or accrue points yet: `backendEnabled=false`. Source PR CI and production deployment verification must precede declaring this fix live.
+**Completed in production for this scope.** Owner Matt directly loaded `https://pppmtl.com/` at **21:29 HE (5 Dec 2026, Montréal)**, clicked **Deals** and **Rewards**, and confirmed both destinations rendered properly. Original navigation: Deals `#deals` (dead fragment) and Rewards `#rewards` (homepage-only fragment). Corrected routes: **`/offers`** and **`/rewards`**. Live browser titles: **Offers & Deals \| PPP Pizzeria NDG Montréal** and **PPP Rewards \| PPP Pizzeria Montréal**. The offers page shows **DEALS ON NOW — 0 ITEMS**, **No discounts are running right now**; the rewards page shows **REWARDS ARE ON THE WAY**, accurately explaining that no points accrue and sign-up is unavailable while TAKATAK-backed customer functionality remains off.
+
+GitHub [PR #34](https://github.com/takatakca/pppmtl/pull/34) merged into `main` as **`2e8ec2dd45663026d841d942bc5481b43a4c31e7`**. CI on this merge SHA [47598229264](https://github.com/takatakca/pppmtl/actions/runs/47598229264) **SUCCESS**, with source changes for header desktop/mobile, footer, homepage CTAs and ticker, public Rewards page FR/EN/ES and targeted regression tests. Issue [#35](https://github.com/takatakca/pppmtl/issues/35) **closed completed** with the owner's timestamped browser proof.
+
+**Evidence precision:** Successful live route and content checks are reported by the **owner**, not independently remeasured in this session. No exact runtime SHA from Coolify or `/healthz` was read here; `2e8ec2d` is the proven GitHub **merge** SHA. The functional navigation fix is shipped; merchant-paid order / signed webhook / refund / print-once / backup operational checks remain separate and are **not proven** by this release.
 
 
 Historical baseline: 2026-10-15 · branch: `main` · [repository](https://github.com/takatakca/pppmtl)
