@@ -1,6 +1,7 @@
 # Work log
 
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
+- 2026-12-05 | GPT-6 (customer Clover receipt URL hardening + release note reconciliation) | main | active | Current main 1ce5e0d, CI 47589551658 green, no open PR/issues; verify Clover payment URLs on customer projections as strictly as durable DB association, preserve BMO/TAKATAK flows, reconcile dated Google Drive and GitHub handoff | tests, CI, exact SHAs, source vs live deployment evidence
 - 2026-12-05 | Codex | codex/ppp-runtime-revision | PR | PR #32 live: all 39 homepage asset names match CI and guest copy is visible; read Coolify's runtime revision when build metadata is absent | next: compare the health response with merged main.
 - 2026-12-05 | Codex | codex/ppp-storefront-verification → PR #32 (0e2f03e) | PR #32 | Fixed the PPP brand link and closed-account copy, exposed the build revision; CI 47588614878 passed | next: verify merged SHA, live storefront and guest cart; first paid pickup/refund needs owner.
 - 2026-11-26 | Claude (MontrealHub store app) | claude/montrealhub-hide-accounts → PR #30 (c46bdd3) | done | Hid every sign-up/sign-in entry while backendEnabled=false; pppmtl.com verified live. Amazon resubmitted, MontrealHub LIVE on Amazon Appstore 2026-11-26; Google Play last published 2026-11-26 (checked 2026-12-01) | next: native Expo app (PR #28) as v2; Huawei/Samsung/Microsoft/Apple listings later
