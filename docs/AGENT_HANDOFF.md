@@ -1,5 +1,18 @@
 # PPPMTL — AGENT HANDOFF (read first)
 
+## 2026-12-05 — Homepage Deals / Rewards links (GPT-6; priority)
+
+Re-read GitHub main at `88dd644ae446589839f509e1e7ddc2947ca4c3fe`; `PPPMTL CI` run [47597514979](https://github.com/takatakca/pppmtl/actions/runs/47597514979) SUCCESS; optional GitHub Coolify deployment workflow skipped by design. No open PR initially. Read AGENTS.md, the complete handoff, WORKLOG, PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, DECISIONS, and the existing Google Drive PPP release note.
+
+The two homepage menu targets were `#deals` and `#rewards` on both desktop and mobile, with the same fragments broken when navigating on a non-home page. `#deals` is not a rendered section ID: the conditional OffersGrid uses `id="offers"` only when a real discounted item exists. Live public `https://pppmtl.com/offers` already displayed a functioning, honest no-discount state. `#rewards` only scrolled to the homepage loyalty promotion; no public rewards destination existed and `backendEnabled=false` blocks account registration and point tracking.
+
+The isolated branch `fix/home-deals-rewards-20261205` starts at exact main SHA above. Claims/log: `28650d6609084fd93c6c8206b4810dd4bfa16ca9`. Changes: `e5297956fa77c6c5eb80ee45f37be4b63da940fd` both header targets to `/offers`, `/rewards`; `054d5d9a277bbf251406a65df62b36b8eaa7c344` new truthful public `/rewards` page (FR/EN/ES); `4601ff44e07b01a4d9f4cf549b7572935feaa616` footer rewards route; `ef47da406e487d79a7e1f008e1ce01ec8dbd2d75` removes inactive loyalty earning/register promises and dead `#account` buttons; `d75bbece829c748183a78459bff65e9db6ec35e5` targeted regression tests. No database, checkout, payment, credentials or deployment settings changed.
+
+**Release gate:** open PR to main; await exact PR-head CI success for TypeScript, Nitro, lint, Vitest and PostgreSQL; merge only after green; verify source SHA live via the deployment mechanism and that both links from homepage reach functioning pages. CI success does not prove Coolify has deployed. Public `/healthz` was not accessible from the present web-fetch channel, so no new deployed commit is claimed. The last independently documented live exact SHA in the project Drive journal was `1ce5e0d` on 5 Dec 19:47 Montréal.
+
+---
+
+
 ## 2026-12-05 — Current security follow-up and documentation reconciliation (GPT-6)
 
 Re-read current `main` at start: `1ce5e0d21f162bb4f0dedfe52e8e1d5162d1d651` (PR #33 merged), CI [47589551658](https://github.com/takatakca/pppmtl/actions/runs/47589551658) SUCCESS, no open PRs/issues. Full branch listing contains working/historical branches; preserve Lovable git history and other agents' code. Read `AGENTS.md`, `WORKLOG.md`, handoff, canonical docs and pre-existing project Google Doc.
