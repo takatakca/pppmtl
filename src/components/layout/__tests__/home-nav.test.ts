@@ -5,6 +5,7 @@ const header = readFileSync(new URL("../ppp-header.tsx", import.meta.url), "utf8
 const footer = readFileSync(new URL("../ppp-footer.tsx", import.meta.url), "utf8");
 const rewardsPage = readFileSync(new URL("../../../routes/rewards.tsx", import.meta.url), "utf8");
 const rewardsHome = readFileSync(new URL("../../home/rewards.tsx", import.meta.url), "utf8");
+const promoTicker = readFileSync(new URL("../../marketing/promo-ticker.tsx", import.meta.url), "utf8");
 
 describe("PPP Deals and Rewards public navigation", () => {
   it("routes both desktop and mobile Deals links to the existing /offers page", () => {
@@ -22,5 +23,6 @@ describe("PPP Deals and Rewards public navigation", () => {
     expect(rewardsPage).toContain("Points are not being earned or tracked yet");
     expect(rewardsHome).toContain("Points are not being earned or tracked yet");
     expect(rewardsHome).not.toContain('href="#account"');
+    expect(promoTicker).not.toContain("Points on every direct order");
   });
 });
