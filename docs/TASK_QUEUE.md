@@ -1,5 +1,10 @@
 # PPPMTL — prioritized task queue
 
+## 2026-12-05 — Priority from owner: repair dead homepage Deals and Rewards links
+
+Observed in production source: header desktop/mobile `#deals` (no matching section), `#rewards` (homepage anchor only, fails to navigate from other pages). Actual /offers page is functional and currently has no discounts. Branch `fix/home-deals-rewards-20261205`: replace Deals with `/offers`; add `/rewards` public explanatory page, truthful while loyalty/registration is unavailable; update header, footer and home CTAs; regression tests. **Next:** verify PR-head CI, merge, then prove fresh `/offers` and `/rewards` via navigation on production and deployed SHA (do not equate source CI or a skipped Actions deploy with live Coolify).
+
+
 Historical backlog created 2026-10-15; verify current issues and the latest handoff before using this as an open-task list.
 
 ## Reconciled 2026-12-05 status
