@@ -1,14 +1,19 @@
 # PPPMTL — AGENT HANDOFF (read first)
 
-## 2026-12-05 — Homepage Deals / Rewards links (GPT-6; priority)
+## 2026-12-05, 21:29 HE — Deals / Rewards LIVE, PR #34 / issue #35 CLOSED (owner browser evidence)
 
-Re-read GitHub main at `88dd644ae446589839f509e1e7ddc2947ca4c3fe`; `PPPMTL CI` run [47597514979](https://github.com/takatakca/pppmtl/actions/runs/47597514979) SUCCESS; optional GitHub Coolify deployment workflow skipped by design. No open PR initially. Read AGENTS.md, the complete handoff, WORKLOG, PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, DECISIONS, and the existing Google Drive PPP release note.
+**Source-of-truth closure, supersedes the earlier pre-deployment notes immediately below.** Matt personally opened `https://pppmtl.com/` in a browser **5 Dec 2026 at 21:29 HE (America/Toronto)** and confirmed the homepage nav **Deals → /offers** and **Rewards → /rewards**. Both destination pages loaded successfully.
 
-The two homepage menu targets were `#deals` and `#rewards` on both desktop and mobile, with the same fragments broken when navigating on a non-home page. `#deals` is not a rendered section ID: the conditional OffersGrid uses `id="offers"` only when a real discounted item exists. Live public `https://pppmtl.com/offers` already displayed a functioning, honest no-discount state. `#rewards` only scrolled to the homepage loyalty promotion; no public rewards destination existed and `backendEnabled=false` blocks account registration and point tracking.
+| Nav | Old target and defect | Corrected route | Owner-observed live content |
+|---|---|---|---|
+| Deals | `#deals`, no matching section (promotions rail uses optional `#offers`) | `https://pppmtl.com/offers` | Page title **Offers & Deals \| PPP Pizzeria NDG Montréal**, heading **DEALS ON NOW — 0 ITEMS**, no discounts running |
+| Rewards | `#rewards`, homepage-only anchor, not an independent route | `https://pppmtl.com/rewards` | Page title **PPP Rewards \| PPP Pizzeria Montréal**, heading **REWARDS ARE ON THE WAY**; no points earned/tracked and registration unavailable |
 
-The isolated branch `fix/home-deals-rewards-20261205` starts at exact main SHA above. Claims/log: `28650d6609084fd93c6c8206b4810dd4bfa16ca9`. Changes: `e5297956fa77c6c5eb80ee45f37be4b63da940fd` both header targets to `/offers`, `/rewards`; `054d5d9a277bbf251406a65df62b36b8eaa7c344` new truthful public `/rewards` page (FR/EN/ES); `4601ff44e07b01a4d9f4cf549b7572935feaa616` footer rewards route; `ef47da406e487d79a7e1f008e1ce01ec8dbd2d75` removes inactive loyalty earning/register promises and dead `#account` buttons; `d75bbece829c748183a78459bff65e9db6ec35e5` targeted regression tests. No database, checkout, payment, credentials or deployment settings changed.
+PR [#34](https://github.com/takatakca/pppmtl/pull/34) **merged to `main` at `2e8ec2dd45663026d841d942bc5481b43a4c31e7`**. Quality and PostgreSQL source CI [47598122336](https://github.com/takatakca/pppmtl/actions/runs/47598122336) passed on PR head `ac8f4cc24b8adb3bb5db074bc5f62c4b418a632e`; post-merge CI [47598229264](https://github.com/takatakca/pppmtl/actions/runs/47598229264) passed on the merge SHA. The source changes cover desktop/mobile header links, a truthful public rewards page (FR/EN/ES), footer, homepage CTAs, promo ticker, and regression tests. No payment/secret/DB/DNS changes. Release-verification issue [#35](https://github.com/takatakca/pppmtl/issues/35) **closed as completed** with the owner's timestamped evidence.
 
-**Release gate:** open PR to main; await exact PR-head CI success for TypeScript, Nitro, lint, Vitest and PostgreSQL; merge only after green; verify source SHA live via the deployment mechanism and that both links from homepage reach functioning pages. CI success does not prove Coolify has deployed. Public `/healthz` was not accessible from the present web-fetch channel, so no new deployed commit is claimed. The last independently documented live exact SHA in the project Drive journal was `1ce5e0d` on 5 Dec 19:47 Montréal.
+**Attribution/scope:** This is a direct **owner-confirmed live functional deployment**, not an independently captured `/healthz` response or raw Coolify running SHA. The visible link/content fixes prove the new behavior is served; **no new exact runtime SHA was read by this agent**. Do not reopen #35 solely because the earlier tool/crawler could not access the new routes. This closure does not certify a paid Clover transaction, refunds, receipt/printing, or production DB backups; track those separately.
+
+**Next:** preserve the now-working links and closed-account policy; separately validate merchant-authorized payment/refund, durable backup/restore, and operational integrations before claiming whole-platform production readiness. The full chronology is in WORKLOG.md and the existing [Google Drive project journal](https://docs.google.com/document/d/1M9aEd9S-IN-oH_ZcMB5i5cCFgd5Q2CFCXzACnQxP83k/edit).
 
 ---
 
