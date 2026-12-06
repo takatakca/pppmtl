@@ -1,8 +1,10 @@
 # PPPMTL — prioritized task queue
 
-## 2026-12-05 — Priority from owner: repair dead homepage Deals and Rewards links
+## 2026-12-05, 21:29 HE — Priority completed: homepage Deals / Rewards (PR #34, issue #35)
 
-Observed in production source: header desktop/mobile `#deals` (no matching section), `#rewards` (homepage anchor only, fails to navigate from other pages). Actual /offers page is functional and currently has no discounts. Branch `fix/home-deals-rewards-20261205`: replace Deals with `/offers`; add `/rewards` public explanatory page, truthful while loyalty/registration is unavailable; update header, footer and home CTAs; regression tests. **Next:** verify PR-head CI, merge, then prove fresh `/offers` and `/rewards` via navigation on production and deployed SHA (do not equate source CI or a skipped Actions deploy with live Coolify).
+**DONE — owner-validated production navigation.** Old homepage links: Deals `#deals` (no matching section), Rewards `#rewards` (homepage-only anchor). New: Deals `/offers`, Rewards `/rewards` (new truthful FR/EN/ES page). Also updated desktop/mobile header, footer, homepage loyalty CTAs/ticker and regression tests, without modifying checkout/payment configuration. [PR #34](https://github.com/takatakca/pppmtl/pull/34) merged at `2e8ec2dd45663026d841d942bc5481b43a4c31e7`; source CI [47598229264](https://github.com/takatakca/pppmtl/actions/runs/47598229264) green. **Matt personally verified at 21:29 HE on 5 Dec 2026** that both homepage links loaded real public pages: Offers & Deals page showed **0 ITEMS / No discounts are running right now**; PPP Rewards showed **REWARDS ARE ON THE WAY**, points not earned and sign-up unavailable. [Issue #35](https://github.com/takatakca/pppmtl/issues/35) CLOSED (completed; browser proof in final issue comment).
+
+**No further action required for navigation ticket #35.** Distinguish the owner's functional live proof from an independently retrieved Coolify runtime SHA (not measured here). Future tasks must not re-open these links based only on older crawl results. Other independent production readiness work remains: authorized Clover payment/refund and webhook/print-once reconciliation, database backup/recovery and separate TAKATAK identity integrations. Do not invent a paid-order test.
 
 
 Historical backlog created 2026-10-15; verify current issues and the latest handoff before using this as an open-task list.
