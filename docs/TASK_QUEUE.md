@@ -1,6 +1,10 @@
 # PPPMTL — prioritized task queue
 
-Updated: 2026-10-15 · GitHub is the source of truth.
+Historical backlog created 2026-10-15; verify current issues and the latest handoff before using this as an open-task list.
+
+## Reconciled 2026-12-05 status
+
+On current GitHub `main` `1ce5e0d`, no open PRs or open issues were returned; older issue numbers below are historical completion/decision context, NOT a live list of outstanding open issues. A PostgreSQL runtime pool, durable Clover order paths and signed TAKATAK Auth functions now exist in source; validate actual operational configuration and payment/refund evidence rather than assuming they are absent. Project Drive records the public exact SHA on Dec 5 (Codex); this agent's public `/healthz` request was not independently retrieved. Immediate follow-up: CI and production-source match on the new Clover URL receipt guard; then merchant-authorized live checkout + refund, printing/queue reconciliation, mobile regression and disaster recovery in the appropriate operational process.
 
 ## P0 — mandatory before enabling production payments
 

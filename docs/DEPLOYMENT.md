@@ -150,3 +150,9 @@ Production checkout opens when ALL are set on the Coolify app (runtime, not buil
 - Sign in with TAKATAK: `TAKATAK_OAUTH_CLIENT_ID`, `TAKATAK_OAUTH_CLIENT_SECRET` (redirect `https://pppmtl.com/auth/takatak/callback`).
 - Couriers: `docs/integrations/couriers.md` §7.
 - Coolify stopped deploying after 22206ee (owner: server down, 2026-10-31). Nothing after that commit is live until a deploy succeeds; confirm `/healthz` and the checkout page after it does.
+
+## 2026-12-05 — Current release evidence and destination hardening
+
+- The **existing project Google Doc** reports the running `/healthz` SHA `1ce5e0d21f162bb4f0dedfe52e8e1d5162d1d651` in production on Dec 5 at 19:47 Montréal, independently checked from a second network and a checkout browser; 39 built assets match source, and the FR/EN/ES guest checkout displays $19.49 without an actual order/payment. Source GitHub CI [47589551658](https://github.com/takatakca/pppmtl/actions/runs/47589551658) was green for this revision. **No later deployed SHA was independently established in this pass.**
+- Runtime contains conditional PostgreSQL persistence via `DATABASE_URL`, and real Clover checkout is gated by DB configuration and merchant checkout/webhook/REST secrets. Older October notes that runtime orders are *exclusively* ephemeral are historical and no longer accurate. Configuration presence alone does not establish DB availability, backups, or successful paid order/refund.
+- Source follow-up `b548b0d` / `0e345fb` / `55c32b5`: the customer receipt's unpaid card URL must be HTTPS at `clover.com` or a subdomain, never a deceptive external link; no effects on separate BMO Interac URL. Check CI [47597321884](https://github.com/takatakca/pppmtl/actions/runs/47597321884), and compare latest actual live SHA after native deployment. Do not conflate source CI with a charge/refund, printer output or Coolify deployment.

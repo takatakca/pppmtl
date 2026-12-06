@@ -1,5 +1,20 @@
 # PPPMTL — AGENT HANDOFF (read first)
 
+## 2026-12-05 — Current security follow-up and documentation reconciliation (GPT-6)
+
+Re-read current `main` at start: `1ce5e0d21f162bb4f0dedfe52e8e1d5162d1d651` (PR #33 merged), CI [47589551658](https://github.com/takatakca/pppmtl/actions/runs/47589551658) SUCCESS, no open PRs/issues. Full branch listing contains working/historical branches; preserve Lovable git history and other agents' code. Read `AGENTS.md`, `WORKLOG.md`, handoff, canonical docs and pre-existing project Google Doc.
+
+**Important factual correction to the older October handoffs:** `src/lib/orders/database.server.ts` now configures a runtime PostgreSQL pool when `DATABASE_URL` exists; `durable-orders.server.ts` implements transactional order persistence and Clover webhook/outbox state, while `order-store.server.ts` is a bounded *cache*. The current checkout readiness also requires Clover merchant, checkout, webhook and REST credentials. Do not repeat the October blanket claim that no durable adapter exists, or the opposite unproven claim that production credentials, paid transaction, title/print/refund and backups are fully verified.
+
+**Project Drive evidence already present before this task:** the existing [PPPMTL technical Google Doc](https://docs.google.com/document/d/1M9aEd9S-IN-oH_ZcMB5i5cCFgd5Q2CFCXzACnQxP83k/edit) contains a Codex entry dated **5 Dec at 19:47 Montréal**, reporting a live exact-SHA match on `https://pppmtl.com/healthz` to `1ce5e0d`, repeat network/browser check, 39 built homepage assets, `/marques/ppp` redirect, mobile guest cart/checkout in FR/EN/ES with $19.49 display, **no submitted or paid order**. This current session could read the menu from a crawl but could not independently fetch live `/healthz`; do not invent a newer Coolify running SHA.
+
+**New source delta:** client receipt `OrderView.paymentUrl` previously returned an unpaid order's raw Clover URL, despite the durable DB checkout-session attach already requiring HTTPS `clover.com` host. Commit `55c32b559684b25767136fc388f9da14581918ac` introduced pure `src/lib/orders/payment-links.ts` `safeCloverCheckoutUrl` (HTTPS, exact Clover registrable domain/subdomain, no embedded userinfo, max URL length). Commit `0e345fb7c63b09aa3bf4ccf8b6c3494c369f263f` applied it to the read-only receipt projection. Commit `b548b0dd1b6cbdf926cd6fd0cf192090e3c2ab82` adds regression tests against malicious, deceptive and malformed URL destinations while allowing real Clover-hosted URLs. BMO `interac.payUrl` remains separate and unmodified. No payment request, credential, merchant data or production setting was changed. Source CI [47597321884](https://github.com/takatakca/pppmtl/actions/runs/47597321884) was running at note-authoring time; verify its conclusion before release.
+
+**Next:** verify exact new HEAD source CI; inspect authoritative deployed SHA in Coolify or `/healthz` *after* normal native deployment. Test a guest flow up to—but not through—a paid transaction unless owner approval and merchant reconciliation is available; verify production DB, HMAC, queue, outbox and controlled refund separately. Preserve latest open/closed accounts/gift card/BMO operational decisions. See `docs/DEPLOYMENT.md`.
+
+---
+
+
 ## 2026-12-05 — Production release identity (Codex)
 
 PR #32 merged at `389d7112` and its 39 hashed homepage assets match CI. The live storefront serves the guest copy. The checkout journey reached the Clover payment option, total $19.49. The owner requested verification up to checkout only. The newly deployed health response reported a null build SHA, so the server now checks Coolify's `SOURCE_COMMIT` at runtime when the build lacks a revision. Follow the release PR for the actual public response after merge.

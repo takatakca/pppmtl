@@ -1,6 +1,13 @@
 # PPPMTL — project status
 
-Updated: 2026-10-15 · branch: `main` · [repository](https://github.com/takatakca/pppmtl)
+Historical baseline: 2026-10-15 · branch: `main` · [repository](https://github.com/takatakca/pppmtl)
+
+## Current update — 2026-12-05 (supersedes historical October readiness lines)
+
+- GitHub `main` started this pass at `1ce5e0d`, with successful CI `47589551658` after PR #32/#33 merges, no open PR/issues. The project Google Doc records a Codex live `/healthz` exact-SHA verification for `1ce5e0d` at 19:47 Montréal on Dec 5, plus successful guest/mobile checkout to total $19.49 (without placing an order). This session has not independently repeated the public health check.
+- Current runtime **has conditional PostgreSQL persistence** through `src/lib/orders/database.server.ts` and `durable-orders.server.ts`, including Clover order/checkout session persistence. `order-store.server.ts` is now a process cache. Historical statements that the code offers *only* in-memory orders are obsolete. This is not proof the deployed Coolify environment has database connectivity, backups, verified merchant configuration, safe worker recovery or completed real payments/refunds.
+- A new source-only receipt safety guard restricts unpaid Clover `paymentUrl` to genuine HTTPS Clover domains; commits `55c32b5`, `0e345fb`, `b548b0d`. BMO Interac payment requests remain separate. New CI run `47597321884` initially pending.
+- Preserve the existing closed-account UX and MontrealHub app rollout. Reassess old P0 tickets and old status matrices as dated records, not current open-issue truth.
 
 ## Product identity and current implementation
 
