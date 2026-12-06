@@ -25,7 +25,7 @@ export function PromoTicker() {
 
   messages.push(
     t("Order ahead · skip the line", "Commandez à l'avance · évitez la file"),
-    t("Points on every direct order", "Des points sur chaque commande directe"),
+    t("See current offers", "Consultez les offres en cours", "Ver ofertas actuales"),
   );
 
   return (
