@@ -17,7 +17,7 @@ import type { TranslationKey } from "@/i18n";
 const exploreLinks = [
   { key: "navigation.menu", to: "/menu" },
   { key: "navigation.offers", to: "/offers" },
-  { key: "navigation.rewards", to: "/account" },
+  { key: "navigation.rewards", to: "/rewards" },
   { key: "navigation.giftCards", to: "/gift-cards" },
   { key: "navigation.locations", to: "/locations" },
 ] as const satisfies ReadonlyArray<{ key: TranslationKey; to: string }>;
