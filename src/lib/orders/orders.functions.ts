@@ -12,6 +12,7 @@ import {
   isGuestOrderListInput,
   isGuestOrderReadInput,
 } from "./guest-request-input";
+import { safeCloverCheckoutUrl } from "./payment-links";
 import type { OrderError } from "./errors";
 import type { InternalOrder, OrderStatus, OrderType } from "./types";
 
@@ -105,7 +106,7 @@ export function toView(order: InternalOrder): OrderView {
     deliveryAddress: order.deliveryAddress,
     notes: order.notes,
     paymentStatus: order.paymentStatus,
-    paymentUrl: order.paymentStatus === "UNPAID" ? (order.paymentUrl ?? null) : null,
+    paymentUrl: order.paymentStatus === "UNPAID" ? safeCloverCheckoutUrl(order.paymentUrl) : null,
     paymentMethod: order.paymentMethod ?? "CARD",
     interac: order.interac
       ? {
