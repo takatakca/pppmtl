@@ -145,12 +145,20 @@ export function AppPreview() {
   const demoTwo = items[1] ?? demo;
   const group = modifierItem?.modifierGroups?.find((g) => g.choices.length > 1);
 
-  const benefits = [
-    { Icon: Zap, label: t("Fast ordering", "Commande rapide") },
-    { Icon: Heart, label: t("Save favourites", "Favoris") },
-    { Icon: Star, label: t("Member offers", "Offres membres") },
-    { Icon: Clock, label: t("Reorder in a tap", "Recommander en 1 touche") },
-  ];
+  const benefits = backendEnabled
+    ? [
+        { Icon: Zap, label: t("Fast ordering", "Commande rapide") },
+        { Icon: Heart, label: t("Save favourites", "Favoris") },
+        { Icon: Star, label: t("Member offers", "Offres membres") },
+        { Icon: Clock, label: t("Reorder in a tap", "Recommander en 1 touche") },
+      ]
+    : [
+        { Icon: Search, label: t("Browse the menu", "Voir le menu", "Ver el menú") },
+        {
+          Icon: ShoppingBag,
+          label: t("Customize your order", "Personnaliser la commande", "Personalizar el pedido"),
+        },
+      ];
 
   return (
     <section id="app" className="relative overflow-hidden border-y border-border bg-card/40">
@@ -176,10 +184,16 @@ export function AppPreview() {
             ))}
           </ul>
           <p className="mt-3 max-w-md text-sm text-muted-foreground">
-            {t(
-              "Create an account to keep your PPP experience together — addresses, favourites and offers in one place.",
-              "Créez un compte pour garder votre expérience PPP au même endroit — adresses, favoris et offres.",
-            )}
+            {backendEnabled
+              ? t(
+                  "Create an account to keep your PPP experience together — addresses, favourites and offers in one place.",
+                  "Créez un compte pour garder votre expérience PPP au même endroit — adresses, favoris et offres.",
+                )
+              : t(
+                  "Choose your dishes and options from your phone.",
+                  "Choisissez vos plats et vos options sur votre téléphone.",
+                  "Elige tus platos y opciones desde tu teléfono.",
+                )}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <button
