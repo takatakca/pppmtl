@@ -38,7 +38,7 @@ export function ItemSheet({
   const [notes, setNotes] = useState("");
   const [selections, setSelections] = useState<LineSelections>({});
   /** Set when the customer confirms with a required group incomplete: those groups get highlighted. */
-  const [attempted, setAttempted] = useState(false);
+  const [attempted, setAttempted] = useState(false);\n  const [reviewed, setReviewed] = useState(false);
   const optionScroller = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -46,19 +46,19 @@ export function ItemSheet({
   const favourited = isFavourite(item?.id ?? "");
 
   useEffect(() => {
-    setQty(1);
+    setQty(Math.min(20, Math.max(1, initialQuantity)));\n    setReviewed(false);
     setNotes("");
     setAttempted(false);
     setSelections(defaultSelections(item?.modifierGroups ?? []));
     // Switching from a suggested dish to another must start at the main
     // product choice, not retain the previous sheet's extras scroll position.
     optionScroller.current?.scrollTo({ top: 0, behavior: "auto" });
-  }, [item?.id, item?.modifierGroups]);
+  }, [item?.id, item?.modifierGroups, initialQuantity]);
 
   const groups = useMemo(() => item?.modifierGroups ?? [], [item]);
   const missing = checkSelections(groups, selections).missing;
   const unitPrice = item?.price != null ? item.price + optionsTotal(groups, selections) : null;
-  const unpricedOptions = groups.some((g) => g.choices.some((c) => c.priceDelta === null));
+  const unpricedOptions = groups.some((g) => g.choices.some((c) => c.priceDelta === null));\n  const selectedOptionLabels = groups.flatMap((group) =>\n    group.choices\n      .filter((choice) => chosenIds(selections, group.id).includes(choice.id))\n      .map((choice) => (lang === "fr" ? choice.labelFr : choice.labelEn)),\n  );
   const pairings = useMemo(
     () => (item ? menuRepository.getRelatedItems(item.id, locationId, 6) : []),
     [item, locationId],
@@ -159,7 +159,7 @@ export function ItemSheet({
                             key={choice.id}
                             type="button"
                             aria-pressed={active}
-                            onClick={() => setSelections((s) => toggleChoice(s, group, choice.id))}
+                            onClick={() => {\n                              setReviewed(false);\n                              setSelections((s) => toggleChoice(s, group, choice.id));\n                            }}
                             className={`flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors focus-ppp ${
                               active ? "bg-primary/10" : "hover:bg-muted/50"
                             }`}
@@ -208,14 +208,14 @@ export function ItemSheet({
           </label>
           <textarea
             value={notes}
-            onChange={(e) => setNotes(e.target.value)}
+            onChange={(e) => {\n              setReviewed(false);\n              setNotes(e.target.value);\n            }}
             rows={2}
             maxLength={200}
             placeholder={t("No pickles, extra sauce…", "Sans cornichons, extra sauce…")}
             className="mt-2 w-full resize-none border border-border bg-background px-3 py-2 text-sm focus-ppp"
           />
 
-          {pairings.length > 0 && (
+          {reviewed && (\n            <section className="mt-5 border border-primary bg-primary/5 p-4" aria-live="polite">\n              <h3 className="font-display text-lg uppercase">\n                {t("Review your item", "Vérifiez votre article", "Revisa tu artículo")}\n              </h3>\n              <p className="mt-2 text-sm">{qty} × {name}</p>\n              <p className="mt-1 text-sm text-muted-foreground">\n                {t("Options:", "Options :", "Opciones:")}{" "}\n                {selectedOptionLabels.length ? selectedOptionLabels.join(", ") : t("No options selected", "Aucune option choisie", "Sin opciones")}\n              </p>\n              {voiceOptionHints.length > 0 && (\n                <p className="mt-1 text-xs text-muted-foreground">\n                  {t("Voice heard these options; verify and select them above if desired:", "La voix a détecté ces options ; vérifiez-les et sélectionnez-les ci-dessus si désiré :", "La voz detectó estas opciones; revísalas y selecciónalas arriba si lo deseas:")}{" "}\n                  {voiceOptionHints.join(", ")}\n                </p>\n              )}\n              {notes.trim() && <p className="mt-1 text-sm">{notes.trim()}</p>}\n              <p className="mt-2 font-display text-xl">\n                {unitPrice !== null ? "$" + (unitPrice * qty).toFixed(2) : t("Price to be confirmed", "Prix à confirmer", "Precio por confirmar")}\n              </p>\n            </section>\n          )}\n\n          {pairings.length > 0 && (
             <div className="mt-7">
               <h3 className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                 {t("Complete your order", "Complétez votre commande")}
@@ -290,7 +290,7 @@ export function ItemSheet({
           <div className="flex items-center gap-2 border-t border-border p-4">
             <div className="flex items-center border border-border">
               <button
-                onClick={() => setQty((q) => Math.max(1, q - 1))}
+                onClick={() => {\n                  setReviewed(false);\n                  setQty((q) => Math.max(1, q - 1));\n                }}
                 aria-label={t("Decrease quantity", "Diminuer la quantité")}
                 className="p-3 focus-ppp"
               >
@@ -303,7 +303,7 @@ export function ItemSheet({
                 {qty}
               </span>
               <button
-                onClick={() => setQty((q) => Math.min(20, q + 1))}
+                onClick={() => {\n                  setReviewed(false);\n                  setQty((q) => Math.min(20, q + 1));\n                }}
                 aria-label={t("Increase quantity", "Augmenter la quantité")}
                 className="p-3 focus-ppp"
               >
@@ -347,7 +347,7 @@ export function ItemSheet({
                     `Choose ${lang === "fr" ? missing[0]!.labelFr : missing[0]!.labelEn}`,
                     `Choisissez ${missing[0]!.labelFr.toLowerCase()}`,
                   )
-                : t("Add to order", "Ajouter à la commande")}
+                : reviewed\n                  ? t("Confirm & add to order", "Confirmer et ajouter", "Confirmar y añadir")\n                  : t("Review item and options", "Vérifier l’article et les options", "Revisar artículo y opciones")}
               {missing.length === 0 && unitPrice !== null && ` · $${(unitPrice * qty).toFixed(2)}`}
             </button>
           </div>
