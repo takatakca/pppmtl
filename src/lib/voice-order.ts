@@ -289,7 +289,7 @@ function hasUnknownWords(item: MenuItem, segment: string) {
     const start = normalized.indexOf(token, cursor);
     const end = start + token.length;
     cursor = end;
-    if (accepted.has(token)) continue;
+    if (accepted.has(token) || (/^\\d+$/.test(token) && Number(token) >= 1 && Number(token) <= 20)) continue;
 
     let isCovered = true;
     for (let i = start; i < end; i++) {
