@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { MenuItem } from "@/data/menu";
 import { interpretVoiceOrder, interpretVoiceOrderCommand } from "@/lib/voice-order";
+import { ensureChoiceSelected } from "@/lib/modifiers";
 
 const poutine = {
   id: "poutine-classique",
@@ -165,5 +166,36 @@ describe("PPP voice order intent", () => {
     expect(interpretVoiceOrderCommand("classic poutine and something tasty", [poutine])).toEqual({
       status: "unmatched",
     });
+  });
+
+  it("keeps a modifier already selected by a required default when voice repeats it", () => {
+    const group = {
+      id: "required-single",
+      labelEn: "Required",
+      labelFr: "Obligatoire",
+      required: true,
+      min: 1,
+      max: 3,
+      choices: [{ id: "only-choice", labelEn: "Only choice", labelFr: "Seul choix" }],
+    } as unknown as NonNullable<MenuItem["modifierGroups"]>[number];
+    const selected = { "required-single": "only-choice" };
+    expect(ensureChoiceSelected(selected, group, "only-choice")).toBe(selected);
+    expect(ensureChoiceSelected(selected, group, "only-choice")).toEqual(selected);
+  });
+
+  it("keeps a positive option while excluding a separately negated option", () => {
+    const result = interpretVoiceOrderCommand(
+      "classic poutine without bacon and extra cheese",
+      [poutine],
+    );
+    expect(result.status).toBe("order");
+    if (result.status === "order") {
+      expect(result.lines[0]?.optionMentions.map((option) => option.choiceId)).toEqual(["cheese"]);
+    }
+  });
+
+  it("does not match modifier names as partial words", () => {
+    const result = interpretVoiceOrderCommand("classic poutine with baconized", [poutine]);
+    expect(result).toEqual({ status: "unmatched" });
   });
 });
