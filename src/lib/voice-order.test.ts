@@ -38,6 +38,11 @@ describe("PPP voice order intent", () => {
     expect(result).toMatchObject({ status: "resolved", item: { id: poutine.id }, quantity: 2 });
   });
 
+  it("does not silently choose one item from a compound multi-item request", () => {
+    const result = interpretVoiceOrder("classic poutine and classic pizza", [poutine, pizza]);
+    expect(result).toMatchObject({ status: "ambiguous" });
+  });
+
   it("returns ambiguity instead of choosing between equally specific products", () => {
     const second = { ...poutine, id: "poutine-special" } as MenuItem;
     const result = interpretVoiceOrder("classic poutine please", [poutine, second]);
