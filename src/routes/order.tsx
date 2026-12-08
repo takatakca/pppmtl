@@ -15,7 +15,11 @@ import { usePPP, useSelectedLocation } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
 import { cartTotals } from "@/lib/cart";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
-import { interpretVoiceOrderCommand, type VoiceOrderLine, type VoiceOptionMention } from "@/lib/voice-order";
+import {
+  interpretVoiceOrderCommand,
+  type VoiceOrderLine,
+  type VoiceOptionMention,
+} from "@/lib/voice-order";
 import type { MenuItem } from "@/data/menu";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
