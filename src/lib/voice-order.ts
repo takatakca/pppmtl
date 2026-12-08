@@ -5,6 +5,7 @@ export interface VoiceOptionMention {
   groupId: string;
   choiceId: string;
   label: string;
+  labelFr: string;
 }
 
 export type VoiceOrderIntent =
@@ -99,6 +100,7 @@ export function interpretVoiceOrder(
           groupId: group.id,
           choiceId: choice.id,
           label: choice.labelEn,
+          labelFr: choice.labelFr,
         });
       }
     }
