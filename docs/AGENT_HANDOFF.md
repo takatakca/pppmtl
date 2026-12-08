@@ -872,7 +872,7 @@ No PR merge, deployment, production mutation, Rewards activation, Clover merchan
 
 ## 2026-12-08 08:06 EST — Spanish modifier voice support; latest code certified
 
-PR #36 remains OPEN, DRAFT, mergeable, UNMERGED. Latest code SHA 0abdf89f72390a12ae62b9117a13df6ba7196026 is certified by exact-head run 48069959103 (run 594) COMPLETED SUCCESS 2/2: Nitro build, TypeScript, lint, Vitest and PostgreSQL schema/tenant isolation all PASS. Vitest: 35 files passed, 4 skipped; 313 tests passed, 14 skipped. Voice suite: 18 tests passed, including Spanish spoken modifier aliases. The immediately preceding documentation SHA 9c0e53bdedaf6a626b7c9704deda3161bde8f8d8 is certified by run 48069289743 SUCCESS 2/2.
+PR #36 remains OPEN, DRAFT, mergeable, UNMERGED. Latest code SHA 0abdf89f72390a12ae62b9117a13df6ba7196026 is certified by exact-head run 48069959103 (run 596) COMPLETED SUCCESS 2/2: Nitro build, TypeScript, lint, Vitest and PostgreSQL schema/tenant isolation all PASS. Vitest: 35 files passed, 4 skipped; 313 tests passed, 14 skipped. Voice suite: 18 tests passed, including Spanish spoken modifier aliases. The immediately preceding documentation SHA 9c0e53bdedaf6a626b7c9704deda3161bde8f8d8 is certified by run 48069289743 SUCCESS 2/2.
 
 Additional trilingual Voice increment:
 - ModifierChoice / ModifierGroup support optional Spanish labels; modifier choices support optional Spanish speech aliases.
