@@ -240,17 +240,25 @@ export function ItemSheet({
               <p className="mt-2 text-sm">{qty} × {name}</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 {t("Options:", "Options :", "Opciones:")}{" "}
-                {selectedOptionLabels.length ? selectedOptionLabels.join(", ") : t("No options selected", "Aucune option choisie", "Sin opciones")}
+                {selectedOptionLabels.length
+                  ? selectedOptionLabels.join(", ")
+                  : t("No options selected", "Aucune option choisie", "Sin opciones")}
               </p>
               {voiceOptionHints.length > 0 && (
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {t("Voice heard these options; verify and select them above if desired:", "La voix a détecté ces options ; vérifiez-les et sélectionnez-les ci-dessus si désiré :", "La voz detectó estas opciones; revísalas y selecciónalas arriba si lo deseas:")}{" "}
+                  {t(
+                    "Voice heard these options; verify and select them above if desired:",
+                    "La voix a détecté ces options ; vérifiez-les et sélectionnez-les ci-dessus si désiré :",
+                    "La voz detectó estas opciones; revísalas y selecciónalas arriba si lo deseas:",
+                  )}{" "}
                   {voiceOptionHints.join(", ")}
                 </p>
               )}
               {notes.trim() && <p className="mt-1 text-sm">{notes.trim()}</p>}
               <p className="mt-2 font-display text-xl">
-                {unitPrice !== null ? "$" + (unitPrice * qty).toFixed(2) : t("Price to be confirmed", "Prix à confirmer", "Precio por confirmar")}
+                {unitPrice !== null
+                  ? "$" + (unitPrice * qty).toFixed(2)
+                  : t("Price to be confirmed", "Prix à confirmer", "Precio por confirmar")}
               </p>
             </section>
           )}
@@ -399,7 +407,11 @@ export function ItemSheet({
                   )
                 : reviewed
                   ? t("Confirm & add to order", "Confirmer et ajouter", "Confirmar y añadir")
-                  : t("Review item and options", "Vérifier l’article et les options", "Revisar artículo y opciones")}
+                  : t(
+                      "Review item and options",
+                      "Vérifier l’article et les options",
+                      "Revisar artículo y opciones",
+                    )}
               {missing.length === 0 && unitPrice !== null && ` · $${(unitPrice * qty).toFixed(2)}`}
             </button>
           </div>
