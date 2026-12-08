@@ -237,7 +237,9 @@ export function ItemSheet({
               <h3 className="font-display text-lg uppercase">
                 {t("Review your item", "Vérifiez votre article", "Revisa tu artículo")}
               </h3>
-              <p className="mt-2 text-sm">{qty} × {name}</p>
+              <p className="mt-2 text-sm">
+                {qty} × {name}
+              </p>
               <p className="mt-1 text-sm text-muted-foreground">
                 {t("Options:", "Options :", "Opciones:")}{" "}
                 {selectedOptionLabels.length
