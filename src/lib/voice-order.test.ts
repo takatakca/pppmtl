@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import type { MenuItem } from "@/data/menu";
+import { interpretVoiceOrder } from "@/lib/voice-order";
+
+const poutine = {
+  id: "poutine-classique",
+  nameEn: "Classic Poutine",
+  nameFr: "Poutine classique",
+  aliasesEn: ["classic poutine"],
+  aliasesFr: ["poutine classique"],
+  aliasesEs: [],
+  modifierGroups: [{
+    id: "toppings",
+    labelEn: "Toppings",
+    labelFr: "Garnitures",
+    required: false,
+    min: 0,
+    max: 3,
+    choices: [
+      { id: "bacon", labelEn: "Bacon", labelFr: "Bacon", priceDelta: 1 },
+      { id: "cheese", labelEn: "Extra cheese", labelFr: "Extra fromage", priceDelta: 1 },
+    ],
+  }],
+} as unknown as MenuItem;
+
+const pizza = {
+  ...poutine,
+  id: "pizza-classique",
+  nameEn: "Classic Pizza",
+  nameFr: "Pizza classique",
+  aliasesEn: ["classic pizza"],
+  aliasesFr: ["pizza classique"],
+} as MenuItem;
+
+describe("PPP voice order intent", () => {
+  it("resolves one exact catalog item and extracts a bounded quantity", () => {
+    const result = interpretVoiceOrder("I want two classic poutine", [poutine, pizza]);
+    expect(result).toMatchObject({ status: "resolved", item: { id: poutine.id }, quantity: 2 });
+  });
+
+  it("returns ambiguity instead of choosing between equally specific products", () => {
+    const second = { ...poutine, id: "poutine-special" } as MenuItem;
+    const result = interpretVoiceOrder("classic poutine please", [poutine, second]);
+    expect(result).toMatchObject({ status: "ambiguous", quantity: 1 });
+  });
+
+  it("detects option mentions as suggestions but does not mutate selections", () => {
+    const result = interpretVoiceOrder("classic poutine with bacon", [poutine]);
+    expect(result.status).toBe("resolved");
+    if (result.status === "resolved") {
+      expect(result.optionMentions).toEqual([
+        { groupId: "toppings", choiceId: "bacon", label: "Bacon" },
+      ]);
+    }
+  });
+
+  it("does not invent a product for vague or unknown speech", () => {
+    expect(interpretVoiceOrder("something tasty please", [poutine])).toMatchObject({
+      status: "unmatched",
+      quantity: 1,
+    });
+  });
+
+  it.each([
+    ["deux classic poutine", 2],
+    ["3 classic poutine", 3],
+    ["tres classic poutine", 3],
+  ])("understands quantity in %s", (transcript, quantity) => {
+    expect(interpretVoiceOrder(transcript, [poutine])).toMatchObject({
+      status: "resolved",
+      quantity,
+    });
+  });
+});
