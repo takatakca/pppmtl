@@ -13,6 +13,7 @@ import { MenuRail } from "@/components/menu/menu-rail";
 import { ProductCard } from "@/components/menu/product-card";
 import { usePPP } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
+import { availableFavouriteItems } from "@/lib/customer/favourites";
 import { localizedName } from "@/lib/search";
 import type { MenuItem } from "@/data/menu";
 import { canonicalUrl } from "@/config/site";
@@ -41,11 +42,10 @@ export const Route = createFileRoute("/menu")({
 
 function MenuPage() {
   const { lang, locationId, t, openSearch, favourites } = usePPP();
-  const favouriteItems = menuRepository
-    .getItems(locationId)
-    .filter(
-      (item) => item.isAvailable && Array.isArray(favourites) && favourites.includes(item.id),
-    );
+  const favouriteItems = availableFavouriteItems(
+    menuRepository.getItems(locationId),
+    Array.isArray(favourites) ? favourites : [],
+  );
   const categories = menuRepository.getCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
   const [active, setActive] = useState<MenuItem | null>(null);
