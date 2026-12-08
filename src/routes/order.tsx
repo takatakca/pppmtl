@@ -188,7 +188,7 @@ function OrderPage() {
               {voice.supported && (
                 <button
                   onClick={listening ? voice.stop : voice.start}
-                  aria-label={t("Search by voice", "Rechercher par la voix")}
+                  aria-label={t("Build an order by voice", "Créer une commande par la voix", "Crear un pedido por voz")}
                   className={`p-1.5 focus-ppp ${listening ? "listening-ring text-primary" : "text-primary"}`}
                 >
                   <Mic className="h-4 w-4" />
@@ -211,9 +211,9 @@ function OrderPage() {
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {t(
-                  "Confirm the search, then choose the exact item, quantity and options before adding it.",
-                  "Confirmez la recherche, puis choisissez l’article, la quantité et les options avant de l’ajouter.",
-                  "Confirma la búsqueda y elige el artículo, la cantidad y las opciones antes de añadirlo.",
+                  "Review each recognized item and its spoken options. Confirm or cancel each item separately.",
+                  "Vérifiez chaque article reconnu et ses options vocales. Confirmez ou annulez chaque article séparément.",
+                  "Revisa cada artículo reconocido y sus opciones. Confirma o cancela cada artículo por separado.",
                 )}
               </p>
               {voiceResolution !== null && (
@@ -268,7 +268,7 @@ function OrderPage() {
                     clearDeepLink();
                   }}
                 >
-                  {t("Confirm search", "Confirmer la recherche", "Confirmar búsqueda")}
+                  {t("Review voice order", "Vérifier la commande vocale", "Revisar pedido por voz")}
                 </button>
                 <button
                   type="button"
@@ -524,6 +524,12 @@ function OrderPage() {
       />
       <ItemSheet
         item={selected}
+        onCancelOrder={() => {
+          setVoiceQueue([]);
+          setSelected(null);
+          setVoiceOptionMentions([]);
+          setVoiceOptionHints([]);
+        }}
         onClose={() => {
           const [nextLine, ...remaining] = voiceQueue;
           if (nextLine) {
