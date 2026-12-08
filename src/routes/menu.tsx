@@ -40,7 +40,10 @@ export const Route = createFileRoute("/menu")({
 });
 
 function MenuPage() {
-  const { lang, locationId, t, openSearch } = usePPP();
+  const { lang, locationId, t, openSearch, favourites } = usePPP();
+  const favouriteItems = menuRepository.getItems(locationId).filter(
+    (item) => item.isAvailable && Array.isArray(favourites) && favourites.includes(item.id),
+  );
   const categories = menuRepository.getCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
   const [active, setActive] = useState<MenuItem | null>(null);
@@ -79,7 +82,7 @@ function MenuPage() {
       window.removeEventListener("resize", schedule);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [categories.length, locationId]);
+  }, [categories.length, locationId, favouriteItems.length]);
 
   // Centre the selected chip inside its OWN horizontal scroller.
   // scrollIntoView was also moving the document vertically, producing the
@@ -148,6 +151,7 @@ function MenuPage() {
           className="no-scrollbar sticky top-14 z-40 flex gap-1.5 overflow-x-auto border-t border-border bg-background/95 px-3 py-2 backdrop-blur-xl sm:px-6 lg:top-24"
         >
           {[
+            ...(favouriteItems.length ? [{ id: "ppp-express", label: "PPP Express" }] : []),
             { id: "most-ordered", label: t("Most ordered", "Plus commandés") },
             ...categories.map((c) => ({ id: c.id, label: localizedName(c, lang) })),
           ].map((c) => (
@@ -171,6 +175,18 @@ function MenuPage() {
         </div>
 
         <div data-rail-root>
+          {favouriteItems.length > 0 && (
+            <MenuRail
+              id="ppp-express"
+              title="PPP Express"
+              kicker={t("Favourites saved on this browser only", "Favoris enregistrés dans ce navigateur uniquement", "Favoritos guardados solo en este navegador")}
+              count={t(`${favouriteItems.length} products`, `${favouriteItems.length} produits`, `${favouriteItems.length} productos`)}
+            >
+              {favouriteItems.map((item, i) => (
+                <ProductCard key={item.id} item={item} index={i} onOpen={setActive} />
+              ))}
+            </MenuRail>
+          )}
           <MenuRail
             id="most-ordered"
             kicker={
