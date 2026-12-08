@@ -1,5 +1,21 @@
 # PPPMTL — project status
 
+## 2026-12-08 06:50 EST — Voice intent + explicit item review (CI pending)
+
+PR #36 was re-read from GitHub: OPEN, DRAFT, UNMERGED; current code/documentation branch head at the start of this pass was 642996e8. Exact CI lookup on 642996e8 returned run 48050160795 FAILURE, not run 48039013019. Run 48039013019 SUCCESS 2/2 is on older docs head 2ded1d70 and does not certify 642996e8. Failure log confirms only lint failed: Prettier at src/routes/order.tsx line 192; Nitro build and TypeScript passed; tests were skipped; PostgreSQL/tenant isolation job passed. Formatting fix and further voice changes have since been committed; none is yet CI-certified.
+
+New Voice work on feat/ppp-express-20261207:
+- Added src/lib/voice-order.ts: conservative exact catalog name/alias resolver; unique longest match only, otherwise returns ambiguous or unmatched; parses limited EN/FR/ES quantity words/digits; extracts option mentions only as hints, never applies modifiers automatically.
+- Added src/lib/voice-order.test.ts covering exact match, ambiguity, option hints, unknown/vague speech, and quantity words.
+- /order now sends uniquely resolved speech to existing ItemSheet with bounded quantity; ambiguous/unmatched phrases remain in search and show a human-choice message.
+- ItemSheet now requires a two-step review: first review displays item, quantity, chosen modifier labels, voice-mentioned options as unselected hints, notes and total; only a second explicit confirmation adds the line. Any quantity/option/note change invalidates the review.
+- Voice option mentions are never preselected. Required Clover modifier validation remains in force. Payment stays manual.
+
+Current verification: no CI run returned yet for latest commits; browser/E2E and UI review behavior are not certified. CI on 642996e8 was failed for lint, now formatting changes are pushed after that SHA; latest branch head must receive a fresh CI run before claiming pass. Do not merge, deploy, activate Rewards, alter Clover merchants or send TERMINÉ email.
+
+Still blocked: Rewards (Matt commercial approval + LOY4LTY technical readiness); Schedule (owner UX and merchant URL/config or approval for native scheduling contract); Group (owner decisions for invites, permissions, consolidated cart, payer and cancellation); full production/live certification (deployed SHA, real DB/backup/restore, webhook, authorized real transaction). Next: obtain fresh CI for the current head, fix any failures, add UI/browser tests for review gating and ambiguity selection, then continue remaining modules.
+
+
 ## 2026-12-08 05:20 EST — exact-head CI recertified; Clover Schedule validation
 
 PR #36 was freshly re-read after the prior documentary commits: OPEN, DRAFT, UNMERGED, mergeable=true. Exact head remains 3f8672a447b598dfb3129e482f315beee50e47b0; base main 1d368f1499d6cfc79580dfa879ba2acb037a6e18. Exact-head workflow run 48035278844 is now COMPLETED SUCCESS. Both jobs and every step are green: (1) TypeScript, lint, tests, Nitro Node server build; (2) PostgreSQL schema/migration checks, limited app role, tenant isolation, atomic payments, fenced worker leases, durable Clover orders and courier dispatch. This is CI proof only, not production DB, payment or live Clover proof.
