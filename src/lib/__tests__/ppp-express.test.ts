@@ -40,10 +40,7 @@ describe("PPP Express persistence boundary", () => {
     const unknown = "__unknown_ppp_express__";
 
     expect(
-      availableFavouriteItems(
-        [available!, unavailable],
-        [available!.id, unavailable.id, unknown],
-      ),
+      availableFavouriteItems([available!, unavailable], [available!.id, unavailable.id, unknown]),
     ).toEqual([available]);
   });
 
