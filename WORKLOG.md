@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-08 11:45 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | active | resume Rewards/Schedule/Group/privacy/discount audit from c0a8dca5; Drive access denied, do not reconnect | inspect exact source and sibling LOY4LTY refund safety; implement only isolated/testable code that does not require owner/provider decisions; handoff notes + exact-head CI
+
 - 2026-12-08 10:22 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | done (code SHA 3f71852 CI 48096490260 PASS; docs SHA ffb81317 CI 48096935236 PASS 2/2) | 30 Voice tests PASS; 325 passed / 14 skipped; default-choice selection safeguard; audited Rewards/LOY4LTY, Schedule, Group, privacy, consent and discounts; no merge/deploy/payment/activation | next: owner/browser/provider/legal gates; Drive not reconnected per instruction; PR remains draft
 
 - 2026-12-08 10:04 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | done (code CI 2/2 PASS; docs sync queued for CI) | Voice whole-word matching, repeated product occurrences, negation handling, unknown-phrase clarification; 27 Voice tests PASS; total 322 passed / 14 skipped | certify new documentation SHA; browser blocked on Matt Opera/Vercel/preview access
