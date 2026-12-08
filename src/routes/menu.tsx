@@ -41,9 +41,9 @@ export const Route = createFileRoute("/menu")({
 
 function MenuPage() {
   const { lang, locationId, t, openSearch, favourites } = usePPP();
-  const favouriteItems = menuRepository.getItems(locationId).filter(
-    (item) => item.isAvailable && Array.isArray(favourites) && favourites.includes(item.id),
-  );
+  const favouriteItems = menuRepository
+    .getItems(locationId)
+    .filter((item) => item.isAvailable && Array.isArray(favourites) && favourites.includes(item.id));
   const categories = menuRepository.getCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
   const [active, setActive] = useState<MenuItem | null>(null);
@@ -179,8 +179,16 @@ function MenuPage() {
             <MenuRail
               id="ppp-express"
               title="PPP Express"
-              kicker={t("Favourites saved on this browser only", "Favoris enregistrés dans ce navigateur uniquement", "Favoritos guardados solo en este navegador")}
-              count={t(`${favouriteItems.length} products`, `${favouriteItems.length} produits`, `${favouriteItems.length} productos`)}
+              kicker={t(
+                "Favourites saved on this browser only",
+                "Favoris enregistrés dans ce navigateur uniquement",
+                "Favoritos guardados solo en este navegador",
+              )}
+              count={t(
+                `${favouriteItems.length} products`,
+                `${favouriteItems.length} produits`,
+                `${favouriteItems.length} productos`,
+              )}
             >
               {favouriteItems.map((item, i) => (
                 <ProductCard key={item.id} item={item} index={i} onOpen={setActive} />
