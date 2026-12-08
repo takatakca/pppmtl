@@ -1,3 +1,25 @@
+## 2026-12-08 16:53 EST — PPP finalization continuation
+
+**Exact GitHub state:** repository `takatakca/pppmtl`, release branch `main` at `1d368f1499d6cfc79580dfa879ba2acb037a6e18`. PR #36 remains OPEN / DRAFT / UNMERGED / mergeable on `feat/ppp-express-20261207`. Source commit `990352401c04e790b284de7872d1516c3f25ebef` is certified by exact-head CI run [48170116023](https://github.com/takatakca/pppmtl/actions/runs/48170116023), COMPLETED SUCCESS 2/2. TypeScript, lint, Vitest, Nitro Node build, PostgreSQL schema/migrations, limited application role, tenant isolation, atomic payments, fenced worker leases, durable Clover orders and courier dispatch all passed.
+
+**Code-only fixes in this continuation:**
+- `56cfe44` suppresses a spoken modifier suggestion when the same option is mentioned both positively and negatively (e.g. “with bacon and without bacon”); it does not guess customer intent.
+- `54ddc7d` adds the regression test. Its first CI attempt (48169616303) failed only on Prettier formatting; exact lint output was read, the test was formatted in `54ddc7d`, and CI 48169903536 then passed 2/2.
+- `9903524` removes the inert footer email-subscription form that displayed “Subscribe” while preventing submission and lacking a configured consent/persistence/provider path. It now states, in EN/FR/ES, that email offers are not yet available. No email was collected or sent.
+- Earlier work on this PR already contains PPP Express, repeat-order safeguards, multilingual Voice item review/confirmation, the Pizza Pizza competitive analysis, and downstream audits. See `docs/COMPETITIVE_ANALYSIS.md` and `docs/agent-notes/2026-12-08-downstream-module-audit.md`.
+
+**Public read-only observations (web crawl, not browser acceptance):** `https://pppmtl.com/`, `/order`, `/menu`, `/offers`, and `/gift-cards` returned crawlable pages. The menu reports 17 categories / 173 products; the order page shows pickup/delivery and the current menu; Offers reports 0 active reductions; Gift Cards explicitly says online purchase/delivery are inactive and no payment/card is sent. The public crawl still showed the old footer Subscribe form because the PR change is not deployed. `/healthz`, `/api/health/ready`, and `/rewards` were not accessible to the web crawler; that is NOT evidence of an outage or of successful health. No exact current Coolify runtime SHA was obtained.
+
+**Not certified / blockers:** Opera Browser Connector remains disconnected and no isolated preview matching the PR SHA is available; browser/mobile acceptance was not run. Do not test against production. Production SHA, database connectivity and restore, signed webhook delivery/replay, merchant installation and a real Clover transaction/refund remain unverified. PPP customer backend remains disabled; Rewards remains a truthful placeholder and LOY4LTY is still draft / issue #5 open with refund-event and merchant-readiness gates. Schedule has no PPP `scheduledAt`/slot contract or verified per-location OLO activation/URL. Group has no tenant-scoped durable shared-cart/invitation contract and needs owner decisions. Privacy/data-deletion copy needs privacy-officer/legal review; no legal promise was changed. No approved coupon amount/eligibility/terms exists. Do not invent these capabilities or activate them.
+
+**Safeguards:** no merge, deployment, production mutation, merchant/provider change, account reopening, Rewards activation, subscription, payment, refund, coupon redemption, external submission or completion email was performed. The competitor benchmark against Pizza Pizza is already documented; PPP's safe differentiators are multilingual item-by-item voice review, exact price/catalog revalidation, repeat/favourite flows and truthful feature availability—not copied loyalty terms.
+
+**Drive:** prior Google Drive authorization request was declined and the project handoff says not to reconnect or retry that authorization. Read-only Drive project notes were reviewed; no Drive write is claimed in this entry. Reconcile the Drive journal only through an already-authorized write path if available; otherwise retain this explicit blocker.
+
+**Next:** keep PR #36 draft. Run exact-head CI on the documentation-only head created by this handoff update. Owner actions required: reconnect Opera and provide an isolated preview; approve Rewards economics and LOY4LTY/merchant readiness; decide Schedule path and provide actual merchant evidence; approve Group rules; privacy officer/legal review; approve any discount terms. Then perform browser acceptance and separate production release certification. Do not send “TERMINÉ — PPP” until the project is genuinely complete and live.
+
+---
+
 # PPPMTL — AGENT HANDOFF (read first)
 
 ## 2026-12-08 06:50 EST continuation — Voice implementation; CI still blocked

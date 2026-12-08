@@ -1,3 +1,14 @@
+## 2026-12-08 16:53 EST — fresh finalization status (supersedes older pending-CI statements below)
+
+- Main: `1d368f1499d6cfc79580dfa879ba2acb037a6e18`.
+- PR #36: `feat/ppp-express-20261207`, head `990352401c04e790b284de7872d1516c3f25ebef`, OPEN / DRAFT / UNMERGED / mergeable.
+- Exact-head CI [48170116023](https://github.com/takatakca/pppmtl/actions/runs/48170116023): SUCCESS 2/2. Nitro build, TypeScript, lint, tests, PostgreSQL migration/schema, limited role, tenant isolation, atomic payment, worker fencing, durable Clover order and courier-dispatch tests passed.
+- New safety fix: conflicting positive/negative spoken modifier mentions are suppressed; regression test included. Footer's nonfunctional email signup is replaced with a truthful trilingual unavailability notice. These changes are CI-certified on the source head above.
+- Public crawl confirmed homepage, /order, /menu, /offers and /gift-cards are reachable as crawlable pages. Menu: 17 categories / 173 products. Offers: 0 live reductions. Gift-card page is preview-only, no online purchase or payment. This does not certify interactive checkout, browser/mobile behavior or merchant processing.
+- No exact production/Coolify runtime SHA, /healthz, production DB/restore, signed webhook, real Clover payment/refund or print-once proof obtained. Browser E2E remains blocked by disconnected Opera and absent isolated preview.
+- Rewards, Schedule, Group, customer accounts, automated privacy rights and coupons remain gated as detailed in the downstream audit; no activation or invented functionality.
+- No merge, deployment, production change, payment, refund, merchant mutation or completion email. Drive write remains outstanding due prior declined authorization and no-reconnect instruction.
+
 # PPPMTL — project status
 
 ## 2026-12-08 06:50 EST continuation — Voice implementation; CI still blocked

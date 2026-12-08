@@ -1,3 +1,16 @@
+## 2026-12-08 16:53 EST — fresh priority queue
+
+1. **P0 — Browser acceptance:** owner reconnects Opera with “Allow AI connection” and provides an isolated preview matching the PR SHA; execute EN/FR/ES voice, repeated/ambiguous products, contradictory modifiers, per-item confirm/cancel, cart totals, mobile navigation/help/consent. No production testing.
+2. **P0 — Production proof:** obtain exact Coolify running SHA, verify server/database readiness and backup/restore, signed Clover webhook/replay and print-once behavior. A real payment/refund requires separate explicit owner approval and merchant reconciliation.
+3. **P1 — Rewards / LOY4LTY:** written Matt approval of earn/redeem economics, expiry, eligible items/locations, liability and customer terms; current portal/install/webhook/Food Hub bridge and refund semantics remain unverified (LOY4LTY issue #5 open). Keep Rewards disabled.
+4. **P1 — Schedule:** owner selects native Clover OLO handoff with actual per-location URLs/settings, or approves a server-authoritative PPP scheduling contract. No UI-only date picker.
+5. **P1 — Group:** owner approves invitation/expiry, contributor permissions, cart merge/revalidation, payer/split payment, cancellation/refund and abuse rules; then use tenant-scoped durable persistence.
+6. **P1 — Privacy/legal:** privacy officer/legal review of the FR/EN policy, data-deletion claims, disabled account/rewards backend, retention and consent; no legal promise or Loi 25 certification without approval.
+7. **P2 — Discounts/acquisition:** obtain approved amount, eligibility, expiry, stacking, location/item exclusions and funding responsibility before any coupon implementation.
+8. **P2 — Drive reconciliation:** current GitHub handoff is updated; Drive connector authorization was previously declined and must not be reconnected/retried. Use only an already-authorized write path if available.
+
+Source code fixes are CI-certified on `990352401c04e790b284de7872d1516c3f25ebef` / run `48170116023`; documentation commit below requires its own exact-head CI.
+
 # PPPMTL — prioritized task queue
 
 ## 2026-12-08 06:50 EST continuation — Voice implementation; CI still blocked

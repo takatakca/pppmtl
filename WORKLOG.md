@@ -1,3 +1,5 @@
+- 2026-12-08 16:53 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | blocked: owner/browser/provider/production gates remain | Code SHA 990352401c04e790b284de7872d1516c3f25ebef CI 48170116023 SUCCESS 2/2; conflicting voice modifiers safely suppressed with regression coverage; inert footer Subscribe form replaced by trilingual availability notice; public read-only crawl checked homepage/order/menu/offers/gift-cards; no merge/deploy/payment/merchant change/email | next: exact CI on this docs head; browser E2E after Opera + isolated preview; owner/provider decisions and production proof; Drive write remains blocked by declined authorization/no-reconnect rule
+
 - 2026-12-08 16:46 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | active | Freshly verified PR head 324448e2 and exact-head CI 48116373784 SUCCESS 2/2; reviewing voice modifier conflict safety and final handoff sync | next: finish safe regression increment, exact-head CI, update handoff/status/task queue and attempt the already-requested Drive note write without reconnecting
 
 # Work log
