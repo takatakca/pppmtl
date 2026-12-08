@@ -60,7 +60,7 @@ function matchingNames(item: MenuItem) {
 }
 
 /**
- * Conservative voice intent resolver. It resolves only a unique longest exact
+ * Conservative voice intent resolver. It resolves only a single exact
  * catalog-name/alias phrase. Fuzzy or tied matches are returned for human choice.
  * Modifier mentions are hints only; they are never applied to the cart.
  */
@@ -79,16 +79,15 @@ export function interpretVoiceOrder(
   );
   if (!matches.length) return { status: "unmatched", quantity };
 
-  const longest = Math.max(...matches.map((match) => match.length));
-  const best = [...new Map(
-    matches.filter((match) => match.length === longest).map((match) => [match.item.id, match.item]),
+  const candidates = [...new Map(
+    matches.map((match) => [match.item.id, match.item]),
   ).values()];
 
-  if (best.length !== 1) {
-    return { status: "ambiguous", candidates: best.slice(0, 5), quantity };
+  if (candidates.length !== 1) {
+    return { status: "ambiguous", candidates: candidates.slice(0, 5), quantity };
   }
 
-  const item = best[0]!;
+  const item = candidates[0]!;
   const optionMentions: VoiceOptionMention[] = [];
   for (const group of item.modifierGroups ?? []) {
     for (const choice of group.choices) {
