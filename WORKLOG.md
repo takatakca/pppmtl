@@ -1,5 +1,8 @@
 # Work log
 
+- 2026-12-08 07:44 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | blocked: exact-head CI PASS 2/2; isolated browser unavailable (no linked Vercel preview, Opera disconnected) | Voice option commands/multi-item queue not implemented; Pizza Pizza refresh pending | Next: restore isolated preview/browser, execute scenarios, implement Voice, competitor refresh; no merge/deploy
+
+
 - 2026-12-08 06:50 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | blocked: fresh CI unavailable for current head; latest Voice changes pushed; prior run 48054958936 lint fail | Next: run CI on 59376c8c, certify parser tests and review UX; no merge/deploy
 
 - 2026-12-08 06:50 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | active | conservative Voice intent resolver + explicit item/options review added; run 48050160795 failed lint on prior 642996e8; later commits pending CI | Next: fresh CI + UI regression tests; no merge/deploy/LIVE
