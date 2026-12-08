@@ -200,8 +200,7 @@ function OrderPage() {
           {voiceDraft !== null && (
             <div className="mt-2 border border-border bg-card p-3" role="status">
               <p className="text-sm">
-                {t("PPP Voice heard:", "PPP Voice a entendu :", "PPP Voice escuchó:")}{" "}
-                {voiceDraft}
+                {t("PPP Voice heard:", "PPP Voice a entendu :", "PPP Voice escuchó:")}{" "}{voiceDraft}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {t(
