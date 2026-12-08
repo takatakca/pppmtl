@@ -9,18 +9,20 @@ const poutine = {
   aliasesEn: ["classic poutine"],
   aliasesFr: ["poutine classique"],
   aliasesEs: [],
-  modifierGroups: [{
-    id: "toppings",
-    labelEn: "Toppings",
-    labelFr: "Garnitures",
-    required: false,
-    min: 0,
-    max: 3,
-    choices: [
-      { id: "bacon", labelEn: "Bacon", labelFr: "Bacon", priceDelta: 1 },
-      { id: "cheese", labelEn: "Extra cheese", labelFr: "Extra fromage", priceDelta: 1 },
-    ],
-  }],
+  modifierGroups: [
+    {
+      id: "toppings",
+      labelEn: "Toppings",
+      labelFr: "Garnitures",
+      required: false,
+      min: 0,
+      max: 3,
+      choices: [
+        { id: "bacon", labelEn: "Bacon", labelFr: "Bacon", priceDelta: 1 },
+        { id: "cheese", labelEn: "Extra cheese", labelFr: "Extra fromage", priceDelta: 1 },
+      ],
+    },
+  ],
 } as unknown as MenuItem;
 
 const pizza = {
@@ -54,7 +56,7 @@ describe("PPP voice order intent", () => {
     expect(result.status).toBe("resolved");
     if (result.status === "resolved") {
       expect(result.optionMentions).toEqual([
-        { groupId: "toppings", choiceId: "bacon", label: "Bacon" },
+        { groupId: "toppings", choiceId: "bacon", label: "Bacon", labelFr: "Bacon" },
       ]);
     }
   });
