@@ -368,3 +368,43 @@ Still blocked / not certified:
 - No real payment, merchant configuration change, Rewards activation, merge, deployment, or TERMINÉ email.
 
 Next: keep browser acceptance blocked until Matt's access actions; certify the new documentation SHA created by this handoff update separately.
+
+
+## 2026-12-08 10:22 EST — PPPMTL continuation: Voice regression + downstream module audit
+
+PR #36 remains OPEN / DRAFT / UNMERGED. Voice source head `3f71852e6a0f5e394f21c2bc6ecf483c9bdd895d` is certified by exact-head GitHub Actions run `48096490260` (run 621), overall SUCCESS 2/2. TypeScript, lint, Nitro build, Vitest and PostgreSQL schema/tenant isolation passed. Vitest: 35 files passed, 4 skipped; 325 tests passed, 14 skipped. Focused `src/lib/voice-order.test.ts`: 30/30 passed.
+
+Voice/cart safety increment:
+- Added `ensureChoiceSelected` in `src/lib/modifiers.ts`; spoken modifier selection now preserves a choice already selected by a required default rather than toggling it off.
+- `ItemSheet` uses the helper both for queued voice hints and live spoken option selection.
+- Added regressions for already-selected default preservation, mixed positive + negated options ("without bacon and extra cheese" keeps cheese only), and whole-word modifier boundaries.
+- Existing Voice parser regression coverage remains: complete-word product matching, repeated identical products as separate lines/quantities, negation handling (no/not/without/sans/sin/pas de), unknown product phrase clarification, EN/FR/ES quantity and aliases.
+- UI source review: multi-line command creates a queue; each line gets its own ItemSheet; manual item review/confirmation or a second spoken "confirm" adds only the current line; "cancel" closes/skips current line and advances; "cancel order" clears the queue. Required modifier validation remains. No voice path invokes checkout or payment. This is source review + CI, NOT browser acceptance.
+- Cart review remains a visible CartPanel with editable quantities/removal and a published-price subtotal; checkout is not voice-triggered. No live order/cart transaction was executed.
+- Browser/mobile UI E2E still NOT RUN: Opera is disconnected and Vercel access previously returned 403; no isolated preview URL with matching SHA is available. Owner must reconnect Opera and authorize Vercel/provide isolated preview before any browser verification. Never use production as test target.
+
+Rewards audit (PPP + separate `takatakca/LOY4LTY`):
+- PPP `/rewards` remains a truthful FR/EN/ES placeholder: no points accrual/tracking and no registration. PPP customer repository still `backendEnabled=false`; no PPP-owned customer DB/ledger is permitted.
+- LOY4LTY's main `config/app.config.json` still says `portalStatus: "draft"`; its README records historical Clover submission PENDING (Nov 10/13), not a current portal status. LOY4LTY issue #5 remains OPEN (release gate).
+- LOY4LTY source awards on Clover `P CREATE` only; refund reversals are explicitly unfinished. Phone capture during payment/device checkout is not verified; current earn path requires a phone already attached to the Clover customer/order. No current Clover installation, webhook auth, Food Hub bridge configuration, merchant acceptance or portal review state was verified.
+- Code defaults currently show 1 point/$, 5 cents/point, 100-point minimum; these are not treated as Matt's current economic approval. Before activation obtain written approval for earn rate, point value, redemption minimum, expiry, eligible items/locations, liability, customer terms, refund reversals and merchant/device rollout. No points, redemptions, subscriptions, Clover writes or activation performed.
+
+Schedule:
+- No `scheduledAt` / slot field found in PPP order contract or route, and no schedule route. Checkout supports pickup/delivery only. Existing notes identify Clover native Online Ordering as possible future route, but PPP merchant enablement, actual OLO URL/device routing and owner UX choice are unverified. Alternative requires approved server-side timezone/hours/closures/prep-time/slot-capacity/cutoff/payment/cancel/refund/provider contract. No fake date picker or merchant configuration changed.
+
+Group:
+- No group-cart, invite token, contributor, or group session persistence implementation found in PPP. Before building: Matt must approve participant permissions, invitation/expiry, cart merge and live price/modifier revalidation, single payer/payment ownership, split-payment expectation and cancellation/refund rules. Must use tenant-scoped durable service; no shared localStorage workaround. No Group implementation/activation.
+
+Privacy:
+- `public/privacy.html` is bilingual FR/EN (not ES), last updated 21 Nov 2026; names Pierre Lévesque as privacy officer and support contact. `public/data-deletion.html` describes manual email-based deletion, identity verification and 30-day processing; paid orders/invoices retained up to six years for tax obligations. Automated data access/correction/deletion is not implemented or certified.
+- `marketingPersistenceEnabled=false`; marketing preference toggles are local component state only and disabled as saved preferences. `StayInTheLoop` form prevents submit and explicitly says subscriptions are not saved. No optional analytics/marketing provider activation was verified.
+- Privacy policy says optional account/rewards data may be collected, while accounts and Rewards are currently disabled. Flag this for privacy/legal-owner review before changing legal language; no legal policy change made. Cookie-preference storage is not certified by this pass.
+
+Discount/acquisition:
+- `/offers` derives discounts only from actual catalog `compareAtPrice > price`; it does not create coupon rules. Owner's 5 Dec browser evidence recorded 0 live discounts.
+- Acquisition popup source explicitly says no coupon/no reward promise/no fake account creation; sign-up carries email to route but `backendEnabled=false`. No coupon endpoint or coupon redemption found. No approved discount amount, first-order eligibility or coupon terms found. Do not invent or display a discount; owner must approve amount, eligibility, expiry, stacking, location/item exclusions and server-side redemption/idempotency before implementation.
+
+Drive:
+- Google Drive was NOT reconnected or retried, per owner instruction. No Drive document was modified. GitHub notes below are updated; Drive reconciliation remains outstanding until an already-authorized access path is available without reconnecting.
+
+Hard boundaries maintained: no merge, deploy, production test, merchant/provider change, account reopening, Rewards activation, payment, subscription, external Clover submission, or TERMINÉ email. Next: retain PR #36 draft; wait for CI on the documentation head; owner inputs/access required for browser E2E, Rewards economics/LOY4LTY portal, OLO Schedule, Group policy and privacy legal review.
