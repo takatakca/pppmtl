@@ -401,14 +401,20 @@ export function ItemSheet({
                   <Volume2 className="h-4 w-4" />
                   {t("Read summary aloud", "Lire le récapitulatif", "Leer el resumen")}
                 </button>
-                {voice.supported && <button
+                {voice.supported && (
+                  <button
                     type="button"
                     onClick={voice.start}
                     className="inline-flex items-center gap-2 border border-primary px-3 py-2 text-sm focus-ppp"
                   >
                     <Mic className="h-4 w-4" />
-                    {t("Say confirm or cancel", "Dites confirmer ou annuler", "Di confirmar o cancelar")}
-                  </button>}
+                    {t(
+                      "Say confirm or cancel",
+                      "Dites confirmer ou annuler",
+                      "Di confirmar o cancelar",
+                    )}
+                  </button>
+                )}
               </div>
               <p className="mt-2 font-display text-xl">
                 {unitPrice !== null
