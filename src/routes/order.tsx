@@ -15,6 +15,7 @@ import { usePPP, useSelectedLocation } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
 import { cartTotals } from "@/lib/cart";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
+import { interpretVoiceOrder } from "@/lib/voice-order";
 import type { MenuItem } from "@/data/menu";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
@@ -60,6 +61,8 @@ function OrderPage() {
   const [query, setQuery] = useState(search.q ?? "");
   const [filter, setFilter] = useState<"all" | "popular" | "deals">("all");
   const [selected, setSelected] = useState<MenuItem | null>(null);
+  const [voiceQuantity, setVoiceQuantity] = useState(1);
+  const [voiceOptionHints, setVoiceOptionHints] = useState<string[]>([]);
   const [allCategoriesOpen, setAllCategoriesOpen] = useState(false);
   const [addressOpen, setAddressOpen] = useState(false);
   const [deliveryAddress, setDeliveryAddress] = useState<string | null>(null);
@@ -73,11 +76,17 @@ function OrderPage() {
     if (search.item) {
       const item = menuRepository.getItem(search.item);
       if (item) {
-        setSelected(item);
+        openSelectedItem(item);
         setActiveCategory(item.categoryId);
       }
     }
   }, [search.category, search.item, search.q]);
+
+  const openSelectedItem = (item: MenuItem) => {
+    setVoiceQuantity(1);
+    setVoiceOptionHints([]);
+    setSelected(item);
+  };
 
   const clearDeepLink = () => {
     if (search.item || search.category || search.q) {
@@ -204,8 +213,19 @@ function OrderPage() {
                   type="button"
                   className="border border-primary px-3 py-2 text-sm focus-ppp"
                   onClick={() => {
-                    setQuery(voiceDraft);
+                    const intent = interpretVoiceOrder(voiceDraft, menuRepository.getItems(locationId));
                     setVoiceDraft(null);
+                    if (intent.status === "resolved") {
+                      setVoiceQuantity(intent.quantity);
+                      setVoiceOptionHints(intent.optionMentions.map((option) => option.label));
+                      setQuery("");
+                      setSelected(intent.item);
+                      clearDeepLink();
+                      return;
+                    }
+                    setVoiceQuantity(1);
+                    setVoiceOptionHints([]);
+                    setQuery(voiceDraft);
                     clearDeepLink();
                   }}
                 >
@@ -283,7 +303,7 @@ function OrderPage() {
               {popular.map((item) => (
                 <li key={item.id} className="shrink-0">
                   <button
-                    onClick={() => setSelected(item)}
+                    onClick={() => openSelectedItem(item)}
                     className="press-tap food-motion w-40 border border-border text-left transition-colors hover:border-primary focus-ppp sm:w-44"
                   >
                     <MenuImage
@@ -359,7 +379,7 @@ function OrderPage() {
             {results.map((item) => (
               <li key={item.id}>
                 <button
-                  onClick={() => setSelected(item)}
+                  onClick={() => openSelectedItem(item)}
                   className="press-tap food-motion flex w-full items-stretch gap-3 border-b border-border bg-card text-left transition-colors hover:border-primary focus-ppp sm:border"
                 >
                   <span className="order-1 min-w-0 flex-1 py-2.5 pl-3 sm:order-last sm:pl-0 sm:pr-3">
@@ -469,7 +489,9 @@ function OrderPage() {
           setSelected(null);
           clearDeepLink();
         }}
-        onSelectItem={(next) => setSelected(next)}
+        initialQuantity={voiceQuantity}
+        voiceOptionHints={voiceOptionHints}
+        onSelectItem={openSelectedItem}
       />
       <CartPanel />
       <DeliveryAddressSheet
