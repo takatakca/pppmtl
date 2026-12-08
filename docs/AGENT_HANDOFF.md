@@ -1,5 +1,7 @@
 # PPPMTL — AGENT HANDOFF (read first)
 
+## 2026-12-08 06:28 EST — CI 48039013019 SUCCESS 2/2 on exact 2ded1d70. Voice increment b52cde49 adds explicit transcript review/confirm/cancel on /order before search; existing ItemSheet requires manual product/options/quantity and add action. This is partial, not full intent parsing, spoken option selection or read-back; new code CI and browser tests not certified. Next: add intent grammar, ambiguity handling, explicit item/options summary and regression tests; preserve manual payment. Rewards, Schedule, Group and production gates unchanged. No merge/deploy/email.
+
 ## 2026-12-08 05:20 EST — exact-head CI recertified; Clover Schedule validation
 
 PR #36 was freshly re-read after the prior documentary commits: OPEN, DRAFT, UNMERGED, mergeable=true. Exact head remains 3f8672a447b598dfb3129e482f315beee50e47b0; base main 1d368f1499d6cfc79580dfa879ba2acb037a6e18. Exact-head workflow run 48035278844 is now COMPLETED SUCCESS. Both jobs and every step are green: (1) TypeScript, lint, tests, Nitro Node server build; (2) PostgreSQL schema/migration checks, limited app role, tenant isolation, atomic payments, fenced worker leases, durable Clover orders and courier dispatch. This is CI proof only, not production DB, payment or live Clover proof.
