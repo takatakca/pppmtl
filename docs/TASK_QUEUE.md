@@ -1,5 +1,21 @@
 # PPPMTL — prioritized task queue
 
+## 2026-12-08 06:50 EST continuation — Voice implementation; CI still blocked
+
+PR #36 remains OPEN, DRAFT, UNMERGED. Current branch head at this note: 59376c8c1056937a54b76c974fd562f3f174e407. The CI run associated with earlier code head 1693c212 is 48054958936 and completed FAILURE. Exact job log shows build PASS, TypeScript PASS, PostgreSQL schema/tenant isolation PASS, lint FAIL due Prettier-only formatting errors in voice-order.test.ts, voice-order.ts, ItemSheet and order.tsx; Vitest was skipped. Formatting fixes were committed after that run, and a further paired-item quick-add bypass was changed to open the ItemSheet review instead. No fresh CI result has been returned for current head 59376c8c; all new code remains unverified by CI.
+
+Voice work currently in PR branch:
+- src/lib/voice-order.ts: deterministic exact catalog-name/alias match; if speech matches multiple distinct catalog items (including compound requests), return ambiguous; no fuzzy winner or auto-order. Extracts bounded quantities (1–20) for supported EN/FR/ES number words/digits. Modifier phrases are localized hints only and never preselected.
+- src/lib/voice-order.test.ts: tests exact product match, compound and duplicate ambiguity, option hints, unknown/vague phrase, and quantities in EN/FR/ES. These tests have NOT yet run because CI failed lint first.
+- /order: on exact unique product match, opens existing ItemSheet and carries quantity/hints; ambiguous/unmatched speech returns to search and displays explicit instruction to choose a result.
+- ItemSheet: item review step displays item, quantity, actual selected modifier labels, voice-mentioned option hints (clearly unselected), notes and current total. Customer must click again to confirm add. Any option/quantity/note change invalidates review. Paired-product shortcut no longer bypasses review and opens the same item sheet.
+- Existing required modifier validation and manual payment path are preserved.
+
+CI history: 48039013019 SUCCESS 2/2 on old docs SHA 2ded1d70; it does not certify current code. 48050160795 on 642996e8 failed one lint formatting issue; 48054958936 on earlier Voice code SHA 1693c212 failed lint with Prettier-only formatting errors. Later commits 3096e9f4, 90d4637f, efdba807, 59376c8c address those reported format issues, but current head has no CI run/result yet. Do not claim tests or latest code certified.
+
+No merge, deploy, live Clover changes, Rewards activation, payment, or email. Remaining: fresh CI for current head; verify unit tests and lint/build; add/execute UI/browser regression for review gate and option-change invalidation; then continue PPP Voice end-to-end. Rewards blocked by Matt/LOY4LTY approval; Schedule by owner UX and merchant configuration or native contract approval; Group by approved invite/permissions/cart/payor/cancellation rules; LIVE by deployed SHA, production DB/backup/restore, webhook and authorized real transaction evidence.
+
+
 ## 2026-12-08 06:50 EST — Voice intent + explicit item review (CI pending)
 
 PR #36 was re-read from GitHub: OPEN, DRAFT, UNMERGED; current code/documentation branch head at the start of this pass was 642996e8. Exact CI lookup on 642996e8 returned run 48050160795 FAILURE, not run 48039013019. Run 48039013019 SUCCESS 2/2 is on older docs head 2ded1d70 and does not certify 642996e8. Failure log confirms only lint failed: Prettier at src/routes/order.tsx line 192; Nitro build and TypeScript passed; tests were skipped; PostgreSQL/tenant isolation job passed. Formatting fix and further voice changes have since been committed; none is yet CI-certified.
