@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-08 08:06 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | code CI 2/2 PASS on 0abdf89f (run 48069959103); docs sync next | Voice EN/FR/ES multi-item queue, Spanish modifier aliases, spoken option selection/read-back/confirm/cancel; 18 Voice tests, 313 passed / 14 skipped; privacy/help/language/acquisition increments | Next: record Drive/GitHub docs, certify documentation SHA; browser/mobile blocked on Opera + isolated preview; no merge/deploy/Rewards/payment
+
 - 2026-12-08 08:06 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | PR draft; code CI 2/2 PASS on c97672eb (run 48069026977); browser/mobile blocked on Opera + isolated preview | Voice multi-item/options/read-back/confirm/cancel, browser-language default, help bubble, cookie choices, Pierre privacy contact, persistent post-signup suppression; Pizza Pizza review refreshed | Next: sync Drive/GitHub docs, certify documentation SHA, then browser tests after owner reconnects Opera and provides preview; no merge/deploy/Rewards/payment
 
 - 2026-12-08 07:44 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | blocked: exact-head CI PASS 2/2; isolated browser unavailable (no linked Vercel preview, Opera disconnected) | Voice option commands/multi-item queue not implemented; Pizza Pizza refresh pending | Next: restore isolated preview/browser, execute scenarios, implement Voice, competitor refresh; no merge/deploy
