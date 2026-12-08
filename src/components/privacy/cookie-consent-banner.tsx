@@ -22,7 +22,11 @@ export function CookieConsentBanner() {
       const raw = window.localStorage.getItem(CONSENT_KEY);
       if (!raw) return;
       const stored = JSON.parse(raw) as Partial<CookieChoice>;
-      if (stored.necessary === true && typeof stored.analytics === "boolean" && typeof stored.marketing === "boolean") {
+      if (
+        stored.necessary === true &&
+        typeof stored.analytics === "boolean" &&
+        typeof stored.marketing === "boolean"
+      ) {
         setChoice(stored as CookieChoice);
         setAnalytics(stored.analytics);
         setMarketing(stored.marketing);
@@ -87,33 +91,61 @@ export function CookieConsentBanner() {
         <div className="mt-3 grid gap-2 text-sm">
           <label className="flex items-center gap-2">
             <input type="checkbox" checked disabled />
-            {t("Necessary storage (always on)", "Stockage nécessaire (toujours actif)", "Almacenamiento necesario (siempre activo)")}
+            {t(
+              "Necessary storage (always on)",
+              "Stockage nécessaire (toujours actif)",
+              "Almacenamiento necesario (siempre activo)",
+            )}
           </label>
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={analytics} onChange={(event) => setAnalytics(event.target.checked)} />
+            <input
+              type="checkbox"
+              checked={analytics}
+              onChange={(event) => setAnalytics(event.target.checked)}
+            />
             {t("Analytics", "Analyse", "Analítica")}
           </label>
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={marketing} onChange={(event) => setMarketing(event.target.checked)} />
+            <input
+              type="checkbox"
+              checked={marketing}
+              onChange={(event) => setMarketing(event.target.checked)}
+            />
             {t("Marketing", "Marketing", "Marketing")}
           </label>
         </div>
       )}
 
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" onClick={() => save(false, false)} className="border border-border px-3 py-2 text-xs font-bold uppercase focus-ppp">
+        <button
+          type="button"
+          onClick={() => save(false, false)}
+          className="border border-border px-3 py-2 text-xs font-bold uppercase focus-ppp"
+        >
           {t("Necessary only", "Nécessaires seulement", "Solo necesarias")}
         </button>
         {manage ? (
-          <button type="button" onClick={() => save(analytics, marketing)} className="bg-primary px-3 py-2 text-xs font-bold uppercase text-primary-foreground focus-ppp">
+          <button
+            type="button"
+            onClick={() => save(analytics, marketing)}
+            className="bg-primary px-3 py-2 text-xs font-bold uppercase text-primary-foreground focus-ppp"
+          >
             {t("Save choices", "Enregistrer mes choix", "Guardar opciones")}
           </button>
         ) : (
-          <button type="button" onClick={() => setManage(true)} className="border border-border px-3 py-2 text-xs font-bold uppercase focus-ppp">
+          <button
+            type="button"
+            onClick={() => setManage(true)}
+            className="border border-border px-3 py-2 text-xs font-bold uppercase focus-ppp"
+          >
             {t("Manage", "Gérer", "Administrar")}
           </button>
         )}
-        <button type="button" onClick={() => save(true, true)} className="bg-primary px-3 py-2 text-xs font-bold uppercase text-primary-foreground focus-ppp">
+        <button
+          type="button"
+          onClick={() => save(true, true)}
+          className="bg-primary px-3 py-2 text-xs font-bold uppercase text-primary-foreground focus-ppp"
+        >
           {t("Accept all", "Tout accepter", "Aceptar todo")}
         </button>
       </div>
