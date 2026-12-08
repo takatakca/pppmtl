@@ -255,9 +255,15 @@ function OrderPage() {
                         setVoiceQueue(remaining);
                         setVoiceQuantity(first.quantity);
                         setVoiceOptionMentions(first.optionMentions);
-                        setVoiceOptionHints(first.optionMentions.map((option) =>
-                          lang === "fr" ? option.labelFr : lang === "es" ? option.labelEs : option.label,
-                        ));
+                        setVoiceOptionHints(
+                          first.optionMentions.map((option) =>
+                            lang === "fr"
+                              ? option.labelFr
+                              : lang === "es"
+                                ? option.labelEs
+                                : option.label,
+                          ),
+                        );
                         setVoiceResolution(null);
                         setQuery("");
                         setSelected(first.item);
