@@ -868,3 +868,36 @@ Owner / provider gates still open:
 - Production deployment SHA, real database/backup restore, webhook and authorized real transaction are not verified.
 
 No PR merge, deployment, production mutation, Rewards activation, Clover merchant mutation, real payment, or TERMINÉ email. Next: update GitHub + Drive notes for this pass; wait for CI on the final documentation SHA; then resume only after isolated browser/preview is available and owner inputs are supplied.
+
+
+## 2026-12-08 08:06 EST — Spanish modifier voice support; latest code certified
+
+PR #36 remains OPEN, DRAFT, mergeable, UNMERGED. Latest code SHA 0abdf89f72390a12ae62b9117a13df6ba7196026 is certified by exact-head run 48069959103 (run 594) COMPLETED SUCCESS 2/2: Nitro build, TypeScript, lint, Vitest and PostgreSQL schema/tenant isolation all PASS. Vitest: 35 files passed, 4 skipped; 313 tests passed, 14 skipped. Voice suite: 18 tests passed, including Spanish spoken modifier aliases. The immediately preceding documentation SHA 9c0e53bdedaf6a626b7c9704deda3161bde8f8d8 is certified by run 48069289743 SUCCESS 2/2.
+
+Additional trilingual Voice increment:
+- ModifierChoice / ModifierGroup support optional Spanish labels; modifier choices support optional Spanish speech aliases.
+- Added a conservative Spanish option dictionary for common catalog modifiers (e.g. bacon/tocino, extra cheese/queso extra, onion/cebolla, mushrooms/champiñones, olives/aceitunas, fries/papas fritas).
+- Spoken option matching uses the item's own Clover modifier choices and only matches known labels/aliases. The item review and Clover min/max rules remain authoritative.
+- ItemSheet displays optional Spanish modifier labels/aliases and read-back uses the visitor language. EN/FR/ES item names, aliases and quantities remain supported.
+- Added a Spanish modifier test; voice-order.test.ts now has 18 passing tests.
+
+SHA table:
+- f9290fda — run 48055417348 — PASS 2/2.
+- 522bbf47 — run 48062838860 — PASS 2/2.
+- 04b2aef2 — run 48067783598 — PASS 2/2 (Voice multi-item/per-item flow; 17 Voice tests).
+- cda2e588 — run 48067999371 — PASS 2/2 (browser language default).
+- a21d476e — run 48068073633 — PASS 2/2 (Pierre Lévesque privacy officer).
+- 517263e8 — run 48068486338 — PASS 2/2 (support bubble + cookie preference controls).
+- c97672eb — run 48069026977 — PASS 2/2 (signup/member welcome-popup suppression).
+- 9c0e53bd — run 48069289743 — PASS 2/2 (documentation sync).
+- 0abdf89f — run 48069959103 — PASS 2/2 (Spanish modifier aliases/labels; 18 Voice tests; 313 passed / 14 skipped).
+Any new SHA created by this handoff documentation update needs its own CI readback; never transfer a pass to a different SHA.
+
+Still blocked:
+- Browser/mobile verification: Opera Browser Connector disconnected; Vercel lookup found no linked PPPMTL project/isolated preview. Do not bypass or touch production. Owner must reconnect Opera with “Allow AI connection” and provide/link an isolated preview.
+- New-customer discount: no approved amount/coupon rule in GitHub/Drive notes; do not invent or display a discount. backendEnabled=false, signup/coupon redemption not live; owner-approved amount and server-side first-order validation required.
+- Privacy rights remain manual via email deletion request; automated access/correction/deletion is not certified. Cookie choices are stored, but optional analytics/marketing providers are not active.
+- Rewards remains disabled pending Matt's written economics approval and LOY4LTY readiness. Schedule and Group remain owner/provider gated.
+- Production SHA, DB/backup restore, webhook and authorized real transaction remain unverified.
+
+No merge, deployment, production mutation, Rewards activation, Clover merchant change, real payment, or TERMINÉ email. Next: synchronize GitHub/Drive handoff for this Spanish Voice pass; wait for CI on the resulting documentation SHA; resume browser testing only after the owner gate is cleared.
