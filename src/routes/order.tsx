@@ -203,7 +203,7 @@ function OrderPage() {
           {voiceDraft !== null && (
             <div className="mt-2 border border-border bg-card p-3" role="status">
               <p className="text-sm">
-                {t("PPP Voice heard:", "PPP Voice a entendu :", "PPP Voice escuchó:")}{" "}{voiceDraft}
+                {t("PPP Voice heard:", "PPP Voice a entendu :", "PPP Voice escuchó:")} {voiceDraft}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {t(
@@ -232,7 +232,10 @@ function OrderPage() {
                   type="button"
                   className="border border-primary px-3 py-2 text-sm focus-ppp"
                   onClick={() => {
-                    const intent = interpretVoiceOrder(voiceDraft, menuRepository.getItems(locationId));
+                    const intent = interpretVoiceOrder(
+                      voiceDraft,
+                      menuRepository.getItems(locationId),
+                    );
                     setVoiceDraft(null);
                     if (intent.status === "resolved") {
                       setVoiceQuantity(intent.quantity);
