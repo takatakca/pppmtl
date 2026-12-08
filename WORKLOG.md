@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-08 10:22 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | active | certify docs head 0b19ad52 CI 617; continue Voice parser/UI/cart regressions and safe Rewards/Schedule/Group/privacy/discount audit; no merge/deploy/payment/activation | finish notes in GitHub; Drive update only if already-authorized access is available; owner blockers stay explicit
+
 - 2026-12-08 10:04 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | done (code CI 2/2 PASS; docs sync queued for CI) | Voice whole-word matching, repeated product occurrences, negation handling, unknown-phrase clarification; 27 Voice tests PASS; total 322 passed / 14 skipped | certify new documentation SHA; browser blocked on Matt Opera/Vercel/preview access
 
 - 2026-12-08 09:03 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | blocked: browser access | 155431c0 CI 2/2 SUCCESS; ancestor discrepancy resolved; Voice source risks and acceptance plan documented | fix parser risks with regression tests; owner Opera/Vercel/preview
