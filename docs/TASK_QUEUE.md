@@ -419,3 +419,14 @@ PR #36 remains OPEN, DRAFT, UNMERGED. No merge, deploy, payment, Clover merchant
 Drive: no reconnection or access attempt was made, as instructed. Google Drive note remains unreconciled. GitHub docs and WORKLOG contain the full state. Do not claim Drive sync.
 
 Next owner gates: Opera/Vercel isolated preview for UI E2E; Matt's written LOY4LTY economic/customer-term approval plus current Clover portal/merchant/webhook/Food Hub bridge acceptance; native Clover OLO URL/enablement or approved scheduling contract; Group permissions/invite/payment/cancellation decisions; privacy legal review for policy/account-status mismatch; approved discount amount/eligibility/terms. No invented economics, schedule, group, consent persistence or coupon. Production and browser behavior remain unverified.
+
+
+## 2026-12-08 11:45 EST — downstream module audit continuation
+
+Fresh start state: PR #36 head `c0a8dca512caeff208d29bc7ea4f7a4cc79f13f2`, OPEN/DRAFT/UNMERGED; exact-head CI #626 run `48097365458` SUCCESS 2/2. Prior Voice certification unchanged (30/30; 325 passed / 14 skipped). Detailed audit: `docs/agent-notes/2026-12-08-downstream-module-audit.md`.
+
+New evidence: official Clover webhook docs enumerate P=Payments CREATE/UPDATE/DELETE, but no separate refund webhook key and no guaranteed refund-specific P UPDATE payload/sequence. Clover Orders FAQ says refunded orders may show paymentState=Credited and `GET order?expand=refunds` exposes refund details. That is insufficient to implement reversals safely; LOY4LTY issue #5 explicitly requires authoritative fixtures and idempotency semantics first. No refund code, webhook subscription, merchant change or activation.
+
+Schedule remains blocked: no PPP `scheduledAt`/slot contract. Existing Clover OLO is an external handoff and cannot receive the PPP cart; public docs reviewed do not establish future-slot semantics for this integration. No date picker or merchant changes. Group remains blocked on owner decisions and tenant-scoped persistence. Privacy policy/deletion pages still describe accounts/rewards and manual 30-day deletion despite PPP customer backend disabled; marketing persistence false; no cookie-preference component found. Legal review required, no policy edit. Discounts remain catalog compare-at only; no coupon service or approved terms.
+
+Google Drive connector access request was declined; per owner instruction, no reconnect and no retry. No Drive note was read or edited; reconciliation remains open. No merge/deploy/payment/refund/subscription/Rewards activation/coupon redemption/browser production test/completion email. Owner gates and official source links are in the audit note.
