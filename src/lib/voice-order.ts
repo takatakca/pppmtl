@@ -251,9 +251,12 @@ function optionMentions(item: MenuItem, segment: string): VoiceOptionMention[] {
     const occurrences = entry.labels.flatMap((label) => findBoundedOccurrences(normalized, label));
     if (!occurrences.length) continue;
 
-    const occurrence = occurrences.sort((a, b) => a.start - b.start)[0]!;
-    const prefix = normalized.slice(0, occurrence.start);
-    if (NEGATION_PREFIX.test(prefix)) continue;
+    // Conflicting mentions (e.g. "with bacon, without bacon") are not safe suggestions.
+    // Suppress the option entirely rather than guessing which occurrence the speaker intended.
+    const hasNegatedOccurrence = occurrences.some(({ start }) =>
+      NEGATION_PREFIX.test(normalized.slice(0, start)),
+    );
+    if (hasNegatedOccurrence) continue;
 
     found.push({
       groupId: entry.groupId,
