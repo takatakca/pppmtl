@@ -248,9 +248,7 @@ function optionMentions(item: MenuItem, segment: string): VoiceOptionMention[] {
   const found: VoiceOptionMention[] = [];
 
   for (const entry of optionEntries(item)) {
-    const occurrences = entry.labels.flatMap((label) =>
-      findBoundedOccurrences(normalized, label),
-    );
+    const occurrences = entry.labels.flatMap((label) => findBoundedOccurrences(normalized, label));
     if (!occurrences.length) continue;
 
     const occurrence = occurrences.sort((a, b) => a.start - b.start)[0]!;
