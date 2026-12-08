@@ -1,6 +1,6 @@
 # Work log
 
-- 2026-12-08 10:22 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | done (Voice code CI 2/2 PASS on 3f71852, run 48096490260; docs sync pending CI) | 30 Voice tests PASS; 325 passed / 14 skipped; default-choice selection safeguard; audited Rewards/LOY4LTY, Schedule, Group, privacy, consent and discounts; no merge/deploy/payment/activation | certify documentation head; Drive not reconnected per owner instruction; browser E2E + owner/provider/legal gates remain
+- 2026-12-08 10:22 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | done (code SHA 3f71852 CI 48096490260 PASS; docs SHA ffb81317 CI 48096935236 PASS 2/2) | 30 Voice tests PASS; 325 passed / 14 skipped; default-choice selection safeguard; audited Rewards/LOY4LTY, Schedule, Group, privacy, consent and discounts; no merge/deploy/payment/activation | next: owner/browser/provider/legal gates; Drive not reconnected per instruction; PR remains draft
 
 - 2026-12-08 10:04 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | done (code CI 2/2 PASS; docs sync queued for CI) | Voice whole-word matching, repeated product occurrences, negation handling, unknown-phrase clarification; 27 Voice tests PASS; total 322 passed / 14 skipped | certify new documentation SHA; browser blocked on Matt Opera/Vercel/preview access
 
