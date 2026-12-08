@@ -97,7 +97,12 @@ const SPANISH_OPTION_ALIASES: Record<string, string[]> = {
 export function voiceOptionLabel(choice: ModifierChoice, lang: Lang): string {
   if (lang === "fr") return choice.labelFr;
   if (lang === "es") {
-    return choice.labelEs ?? choice.aliasesEs?.[0] ?? SPANISH_OPTION_ALIASES[normalize(choice.labelEn)]?.[0] ?? choice.labelEn;
+    return (
+      choice.labelEs ??
+      choice.aliasesEs?.[0] ??
+      SPANISH_OPTION_ALIASES[normalize(choice.labelEn)]?.[0] ??
+      choice.labelEn
+    );
   }
   return choice.labelEn;
 }
