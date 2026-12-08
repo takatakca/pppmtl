@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-08 10:04 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | active | harden Voice exact matching, repeated item detection, negations and unknown phrase clarification with regressions; certify code + docs CI | sync notes, report exact SHA and blockers
+
 - 2026-12-08 09:03 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | blocked: browser access | 155431c0 CI 2/2 SUCCESS; ancestor discrepancy resolved; Voice source risks and acceptance plan documented | fix parser risks with regression tests; owner Opera/Vercel/preview
 
 - 2026-12-08 08:20 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | blocked: Opera disconnected / preview unverified | fca9d0e8 CI 2/2 SUCCESS; 04dcf5d8 ancestor | owner browser access and isolated preview; no production actions
