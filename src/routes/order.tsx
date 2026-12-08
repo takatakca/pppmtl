@@ -15,7 +15,7 @@ import { usePPP, useSelectedLocation } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
 import { cartTotals } from "@/lib/cart";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
-import { interpretVoiceOrder } from "@/lib/voice-order";
+import { interpretVoiceOrderCommand, type VoiceOrderLine, type VoiceOptionMention } from "@/lib/voice-order";
 import type { MenuItem } from "@/data/menu";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
@@ -63,6 +63,8 @@ function OrderPage() {
   const [selected, setSelected] = useState<MenuItem | null>(null);
   const [voiceQuantity, setVoiceQuantity] = useState(1);
   const [voiceOptionHints, setVoiceOptionHints] = useState<string[]>([]);
+  const [voiceOptionMentions, setVoiceOptionMentions] = useState<VoiceOptionMention[]>([]);
+  const [voiceQueue, setVoiceQueue] = useState<VoiceOrderLine[]>([]);
   const [voiceResolution, setVoiceResolution] = useState<"ambiguous" | "unmatched" | null>(null);
   const [allCategoriesOpen, setAllCategoriesOpen] = useState(false);
   const [addressOpen, setAddressOpen] = useState(false);
@@ -79,6 +81,7 @@ function OrderPage() {
       if (item) {
         setVoiceQuantity(1);
         setVoiceOptionHints([]);
+        setVoiceOptionMentions([]);
         setVoiceResolution(null);
         setSelected(item);
         setActiveCategory(item.categoryId);
@@ -89,6 +92,7 @@ function OrderPage() {
   const openSelectedItem = (item: MenuItem) => {
     setVoiceQuantity(1);
     setVoiceOptionHints([]);
+    setVoiceOptionMentions([]);
     setVoiceResolution(null);
     setSelected(item);
   };
@@ -232,22 +236,34 @@ function OrderPage() {
                   type="button"
                   className="border border-primary px-3 py-2 text-sm focus-ppp"
                   onClick={() => {
-                    const intent = interpretVoiceOrder(
+                    const command = interpretVoiceOrderCommand(
                       voiceDraft,
                       menuRepository.getItems(locationId),
                     );
                     setVoiceDraft(null);
-                    if (intent.status === "resolved") {
-                      setVoiceQuantity(intent.quantity);
-                      setVoiceOptionHints(intent.optionMentions.map((option) => option.label));
-                      setQuery("");
-                      setSelected(intent.item);
-                      clearDeepLink();
+                    if (command.status === "order" && command.lines.length > 0) {
+                      const [first, ...remaining] = command.lines;
+                      if (first) {
+                        setVoiceQueue(remaining);
+                        setVoiceQuantity(first.quantity);
+                        setVoiceOptionMentions(first.optionMentions);
+                        setVoiceOptionHints(first.optionMentions.map((option) => option.label));
+                        setVoiceResolution(null);
+                        setQuery("");
+                        setSelected(first.item);
+                        clearDeepLink();
+                        return;
+                      }
+                    }
+                    if (command.status === "cancel") {
+                      setVoiceQueue([]);
+                      setVoiceDraft(null);
                       return;
                     }
                     setVoiceQuantity(1);
                     setVoiceOptionHints([]);
-                    setVoiceResolution(intent.status);
+                    setVoiceOptionMentions([]);
+                    setVoiceResolution(command.status === "ambiguous" ? "ambiguous" : "unmatched");
                     setQuery(voiceDraft);
                     clearDeepLink();
                   }}
@@ -509,11 +525,24 @@ function OrderPage() {
       <ItemSheet
         item={selected}
         onClose={() => {
-          setSelected(null);
+          const [nextLine, ...remaining] = voiceQueue;
+          if (nextLine) {
+            setVoiceQueue(remaining);
+            setVoiceQuantity(nextLine.quantity);
+            setVoiceOptionMentions(nextLine.optionMentions);
+            setVoiceOptionHints(nextLine.optionMentions.map((option) => option.label));
+            setSelected(nextLine.item);
+          } else {
+            setVoiceQueue([]);
+            setSelected(null);
+            setVoiceOptionMentions([]);
+            setVoiceOptionHints([]);
+          }
           clearDeepLink();
         }}
         initialQuantity={voiceQuantity}
         voiceOptionHints={voiceOptionHints}
+        initialVoiceOptionMentions={voiceOptionMentions}
         onSelectItem={openSelectedItem}
       />
       <CartPanel />
