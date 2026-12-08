@@ -76,7 +76,9 @@ function OrderPage() {
     if (search.item) {
       const item = menuRepository.getItem(search.item);
       if (item) {
-        openSelectedItem(item);
+        setVoiceQuantity(1);
+        setVoiceOptionHints([]);
+        setSelected(item);
         setActiveCategory(item.categoryId);
       }
     }
