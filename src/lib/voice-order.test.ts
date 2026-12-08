@@ -121,4 +121,47 @@ describe("PPP voice order intent", () => {
       quantity,
     });
   });
+}
+  it("requires whole-word catalog matches and rejects partial product words", () => {
+    expect(interpretVoiceOrderCommand("classic poutineer", [poutine])).toEqual({ status: "unmatched" });
+  });
+
+  it("detects repeated occurrences of the same item with separate options and quantities", () => {
+    const result = interpretVoiceOrderCommand(
+      "two classic poutine with bacon and one classic poutine without bacon",
+      [poutine],
+    );
+    expect(result.status).toBe("order");
+    if (result.status === "order") {
+      expect(result.lines).toHaveLength(2);
+      expect(result.lines[0]).toMatchObject({ quantity: 2 });
+      expect(result.lines[0]?.optionMentions.map((option) => option.choiceId)).toEqual(["bacon"]);
+      expect(result.lines[1]).toMatchObject({ quantity: 1 });
+      expect(result.lines[1]?.optionMentions).toEqual([]);
+    }
+  });
+
+  it.each([
+    "classic poutine without bacon",
+    "classic poutine no bacon",
+    "classic poutine sans bacon",
+    "classic poutine sin tocino",
+    "classic poutine pas de bacon",
+  ])("does not suggest a negated option: %s", (phrase) => {
+    const result = interpretVoiceOrderCommand(phrase, [poutine]);
+    expect(result.status).toBe("order");
+    if (result.status === "order") expect(result.lines[0]?.optionMentions).toEqual([]);
+  });
+
+  it("requires clarification when an unknown product appears in a compound order", () => {
+    expect(
+      interpretVoiceOrderCommand("classic poutine and mystery burger", [poutine, pizza]),
+    ).toEqual({ status: "unmatched" });
+  });
+
+  it("requires clarification when unknown words trail a recognized product", () => {
+    expect(
+      interpretVoiceOrderCommand("classic poutine and something tasty", [poutine]),
+    ).toEqual({ status: "unmatched" });
+  });
 });
