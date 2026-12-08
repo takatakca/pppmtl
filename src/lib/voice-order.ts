@@ -21,7 +21,10 @@ const QUANTITY_WORDS: Record<string, number> = {
 };
 
 function quantityFrom(text: string) {
-  const first = normalize(text).split(" ")[0] ?? "";
+  const words = normalize(text).split(" ");
+  const leading = new Set(["i", "want", "would", "like", "please", "get", "give", "je", "voudrais", "veux", "aimerais", "por", "favor", "quiero", "quisiera", "dame"]);
+  while (words.length && leading.has(words[0]!)) words.shift();
+  const first = words[0] ?? "";
   const value = /^\\d+$/.test(first) ? Number(first) : QUANTITY_WORDS[first];
   return Number.isSafeInteger(value) && value! >= 1 && value! <= 20 ? value! : 1;
 }
