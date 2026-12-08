@@ -192,7 +192,11 @@ function OrderPage() {
               {voice.supported && (
                 <button
                   onClick={listening ? voice.stop : voice.start}
-                  aria-label={t("Build an order by voice", "Créer une commande par la voix", "Crear un pedido por voz")}
+                  aria-label={t(
+                    "Build an order by voice",
+                    "Créer une commande par la voix",
+                    "Crear un pedido por voz",
+                  )}
                   className={`p-1.5 focus-ppp ${listening ? "listening-ring text-primary" : "text-primary"}`}
                 >
                   <Mic className="h-4 w-4" />
