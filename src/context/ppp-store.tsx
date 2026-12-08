@@ -23,6 +23,7 @@ import { keepKnownSelections } from "@/lib/modifiers";
 import { menuRepository } from "@/lib/menu-repository";
 import { isLang } from "@/i18n/types";
 import { translate, type TranslationKey } from "@/i18n";
+import { addFavouriteId, removeFavouriteId } from "@/lib/customer/favourites";
 
 const KEY = "ppp.session.v1";
 
@@ -284,13 +285,14 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         return en;
       },
       addFavourite: (itemId) => {
-        if (state.favourites.includes(itemId)) return;
+        const favourites = addFavouriteId(state.favourites, itemId);
+        if (favourites === state.favourites) return;
         track("favourite_added", { itemId });
-        persist({ ...state, favourites: [...state.favourites, itemId] });
+        persist({ ...state, favourites });
       },
       removeFavourite: (itemId) => {
         track("favourite_removed", { itemId });
-        persist({ ...state, favourites: state.favourites.filter((id) => id !== itemId) });
+        persist({ ...state, favourites: removeFavouriteId(state.favourites, itemId) });
       },
       isFavourite: (itemId) => state.favourites.includes(itemId),
       addSavedAddress: (address) => {
