@@ -356,9 +356,7 @@ export function interpretVoiceOrderCommand(
   if (!matches.length) return { status: "unmatched" };
   matches.sort(
     (a, b) =>
-      a.start - b.start ||
-      b.name.length - a.name.length ||
-      a.item.id.localeCompare(b.item.id),
+      a.start - b.start || b.name.length - a.name.length || a.item.id.localeCompare(b.item.id),
   );
 
   const chosen: typeof matches = [];
