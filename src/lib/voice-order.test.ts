@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MenuItem } from "@/data/menu";
-import { interpretVoiceOrder } from "@/lib/voice-order";
+import { interpretVoiceOrder, interpretVoiceOrderCommand } from "@/lib/voice-order";
 
 const poutine = {
   id: "poutine-classique",
@@ -59,6 +59,29 @@ describe("PPP voice order intent", () => {
         { groupId: "toppings", choiceId: "bacon", label: "Bacon", labelFr: "Bacon" },
       ]);
     }
+  });
+
+  it("parses a multi-item order into individually reviewable lines with spoken options", () => {
+    const result = interpretVoiceOrderCommand(
+      "two classic poutine with bacon and one classic pizza with extra cheese",
+      [poutine, pizza],
+    );
+    expect(result.status).toBe("order");
+    if (result.status === "order") {
+      expect(result.lines).toHaveLength(2);
+      expect(result.lines[0]).toMatchObject({ item: { id: poutine.id }, quantity: 2 });
+      expect(result.lines[0]?.optionMentions.map((option) => option.choiceId)).toEqual(["bacon"]);
+      expect(result.lines[1]).toMatchObject({ item: { id: pizza.id }, quantity: 1 });
+      expect(result.lines[1]?.optionMentions.map((option) => option.choiceId)).toEqual(["cheese"]);
+    }
+  });
+
+  it.each(["cancel", "annule", "cancelar"])("recognizes spoken cancellation: %s", (phrase) => {
+    expect(interpretVoiceOrderCommand(phrase, [poutine])).toEqual({ status: "cancel" });
+  });
+
+  it.each(["confirm", "confirmer", "confirmar"])("recognizes spoken confirmation: %s", (phrase) => {
+    expect(interpretVoiceOrderCommand(phrase, [poutine])).toEqual({ status: "confirm" });
   });
 
   it("does not invent a product for vague or unknown speech", () => {
