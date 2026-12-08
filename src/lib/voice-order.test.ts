@@ -156,6 +156,17 @@ describe("PPP voice order intent", () => {
     if (result.status === "order") expect(result.lines[0]?.optionMentions).toEqual([]);
   });
 
+  it("suppresses a modifier suggestion when the same option is both requested and negated", () => {
+    const result = interpretVoiceOrderCommand(
+      "classic poutine with bacon and without bacon",
+      [poutine],
+    );
+    expect(result.status).toBe("order");
+    if (result.status === "order") {
+      expect(result.lines[0]?.optionMentions).toEqual([]);
+    }
+  });
+
   it("requires clarification when an unknown product appears in a compound order", () => {
     expect(
       interpretVoiceOrderCommand("classic poutine and mystery burger", [poutine, pizza]),
