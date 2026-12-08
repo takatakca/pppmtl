@@ -37,9 +37,22 @@ const QUANTITY_WORDS: Record<string, number> = {
 function quantityFrom(text: string) {
   const words = normalize(text).split(" ");
   const leading = new Set([
-    "i", "want", "would", "like", "please", "get", "give",
-    "je", "voudrais", "veux", "aimerais", "por", "favor",
-    "quiero", "quisiera", "dame",
+    "i",
+    "want",
+    "would",
+    "like",
+    "please",
+    "get",
+    "give",
+    "je",
+    "voudrais",
+    "veux",
+    "aimerais",
+    "por",
+    "favor",
+    "quiero",
+    "quisiera",
+    "dame",
   ]);
   while (words.length && leading.has(words[0]!)) words.shift();
   const first = words[0] ?? "";
@@ -64,30 +77,23 @@ function matchingNames(item: MenuItem) {
  * catalog-name/alias phrase. Fuzzy or tied matches are returned for human choice.
  * Modifier mentions are hints only; they are never applied to the cart.
  */
-export function interpretVoiceOrder(
-  transcript: string,
-  items: MenuItem[],
-): VoiceOrderIntent {
+export function interpretVoiceOrder(transcript: string, items: MenuItem[]): VoiceOrderIntent {
   const normalized = normalize(transcript);
   const quantity = quantityFrom(transcript);
   if (!normalized) return { status: "unmatched", quantity };
 
-  const matches = items.flatMap((item) =>
-    matchingNames(item)
-      .filter((name) => normalized.includes(name))
-      .map((name) => ({ item, length: name.length })),
+  const candidates = items.filter((item) =>
+    matchingNames(item).some((name) => normalized.includes(name)),
   );
-  if (!matches.length) return { status: "unmatched", quantity };
+  if (!candidates.length) return { status: "unmatched", quantity };
 
-  const candidates = [...new Map(
-    matches.map((match) => [match.item.id, match.item]),
-  ).values()];
+  const uniqueCandidates = [...new Map(candidates.map((item) => [item.id, item])).values()];
 
-  if (candidates.length !== 1) {
-    return { status: "ambiguous", candidates: candidates.slice(0, 5), quantity };
+  if (uniqueCandidates.length !== 1) {
+    return { status: "ambiguous", candidates: uniqueCandidates.slice(0, 5), quantity };
   }
 
-  const item = candidates[0]!;
+  const item = uniqueCandidates[0]!;
   const optionMentions: VoiceOptionMention[] = [];
   for (const group of item.modifierGroups ?? []) {
     for (const choice of group.choices) {
