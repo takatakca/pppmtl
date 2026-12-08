@@ -915,3 +915,33 @@ Run 48072415768 (602) on 155431c0e25fb4683e7c4c6e38ff24d4cf9dd021 completed SUCC
 Source review of voice-order.ts identified follow-up risks: substring matches can recognize partial words; repeated identical product phrases use only first index per alias; negated options may be treated as positive suggestions; unknown portions of compound requests may be ignored. These are not browser-certified and require regression tests and conservative clarification before release. Existing explicit item review remains mandatory. No code fix claimed in this pass.
 
 Browser acceptance checklist (NOT RUN): isolated SHA and sandbox-only credentials; FR/EN/ES speech permissions and manual fallback; multi-item quantity/options and individual confirmations; repeated product with different options; ambiguous or unknown products; negated modifiers; cancel current line versus whole queue; required modifier min/max; no cart mutation before confirmation; no speech-triggered payment; mobile help/cart overlap and cookie settings. Record actual cart state and screenshots per case. Owner must sign into Opera and enable Allow AI connection, authorize Vercel TAKATAK team access, and supply isolated preview URL with matching SHA. No merge/deploy/production/Rewards/payment/email. Other commercial/privacy gates unchanged.
+
+
+## 2026-12-08 10:04 EST — Voice parser safety fixes, exact-head CI certified
+
+PR #36 remains OPEN/DRAFT/UNMERGED; latest code SHA d7fc25a6d23e801f7356e13ba89a12ac5ed53238. Exact-head GitHub Actions run 48092191341 (run 615) COMPLETED SUCCESS 2/2: TypeScript, lint, Nitro build, Vitest and PostgreSQL schema/tenant isolation. Vitest: 35 files passed, 4 skipped; 322 tests passed, 14 skipped. Focused src/lib/voice-order.test.ts: 27/27 passed.
+
+Voice changes:
+- Catalog product/alias matching now requires whole-word boundaries, preventing substring false matches.
+- Every bounded occurrence is retained, including repeated instances of the same product; each line has its own quantity and option review.
+- Explicit negations (no, not, without, sans, sin, pas de / pas d) suppress positive modifier suggestions.
+- Every unmatched word in a product segment or prefix causes an unmatched/clarification path; no partial recognized order is returned if an unknown product phrase remains.
+- Numeric quantities 1–20 remain accepted; unknown text is not guessed.
+- Added regressions for partial product words, repeated identical items with separate options/quantities, five negation forms, unknown product in a compound order, unknown trailing text. Existing FR/EN/ES, multi-item, cancel, confirm and quantity tests remain passing.
+- Options are still suggestions only; Clover modifier constraints and explicit item confirmation remain authoritative. No cart mutation or payment is performed by the parser.
+
+CI history for this increment:
+- 48089688912 / 48089812718 / 48090159980 / 48090347681 / 48090642870 / 48090888490 / 48091142867 / 48091394552 / 48091688764 were intermediate failures while fixing formatting, suite placement and numeric quantity recognition; do not use as certification.
+- Final exact SHA d7fc25a6 is certified only by run 48092191341 SUCCESS 2/2.
+
+Documentation SHA 1993d65f1b3486b2b461d90c2848ff044da7cc0d is separately certified by run 48077312033 SUCCESS 2/2.
+
+Still blocked / not certified:
+- Opera Browser Connector disconnected; Vercel TAKATAK authorization previously 403; isolated preview unavailable. Browser/mobile acceptance tests NOT RUN. Matt must reconnect Opera with “Allow AI connection”, authorize the Vercel team, and provide an isolated preview URL whose served SHA is verified.
+- No production deployment or served SHA verification for this code; no merge.
+- Rewards requires Matt's written commercial approval and LOY4LTY readiness. Schedule and Group remain gated.
+- New-customer discount amount/coupon rule remains unapproved; do not invent.
+- Automated privacy access/correction/deletion and live optional analytics/marketing consent remain unverified.
+- No real payment, merchant configuration change, Rewards activation, merge, deployment, or TERMINÉ email.
+
+Next: keep browser acceptance blocked until Matt's access actions; certify the new documentation SHA created by this handoff update separately.
