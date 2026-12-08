@@ -292,7 +292,11 @@ export function ItemSheet({
                     className={highlight ? "border border-primary bg-primary/5 p-3" : undefined}
                   >
                     <legend className="font-display text-lg uppercase leading-none">
-                      {lang === "fr" ? group.labelFr : lang === "es" ? (group.labelEs ?? group.labelEn) : group.labelEn}
+                      {lang === "fr"
+                        ? group.labelFr
+                        : lang === "es"
+                          ? (group.labelEs ?? group.labelEn)
+                          : group.labelEn}
                       <span className="ml-2 align-middle font-sans text-[0.65rem] font-bold uppercase tracking-[0.2em] text-primary">
                         {groupRule(group, lang === "fr")}
                       </span>
