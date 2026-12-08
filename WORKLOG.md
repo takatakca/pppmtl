@@ -1,6 +1,6 @@
 # Work log
 
-- 2026-12-08 10:04 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | active | harden Voice exact matching, repeated item detection, negations and unknown phrase clarification with regressions; certify code + docs CI | sync notes, report exact SHA and blockers
+- 2026-12-08 10:04 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | done (code CI 2/2 PASS; docs sync queued for CI) | Voice whole-word matching, repeated product occurrences, negation handling, unknown-phrase clarification; 27 Voice tests PASS; total 322 passed / 14 skipped | certify new documentation SHA; browser blocked on Matt Opera/Vercel/preview access
 
 - 2026-12-08 09:03 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | blocked: browser access | 155431c0 CI 2/2 SUCCESS; ancestor discrepancy resolved; Voice source risks and acceptance plan documented | fix parser risks with regression tests; owner Opera/Vercel/preview
 
