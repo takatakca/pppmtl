@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
 
 const CONSENT_KEY = "ppp.cookie-consent.v1";
@@ -79,9 +78,9 @@ export function CookieConsentBanner() {
           "Le stockage nécessaire maintient le panier et la session. Les témoins facultatifs d’analyse et de marketing restent désactivés sauf si vous les choisissez. Consultez notre politique de confidentialité.",
           "El almacenamiento necesario mantiene el carrito y la sesión. Las cookies opcionales de análisis y marketing permanecen desactivadas salvo que las elijas. Consulta nuestra política de privacidad.",
         )}{" "}
-        <Link to="/privacy.html" className="underline focus-ppp">
+        <a href="/privacy.html" className="underline focus-ppp">
           {t("Privacy policy", "Politique de confidentialité", "Política de privacidad")}
-        </Link>
+        </a>
       </p>
 
       {manage && (
