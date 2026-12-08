@@ -8,6 +8,8 @@ import { menuRepository } from "@/lib/menu-repository";
 import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
 import { matchVoiceOptions, type VoiceOptionMention } from "@/lib/voice-order";
+
+const EMPTY_VOICE_OPTION_MENTIONS: VoiceOptionMention[] = [];
 import {
   checkSelections,
   chosenIds,
@@ -29,7 +31,7 @@ export function ItemSheet({
   orderAlternative,
   initialQuantity = 1,
   voiceOptionHints = [],
-  initialVoiceOptionMentions = [],
+  initialVoiceOptionMentions = EMPTY_VOICE_OPTION_MENTIONS,
 }: {
   item: MenuItem | null;
   onClose: () => void;
