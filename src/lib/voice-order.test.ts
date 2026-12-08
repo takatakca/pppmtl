@@ -121,7 +121,7 @@ describe("PPP voice order intent", () => {
       quantity,
     });
   });
-}
+
   it("requires whole-word catalog matches and rejects partial product words", () => {
     expect(interpretVoiceOrderCommand("classic poutineer", [poutine])).toEqual({ status: "unmatched" });
   });
