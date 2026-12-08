@@ -25,7 +25,7 @@ function quantityFrom(text: string) {
   const leading = new Set(["i", "want", "would", "like", "please", "get", "give", "je", "voudrais", "veux", "aimerais", "por", "favor", "quiero", "quisiera", "dame"]);
   while (words.length && leading.has(words[0]!)) words.shift();
   const first = words[0] ?? "";
-  const value = /^\\d+$/.test(first) ? Number(first) : QUANTITY_WORDS[first];
+  const value = /^\d+$/.test(first) ? Number(first) : QUANTITY_WORDS[first];
   return Number.isSafeInteger(value) && value! >= 1 && value! <= 20 ? value! : 1;
 }
 
