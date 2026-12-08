@@ -1,4 +1,4 @@
-import type { MenuItem, Lang } from "@/data/menu";
+import type { MenuItem } from "@/data/menu";
 import { normalize } from "@/lib/search";
 
 export interface VoiceOptionMention {
@@ -26,7 +26,7 @@ function quantityFrom(text: string) {
   return Number.isSafeInteger(value) && value! >= 1 && value! <= 20 ? value! : 1;
 }
 
-function matchingNames(item: MenuItem, lang: Lang) {
+function matchingNames(item: MenuItem) {
   const names = [
     item.nameEn, item.nameFr, item.nameEs ?? "",
     ...item.aliasesEn, ...item.aliasesFr, ...(item.aliasesEs ?? []),
@@ -48,7 +48,7 @@ export function interpretVoiceOrder(
   if (!normalized) return { status: "unmatched", quantity };
 
   const matches = items.flatMap((item) =>
-    matchingNames(item, "en")
+    matchingNames(item)
       .filter((name) => normalized.includes(name))
       .map((name) => ({ item, length: name.length })),
   );
