@@ -7,7 +7,7 @@ import type { LineSelections } from "@/lib/cart";
 import { menuRepository } from "@/lib/menu-repository";
 import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
-import { matchVoiceOptions, type VoiceOptionMention } from "@/lib/voice-order";
+import { matchVoiceOptions, voiceOptionLabel, type VoiceOptionMention } from "@/lib/voice-order";
 
 import {
   checkSelections,
@@ -183,7 +183,7 @@ export function ItemSheet({
   const selectedOptionLabels = groups.flatMap((group) =>
     group.choices
       .filter((choice) => chosenIds(selections, group.id).includes(choice.id))
-      .map((choice) => (lang === "fr" ? choice.labelFr : choice.labelEn)),
+      .map((choice) => voiceOptionLabel(choice, lang)),
   );
   const pairings = useMemo(
     () => (item ? menuRepository.getRelatedItems(item.id, locationId, 6) : []),
@@ -292,7 +292,7 @@ export function ItemSheet({
                     className={highlight ? "border border-primary bg-primary/5 p-3" : undefined}
                   >
                     <legend className="font-display text-lg uppercase leading-none">
-                      {lang === "fr" ? group.labelFr : group.labelEn}
+                      {lang === "fr" ? group.labelFr : lang === "es" ? (group.labelEs ?? group.labelEn) : group.labelEn}
                       <span className="ml-2 align-middle font-sans text-[0.65rem] font-bold uppercase tracking-[0.2em] text-primary">
                         {groupRule(group, lang === "fr")}
                       </span>
@@ -326,7 +326,7 @@ export function ItemSheet({
                               )}
                             </span>
                             <span className="min-w-0 flex-1 text-sm font-medium">
-                              {lang === "fr" ? choice.labelFr : choice.labelEn}
+                              {voiceOptionLabel(choice, lang)}
                             </span>
                             <span className="shrink-0 text-sm text-muted-foreground">
                               {choice.priceDelta !== null &&
