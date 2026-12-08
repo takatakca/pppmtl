@@ -215,7 +215,7 @@ function RootComponent() {
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
             {(brandId ?? "ppp") === "ppp" && <SupportBubble />}
-            <CookieConsentBanner />
+            {(brandId ?? "ppp") === "ppp" && <CookieConsentBanner />}
             {/* PPP's own sign-up offer: only on PPP's domain. */}
             {(brandId ?? "ppp") === "ppp" && <AcquisitionPopup />}
           </CustomerSessionProvider>
