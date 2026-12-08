@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Heart, Minus, Plus, X } from "lucide-react";
+import { Heart, Mic, Minus, Plus, Volume2, X } from "lucide-react";
 import type { MenuItem } from "@/data/menu";
 import { usePPP } from "@/context/ppp-store";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import type { LineSelections } from "@/lib/cart";
 import { menuRepository } from "@/lib/menu-repository";
 import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
+import { useVoiceSearch } from "@/hooks/use-voice-search";
+import { matchVoiceOptions } from "@/lib/voice-order";
 import {
   checkSelections,
   chosenIds,
@@ -49,6 +51,31 @@ export function ItemSheet({
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogKeyboard(Boolean(item), onClose, dialogRef, closeButton);
   const favourited = isFavourite(item?.id ?? "");
+  const [voiceNotice, setVoiceNotice] = useState("");
+  const voice = useVoiceSearch(lang, (transcript) => {
+    const command = transcript.trim().toLocaleLowerCase();
+    if (["cancel", "cancel order", "annule", "annuler", "cancelar", "anular", "stop"].includes(command)) { onClose(); return; }
+    if (["confirm", "confirm order", "add to order", "confirmer", "confirmar", "ajoute"].includes(command)) {
+      if (missing.length > 0) { setAttempted(true); setVoiceNotice(t("Choose the required options before confirming.", "Choisissez les options requises avant de confirmer.", "Elige las opciones obligatorias antes de confirmar.")); }
+      else if (!reviewed) { setReviewed(true); setVoiceNotice(t("Review read-back is ready. Say confirm to add this item, or cancel to discard it.", "Le récapitulatif est prêt. Dites confirmer pour ajouter cet article, ou annuler pour le retirer.", "El resumen está listo. Di confirmar para añadir este artículo o cancelar para descartarlo.")); }
+      else { if (item) addToCart(item.id, qty, notes.trim(), selections); onClose(); }
+      return;
+    }
+    if (!item) return;
+    const mentions = matchVoiceOptions(item, transcript);
+    if (!mentions.length) { setVoiceNotice(t("No matching option was heard. Please repeat the option name.", "Aucune option reconnue. Répétez le nom de l’option.", "No se reconoció ninguna opción. Repite el nombre de la opción.")); return; }
+    setSelections((current) => { let next = current; for (const mention of mentions) { const group = item.modifierGroups?.find((candidate) => candidate.id === mention.groupId); if (group && !chosenIds(next, group.id).includes(mention.choiceId)) next = toggleChoice(next, group, mention.choiceId); } return next; });
+    setReviewed(false);
+    setVoiceNotice(t("Spoken options selected. Review the choices before adding.", "Options vocales sélectionnées. Vérifiez-les avant l’ajout.", "Opciones seleccionadas por voz. Revísalas antes de añadir."));
+  });
+  const readSummaryAloud = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const optionText = selectedOptionLabels.length ? selectedOptionLabels.join(", ") : t("no options", "aucune option", "sin opciones");
+    const total = unitPrice === null ? t("price to be confirmed", "prix à confirmer", "precio por confirmar") : "$" + (unitPrice * qty).toFixed(2);
+    const utterance = new SpeechSynthesisUtterance(String(qty) + " " + name + ". " + optionText + ". " + total + ".");
+    utterance.lang = lang === "fr" ? "fr-CA" : lang === "es" ? "es" : "en-CA";
+    window.speechSynthesis.cancel(); window.speechSynthesis.speak(utterance);
+  };
 
   useEffect(() => {
     setQty(Math.min(20, Math.max(1, initialQuantity)));
@@ -92,6 +119,7 @@ export function ItemSheet({
         <div className="relative">
           <MenuImage src={item.image} alt={name} variant="promo" priority />
           <div className="absolute right-3 top-3 flex gap-2">
+            {voice.supported && <button type="button" onClick={voice.start} aria-label={t("Use voice to choose options or confirm", "Utiliser la voix pour choisir les options ou confirmer", "Usar voz para elegir opciones o confirmar")} className="border border-border bg-background/85 p-2 focus-ppp"><Mic className="h-4 w-4" /></button>}
             <button
               type="button"
               aria-label={
@@ -144,6 +172,8 @@ export function ItemSheet({
               {t("Price not published for this item.", "Prix non publié pour cet item.")}
             </p>
           )}
+
+          {voiceNotice && <p className="mt-3 text-sm text-primary" role="status">{voiceNotice}</p>}
 
           {groups.length > 0 && (
             <div className="mt-6 space-y-6">
@@ -257,6 +287,10 @@ export function ItemSheet({
                 </p>
               )}
               {notes.trim() && <p className="mt-1 text-sm">{notes.trim()}</p>}
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" onClick={readSummaryAloud} className="inline-flex items-center gap-2 border border-border px-3 py-2 text-sm focus-ppp"><Volume2 className="h-4 w-4" />{t("Read summary aloud", "Lire le récapitulatif", "Leer el resumen")}</button>
+                {voice.supported && <button type="button" onClick={voice.start} className="inline-flex items-center gap-2 border border-primary px-3 py-2 text-sm focus-ppp"><Mic className="h-4 w-4" />{t("Say confirm or cancel", "Dites confirmer ou annuler", "Di confirmar o cancelar")}</button>}
+              </div>
               <p className="mt-2 font-display text-xl">
                 {unitPrice !== null
                   ? "$" + (unitPrice * qty).toFixed(2)
@@ -272,8 +306,8 @@ export function ItemSheet({
               </h3>
               <p className="mt-1 text-xs text-muted-foreground">
                 {t(
-                  "One tap adds it to the same order.",
-                  "Un seul geste l'ajoute à la même commande.",
+                  "Review this item before adding it to your order.",
+                  "Vérifiez cet article avant de l’ajouter à votre commande.",
                 )}
               </p>
               <ul className="no-scrollbar mt-2 flex gap-2 overflow-x-auto pb-1">
