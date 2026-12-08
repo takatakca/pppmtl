@@ -13,6 +13,7 @@ import {
   checkSelections,
   chosenIds,
   defaultSelections,
+  ensureChoiceSelected,
   groupMax,
   groupRule,
   optionsTotal,
@@ -123,7 +124,7 @@ export function ItemSheet({
       for (const mention of mentions) {
         const group = item.modifierGroups?.find((candidate) => candidate.id === mention.groupId);
         if (group && !chosenIds(next, group.id).includes(mention.choiceId)) {
-          next = toggleChoice(next, group, mention.choiceId);
+          next = ensureChoiceSelected(next, group, mention.choiceId);
         }
       }
 
@@ -167,7 +168,7 @@ export function ItemSheet({
     for (const mention of initialVoiceOptionMentions) {
       const group = item?.modifierGroups?.find((candidate) => candidate.id === mention.groupId);
       if (group && group.choices.some((choice) => choice.id === mention.choiceId)) {
-        initial = toggleChoice(initial, group, mention.choiceId);
+        initial = ensureChoiceSelected(initial, group, mention.choiceId);
       }
     }
     setSelections(initial);
