@@ -1,5 +1,20 @@
 # PPPMTL — project status
 
+## 2026-12-08 03:18 EST — PPPMTL continuation from owner-specified PR #36 head d6a7de07155fe1265e509c999f67b3bc00cd7318. PR #36 verified OPEN, DRAFT, UNMERGED, mergeable; head d6a7de07, base main 1d368f14. CI run 48015143673 is now COMPLETED SUCCESS on code SHA 7211be5e551b1f7ce5fb1adb9f2ec9b79f7f6160; both jobs and every step passed: Nitro/Node build, TypeScript, ESLint, Vitest test step, PostgreSQL migrations, limited application role, tenant isolation, atomic payment, fenced worker leases, durable Clover order and courier-dispatch PostgreSQL tests. PR head d6a7de07 adds documentation after this tested code SHA; changed files list confirms code files are those in the certified branch change set. Run link https://github.com/takatakca/pppmtl/actions/runs/48015143673 . Latest PR source includes commits 2e416ac1 and 7211be5e; helper tests pass under CI. Do not overstate PostgreSQL container CI as production DB/live payment proof.
+
+Reconciled next modules against GitHub and Drive: Rewards activation BLOCKED, not safe to enable. /rewards is a truthful public placeholder; src/lib/customer/repositories.ts exports backendEnabled=false and rewards API does not exist. No TAKATAK tenant-scoped customer/rewards API or ledger found in takatak-v1 repository search; Drive search returned no PPP loyalty economics/terms approval. Matt must approve earn/redeem value, expiry, eligible items/locations, liability and customer terms; central TAKATAK customer API + audit ledger + idempotent order/payment event source are required. Keep public placeholder, do not create points or liability.
+
+PPP Schedule BLOCKED: order domain only supports pickup/delivery; PlaceOrderInput and OrderDraft have no scheduledAt/slot field, pickup UI says estimated 20–30 minutes; no scheduling contract, opening/slot capacity, kitchen lead-time or Clover/Food Hub scheduled order transport. Do not add front-end-only date picker that falsely promises a scheduled order.
+
+PPP Group BLOCKED: no group-cart/invite/contributor API or persistence found in PPP or TAKATAK V1 search. Requires owner-approved flow, tenant-scoped group session, invite tokens/expiry, permissions, merge/price revalidation, payment owner and cancellation policy. Do not emulate via shared browser localStorage.
+
+PPP Voice PARTIAL existing: src/hooks/use-voice-search.ts uses browser SpeechRecognition/WebKit SpeechRecognition, language fr-CA/en-CA, interim transcripts and error/permission/unsupported states. It is integrated into /order and SearchOverlay as voice menu search, NOT a voice ordering agent: no spoken cart mutation/checkout/payment confirmation. Need voice-order intent grammar, explicit item/modifier confirmation, accessible fallback and user confirmation before cart/checkout; never trigger payment by voice alone. Mark Voice partial, not complete.
+
+PPP Express: local browser favourites, available-location filtering, product customizer entry and existing reorderToCart current-catalog/modifier/quantity validation. FavoriteRepository server persistence remains unavailable; no cross-device sync. CI 48015143673 certifies the added helper/tests. No production, Coolify, Clover live, payment, refund, account reopening or PR merge performed. Next safe work: add UI-level Express/reorder regression tests if a supported test environment exists; keep Rewards/Schedule/Group gated until contracts/owner approval; scope Voice to explicit voice search unless approved voice ordering contract is supplied. PR #36 remains draft. No TERMINÉ email because 5/5 finalization and LIVE certification are not achieved.
+
+Competitor research already recorded above in prior notes: Pizza Pizza/Club 11-11, with feature benchmark only; don't copy terms.
+
+
 ## 2026-12-08 02:53 EST — PPP Express active work (PR #36 draft)
 
 - Run 48007767821 is fully SUCCESS on SHA 58526442: Node/Nitro build, TypeScript, ESLint, all test step, PostgreSQL migrations, tenant isolation, atomic payment and worker fencing tests.
