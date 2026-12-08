@@ -1,6 +1,6 @@
 # Work log
 
-- 2026-12-08 11:45 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | done: audit + handoff notes committed; exact-head docs CI pending | verified Rewards/LOY4LTY refund webhook blocker from official Clover docs; Schedule/OLO future-slot not proven; Group owner/persistence gated; privacy/legal mismatch and catalog-only discounts documented; no merge/deploy/payment/refund/activation | next: owner/provider/legal decisions + isolated browser access; Drive connector approval declined, no reconnect/retry; Drive sync outstanding
+- 2026-12-08 11:45 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | done: audit + handoff notes committed; docs SHA cc10340 CI 48116039750 SUCCESS 2/2 | verified Rewards/LOY4LTY refund webhook blocker from official Clover docs; Schedule/OLO future-slot not proven; Group owner/persistence gated; privacy/legal mismatch and catalog-only discounts documented; no merge/deploy/payment/refund/activation | next: owner/provider/legal decisions + isolated browser access; Drive connector approval declined, no reconnect/retry; Drive sync outstanding
 
 - 2026-12-08 10:22 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | done (code SHA 3f71852 CI 48096490260 PASS; docs SHA ffb81317 CI 48096935236 PASS 2/2) | 30 Voice tests PASS; 325 passed / 14 skipped; default-choice selection safeguard; audited Rewards/LOY4LTY, Schedule, Group, privacy, consent and discounts; no merge/deploy/payment/activation | next: owner/browser/provider/legal gates; Drive not reconnected per instruction; PR remains draft
 
