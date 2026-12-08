@@ -63,6 +63,8 @@ describe("PPP voice order intent", () => {
 
   it.each([
     ["deux classic poutine", 2],
+    ["I want two classic poutine", 2],
+    ["Je voudrais deux classic poutine", 2],
     ["3 classic poutine", 3],
     ["tres classic poutine", 3],
   ])("understands quantity in %s", (transcript, quantity) => {
