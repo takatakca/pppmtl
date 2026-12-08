@@ -1,5 +1,15 @@
 # PPPMTL — project status
 
+## 2026-12-08 02:53 EST — PPP Express active work (PR #36 draft)
+
+- Run 48007767821 is fully SUCCESS on SHA 58526442: Node/Nitro build, TypeScript, ESLint, all test step, PostgreSQL migrations, tenant isolation, atomic payment and worker fencing tests.
+- Follow-on code on this branch adds pure local-favourite helpers (`src/lib/customer/favourites.ts`), uses them in PPPProvider and `/menu`, and tests add/dedupe/remove immutability, active availability filtering, unknown IDs and the explicit unavailable TAKATAK adapter boundary. Source commit: `99cdbc05bb8ba78a29b46173ce57e9f6286abd9f`.
+- CI 48014760729 (source commit) and 48014926218 (documentation head `5cff25c1`) are pending/queued; latest work is NOT yet certified. Do not merge or deploy.
+- Favourites remain browser-local; no PPP customer DB or cross-device sync. Existing `/rewards` is an owner-confirmed live placeholder only; no earning/redemption rules or signup. Do not activate without Matt's economic/legal approval and TAKATAK customer API.
+- Competitor research: Pizza Pizza's official legacy Club 11-11 material states 5% loyalty dollars per order, redeemable after five purchases and within 90 days; its official update announces retirement/replacement by a free points program, with old balances not transferring. Its official app listing describes repeat orders, future pickup/delivery, saved addresses, delivery tracking and voice Pizza Assistant; site exposes Group Ordering. This is feature benchmarking only, not approval to copy terms. Sources: https://www.pizzapizza.ca/for-you/club-eleven-eleven-learn-more/ ; https://www.pizzapizza.ca/club-11-11-program-update/ ; https://apps.apple.com/ca/app/pizza-pizza/id425026119 ; https://play.google.com/store/apps/details?id=com.pizzapizza.production ; https://www.pizzapizza.ca/catalog/products/group-ordering-68600
+- Next: certify latest CI; add meaningful PPP Express component/reorder coverage; then schedule/group/voice only where current checkout contracts support safe behavior. Matt-owned rewards terms, production credentials, Coolify release, Clover payment/refund and go-live remain external gates. No completion email.
+
+
 ## 2026-12-05, 21:29 HE — Homepage Deals and Rewards LIVE (owner verified)
 
 **Completed in production for this scope.** Owner Matt directly loaded `https://pppmtl.com/` at **21:29 HE (5 Dec 2026, Montréal)**, clicked **Deals** and **Rewards**, and confirmed both destinations rendered properly. Original navigation: Deals `#deals` (dead fragment) and Rewards `#rewards` (homepage-only fragment). Corrected routes: **`/offers`** and **`/rewards`**. Live browser titles: **Offers & Deals \| PPP Pizzeria NDG Montréal** and **PPP Rewards \| PPP Pizzeria Montréal**. The offers page shows **DEALS ON NOW — 0 ITEMS**, **No discounts are running right now**; the rewards page shows **REWARDS ARE ON THE WAY**, accurately explaining that no points accrue and sign-up is unavailable while TAKATAK-backed customer functionality remains off.
