@@ -397,3 +397,14 @@ Drive:
 - Google Drive was NOT reconnected or retried, per owner instruction. No Drive document was modified. GitHub notes below are updated; Drive reconciliation remains outstanding until an already-authorized access path is available without reconnecting.
 
 Hard boundaries maintained: no merge, deploy, production test, merchant/provider change, account reopening, Rewards activation, payment, subscription, external Clover submission, or TERMINÉ email. Next: retain PR #36 draft; wait for CI on the documentation head; owner inputs/access required for browser E2E, Rewards economics/LOY4LTY portal, OLO Schedule, Group policy and privacy legal review.
+
+
+## 2026-12-08 10:22 EST — final exact-head certification / handoff
+
+Current PR #36 head `ffb8131730cc6d99779cd844e69fd96b64573070` is certified by exact-head run `48096935236` (run 624), COMPLETED SUCCESS 2/2. Both jobs passed: TypeScript/lint/Vitest/Nitro build and PostgreSQL schema/tenant isolation. Vitest: 35 files passed, 4 skipped; 325 tests passed, 14 skipped. Focused Voice suite: 30/30 passed. Source code SHA for the latest Voice/cart safety changes is `3f71852e6a0f5e394f21c2bc6ecf483c9bdd895d`, certified by run `48096490260` (run 621) SUCCESS 2/2; the subsequent run 624 also covers the same code plus all documentation commits.
+
+PR #36 remains OPEN, DRAFT, UNMERGED. No merge, deploy, payment, Clover merchant mutation, Rewards activation, or completion email.
+
+Drive: no reconnection or access attempt was made, as instructed. Google Drive note remains unreconciled. GitHub docs and WORKLOG contain the full state. Do not claim Drive sync.
+
+Next owner gates: Opera/Vercel isolated preview for UI E2E; Matt's written LOY4LTY economic/customer-term approval plus current Clover portal/merchant/webhook/Food Hub bridge acceptance; native Clover OLO URL/enablement or approved scheduling contract; Group permissions/invite/payment/cancellation decisions; privacy legal review for policy/account-status mismatch; approved discount amount/eligibility/terms. No invented economics, schedule, group, consent persistence or coupon. Production and browser behavior remain unverified.
