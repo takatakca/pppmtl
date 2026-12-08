@@ -114,3 +114,8 @@ export function interpretVoiceOrderCommand(transcript: string, items: MenuItem[]
   });
   return { status: "order", lines };
 }
+
+/** Match spoken modifier labels to the item's real Clover choices; callers still validate group limits. */
+export function matchVoiceOptions(item: MenuItem, transcript: string): VoiceOptionMention[] {
+  return optionMentions(item, transcript);
+}
