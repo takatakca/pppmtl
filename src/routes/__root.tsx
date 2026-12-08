@@ -15,6 +15,7 @@ import { PPPProvider, usePPP } from "../context/ppp-store";
 import { CustomerSessionProvider } from "../lib/customer/session";
 import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
 import { SupportBubble } from "../components/support/support-bubble";
+import { CookieConsentBanner } from "../components/privacy/cookie-consent-banner";
 import { htmlLangFor } from "../i18n/types";
 import { BrandProvider } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
@@ -214,6 +215,7 @@ function RootComponent() {
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
             {(brandId ?? "ppp") === "ppp" && <SupportBubble />}
+            <CookieConsentBanner />
             {/* PPP's own sign-up offer: only on PPP's domain. */}
             {(brandId ?? "ppp") === "ppp" && <AcquisitionPopup />}
           </CustomerSessionProvider>
