@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-08 06:50 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | active | conservative Voice intent resolver + explicit item/options review added; run 48050160795 failed lint on prior 642996e8; later commits pending CI | Next: fresh CI + UI regression tests; no merge/deploy/LIVE
+
 - 2026-12-08 06:28 EST — CI 48039013019 SUCCESS 2/2 on exact 2ded1d70. Voice increment b52cde49 adds explicit transcript review/confirm/cancel on /order before search; existing ItemSheet requires manual product/options/quantity and add action. This is partial, not full intent parsing, spoken option selection or read-back; new code CI and browser tests not certified. Next: add intent grammar, ambiguity handling, explicit item/options summary and regression tests; preserve manual payment. Rewards, Schedule, Group and production gates unchanged. No merge/deploy/email.
 
 - 2026-12-08 05:20 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | exact-head CI PASS 2/2 on 3f8672a4; Clover OLO supports scheduled orders but owner URL/enablement/UX decision pending; no LIVE proof | run 48035278844; docs f2c19664/55d5d611 reviewed; URL /online-ordering/6280 only candidate; no merge/deploy/merchant changes | Next: Matt confirms Clover OLO URL + activation per location or approves native scheduling contract; keep Rewards gated; Voice/Group incomplete
