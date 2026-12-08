@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-08 09:03 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | active | exact SHA CI reconciliation and isolated browser acceptance plan | document results and owner gates
+
 - 2026-12-08 08:20 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | blocked: Opera disconnected / preview unverified | fca9d0e8 CI 2/2 SUCCESS; 04dcf5d8 ancestor | owner browser access and isolated preview; no production actions
 
 - 2026-12-08 08:06 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | code CI 2/2 PASS on 0abdf89f (run 48069959103); GitHub + Drive notes synced; latest docs head pending CI | Voice EN/FR/ES multi-item queue, Spanish modifier aliases, spoken option selection/read-back/confirm/cancel; 18 Voice tests, 313 passed / 14 skipped; privacy/help/language/acquisition increments | Next: certify final docs SHA; browser/mobile blocked on Opera + isolated preview; no merge/deploy/Rewards/payment
