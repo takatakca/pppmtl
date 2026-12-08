@@ -818,3 +818,16 @@ At creation of this handoff, earlier CI run [38613539747](https://github.com/tak
 Verify which live host actually serves pppmtl.com and which commit, configure server secrets and TLS via authorized host access, implement durable orders and TAKATAK Auth, run controlled Clover payment/retry/refund tests, then deploy and verify app health + live version. Update these files with actual SHAs, logs, test outputs, deployment UUID and any remaining barriers.
 
 **Handoff rule:** resume from the newest source of truth in GitHub; do not repeat tasks already recorded as complete; do not invent a successful deployment.
+
+
+## 2026-12-08 07:44 EST — CI certification confirmed; isolated browser test blocked
+
+Fresh GitHub readback confirms PR #36 head remains f9290fda0b88055d44038faec04b352e2993b0af, OPEN, DRAFT, mergeable, UNMERGED. Run 48055417348 (workflow run 563) is COMPLETED SUCCESS on this exact SHA. Both jobs are completed/success: “Typecheck, lint, tests and server build” and “PostgreSQL schema and tenant isolation”. This certifies the CI suite on f9290fda; it does not certify browser interaction or production LIVE behavior.
+
+Step 1 browser test attempt: Vercel preview lookup for repo/branch/SHA reports no Vercel project linked to this repository/commit, therefore no isolated preview deployment URL exists to open. Opera Browser Connector returned UNAVAILABLE / Browser not connected. No browser interactions were performed and no production site was opened. Do not claim browser tests passed. Required prerequisite: owner reconnects Opera (“Allow AI connection”) and provides/links an isolated preview environment (or authorizes a dedicated preview deployment after a project is linked).
+
+Voice code reviewed, not changed in this pass: current /order uses SpeechRecognition for transcript capture; it asks user to confirm search, then ItemSheet manually selects options and requires a second click to add. Voice parser identifies modifier mentions only as hints; it does not apply options via spoken command. Compound requests matching multiple catalog items return ambiguity, not a multi-line order. Related-item copy still says “One tap adds it to the same order” although the paired item now opens review; fix is outstanding. Therefore fully voice-driven option selection/confirmation and complex multi-item sequencing remain incomplete. No browser/E2E certification.
+
+Competitive analysis not refreshed in this pass because the ordered isolated-browser prerequisite is blocked; existing Pizza Pizza comparison remains historical and must be revalidated from current public sources before being treated as current.
+
+No merge, deployment, Rewards activation, Clover merchant mutation, payment, or TERMINÉ email. Next: restore isolated browser access and preview, run browser scenarios (voice product exact/ambiguous, option speech, read-back, confirm/cancel, multi-item sequence, cart totals, keyboard/manual fallback); then implement and test voice option commands and multi-item confirmation queue; update Pizza Pizza competitive comparison with current evidence; rerun CI for any new source SHA. Existing owner gates remain: Rewards Matt/LOY4LTY, Schedule owner UX/config, Group invite/permissions/consolidated cart/payment/cancellation, production SHA/DB/backup/webhook/authorized real transaction.
