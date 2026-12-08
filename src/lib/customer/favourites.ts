@@ -11,10 +11,7 @@ export function removeFavouriteId(favourites: string[], itemId: string): string[
 }
 
 /** Only currently available items from the active location may appear in PPP Express. */
-export function availableFavouriteItems(
-  items: MenuItem[],
-  favourites: string[],
-): MenuItem[] {
+export function availableFavouriteItems(items: MenuItem[], favourites: string[]): MenuItem[] {
   const selected = new Set(favourites);
   return items.filter((item) => item.isAvailable && selected.has(item.id));
 }
