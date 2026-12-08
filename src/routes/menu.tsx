@@ -43,7 +43,9 @@ function MenuPage() {
   const { lang, locationId, t, openSearch, favourites } = usePPP();
   const favouriteItems = menuRepository
     .getItems(locationId)
-    .filter((item) => item.isAvailable && Array.isArray(favourites) && favourites.includes(item.id));
+    .filter(
+      (item) => item.isAvailable && Array.isArray(favourites) && favourites.includes(item.id),
+    );
   const categories = menuRepository.getCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
   const [active, setActive] = useState<MenuItem | null>(null);
