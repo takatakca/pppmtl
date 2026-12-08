@@ -56,7 +56,13 @@ describe("PPP voice order intent", () => {
     expect(result.status).toBe("resolved");
     if (result.status === "resolved") {
       expect(result.optionMentions).toEqual([
-        { groupId: "toppings", choiceId: "bacon", label: "Bacon", labelFr: "Bacon", labelEs: "tocino" },
+        {
+          groupId: "toppings",
+          choiceId: "bacon",
+          label: "Bacon",
+          labelFr: "Bacon",
+          labelEs: "tocino",
+        },
       ]);
     }
   });
