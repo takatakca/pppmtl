@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-08 06:28 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | active | exact-head CI 48039013019 PASS 2/2 on 2ded1d70; Voice confirmation review | preserve manual checkout and owner gates
+
 - 2026-12-08 05:20 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | exact-head CI PASS 2/2 on 3f8672a4; Clover OLO supports scheduled orders but owner URL/enablement/UX decision pending; no LIVE proof | run 48035278844; docs f2c19664/55d5d611 reviewed; URL /online-ordering/6280 only candidate; no merge/deploy/merchant changes | Next: Matt confirms Clover OLO URL + activation per location or approves native scheduling contract; keep Rewards gated; Voice/Group incomplete
 
 
