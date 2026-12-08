@@ -85,7 +85,10 @@ function OrderPage() {
     }
   };
 
-  const voice = useVoiceSearch(lang, (text: string) => setQuery(text));
+  const [voiceDraft, setVoiceDraft] = useState<string | null>(null);
+  const voice = useVoiceSearch(lang, (text: string) => {
+    setVoiceDraft(text.trim() || null);
+  });
   const listening = voice.status === "listening";
   const voiceUnavailable =
     voice.status === "denied" || voice.status === "unsupported" || voice.status === "error";
@@ -182,6 +185,42 @@ function OrderPage() {
               {location?.name ?? t("Choose a location", "Choisir un emplacement")}
             </button>
           </div>
+
+          {voiceDraft !== null && (
+            <div className="mt-2 border border-border bg-card p-3" role="status">
+              <p className="text-sm">
+                {t("PPP Voice heard:", "PPP Voice a entendu :", "PPP Voice escuchó:")}{" "}
+                {voiceDraft}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {t(
+                  "Confirm the search, then choose the exact item, quantity and options before adding it.",
+                  "Confirmez la recherche, puis choisissez l’article, la quantité et les options avant de l’ajouter.",
+                  "Confirma la búsqueda y elige el artículo, la cantidad y las opciones antes de añadirlo.",
+                )}
+              </p>
+              <div className="mt-2 flex gap-2">
+                <button
+                  type="button"
+                  className="border border-primary px-3 py-2 text-sm focus-ppp"
+                  onClick={() => {
+                    setQuery(voiceDraft);
+                    setVoiceDraft(null);
+                    clearDeepLink();
+                  }}
+                >
+                  {t("Confirm search", "Confirmer la recherche", "Confirmar búsqueda")}
+                </button>
+                <button
+                  type="button"
+                  className="border border-border px-3 py-2 text-sm focus-ppp"
+                  onClick={() => setVoiceDraft(null)}
+                >
+                  {t("Cancel", "Annuler", "Cancelar")}
+                </button>
+              </div>
+            </div>
+          )}
 
           {voiceUnavailable && (
             <p
