@@ -1,5 +1,8 @@
 # Work log
 
+- 2026-12-08 00:42 EST | GPT-6.2 | feat/ppp-express-20261207 → PR #36 (draft) | blocked: persistence adapter absent | Audited src/context/ppp-store.tsx, src/components/account/member-dashboard.tsx, src/lib/customer/types.ts and src/lib/customer/repositories.ts. Existing favorites are localStorage-only (`ppp.session.v1`); dashboard shows/removes favorites. Existing reorderToCart and order history reorder already add validated lines to cart, with current menu prices/modifiers reconciled; customer FavoriteRepository list/add/remove currently all return unavailable(). No cross-device persistence. Do not claim server sync or implement fake persistence. No code changes, no CI run, no production/Clover/Coolify changes. | Next: implement safe local-first PPP Express enhancement or owner-approved TAKATAK-backed favorite API/schema, with tenant/auth boundary; preserve draft PR #36. Rewards conditions remain owner-dependent. Drive notes updated for this audit; completion email not sent.
+
+
 - 2026-12-07 23:06 EST | GPT-6.2 | feat/ppp-express-20261207 | active | Pizza Pizza comparison: favorites/reorder, loyalty, scheduled orders, group cart, voice; priority PPP Express → PPP Rewards → PPP Schedule → PPP Group → PPP Voice. 0/5 implemented; preserve closed accounts and TAKATAK identity; no production merge, Clover LIVE, refund or Coolify. | Audit existing cart/favorites, implement Express and certify CI before next module; owner approves loyalty terms. Drive journal appended; completion email pending.
 
 
