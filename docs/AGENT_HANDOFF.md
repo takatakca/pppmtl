@@ -1,5 +1,8 @@
 # PPPMTL — AGENT HANDOFF (read first)
 
+## 2026-12-08 01:10 EST — PR #36 draft: local-only PPP Express menu rail, available favorites at selected location, product customization, FR/EN/ES local-only notice. Source commit 63bff4d2862336c86ef3cbcce7f646d49203f8ab; two regression tests committed b1fbf6d3bcea189b89f77e8669be88ee76c9f412, reread. Exact test SHA pull_request workflow lookup returned zero runs; CI not certified. Tests cover disabled repository and unknown catalog ID, not full UI. TAKATAK identity contract prohibits PPP customer DB; cross-device sync remains disabled. No merge, production, Clover or Coolify change. Next: verify CI, improve UI/reorder regression coverage and only then Rewards. 0/5 certified; no completion email.
+
+
 ## 2026-12-05, 21:29 HE — Deals / Rewards LIVE, PR #34 / issue #35 CLOSED (owner browser evidence)
 
 **Source-of-truth closure, supersedes the earlier pre-deployment notes immediately below.** Matt personally opened `https://pppmtl.com/` in a browser **5 Dec 2026 at 21:29 HE (America/Toronto)** and confirmed the homepage nav **Deals → /offers** and **Rewards → /rewards**. Both destination pages loaded successfully.
