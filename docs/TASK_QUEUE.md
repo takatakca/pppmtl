@@ -1,5 +1,28 @@
 # PPPMTL — prioritized task queue
 
+## 2026-12-08 04:58 EST — replacement chat resume / fresh verification
+
+PR #36 was re-read from GitHub: OPEN, DRAFT, UNMERGED, mergeable=true; branch feat/ppp-express-20261207; exact head 1dc28e912dd954a6d627af0c0d16d53448c9ee59; base main 1d368f1499d6cfc79580dfa879ba2acb037a6e18. No merge or deploy performed.
+
+Fresh exact-head workflow lookup returned run 48021752999 COMPLETED SUCCESS. Both jobs succeeded: PostgreSQL schema/tenant isolation (migrations, limited role, tenant isolation, atomic payment, worker fencing, durable Clover orders/courier dispatch) and TypeScript/lint/tests/Nitro build. All listed steps completed successfully. This newer run supplements the earlier Voice locale run 48021395030; CI success is not live payment, merchant, database restore, or production-runtime proof.
+
+Changed PR files are WORKLOG.md, docs/AGENT_HANDOFF.md, docs/PROJECT_STATUS.md, docs/TASK_QUEUE.md, src/context/ppp-store.tsx, src/hooks/use-voice-search.ts, src/hooks/use-voice-search.test.ts, src/lib/__tests__/ppp-express.test.ts, src/lib/customer/favourites.ts, src/routes/menu.tsx. Voice remains speech-to-text menu search, not a full voice ordering agent. Existing Express favourites are browser-local; no TAKATAK-backed persistence or cross-device sync. Existing reorder path validates current catalog/modifiers/quantity; no claims of newly verified live ordering.
+
+Rewards remains gated: LOY4LTY is the authority; do not enable points, create a PPP customer DB/ledger, or make merchant changes. Matt's written approval is still required for earning/redemption economics, expiry, eligibility, liability and terms; LOY4LTY portal/webhook/Food Hub bridge and merchant live acceptance remain unverified.
+
+Schedule remains gated: no scheduledAt/slot contract exists in PPP checkout; Clover OLO enablement and PPP URL/device configuration are not verified. Next evidence required: owner confirms native Clover OLO is enabled and supplies the actual PPP ordering URL, or approves a server-side slot/capacity/provider contract. No cosmetic date picker.
+
+Group remains gated: no secure shared-cart/invite/contributor persistence found. Need owner-approved participant permissions, invite expiry, cart merge/revalidation, payment owner and cancellation rules before implementation.
+
+Voice next safe scope: full flow needs explicit product intent parsing, ambiguity handling, required modifier selection through existing ItemSheet rules, read-back of item/options/quantity, explicit customer confirmation before cart mutation, visible cart review and manual checkout/payment. Never submit payment by voice. No unapproved scope or untested voice cart mutation added in this pass.
+
+Production/live: no Coolify deployment, no Clover merchant writes/real transaction/refund, no account reopening, no PR merge. Existing historical live /healthz check served main 1d368f14 at the earlier 04:44 pass; not re-tested in this pass. Therefore no LIVE certification and no TERMINÉ email.
+
+Competitor benchmark already documented: Pizza Pizza. Feature comparisons only; do not copy its loyalty terms. Official sources retained in the earlier project notes (Club 11-11 update, group ordering page, Pizza Assistant/app listing).
+
+Next exact actions: (1) keep PR #36 draft; (2) obtain Matt's Rewards economics/terms approval and LOY4LTY readiness evidence; (3) obtain Clover OLO activation/URL or approved scheduling contract; (4) get Group behavior/payment-policy approval; (5) implement and test Voice order confirmation flow before claiming full voice; (6) independently verify live SHA, runtime DB/backup, Clover signed webhook and real test transaction only with owner-authorized merchant credentials. No external actions without explicit approval.
+
+
 ## 2026-12-08 03:34 EST — PPPMTL continuation after CI #48015143673. Re-read canonical docs and Drive handoff; PR #36 branch feat/ppp-express-20261207 resumed at fa23aa41, remains OPEN/DRAFT/UNMERGED. Identified actual rewards authority: separate TAKATAK Suite app takatakca/LOY4LTY, not a PPP-owned loyalty database. LOY4LTY README documents points ledger by Clover merchant + customer phone, points only after confirmed Clover payment, redemption as Clover order discount; current app config still says portalStatus=draft. LOY4LTY issue #5 remains OPEN: no current portal verification, merchant installation, webhook auth/Food Hub bridge config or live acceptance; outstanding refund reversal semantics and device phone capture. Historical Nov 10/13 Clover submission was PENDING, but issue explicitly says not current proof. Therefore PPP Rewards cannot be truthfully activated on pppmtl.com yet. Reuse LOY4LTY/Food Hub signed suite-event architecture only; no PPP local customer DB, no points ledger, no merchant writes, no external submissions. Owner approval required for economic program conditions and any live merchant/provider action. No economic terms invented.
 
 PPP Schedule: PPP custom checkout has no scheduledAt/slot contract in PlaceOrderInput/OrderDraft. Food Hub suite bus is an order-event observer, not an order scheduler. Clover Online Ordering documentation (Food Hub docs/CLOVER_WEBSITE_ORDERS.md, official research) says Clover's own online-ordering page can accept future orders, but there is no public create/read-online-order API beyond normal Clover orders; PPP merchant enablement and its actual OLO URL/device configuration are unverified. Safe route: owner verifies/activates native Clover Online Ordering and provides its PPP URL, or approve a proper server-side scheduling contract with kitchen capacity and provider mapping. No false front-end date picker.
