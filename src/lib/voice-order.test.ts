@@ -123,7 +123,9 @@ describe("PPP voice order intent", () => {
   });
 
   it("requires whole-word catalog matches and rejects partial product words", () => {
-    expect(interpretVoiceOrderCommand("classic poutineer", [poutine])).toEqual({ status: "unmatched" });
+    expect(interpretVoiceOrderCommand("classic poutineer", [poutine])).toEqual({
+      status: "unmatched",
+    });
   });
 
   it("detects repeated occurrences of the same item with separate options and quantities", () => {
@@ -160,8 +162,8 @@ describe("PPP voice order intent", () => {
   });
 
   it("requires clarification when unknown words trail a recognized product", () => {
-    expect(
-      interpretVoiceOrderCommand("classic poutine and something tasty", [poutine]),
-    ).toEqual({ status: "unmatched" });
+    expect(interpretVoiceOrderCommand("classic poutine and something tasty", [poutine])).toEqual({
+      status: "unmatched",
+    });
   });
 });
