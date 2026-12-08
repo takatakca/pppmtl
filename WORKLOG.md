@@ -1,5 +1,8 @@
 # Work log
 
+- 2026-12-08 | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | partial: exact-head CI PASS; Rewards/Schedule/Group owner/provider-gated; Voice order flow incomplete | PR head 1dc28e91; CI 48021752999 2/2 SUCCESS; no merge/deploy/LIVE proof | Next: obtain Matt/provider approvals, implement explicit voice-order confirmation, certify LIVE only with authorized evidence
+
+
 - 2026-12-08 | GPT-6.2 | feat/ppp-express-20261207 → PR #36 | partial: voice locale fix CI PASS; Rewards/Schedule/Group blocked on owner/provider gates | Fixed Spanish speech locale and added 3 locale tests; CI 48021395030 PASS on 878d010e | Next: owner approves LOY4LTY economics and Clover OLO path; preserve draft PR, no LIVE actions
 
 - 2026-12-08 03:18 EST — PPPMTL continuation from owner-specified PR #36 head d6a7de07155fe1265e509c999f67b3bc00cd7318. PR #36 verified OPEN, DRAFT, UNMERGED, mergeable; head d6a7de07, base main 1d368f14. CI run 48015143673 is now COMPLETED SUCCESS on code SHA 7211be5e551b1f7ce5fb1adb9f2ec9b79f7f6160; both jobs and every step passed: Nitro/Node build, TypeScript, ESLint, Vitest test step, PostgreSQL migrations, limited application role, tenant isolation, atomic payment, fenced worker leases, durable Clover order and courier-dispatch PostgreSQL tests. PR head d6a7de07 adds documentation after this tested code SHA; changed files list confirms code files are those in the certified branch change set. Run link https://github.com/takatakca/pppmtl/actions/runs/48015143673 . Latest PR source includes commits 2e416ac1 and 7211be5e; helper tests pass under CI. Do not overstate PostgreSQL container CI as production DB/live payment proof.
