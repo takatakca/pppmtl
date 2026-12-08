@@ -27,6 +27,13 @@ import { addFavouriteId, removeFavouriteId } from "@/lib/customer/favourites";
 
 const KEY = "ppp.session.v1";
 
+function browserDefaultLanguage(): Lang {
+  const locale = window.navigator.language.toLowerCase();
+  if (locale.startsWith("fr")) return "fr";
+  if (locale.startsWith("es")) return "es";
+  return "en";
+}
+
 export type SupportOrderChannel =
   "direct" | "phone" | "uber_eats" | "doordash" | "skip" | "not_yet";
 
@@ -145,8 +152,13 @@ export function PPPProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
+    const browserLang = browserDefaultLanguage();
     try {
       const raw = window.localStorage.getItem(KEY);
+      if (!raw) {
+        setState((s) => ({ ...s, lang: browserLang }));
+        return;
+      }
       if (raw) {
         const stored = JSON.parse(raw) as Partial<Persisted>;
         // Older sessions predate Spanish / preferredLanguage — keep them loadable.
@@ -185,7 +197,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
             /* storage unavailable */
           }
         }
-        setState((s) => ({ ...s, ...stored }));
+        setState((s) => ({ ...s, ...stored, lang: stored.preferredLanguage ?? browserLang }));
       }
     } catch {
       /* ignore unreadable storage */
