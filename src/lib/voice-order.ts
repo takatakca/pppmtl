@@ -291,7 +291,10 @@ function hasUnknownWords(item: MenuItem, segment: string) {
     cursor = end;
     if (
       accepted.has(token) ||
-      (/^\\d+$/.test(token) && Number(token) >= 1 && Number(token) <= 20)
+      (token.length > 0 &&
+        [...token].every((character) => character >= "0" && character <= "9") &&
+        Number(token) >= 1 &&
+        Number(token) <= 20)
     ) {
       continue;
     }
