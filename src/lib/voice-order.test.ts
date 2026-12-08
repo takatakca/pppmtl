@@ -56,7 +56,7 @@ describe("PPP voice order intent", () => {
     expect(result.status).toBe("resolved");
     if (result.status === "resolved") {
       expect(result.optionMentions).toEqual([
-        { groupId: "toppings", choiceId: "bacon", label: "Bacon", labelFr: "Bacon" },
+        { groupId: "toppings", choiceId: "bacon", label: "Bacon", labelFr: "Bacon", labelEs: "tocino" },
       ]);
     }
   });
@@ -82,6 +82,18 @@ describe("PPP voice order intent", () => {
 
   it.each(["confirm", "confirmer", "confirmar"])("recognizes spoken confirmation: %s", (phrase) => {
     expect(interpretVoiceOrderCommand(phrase, [poutine])).toEqual({ status: "confirm" });
+  });
+
+  it("matches Spanish spoken modifier names from the safe alias dictionary", () => {
+    const result = interpretVoiceOrderCommand("dos classic poutine con tocino", [poutine]);
+    expect(result.status).toBe("order");
+    if (result.status === "order") {
+      expect(result.lines[0]).toMatchObject({ quantity: 2 });
+      expect(result.lines[0]?.optionMentions[0]).toMatchObject({
+        choiceId: "bacon",
+        labelEs: "tocino",
+      });
+    }
   });
 
   it("does not invent a product for vague or unknown speech", () => {
