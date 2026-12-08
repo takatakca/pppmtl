@@ -91,8 +91,9 @@ function SignUpPage() {
         /* ignore unavailable storage */
       }
       setSentTo(result.data.verificationEmailSentTo);
+    } else {
+      setNotice(result.message);
     }
-    else setNotice(result.message);
   }
 
   // Accounts are not open yet (TAKATAK identity API pending). Never show a
