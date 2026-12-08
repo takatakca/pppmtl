@@ -302,19 +302,11 @@ export function ItemSheet({
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          if ((p.modifierGroups ?? []).some((g) => g.required)) {
-                            onSelectItem?.(p);
-                            return;
-                          }
-                          addToCart(p.id, 1, "", {});
-                        }}
+                        onClick={() => onSelectItem?.(p)}
                         className="press-tap flex w-full items-center justify-center gap-1 border-t border-border bg-primary py-1.5 font-display text-xs uppercase leading-none text-primary-foreground focus-ppp"
                       >
                         <Plus className="h-3 w-3" />
-                        {(p.modifierGroups ?? []).some((g) => g.required)
-                          ? t("Choose", "Choisir")
-                          : t("Add", "Ajouter")}
+                        {t("Review", "Vérifier", "Revisar")}
                       </button>
                     </div>
                   </li>
