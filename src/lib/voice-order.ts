@@ -65,6 +65,7 @@ export function interpretVoiceOrder(transcript: string, items: MenuItem[]): Voic
     return { status: "resolved", item: line.item, quantity: line.quantity, optionMentions: line.optionMentions };
   }
   if (command.status === "ambiguous") return { status: "ambiguous", candidates: command.candidates, quantity: 1 };
+  if (command.status === "order" && command.lines.length > 1) return { status: "ambiguous", candidates: command.lines.map((line) => line.item), quantity: 1 };
   return { status: "unmatched", quantity: 1 };
 }
 
