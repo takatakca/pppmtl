@@ -13,16 +13,33 @@ export type VoiceOrderIntent =
   | { status: "unmatched"; quantity: number };
 
 const QUANTITY_WORDS: Record<string, number> = {
-  one: 1, a: 1, un: 1, une: 1, uno: 1, una: 1,
-  two: 2, deux: 2, dos: 2,
-  three: 3, trois: 3, tres: 3,
-  four: 4, quatre: 4, cuatro: 4,
-  five: 5, cinq: 5, cinco: 5,
+  one: 1,
+  a: 1,
+  un: 1,
+  une: 1,
+  uno: 1,
+  una: 1,
+  two: 2,
+  deux: 2,
+  dos: 2,
+  three: 3,
+  trois: 3,
+  tres: 3,
+  four: 4,
+  quatre: 4,
+  cuatro: 4,
+  five: 5,
+  cinq: 5,
+  cinco: 5,
 };
 
 function quantityFrom(text: string) {
   const words = normalize(text).split(" ");
-  const leading = new Set(["i", "want", "would", "like", "please", "get", "give", "je", "voudrais", "veux", "aimerais", "por", "favor", "quiero", "quisiera", "dame"]);
+  const leading = new Set([
+    "i", "want", "would", "like", "please", "get", "give",
+    "je", "voudrais", "veux", "aimerais", "por", "favor",
+    "quiero", "quisiera", "dame",
+  ]);
   while (words.length && leading.has(words[0]!)) words.shift();
   const first = words[0] ?? "";
   const value = /^\d+$/.test(first) ? Number(first) : QUANTITY_WORDS[first];
@@ -31,8 +48,12 @@ function quantityFrom(text: string) {
 
 function matchingNames(item: MenuItem) {
   const names = [
-    item.nameEn, item.nameFr, item.nameEs ?? "",
-    ...item.aliasesEn, ...item.aliasesFr, ...(item.aliasesEs ?? []),
+    item.nameEn,
+    item.nameFr,
+    item.nameEs ?? "",
+    ...item.aliasesEn,
+    ...item.aliasesFr,
+    ...(item.aliasesEs ?? []),
   ];
   return [...new Set(names.map(normalize).filter((name) => name.length >= 4))];
 }
@@ -70,7 +91,9 @@ export function interpretVoiceOrder(
   const optionMentions: VoiceOptionMention[] = [];
   for (const group of item.modifierGroups ?? []) {
     for (const choice of group.choices) {
-      const labels = [choice.labelEn, choice.labelFr].map(normalize).filter((label) => label.length >= 3);
+      const labels = [choice.labelEn, choice.labelFr]
+        .map(normalize)
+        .filter((label) => label.length >= 3);
       if (labels.some((label) => normalized.includes(label))) {
         optionMentions.push({
           groupId: group.id,
