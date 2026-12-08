@@ -54,6 +54,18 @@ export function toggleChoice(
   return withGroup(selections, group.id, [...current, choiceId]);
 }
 
+
+/** Add a voice-recognized choice without toggling an already-selected default off. */
+export function ensureChoiceSelected(
+  selections: LineSelections,
+  group: ModifierGroup,
+  choiceId: string,
+): LineSelections {
+  return chosenIds(selections, group.id).includes(choiceId)
+    ? selections
+    : toggleChoice(selections, group, choiceId);
+}
+
 const usable = (c: ModifierChoice & { available?: boolean }) => c.available !== false;
 
 /** Required groups with a single possible option are chosen for the customer. */
