@@ -7,7 +7,7 @@ import type { LineSelections } from "@/lib/cart";
 import { menuRepository } from "@/lib/menu-repository";
 import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
-import { matchVoiceOptions } from "@/lib/voice-order";
+import { matchVoiceOptions, type VoiceOptionMention } from "@/lib/voice-order";
 import {
   checkSelections,
   chosenIds,
@@ -29,6 +29,7 @@ export function ItemSheet({
   orderAlternative,
   initialQuantity = 1,
   voiceOptionHints = [],
+  initialVoiceOptionMentions = [],
 }: {
   item: MenuItem | null;
   onClose: () => void;
@@ -38,6 +39,7 @@ export function ItemSheet({
   orderAlternative?: { note: string; href: string; label: string };
   initialQuantity?: number;
   voiceOptionHints?: string[];
+  initialVoiceOptionMentions?: VoiceOptionMention[];
 }) {
   const { lang, t, addToCart, locationId, isFavourite, addFavourite, removeFavourite } = usePPP();
   const [qty, setQty] = useState(1);
@@ -82,11 +84,18 @@ export function ItemSheet({
     setReviewed(false);
     setNotes("");
     setAttempted(false);
-    setSelections(defaultSelections(item?.modifierGroups ?? []));
+    let initial = defaultSelections(item?.modifierGroups ?? []);
+    for (const mention of initialVoiceOptionMentions) {
+      const group = item?.modifierGroups?.find((candidate) => candidate.id === mention.groupId);
+      if (group && group.choices.some((choice) => choice.id === mention.choiceId)) {
+        initial = toggleChoice(initial, group, mention.choiceId);
+      }
+    }
+    setSelections(initial);
     // Switching from a suggested dish to another must start at the main
     // product choice, not retain the previous sheet's extras scroll position.
     optionScroller.current?.scrollTo({ top: 0, behavior: "auto" });
-  }, [item?.id, item?.modifierGroups, initialQuantity]);
+  }, [item?.id, item?.modifierGroups, initialQuantity, initialVoiceOptionMentions]);
 
   const groups = useMemo(() => item?.modifierGroups ?? [], [item]);
   const missing = checkSelections(groups, selections).missing;
