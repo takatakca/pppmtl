@@ -184,10 +184,9 @@ describe("PPP voice order intent", () => {
   });
 
   it("keeps a positive option while excluding a separately negated option", () => {
-    const result = interpretVoiceOrderCommand(
-      "classic poutine without bacon and extra cheese",
-      [poutine],
-    );
+    const result = interpretVoiceOrderCommand("classic poutine without bacon and extra cheese", [
+      poutine,
+    ]);
     expect(result.status).toBe("order");
     if (result.status === "order") {
       expect(result.lines[0]?.optionMentions.map((option) => option.choiceId)).toEqual(["cheese"]);
