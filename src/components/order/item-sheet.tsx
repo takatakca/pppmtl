@@ -27,6 +27,7 @@ import {
 export function ItemSheet({
   item,
   onClose,
+  onCancelOrder,
   onSelectItem,
   orderAlternative,
   initialQuantity = 1,
@@ -35,6 +36,7 @@ export function ItemSheet({
 }: {
   item: MenuItem | null;
   onClose: () => void;
+  onCancelOrder?: () => void;
   /** Swap the sheet to a paired item without leaving the flow. */
   onSelectItem?: (item: MenuItem) => void;
   /** When set, the dish is shown without "Add to order" (a kitchen without online ordering): call or apps instead. */
@@ -58,7 +60,8 @@ export function ItemSheet({
   const [voiceNotice, setVoiceNotice] = useState("");
   const voice = useVoiceSearch(lang, (transcript) => {
     const command = transcript.trim().toLocaleLowerCase();
-    if (["cancel", "cancel order", "annule", "annuler", "cancelar", "anular", "stop"].includes(command)) { onClose(); return; }
+    if (["cancel order", "annule la commande", "cancelar pedido"].includes(command)) { onCancelOrder?.(); return; }
+    if (["cancel", "annule", "annuler", "cancelar", "anular", "stop"].includes(command)) { onClose(); return; }
     if (["confirm", "confirm order", "add to order", "confirmer", "confirmar", "ajoute"].includes(command)) {
       if (missing.length > 0) { setAttempted(true); setVoiceNotice(t("Choose the required options before confirming.", "Choisissez les options requises avant de confirmer.", "Elige las opciones obligatorias antes de confirmar.")); }
       else if (!reviewed) { setReviewed(true); setVoiceNotice(t("Review read-back is ready. Say confirm to add this item, or cancel to discard it.", "Le récapitulatif est prêt. Dites confirmer pour ajouter cet article, ou annuler pour le retirer.", "El resumen está listo. Di confirmar para añadir este artículo o cancelar para descartarlo.")); }
@@ -290,9 +293,9 @@ export function ItemSheet({
               {voiceOptionHints.length > 0 && (
                 <p className="mt-1 text-xs text-muted-foreground">
                   {t(
-                    "Voice heard these options; verify and select them above if desired:",
-                    "La voix a détecté ces options ; vérifiez-les et sélectionnez-les ci-dessus si désiré :",
-                    "La voz detectó estas opciones; revísalas y selecciónalas arriba si lo deseas:",
+                    "Voice selected these options; verify them above before confirming:",
+                    "La voix a sélectionné ces options ; vérifiez-les avant de confirmer :",
+                    "La voz seleccionó estas opciones; revísalas antes de confirmar:",
                   )}{" "}
                   {voiceOptionHints.join(", ")}
                 </p>
