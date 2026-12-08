@@ -1,4 +1,5 @@
-import type { MenuItem } from "@/data/menu";
+import type { Lang, MenuItem } from "@/data/menu";
+import type { ModifierChoice } from "@/data/catalog-types";
 import { normalize } from "@/lib/search";
 
 export interface VoiceOptionMention {
@@ -6,6 +7,7 @@ export interface VoiceOptionMention {
   choiceId: string;
   label: string;
   labelFr: string;
+  labelEs: string;
 }
 
 export type VoiceOrderIntent =
@@ -72,6 +74,34 @@ const CONFIRM_WORDS = new Set([
   "agregar",
 ]);
 
+
+const SPANISH_OPTION_ALIASES: Record<string, string[]> = {
+  bacon: ["tocino"],
+  "extra cheese": ["queso extra", "queso adicional"],
+  cheese: ["queso"],
+  "extra sauce": ["salsa extra"],
+  "hot sauce": ["salsa picante"],
+  onion: ["cebolla"],
+  onions: ["cebolla"],
+  mushrooms: ["champiñones", "hongos"],
+  "green peppers": ["pimientos verdes"],
+  olives: ["aceitunas"],
+  tomatoes: ["tomates"],
+  lettuce: ["lechuga"],
+  pickles: ["pepinillos"],
+  fries: ["papas fritas"],
+  "french fries": ["papas fritas"],
+  gravy: ["salsa"],
+};
+
+export function voiceOptionLabel(choice: ModifierChoice, lang: Lang): string {
+  if (lang === "fr") return choice.labelFr;
+  if (lang === "es") {
+    return choice.labelEs ?? choice.aliasesEs?.[0] ?? SPANISH_OPTION_ALIASES[normalize(choice.labelEn)]?.[0] ?? choice.labelEn;
+  }
+  return choice.labelEn;
+}
+
 function matchingNames(item: MenuItem) {
   return [
     ...new Set(
@@ -102,7 +132,13 @@ function optionMentions(item: MenuItem, segment: string): VoiceOptionMention[] {
 
   for (const group of item.modifierGroups ?? []) {
     for (const choice of group.choices) {
-      const labels = [choice.labelEn, choice.labelFr]
+      const labels = [
+        choice.labelEn,
+        choice.labelFr,
+        choice.labelEs ?? "",
+        ...(choice.aliasesEs ?? []),
+        ...(SPANISH_OPTION_ALIASES[normalize(choice.labelEn)] ?? []),
+      ]
         .map(normalize)
         .filter((label) => label.length >= 3);
 
@@ -112,6 +148,7 @@ function optionMentions(item: MenuItem, segment: string): VoiceOptionMention[] {
           choiceId: choice.id,
           label: choice.labelEn,
           labelFr: choice.labelFr,
+          labelEs: voiceOptionLabel(choice, "es"),
         });
       }
     }
