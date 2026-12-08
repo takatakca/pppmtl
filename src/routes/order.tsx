@@ -63,6 +63,7 @@ function OrderPage() {
   const [selected, setSelected] = useState<MenuItem | null>(null);
   const [voiceQuantity, setVoiceQuantity] = useState(1);
   const [voiceOptionHints, setVoiceOptionHints] = useState<string[]>([]);
+  const [voiceResolution, setVoiceResolution] = useState<"ambiguous" | "unmatched" | null>(null);
   const [allCategoriesOpen, setAllCategoriesOpen] = useState(false);
   const [addressOpen, setAddressOpen] = useState(false);
   const [deliveryAddress, setDeliveryAddress] = useState<string | null>(null);
@@ -78,6 +79,7 @@ function OrderPage() {
       if (item) {
         setVoiceQuantity(1);
         setVoiceOptionHints([]);
+        setVoiceResolution(null);
         setSelected(item);
         setActiveCategory(item.categoryId);
       }
@@ -87,6 +89,7 @@ function OrderPage() {
   const openSelectedItem = (item: MenuItem) => {
     setVoiceQuantity(1);
     setVoiceOptionHints([]);
+    setVoiceResolution(null);
     setSelected(item);
   };
 
@@ -209,6 +212,21 @@ function OrderPage() {
                   "Confirma la búsqueda y elige el artículo, la cantidad y las opciones antes de añadirlo.",
                 )}
               </p>
+              {voiceResolution !== null && (
+                <p className="mt-2 text-xs text-primary" role="status">
+                  {voiceResolution === "ambiguous"
+                    ? t(
+                        "Several catalog items match. Choose the exact product from the results below.",
+                        "Plusieurs articles correspondent. Choisissez le bon produit dans les résultats ci-dessous.",
+                        "Coinciden varios artículos. Elige el producto correcto en los resultados.",
+                      )
+                    : t(
+                        "No exact catalog match. Refine the phrase or choose from the search results below.",
+                        "Aucune correspondance exacte. Précisez la phrase ou choisissez dans les résultats ci-dessous.",
+                        "No hay coincidencia exacta. Ajusta la frase o elige entre los resultados.",
+                      )}
+                </p>
+              )}
               <div className="mt-2 flex gap-2">
                 <button
                   type="button"
@@ -226,6 +244,7 @@ function OrderPage() {
                     }
                     setVoiceQuantity(1);
                     setVoiceOptionHints([]);
+                    setVoiceResolution(intent.status);
                     setQuery(voiceDraft);
                     clearDeepLink();
                   }}
