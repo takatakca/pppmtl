@@ -74,7 +74,6 @@ const CONFIRM_WORDS = new Set([
   "agregar",
 ]);
 
-
 const SPANISH_OPTION_ALIASES: Record<string, string[]> = {
   bacon: ["tocino"],
   "extra cheese": ["queso extra", "queso adicional"],
