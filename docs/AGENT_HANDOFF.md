@@ -831,3 +831,40 @@ Voice code reviewed, not changed in this pass: current /order uses SpeechRecogni
 Competitive analysis not refreshed in this pass because the ordered isolated-browser prerequisite is blocked; existing Pizza Pizza comparison remains historical and must be revalidated from current public sources before being treated as current.
 
 No merge, deployment, Rewards activation, Clover merchant mutation, payment, or TERMINÉ email. Next: restore isolated browser access and preview, run browser scenarios (voice product exact/ambiguous, option speech, read-back, confirm/cancel, multi-item sequence, cart totals, keyboard/manual fallback); then implement and test voice option commands and multi-item confirmation queue; update Pizza Pizza competitive comparison with current evidence; rerun CI for any new source SHA. Existing owner gates remain: Rewards Matt/LOY4LTY, Schedule owner UX/config, Group invite/permissions/consolidated cart/payment/cancellation, production SHA/DB/backup/webhook/authorized real transaction.
+
+
+## 2026-12-08 08:06 EST — PPP Voice, acquisition and privacy increment (no production action)
+
+PR #36 is OPEN, DRAFT, mergeable, UNMERGED. Exact source head before this documentation pass: c97672eb0d21752c2e600587404c4b72bac49b5e. Exact-head GitHub Actions run 48069026977 (run 589) is COMPLETED SUCCESS 2/2 on c97672eb: Typecheck, lint, tests and Nitro server build PASS; PostgreSQL schema/tenant isolation PASS. Vitest: 35 files passed, 4 skipped; 312 tests passed, 14 skipped. The Voice parser's focused suite previously passed 17 tests on run 48067783598. Run 48068702033 on prior head abaa801f failed only Prettier in account_.sign-up.tsx; fixed in c97672eb and recertified by run 48069026977.
+
+CI SHA synchronization (each result applies only to its listed SHA):
+- f9290fda — run 48055417348 — PASS 2/2.
+- 522bbf47 — run 48062838860 — PASS 2/2 (documentation pass).
+- 04b2aef2 — run 48067783598 — PASS 2/2 (Voice batch parser, per-item queue, spoken option selection/read-back/confirm/cancel; 17 Voice tests; 312 passed / 14 skipped).
+- cda2e588 — run 48067999371 — PASS 2/2 (browser-language default; explicit visitor selection remains persisted).
+- a21d476e — run 48068073633 — PASS 2/2 (bilingual privacy-policy contact names Pierre Lévesque).
+- 517263e8 — run 48068486338 — PASS 2/2 (PPP floating support shortcut + persistent cookie preference controls; 312 passed / 14 skipped).
+- c97672eb — run 48069026977 — PASS 2/2 (persistent welcome-popup suppression after successful signup/member session; 312 passed / 14 skipped).
+- Any new SHA created by this handoff documentation update still needs its own CI readback; do not inherit the above results.
+
+Implemented in PR branch:
+1. Voice command parser accepts exact catalog items in sequence, supported EN/FR/ES item aliases and quantity words/digits; modifier mentions are scoped to each line. Ambiguous catalog matches never auto-select. Each line is queued for separate ItemSheet review.
+2. ItemSheet accepts spoken modifier names, preserves Clover modifier min/max validation, provides spoken read-back of item/quantity/options/total, and supports spoken confirm/cancel. Confirmation requires the item review step; each queued line must be confirmed individually. Cancel item skips the current line; “cancel order” clears the whole pending queue. Manual interaction remains available. No speech-triggered payment or order submission.
+3. Corrected paired-item copy: no false “one tap adds” claim.
+4. Browser language is the default when no explicit language choice exists; visitor selection is persisted. EN/FR/ES selector already exists.
+5. Added floating PPP help shortcut above the mobile cart bar/desktop cart CTA. Positioning is code-reviewed but not mobile-browser verified.
+6. Added trilingual cookie preference controls, stored in localStorage with necessary/analytics/marketing choices and a reopen-settings control. No optional analytics destination or marketing-cookie provider is currently wired; analytics.ts is a local semantic-event stub only. Do not claim third-party tracking consent integration is active.
+7. Bilingual FR/EN privacy policy now identifies Pierre Lévesque as privacy officer; data deletion remains a manual email request, not an automated in-account workflow.
+8. Successful sign-up and authenticated member session now persist a joined marker so the welcome popup does not reappear on later sessions. Latest exact-head CI is green.
+
+Competitor: created docs/COMPETITIVE_ANALYSIS.md with public Pizza Pizza ordering, favourites/reorder, scheduling, group ordering, Pizza Assistant voice and Club 11/11 benchmark. Do not copy competitor reward economics.
+
+Owner / provider gates still open:
+- Browser tests: Opera Browser Connector previously returned “Browser not connected”; Vercel lookup found no linked PPPMTL project/isolated preview. Do not bypass, open production, or claim browser/mobile verification. Matt must reconnect Opera (“Allow AI connection”) and provide/link an isolated preview.
+- New-customer discount: no approved amount or coupon rule found in the project notes. Do not invent an amount or display an offer. Account backend remains backendEnabled=false; sign-up/real coupon redemption are not live. Need approved amount and server-side first-order eligibility/validation before activation.
+- Privacy rights: data-deletion page offers email request and 30-day manual process; automated data access/correction/deletion is not certified. Cookie preferences are persisted, but no optional cookie providers are active.
+- Rewards remains disabled pending Matt's written economics approval and LOY4LTY readiness.
+- Schedule and Group remain blocked by owner decisions/provider contracts documented in the existing handoff.
+- Production deployment SHA, real database/backup restore, webhook and authorized real transaction are not verified.
+
+No PR merge, deployment, production mutation, Rewards activation, Clover merchant mutation, real payment, or TERMINÉ email. Next: update GitHub + Drive notes for this pass; wait for CI on the final documentation SHA; then resume only after isolated browser/preview is available and owner inputs are supplied.
