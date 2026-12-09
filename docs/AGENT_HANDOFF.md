@@ -726,3 +726,11 @@ Owner's 2026-10-29 merchant email records Pita DoorDash NDG store 28719391 and H
 Exact remaining gates: Drive admin enables connector (still DISABLED_BY_ADMIN / NOT_AVAILABLE); live merchant portal access for DoorDash/Uber Eats/Clover; Pierre/Matt confirms Hochelaga hours and current operating/order status; Coolify runtime SHA access; guest checkout verification up to payment. No external settings, listing, payment, domain, DNS, order or deployment changed. Full audit: [Pita Libanais resolution pass](docs/agent-notes/2026-12-09-pita-libanais-resolution-pass.md).
 
 ---
+
+## 2026-12-09 16:40 ET — CI and public-page recheck
+
+Requested run [48317964794](https://github.com/takatakca/pppmtl/actions/runs/48317964794) on commit `fbb0a7fa43a2701d5bc5981ae3d7193aa021e4c5` completed SUCCESS. Both jobs passed: Typecheck/lint/tests/server build, and PostgreSQL schema/tenant isolation including durable Clover order/courier dispatch probes. This verifies CI only, not production deployment.
+
+Freshest public crawl (4 days old) still indexes Pita page with restaurant phone (450) 999-4999, NDG 16:00–03:00, Saint-Léonard 11:00–23:00, Hochelaga “call for hours”, the current family/duo and shish taouk/shawarma menu, and an Order online CTA. Direct web open of www and apex failed twice; CTA destination and guest checkout remain unverified. Google Drive rechecked: DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. No code or external changes, no deploy/payment/domain/DNS/order/email. Detailed evidence and exact gates: [CI/page recheck note](agent-notes/2026-12-09-pita-libanais-ci-page-recheck.md).
+
+---
