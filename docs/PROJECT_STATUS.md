@@ -148,3 +148,9 @@ The guest read/list/cancel functions now refuse malformed/oversized runtime JSON
 Canonical master v3 resolves the phone distinction: agency +1 514-825-2825; restaurants +1 450-999-4999. Pita page uses the restaurant line. NDG postal H3X 2B6 and hours 16:00–03:00; Saint-Léonard H1S 1M4 and 11:00–23:00. Hochelaga address 3583 Rue Sainte-Catherine E, H1W 2E6 remains listed for Pita; its hours are unapproved. PPP Pizzeria's temporarily_closed status at that same address is not Pita's lifecycle status. Pita DoorDash IDs found historically (NDG 28719391; Hochelaga 33596955), not current live-order proof. Public Order online CTA destination inaccessible; all source-config external Pita links stay live:false. No code changes justified; source SHA 1d368f... CI 47857159501 green; docs-only main HEAD 6f61023.... No Pita PR; unrelated draft PR #36 open. Drive disabled by admin; live merchant portals, Hochelaga confirmation, Coolify runtime SHA and guest checkout remain blockers. Details: docs/agent-notes/2026-12-09-pita-libanais-resolution-pass.md.
 
 ---
+
+## 2026-12-09 16:40 ET — CI green; production still not certified
+
+CI run 48317964794 on fbb0a7fa43a2701d5bc5981ae3d7193aa021e4c5 completed SUCCESS: app build/typecheck/lint/tests and PostgreSQL schema/tenant-isolation/durable-order probes all passed. Latest public crawl (4 days old) still shows Pita Libanais at all three locations, phone (450) 999-4999, NDG 16:00–03:00, SL 11:00–23:00, Hochelaga call for hours, and Order online CTA. Direct page open failed; this is crawl evidence, not live interaction or checkout proof. Drive remains administrator-disabled. Merchant portal, CTA target, guest checkout and Coolify runtime SHA remain unverified; no deployment or paid action. Full note: agent-notes/2026-12-09-pita-libanais-ci-page-recheck.md.
+
+---
