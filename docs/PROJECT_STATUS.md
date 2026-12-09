@@ -1,3 +1,9 @@
+## 2026-12-09 — Pita Libanais status reconciliation
+
+Pita Libanais is present as a brand on the shared PPPMTL platform: public route `https://www.pppmtl.com/marques/pitalibanais` was found in a current web crawl. This confirms indexed page/menu content, not direct browser checkout. Its source config has two menu rails, shared NDG/SL/Hochelaga kitchen entries, phone/email null, and all external DoorDash/Uber Eats links `live: false`. The standalone `pitalibanais.ca` is not verified as a purchased/hosted website; the recorded master company list says “à commander”. The connected mailbox `pitalibanais.ca@gmail.com` remains unconfirmed as this brand's account and was rejected in the 2026-10-30 TAKATAK email OTP test. No dedicated master fact sheet found in the recorded audit. Do not merge with Pi Pita or claim/create external accounts until Pierre/Matt confirms mailbox mapping and approves each action. ON2GO hours differ from source hours and require owner-approved correction; no external listing was changed. Google Drive is currently disabled by admin, so this audit is GitHub-only. ${noteLink}
+
+---
+
 # PPPMTL — project status
 
 ## 2026-12-05, 21:29 HE — Homepage Deals and Rewards LIVE (owner verified)
