@@ -142,3 +142,9 @@ Additional safe-request validation in `src/lib/orders/order-service.ts` and `src
 ## 2026-10-28 — New guest order input/security CI proof
 
 The guest read/list/cancel functions now refuse malformed/oversized runtime JSON before field access and only allow signed HttpOnly receipt grants as before. Oversized guest receipt/admin cookies fail verification early, with tests for valid and invalid cookies. Exact source CI 40740449073 on df190758e and 40740927778 on 762972778 both SUCCESS, with application and PostgreSQL 16 jobs green. Latest known pre-change main 82a1feb7 had CI 40660324160 green. Not a verified Coolify deployment; live payment remains blocked by in-memory storage and #5/#6/#13.
+
+## 2026-12-09 — Pita Libanais facts reconciled; launch still blocked
+
+Canonical master v3 resolves the phone distinction: agency +1 514-825-2825; restaurants +1 450-999-4999. Pita page uses the restaurant line. NDG postal H3X 2B6 and hours 16:00–03:00; Saint-Léonard H1S 1M4 and 11:00–23:00. Hochelaga address 3583 Rue Sainte-Catherine E, H1W 2E6 remains listed for Pita; its hours are unapproved. PPP Pizzeria's temporarily_closed status at that same address is not Pita's lifecycle status. Pita DoorDash IDs found historically (NDG 28719391; Hochelaga 33596955), not current live-order proof. Public Order online CTA destination inaccessible; all source-config external Pita links stay live:false. No code changes justified; source SHA 1d368f... CI 47857159501 green; docs-only main HEAD 6f61023.... No Pita PR; unrelated draft PR #36 open. Drive disabled by admin; live merchant portals, Hochelaga confirmation, Coolify runtime SHA and guest checkout remain blockers. Details: docs/agent-notes/2026-12-09-pita-libanais-resolution-pass.md.
+
+---
