@@ -1,3 +1,15 @@
+## 2026-12-09 — Pita Libanais continuation: next owner gates
+
+1. **Admin:** enable the Google Drive connector so the canonical project journal/master notes can be read and this audit mirrored there. Exact current status: `DISABLED_BY_ADMIN`, installation `NOT_AVAILABLE`.
+2. **Pierre/Matt:** confirm whether `pitalibanais.ca@gmail.com` is the Pita Libanais mailbox. Recorded 2026-10-30 TAKATAK OTP check rejected it (“Email address not found”); no identity login completed. Confirm current address/hours facts, especially Hochelaga, before any external publication.
+3. After confirmation only: capture existing platform profiles and align them in place, one platform/action at a time; no duplicate listing, no Facebook account/page claim from the unconfirmed mailbox, and do not merge with Pi Pita.
+4. Verify each order-link destination and the Pita-specific guest cart/checkout before claiming online ordering works. All DoorDash/Uber Eats links in source are `live: false`; no order/payment test was performed.
+5. Standalone domain `pitalibanais.ca` purchase remains Matt-only and unpaid. Do not change DNS or incur a charge without Matt's explicit approval.
+
+Shared page exists at `https://www.pppmtl.com/marques/pitalibanais`; it is not a standalone domain or proof of successful checkout. Boustan competitor review and product recommendations are documented in ${noteLink}. No code change or deployment was justified while owner facts and access remain gated.
+
+---
+
 # PPPMTL — prioritized task queue
 
 ## 2026-12-05, 21:29 HE — Priority completed: homepage Deals / Rewards (PR #34, issue #35)
