@@ -165,3 +165,9 @@ Follow `docs/integrations/interac.md` › Monday checklist: BMO app redirect + p
 Resolved from COMPANY-INFORMATION.md master v3: agency phone +1 514-825-2825 vs restaurant phone +1 450-999-4999; NDG H3X 2B6 / 16:00–03:00; Saint-Léonard H1S 1M4 / 11:00–23:00; Hochelaga 3583 Rue Sainte-Catherine E H1W 2E6 is listed for Pita but hours/orderability are unconfirmed. Never copy PPP Pizzeria's temporarily_closed status onto Pita. Historic DD merchant IDs: NDG 28719391 and Hochelaga 33596955; not proof of current status. Keep external Pita links live:false until merchant portals and CTA target are verified. Remaining: Drive admin enable; live DoorDash/Uber Eats/Clover access; owner confirms Hochelaga; Coolify runtime SHA; guest checkout to payment step. No code change justified; CI green on unchanged source SHA. Full details in docs/agent-notes/2026-12-09-pita-libanais-resolution-pass.md.
 
 ---
+
+## 2026-12-09 16:40 ET — Pita Libanais verification update
+
+DONE: CI run 48317964794 on fbb0a7fa43a2701d5bc5981ae3d7193aa021e4c5 = SUCCESS; both app build/typecheck/lint/tests and PostgreSQL tenant/durable-order job green. Latest public crawl still lists Pita NDG, Saint-Léonard, Hochelaga, restaurant phone, published NDG/SL hours and “call for hours” at Hochelaga. Direct page reader failed twice; CTA destination/checkout not certified. Drive connector still DISABLED_BY_ADMIN / NOT_AVAILABLE. Keep all external order links live:false. No deploy, purchase, payment, DNS or merchant portal changes. Detailed note: docs/agent-notes/2026-12-09-pita-libanais-ci-page-recheck.md.
+
+---
