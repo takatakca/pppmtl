@@ -1,3 +1,17 @@
+## 2026-12-09 — Pita Libanais continuation audit (GPT-6)
+
+**Current GitHub source HEAD at audit start:** `1d368f1499d6cfc79580dfa879ba2acb037a6e18` (`main`); CI run [47857159501](https://github.com/takatakca/pppmtl/actions/runs/47857159501) SUCCESS; no open PRs or open issues returned. Re-read AGENTS, WORKLOG, handoff, project status, task queue, deployment and decisions before action.
+
+**Verified correction:** the Pita Libanais public shared-platform page already exists at `https://www.pppmtl.com/marques/pitalibanais` (current web crawl). It shows family four-plate/four-pita bundles, two-person combos, shish taouk/shawarma subs, poutines and pizzas, NDG/SL hours, Hochelaga “call for hours”, group phone and an Order online CTA. The crawler could not open the page directly; this is indexed page evidence only, NOT a checkout or order test. This is the shared PPPMTL route, not proof `pitalibanais.ca` is purchased or hosting a standalone site.
+
+`src/config/brands.ts` has Pita Libanais at lines 633–722, with two menu rails (4+6 dishes), NDG/SL/Hochelaga shared kitchen entries, phone/email null and all listed DoorDash/Uber Eats order links `live: false` (DoorDash marked inactive POS outage; Uber Eats hidden). Do not turn links on without current platform evidence. ON2GO crawl still shows hours differing from code (NDG 16:30–03:15; SL 09:00–23:00); no external edits made.
+
+**Owner gates remain:** `pitalibanais.ca@gmail.com` mapping is unconfirmed; recorded TAKATAK OTP test 2026-10-30 rejected it as “Email address not found” and no login/workspace identity was completed. No dedicated master fact sheet found in recorded audit. Do not create/claim social or listings using this mailbox, do not merge with Pi Pita, and do not publish unverified location/hours. Standalone `pitalibanais.ca` is “à commander”; no purchase/payment/DNS action. Boustan benchmark captured (classic/SAJ/oven-baked pitas, trio combos, bowls, sides, kids, desserts and group boxes); Pita's family bundles and shawarma crossovers remain a differentiator. Details and sources: ${noteLink}
+
+**Drive blocker:** Google Drive connector was discovered but is `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, not installed. Therefore the canonical Drive journal could not be read or updated. No code change, merge, deploy, external post, account claim, payment, DNS or order was performed. Next: admin enables Drive; Pierre/Matt confirms mailbox mapping and current location facts (especially Hochelaga); then continue live-capture-first under item-specific approval. Do not claim 100% completion or live ordering verified.
+
+---
+
 # PPPMTL — AGENT HANDOFF (read first)
 
 ## 2026-12-05, 21:29 HE — Deals / Rewards LIVE, PR #34 / issue #35 CLOSED (owner browser evidence)
