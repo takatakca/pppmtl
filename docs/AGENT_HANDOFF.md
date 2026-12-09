@@ -716,3 +716,13 @@ At creation of this handoff, earlier CI run [38613539747](https://github.com/tak
 Verify which live host actually serves pppmtl.com and which commit, configure server secrets and TLS via authorized host access, implement durable orders and TAKATAK Auth, run controlled Clover payment/retry/refund tests, then deploy and verify app health + live version. Update these files with actual SHAs, logs, test outputs, deployment UUID and any remaining barriers.
 
 **Handoff rule:** resume from the newest source of truth in GitHub; do not repeat tasks already recorded as complete; do not invent a successful deployment.
+
+## 2026-12-09 — Pita Libanais factual reconciliation (GPT-6)
+
+Read the v3 `COMPANY-INFORMATION.md` master and reconciled the apparent phone/location conflicts. Agency contact is +1 514-825-2825; customer-facing restaurant phone is +1 450-999-4999 (the Pita public page shows the restaurant number, and the brand's null phone intentionally falls back to GROUP_PHONE). NDG is 6280 Av Somerled, Montréal QC H3X 2B6; daily 16:00–03:00. Saint-Léonard is 5839 Rue Jean-Talon E, Montréal QC H1S 1M4; daily 11:00–23:00. Hochelaga is 3583 Rue Sainte-Catherine E, Montréal QC H1W 2E6; Pita's public page lists it and the brands.ts kitchen helper includes it, but its hours are null / “call for hours”. Do NOT copy PPP Pizzeria's separate temporarily_closed lifecycle at Sainte-Catherine onto Pita Libanais.
+
+Owner's 2026-10-29 merchant email records Pita DoorDash NDG store 28719391 and Hochelaga store 33596955, but does not prove current public availability. All configured external Pita links remain live:false; public Order online CTA destination cannot be retrieved; no guest checkout tested. ON2GO remains a dated snapshot with conflicting hours. No source code change warranted; source SHA 1d368f1499d6cfc79580dfa879ba2acb037a6e18 passed CI run 47857159501; subsequent main commits are docs-only. Current main HEAD 6f61023c1029c65f3c2853c59e77181f567d4026. Unrelated draft PR #36 is open; no Pita PR identified.
+
+Exact remaining gates: Drive admin enables connector (still DISABLED_BY_ADMIN / NOT_AVAILABLE); live merchant portal access for DoorDash/Uber Eats/Clover; Pierre/Matt confirms Hochelaga hours and current operating/order status; Coolify runtime SHA access; guest checkout verification up to payment. No external settings, listing, payment, domain, DNS, order or deployment changed. Full audit: [Pita Libanais resolution pass](docs/agent-notes/2026-12-09-pita-libanais-resolution-pass.md).
+
+---
