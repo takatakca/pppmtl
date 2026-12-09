@@ -159,3 +159,9 @@ Source done and tested on real PostgreSQL (see AGENT_HANDOFF.md). Remaining: own
 ## 2026-11-02 — BMO keys (owner)
 
 Follow `docs/integrations/interac.md` › Monday checklist: BMO app redirect + push URL + our public key, Coolify `BMO_*` variables, migration 0004 + grant, Connect BMO on `/admin/interac`, one sandbox request. Then: choose the ID-verification provider for cash (`docs/integrations/cash-verified-accounts.md`).
+
+## 2026-12-09 — Pita Libanais launch gates updated
+
+Resolved from COMPANY-INFORMATION.md master v3: agency phone +1 514-825-2825 vs restaurant phone +1 450-999-4999; NDG H3X 2B6 / 16:00–03:00; Saint-Léonard H1S 1M4 / 11:00–23:00; Hochelaga 3583 Rue Sainte-Catherine E H1W 2E6 is listed for Pita but hours/orderability are unconfirmed. Never copy PPP Pizzeria's temporarily_closed status onto Pita. Historic DD merchant IDs: NDG 28719391 and Hochelaga 33596955; not proof of current status. Keep external Pita links live:false until merchant portals and CTA target are verified. Remaining: Drive admin enable; live DoorDash/Uber Eats/Clover access; owner confirms Hochelaga; Coolify runtime SHA; guest checkout to payment step. No code change justified; CI green on unchanged source SHA. Full details in docs/agent-notes/2026-12-09-pita-libanais-resolution-pass.md.
+
+---
