@@ -17,7 +17,7 @@ const navItems: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.deals", href: "/offers" },
   { key: "navigation.rewards", href: "/rewards" },
   { key: "navigation.locations", href: "/locations" },
-  { key: "navigation.franchise", href: "#franchise" },
+  { key: "navigation.franchise", href: "/franchise" },
   { key: "navigation.aroundTheWeb", href: "/around-the-web" },
 ];
 
@@ -34,9 +34,9 @@ const mobileLinks: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.deals", href: "/offers" },
   { key: "navigation.rewards", href: "/rewards" },
   { key: "navigation.locations", href: "/locations" },
-  { key: "navigation.careers", href: "#franchise" },
-  { key: "navigation.franchise", href: "#franchise" },
-  { key: "navigation.contact", href: "#locations" },
+  { key: "navigation.careers", href: "/careers" },
+  { key: "navigation.franchise", href: "/franchise" },
+  { key: "navigation.contact", href: "/contact" },
   { key: "navigation.aroundTheWeb", href: "/around-the-web" },
 ];
 

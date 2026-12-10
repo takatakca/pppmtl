@@ -115,22 +115,13 @@ function PPPOwnFooter() {
                   : t("View location", "Voir l'emplacement", "Ver sucursal")}
               </Link>
             )}
-
-            <form
-              className="mt-6 flex max-w-sm border border-border"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <input
-                type="email"
-                required
-                placeholder={t("Get our offers", "Recevez nos offres", "Recibe nuestras ofertas")}
-                aria-label={t("Email address", "Adresse courriel", "Correo electrónico")}
-                className="w-full bg-secondary px-3 py-3 text-sm outline-none placeholder:text-muted-foreground"
-              />
-              <button className="bg-primary px-5 text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp">
-                {t("Subscribe", "S'abonner", "Suscribirse")}
-              </button>
-            </form>
+            <p className="mt-6 max-w-sm text-xs leading-relaxed text-muted-foreground">
+              {t(
+                "Email offers are not available yet.",
+                "Les offres par courriel ne sont pas encore disponibles.",
+                "Las ofertas por correo electrónico aún no están disponibles.",
+              )}
+            </p>
 
             <ul className="mt-6 flex flex-wrap gap-2">
               {pppSocials

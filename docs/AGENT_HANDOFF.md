@@ -1,3 +1,9 @@
+## 2026-12-10 — PPP public storefront, 16:37 HNE continuation
+
+Baseline verified directly on pppmtl.com/healthz and main: `361439ca2fed9c950b1017e60bd3d77376c0675e`. The public order page displayed the inactive Subscribe form and linked Franchise to a missing local anchor. Classic Poutine opened its size and modifier controls. This release candidate repairs the navigation, uses the already-reviewed footer implementation from PR #36, and replaces the simulated phone cart with three live catalogue shortcuts using the existing item sheet. It keeps the install action when supported and removes the inactive Rewards claim from the homepage social description.
+
+Check release CI and the public runtime independently. The dated outcome and continuation instructions go on issue #37 and the existing Drive PPPMTL technical log. Catalogue/photo approvals and merchant evidence are still required for whole-project certification. Completion email held.
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain / restaurant-host expansion — BLOCKED, no changes to hosting
 
 Matt's explicit decision: create `pppmtl.com` as a domain in ON2GO (ON2GO/Contabo server), connect it to the existing PPP site at no cost, then replicate the site to the other restaurant-name `.on2go.ca` hosts, each with its own logo.
