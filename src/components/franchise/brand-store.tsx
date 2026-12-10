@@ -11,6 +11,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
+import { localizedDescription, localizedName } from "@/lib/search";
 import { brandKitchens, railItems, useBrand } from "@/context/brand";
 import {
   KITCHENS,
@@ -85,8 +86,8 @@ function money(n: number | null, lang: string) {
 /** One menu row, DoorDash style: words left, photo right, a round "+" on the photo. */
 function DishRow({ item, onOpen }: { item: MenuItem; onOpen: (i: MenuItem) => void }) {
   const { lang } = usePPP();
-  const name = lang === "fr" ? item.nameFr : item.nameEn;
-  const description = lang === "fr" ? item.descriptionFr : item.descriptionEn;
+  const name = localizedName(item, lang);
+  const description = localizedDescription(item, lang);
   return (
     <li>
       <button
