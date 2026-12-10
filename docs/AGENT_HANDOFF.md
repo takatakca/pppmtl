@@ -1,3 +1,11 @@
+## 2026-12-10 18:43 EST — Po Poulet continuation — BLOCKED, no live edits
+
+PR [#45](https://github.com/takatakca/pppmtl/pull/45) remains OPEN / DRAFT / UNMERGED. Read-only public recheck: the ON2GO Po Poulet detail page shows 5839 Rue Jean-Talon E, H1S 1M4, 09:00–21:00 and states it is not yet on delivery apps (counter only). ON2GO homepage snapshot from five days ago also displays 09:00–21:00 and counter-only pickup. Older indexed ON2GO pages show 09:00–23:00; structured business listing for the same address and FindOpen's 26 October snapshot show 11:00–23:00. Thus current ON2GO page value is 09:00–21:00, but actual hours remain unconfirmed by Matt; do not edit hours.
+
+Reopened `popoulet.ca`: “Notre nouveau site arrive bientôt”, CTA to ON2GO. No native online checkout. DoorDash stays untouched. The earlier PR audit's store-ID and kitchen-scope inconsistencies remain unresolved. Drive Library search repeated with Po Poulet + 5839/master queries returned zero results; Google Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`, so no canonical Drive read/write occurred. Gmail is found/connected (`gmail.modify` granted), but no closeout email was sent because this is not 100% LIVE-verified. No orders, payments, refunds, listing edits, code changes or deployments.
+
+Next: Matt confirms hours, kitchen scope and DoorDash merchant ID; admin enables Drive; then an owner-authorized sandbox/merchant end-to-end checkout/payment/refund test can be arranged. Status **BLOCKED — NOT FINALIZED**.
+
 ## 10 décembre 2026, 18 h 34 HNE — PPP Direct, reçus et historique
 
 La [PR nº 66](https://github.com/takatakca/pppmtl/pull/66) part de la nº 65, `c091af6c`. La [révision fonctionnelle](https://github.com/takatakca/pppmtl/commit/796b843d2a3ed6b5af94edd3203cf7737bf1ed37) harmonise la recherche avec et sans +1 après autorisation, distingue un historique vide d’une erreur, évite d’annoncer la cuisine avant le paiement et affiche les montants enregistrés sans recalcul. Les écrans FR, EN et ES conservent la distinction entre un montant à zéro et un montant inconnu.
