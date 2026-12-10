@@ -1,3 +1,11 @@
+## 2026-12-10 18:50 HNE — OOEUF NDG — état actualisé; NON FINALISÉ
+
+La page publique PPP /marques/ooeuf affiche encore le lien DoorDash alors que le lien officiel cliqué (store 34525477) affiche « OOeuf is not active ». PR #43 masque le lien en source et ajoute un test. La PR est resynchronisée sur main (14 ahead / 0 behind; six fichiers); mergeable=true, unstable le temps de la CI exacte 48675203348, encore QUEUED à 18:50 HNE.
+
+Uber Eats NDG est visible, mais adresse H4B 2V5 / heures 16:30–03:15 divergent de PPP + ON2GO (H3X 2B6 / 16:00–03:00). Livraison non disponible tant qu'une adresse n'est pas saisie; ramassage visible, pas confirmé par panier. Les détails d'articles sont inaccessibles. Clover 6280 n'affiche que le shell JS. ooeuf.ca présente une vitrine déjeuner avec 6241 Montréal-Nord (ancienne adresse à ne pas reprendre), et 5839 Saint-Léonard; pas NDG/6280.
+
+Aucun panier, commande, paiement, remboursement, DNS, modification de marchand ou déploiement. /healthz non lisible par la vérification publique; accès Coolify absent; SHA LIVE non vérifié. Drive indisponible, journal GitHub uniquement. **EN COURS — NON FINALISÉ; avis NON ENVOYÉ.**
+
 ## 2026-12-10 18:42 HNE — OOEUF NDG — reprise et preuves publiques; NON FINALISÉ
 
 - PR #43 a été resynchronisée sur la tête main récente en préservant les changements récents des fichiers du dépôt. Correction : le magasin DoorDash NDG officiel 34525477 est désormais `live: false` tant que l'activité ne peut pas être confirmée; test de régression ajouté.

@@ -1,3 +1,20 @@
+## 2026-12-10 18:50 HNE — preuves publiques corrigées / statut de PR #43
+
+**Corrections importantes à l'audit précédent, après ouverture des liens réellement publiés :**
+- La page publique [PPP /marques/ooeuf](https://www.pppmtl.com/marques/ooeuf) affiche en production le nom OOEUF, la cuisine NDG, l'adresse **6280 Av Somerled, Montréal H3X 2B6**, les heures **16:00–03:00**, et trois CTA Clover / Uber Eats / DoorDash. Elle affiche encore DoorDash à ce moment de vérification. Son menu comptoir montre Big Matt 10,00 $, cheeseburger 8,30 $, hamburger 7,00 $, poutine classique 6,99 $. Cela diffère des prix Uber Eats (prix plateforme distincts); ON2GO précise que ses prix sont des prix au comptoir et que les plateformes ont leurs propres prix. Aucun changement de prix proposé.
+- Le lien officiel cliqué depuis la page PPP conduit maintenant à [DoorDash / store/34525477](https://www.doordash.com/en-CA/store/34525477/), dont la page publique indique explicitement **« OOeuf is not active »**. Le menu et les heures 11:00–22:40 restent affichés comme contenu résiduel, mais le magasin est indiqué non actif. La source confirme donc la désactivation; garder le lien masqué dans la correction PR #43.
+- Le lien Uber cliqué depuis la page PPP conduit à [O'OEUFS EXPRESS (NDG)](https://www.ubereats.com/ca/store/ooeufs-express-ndg/bLs3TMOiWVG4jBEUK9USGg). Il affiche H4B 2V5 et 16:30–03:15; l'écran dit Livraison non disponible et demande une adresse pour obtenir un délai. Onglet Ramassage visible. FAQ générale dit de saisir une adresse pour confirmer l'éligibilité locale. Les quick views des articles échouent; panier/taxes/frais/total non certifiés. Le site PPP/ON2GO indique H3X 2B6 et 16:00–03:00. Écart adresse/heures toujours non résolu.
+- [Clover 6280](https://www.clover.com/online-ordering/6280), ouvert depuis le lien Commander de la page PPP et depuis la fiche ON2GO, renvoie uniquement à l'écran JavaScript; aucun parcours lisible n'est certifié.
+- [ooeuf.ca](https://ooeuf.ca/) se charge, mais présente une vitrine déjeuner qui revendique Montréal-Nord **6241 boul. Léger** et Saint-Léonard **5839 rue Jean-Talon E**, sans NDG/6280; elle conserve des liens Clover/Uber Eats/DoorDash. Le 6241 est une ancienne adresse fermée/non actuelle selon les règles du projet. Ne pas reprendre cette fiche comme source d'identité NDG, ne pas modifier le DNS ou le site standalone sans instruction propriétaire.
+
+**Synchronisation GitHub :** PR #43 a maintenant été construite sur la tête main `3be6e3b1c4a2fefe51d6f93dfe481d2b768d9688` avec un merge commit à deux parents `eef73d122e0d4ab9e674e616acfb9a30786ba7e9`. Comparaison main...head = **14 commits ahead / 0 behind**, six fichiers touchés, merge-base = main. GitHub indique mergeable=true / unstable pendant CI en attente. La CI exacte [48675203348](https://github.com/takatakca/pppmtl/actions/runs/48675203348) était QUEUED à 18:50 HNE; aucune réussite n'est encore déclarée.
+
+**Production :** /healthz n'a pas été lisible via la vérification web; docs/DEPLOYMENT indique que le mode de déploiement natif Coolify doit être vérifié et que le workflow de secours reste opt-in/SKIPPED. Pas d'accès Coolify autorisé en lecture dans cette passe. La page de production expose encore le CTA DoorDash inactif, ce qui confirme que la correction de branche n'est pas encore publiée. Ne pas déclarer LIVE ni envoyer « TERMINÉ ».
+
+**Actions sûres effectuées / non effectuées :** source de PR masque store 34525477 et test de régression; notes GitHub seulement (Drive DISABLED_BY_ADMIN/NOT_AVAILABLE). Aucun ordre, panier validé, paiement, remboursement, DNS, changement de compte marchand ou déploiement exécuté.
+
+---
+
 ## 2026-12-10 18:42 HNE — OOEUF NDG — reprise publique et synchronisation PR #43 (NON FINALISÉ)
 
 La PR #43 est reprise à partir de son état courant. `main` a avancé depuis sa base initiale; la branche est réintégrée sur la dernière tête main sans restaurer les anciennes versions de fichiers.

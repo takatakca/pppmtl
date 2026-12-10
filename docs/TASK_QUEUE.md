@@ -1,3 +1,14 @@
+## 2026-12-10 18:50 HNE — OOEUF NDG — file vérifiée après accès public
+
+1. Obtenir CI verte sur la tête exacte synchronisée de PR #43 (commit `eef73d1` à la vérification initiale; vérifier le SHA final), puis réévaluer l'état mergeable.
+2. Fusionner uniquement après CI verte, sans écraser les modifications de main. Vérifier ensuite le déploiement natif et le SHA servi; ne pas activer le fallback Actions sans connaître le mode natif.
+3. Le DoorDash officiel 34525477 affiche maintenant « OOeuf is not active »; conserver `live:false`. La page PPP live affiche encore le CTA avant publication du correctif.
+4. Résoudre avec une source propriétaire l'écart Uber Eats (H4B 2V5, 16:30–03:15) vs PPP/ON2GO (H3X 2B6, 16:00–03:00). Ne pas altérer les heures/adresse sans preuve.
+5. Uber : vérifier Ramassage et Livraison avec une adresse NDG autorisée sans placer de commande; relever choix, taxes, frais et total. Quick views produits ne s'ouvrent pas dans l'outil public.
+6. Clover 6280 : page JavaScript-only; confirmer en navigateur marchand autorisé.
+7. ooeuf.ca affiche encore l'ancienne adresse Montréal-Nord 6241, à ne pas réutiliser; le site ne montre pas NDG/6280. Toute correction de domaine/site exige décision du propriétaire.
+8. Drive indisponible; consigner les résultats dans GitHub. Aucun achat/paiement/commande/remboursement. Pas d'avis « TERMINÉ » avant preuve LIVE 100 %.
+
 ## 2026-12-10 18:42 HNE — OOEUF NDG — tâches restantes après resynchronisation PR #43
 
 1. Confirmer l'adresse postale officielle (H3X 2B6 vs H4B 2V5) et les heures NDG auprès d'un relevé marchand faisant autorité; ne pas corriger le contenu public sur une simple supposition.
