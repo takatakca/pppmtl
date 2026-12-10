@@ -153,7 +153,8 @@ const ITEM_INDEX = new Map<string, ItemIndex>(
           .flatMap((g) => [
             g.labelEn,
             g.labelFr,
-            ...g.choices.flatMap((c) => [c.labelEn, c.labelFr]),
+            g.labelEs ?? "",
+            ...g.choices.flatMap((c) => [c.labelEn, c.labelFr, c.labelEs ?? ""]),
           ]),
       ),
     },

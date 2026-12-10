@@ -1,3 +1,4 @@
+import { localizedName } from "@/lib/search";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -356,8 +357,8 @@ function CheckoutPage() {
         return {
           id: line.lineId,
           quantity: line.quantity,
-          name: item ? (lang === "fr" ? item.nameFr : item.nameEn) : line.itemId,
-          options: selectionLabels(item, line.selections ?? {}, lang === "fr"),
+          name: item ? localizedName(item, lang) : line.itemId,
+          options: selectionLabels(item, line.selections ?? {}, lang),
           instructions: line.instructions ?? "",
           price: line.unitPrice === null ? null : line.unitPrice * line.quantity,
         };

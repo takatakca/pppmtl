@@ -1,0 +1,43 @@
+import copy from "./menu-copy.json";
+import labels from "./option-copy.json";
+import type { GeneratedCategory, GeneratedItem, ModifierGroup } from "./catalog-types";
+
+// Presentation only. Clover remains authoritative for IDs, prices, availability,
+// modifier order, selection limits and the original French descriptions.
+const items: Record<string, string[] | undefined> = copy.items;
+const categories: Record<string, string[] | undefined> = copy.categories;
+const groups: Record<string, string[] | undefined> = labels.groups;
+const choices: Record<string, string[] | undefined> = labels.choices;
+
+export function categoryCopy(category: GeneratedCategory): GeneratedCategory {
+  const text = categories[category.id];
+  if (!text) return category;
+  const [nameEs, descriptionEs] = text;
+  return { ...category, nameEs, descriptionEs };
+}
+
+function localizeGroup(group: ModifierGroup): ModifierGroup {
+  const wording = groups[group.labelFr];
+  return {
+    ...group,
+    labelEn: wording?.[0] ?? group.labelEn,
+    labelEs: wording?.[1] ?? group.labelEs,
+    choices: group.choices.map((choice) => {
+      const text = choices[choice.labelEn];
+      return text ? { ...choice, labelEn: text[0] ?? choice.labelEn, labelEs: text[1] } : choice;
+    }),
+  };
+}
+
+export function itemCopy<T extends GeneratedItem & { cloverItemId: string | null }>(item: T): T {
+  // Use stable inventory IDs, and keep the existing poutine translations from the overlay.
+  if (!item.cloverItemId) return item;
+  const text = items[item.cloverItemId];
+  return {
+    ...item,
+    ...(text
+      ? { descriptionEn: text[0] ?? item.descriptionEn, nameEs: text[1], descriptionEs: text[2] }
+      : {}),
+    modifierGroups: item.modifierGroups.map(localizeGroup),
+  };
+}
