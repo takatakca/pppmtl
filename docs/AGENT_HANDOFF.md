@@ -1,3 +1,21 @@
+## 2026-12-10 16:35 HNE — PPP NDG live verification — NON FINALISÉ
+
+**Read-before-work:** canonical GitHub instructions and notes were reread before changes: AGENTS.md, top of WORKLOG.md, this handoff, PROJECT_STATUS.md, TASK_QUEUE.md, DEPLOYMENT.md and DECISIONS.md. Latest PPP continuation journal and issue #37 comments were also reviewed. Full evidence-backed A–E audit: [docs/agent-notes/2026-12-10-ppp-ndg-live-verification.md](docs/agent-notes/2026-12-10-ppp-ndg-live-verification.md).
+
+**State:** A partially verified; B partially verified; C publicly confirmed unavailable (Rewards not active); D partially verified (Uber Eats and Skip identifiable; DoorDash NDG address unresolved; Uber postal code conflicts with site); E blocked (CI green, deploy skipped, production SHA/DB/merchant/webhook/backup/print not certified). Overall NON FINALISÉ; no complete section A–E passes.
+
+**Current GitHub:** main observed 2784fba1d97b3f414d4cfaf4caff8c7e78ca9a98; exact-head CI 48447438328 SUCCESS 2/2; Coolify deploy 48447660311 SKIPPED. Latest runtime SHA reported in prior log is 67914b0db2dca657aa38a17a419cb24396b231be (9 Dec 16:46:46 HNE); source changes since were docs-only, but exact runtime SHA was not freshly remeasured. PR #36 remains OPEN/DRAFT/UNMERGED/dirty; PR #38 is an existing documentation-only ON2GO audit PR. This PPP NDG note is being added on a separate documentation branch; no app code changes, merge or deployment.
+
+**Important source findings:** NDG canonical openingHours/weekly remain null. Public pages show 17 categories/173 products; catalogue crosswalk and unresolved Poutine Steak $7.56 vs Clover $9.00, missing mapped master items/photos are detailed in the note. Uber Eats address shows 6280 Somerled but H4B 2V5, conflicting with canonical H3X 2B6. DoorDash page does not expose the NDG street address. Rewards remains explicitly inactive and customer backendEnabled=false. Migration SQL headers 0001–0003 say NOT APPLIED / NOT YET APPLIED, contradicting an older worklog report of applied migrations; production DB migration history is inaccessible and therefore unresolved.
+
+**Drive:** unavailable on this account per owner instruction (Free); no Drive read/write is claimed. GitHub only.
+
+**Safeguards:** no code, price, menu, photo, DNS, Clover, merchant, Rewards or location setting changed. No order, payment, refund, print, migration, deployment or customer email. Do not send TERMINÉ until full production proof and all acceptance criteria are independently satisfied.
+
+**Next:** authorized isolated browser E2E; read-only Coolify/PostgreSQL runtime and migration proof; owner confirmation of postal code, DoorDash merchant ID, price and missing catalog items; authorized Clover sandbox and separately approved real payment/refund/print test.
+
+---
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain / restaurant-host expansion — BLOCKED, no changes to hosting
 
 Matt's explicit decision: create `pppmtl.com` as a domain in ON2GO (ON2GO/Contabo server), connect it to the existing PPP site at no cost, then replicate the site to the other restaurant-name `.on2go.ca` hosts, each with its own logo.
