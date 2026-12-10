@@ -107,7 +107,12 @@ export function toView(order: InternalOrder): OrderView {
     deliveryAddress: order.deliveryAddress,
     notes: order.notes,
     paymentStatus: order.paymentStatus,
-    paymentUrl: order.paymentStatus === "UNPAID" ? safeCloverCheckoutUrl(order.paymentUrl) : null,
+    paymentUrl:
+      order.status === "SUBMITTED" &&
+      order.paymentStatus === "UNPAID" &&
+      order.paymentMethod !== "INTERAC"
+        ? safeCloverCheckoutUrl(order.paymentUrl)
+        : null,
     paymentMethod: order.paymentMethod ?? "CARD",
     interac: order.interac
       ? {

@@ -348,7 +348,7 @@ async function fail(
   order: InternalOrder,
   code: OrderErrorCode,
 ): Promise<OrderResult<InternalOrder>> {
-  const failed = updateOrder(order.id, { status: "FAILED", failureCode: code });
+  const failed = updateOrder(order.id, { status: "FAILED", failureCode: code, paymentUrl: null });
   // Every failure here happens before a payment page reaches the customer, so "Pay" again is a new order.
   releaseOrderKey(order.idempotencyKey);
   if (failed && isDurable(failed)) {
@@ -365,10 +365,59 @@ async function fail(
   return orderFailure(code);
 }
 
-/** 3 — SUBMIT. Idempotent by construction; refuses rather than pretends. */
+// One in-flight request for a given server-generated order id in this process.
+// Other processes coordinate in PostgreSQL, without keeping connections open during I/O.
+const submissions = new Map<string, Promise<OrderResult<InternalOrder>>>();
+
 export async function submitOrder(
   orderId: string,
   options: { returnTo?: "web" | "app" } = {},
+): Promise<OrderResult<InternalOrder>> {
+  const pending = submissions.get(orderId);
+  if (pending) return pending;
+  const submission = submitOnce(orderId, options);
+  submissions.set(orderId, submission);
+  try {
+    return await submission;
+  } finally {
+    submissions.delete(orderId);
+  }
+}
+
+// A concurrent worker may already have committed, or our own COMMIT may have lost
+// its acknowledgement. Never publish an unconfirmed URL or fail a linked session.
+async function resumeCardCheckout(orderId: string): Promise<OrderResult<InternalOrder>> {
+  const stored = await (await durableOrders()).loadDurableOrder(orderId).catch(() => null);
+  if (stored && (stored.status === "SUBMITTED" || stored.paymentStatus === "PAID")) {
+    return { ok: true, data: saveOrder(stored) };
+  }
+  return orderFailure("provider_unavailable");
+}
+
+async function failCardAttempt(
+  order: InternalOrder,
+  attempt: string,
+  code: OrderErrorCode,
+): Promise<OrderResult<InternalOrder>> {
+  const failed: InternalOrder = { ...order, status: "FAILED", failureCode: code, paymentUrl: null };
+  const db = await durableOrders();
+  const changed = await db.recordUnpaidOutcome(failed, attempt).catch(() => false);
+  if (!changed) return resumeCardCheckout(order.id);
+  saveOrder(failed);
+  releaseOrderKey(order.idempotencyKey);
+  logIntegrationEvent({
+    provider: order.provider,
+    eventType: "order.submit_failed",
+    status: "error",
+    payloadReference: order.id,
+    detail: code,
+  });
+  return orderFailure(code);
+}
+
+async function submitOnce(
+  orderId: string,
+  options: { returnTo?: "web" | "app" },
 ): Promise<OrderResult<InternalOrder>> {
   let order = readOrder(orderId);
   if (!order) return orderFailure("order_not_found");
@@ -393,24 +442,35 @@ export async function submitOrder(
     } catch {
       return fail(order, "provider_unavailable");
     }
-    if (stored.id !== order.id) {
-      // Same browser, same cart, same window, across a restart: continue the first order.
-      order = saveOrder(stored);
-      if (order.status !== "CREATED") return { ok: true, data: order };
+    // Even the same id may have advanced on another worker.
+    if (stored.status === "FAILED" || stored.status === "CANCELLED") {
+      return orderFailure("provider_unavailable");
     }
+    order = saveOrder(stored);
+    if (order.status !== "CREATED") return { ok: true, data: order };
   }
 
   if (order.paymentMethod === "INTERAC") return submitInteracOrder(order, durable);
 
-  const result = await adapter.createOrder(
-    orderToUniversalDraft(order),
-    providerLocationId,
-    order.idempotencyKey,
-    { orderId: order.id, ...(options.returnTo ? { returnTo: options.returnTo } : {}) },
-  );
-  if (!result.ok) return fail(order, result.error.code);
+  const attempt = durable ? randomUUID() : null;
+  if (attempt) {
+    const db = await durableOrders();
+    const claimed = await db.claimCardCheckout(order.id, attempt).catch(() => false);
+    if (!claimed) return resumeCardCheckout(order.id);
+  }
 
-  const updated = updateOrder(order.id, {
+  const result = await adapter
+    .createOrder(orderToUniversalDraft(order), providerLocationId, order.idempotencyKey, {
+      orderId: order.id,
+      ...(options.returnTo ? { returnTo: options.returnTo } : {}),
+    })
+    .catch(() => null);
+  if (!result?.ok) {
+    const code = result?.error.code ?? "provider_unavailable";
+    return attempt ? failCardAttempt(order, attempt, code) : fail(order, code);
+  }
+
+  const session = {
     status: result.data.status,
     providerOrderId: result.data.providerOrderId,
     providerStatus: result.data.providerStatus,
@@ -418,19 +478,20 @@ export async function submitOrder(
     subtotal: result.data.subtotal ?? order.subtotal,
     tax: result.data.tax,
     total: result.data.total,
-    ...(result.data.paymentUrl ? { paymentUrl: result.data.paymentUrl } : {}),
-  });
-  if (!updated) return orderFailure("order_not_found");
+    paymentUrl: result.data.paymentUrl ?? null,
+  };
 
-  // The customer is only sent to Clover once the session is linked to the stored order.
-  if (durable) {
+  if (attempt) {
     try {
-      await (await durableOrders()).linkCheckoutSession(updated);
+      const db = await durableOrders();
+      const stored = await db.linkCheckoutSession({ ...order, ...session }, attempt);
+      return { ok: true, data: saveOrder(stored) };
     } catch {
-      return fail(updated, "provider_unavailable");
+      return failCardAttempt(order, attempt, "provider_unavailable");
     }
   }
-  return { ok: true, data: updated };
+  const updated = updateOrder(order.id, session);
+  return updated ? { ok: true, data: updated } : orderFailure("order_not_found");
 }
 
 /**
