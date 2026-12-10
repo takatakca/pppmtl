@@ -84,8 +84,16 @@ function SignUpPage() {
     // Password never leaves the form: clear it whatever the outcome.
     setPassword("");
     setConfirm("");
-    if (result.ok) setSentTo(result.data.verificationEmailSentTo);
-    else setNotice(result.message);
+    if (result.ok) {
+      try {
+        window.localStorage.setItem("ppp.welcome.joined.v1", "1");
+      } catch {
+        /* ignore unavailable storage */
+      }
+      setSentTo(result.data.verificationEmailSentTo);
+    } else {
+      setNotice(result.message);
+    }
   }
 
   // Accounts are not open yet (TAKATAK identity API pending). Never show a
