@@ -1,3 +1,11 @@
+PR #46 integrates the public contact, navigation and accessibility changes already merged by #44 (240d64b1). The prior location branch head b2b658d8 passed both CI jobs. Verify the combined head and public runtime.
+
+## 2026-12-10 — PPP storefront and location-page continuation
+
+PR #42 merged at 0f21fe54. Its final CI 48654999650 passed both jobs. The 16:49 HNE public health check still served 361439ca. HTTP audit at that baseline returned 200 for 44 first-party URLs including all 23 sitemap entries, and 324 distinct image URLs. The /around-the-web canonical, Open Graph and breadcrumb had a localhost origin; the corrected server rendered all three against the requested host in isolated tests.
+
+Follow-on: location detail headers, mobile navigation and footers now use the viewed restaurant for local information. NDG and Saint-Léonard keep their existing distinct marketplace URLs. Closed and future locations do not offer local ordering, and the Hochelaga detail follows the registry's temporary closure status. Spanish ordering controls now use explicit strings and existing product translations where available. Six locations were tested in Chromium at 390 and 1440 px, including the DoorDash links, keyboard focus target, and Spanish order title, search and pickup controls. Check the CI and public runtime after release. Remaining operational gates and photos are tracked in issue #37. Completion email held.
+
 ## 10 décembre 2026, 16 h 49 HNE — PPP, reprise de la PR nº 44
 
 La fiche maître et le ticket [#37](https://github.com/takatakca/pppmtl/issues/37) rattachent Pizza Montréal et PPP au même dépôt. En début de reprise, le domaine public servait le commit `361439ca2fed9c950b1017e60bd3d77376c0675e`. Les 42 pages du contrôle HTTP répondaient en 200. Sur 41 pages, le lien Franchise pointait vers une ancre absente. Le formulaire en pied de page ignorait l'envoi. Carrières et Franchise affichaient une confirmation sans remettre la demande à PPP. Le titre espagnol de l'accueil restait en anglais.
