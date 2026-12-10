@@ -46,13 +46,12 @@ export function AroundHero() {
           {stats.map((s) => (
             <div
               key={s.label}
-              className="border-l border-border pl-3 first:border-l-0 first:pl-0 sm:pl-4"
+              className="flex flex-col border-l border-border pl-3 first:border-l-0 first:pl-0 sm:pl-4"
             >
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="font-display text-4xl leading-none">{s.value}</dd>
-              <p className="mt-1 text-[0.55rem] font-bold uppercase tracking-[0.25em] text-muted-foreground">
+              <dt className="order-2 mt-1 text-[0.55rem] font-bold uppercase tracking-[0.25em] text-muted-foreground">
                 {s.label}
-              </p>
+              </dt>
+              <dd className="order-1 font-display text-4xl leading-none">{s.value}</dd>
             </div>
           ))}
         </dl>
