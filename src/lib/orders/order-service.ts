@@ -386,7 +386,7 @@ export async function submitOrder(
 
 // A concurrent worker may already have committed, or our own COMMIT may have lost
 // its acknowledgement. Never publish an unconfirmed URL or fail a linked session.
-async function resumeCardCheckout(orderId: string): Promise<OrderResult<InternalOrder>> {
+async function resumeStoredCheckout(orderId: string): Promise<OrderResult<InternalOrder>> {
   const stored = await (await durableOrders()).loadDurableOrder(orderId).catch(() => null);
   if (stored && (stored.status === "SUBMITTED" || stored.paymentStatus === "PAID")) {
     return { ok: true, data: saveOrder(stored) };
@@ -402,7 +402,7 @@ async function failCardAttempt(
   const failed: InternalOrder = { ...order, status: "FAILED", failureCode: code, paymentUrl: null };
   const db = await durableOrders();
   const changed = await db.recordUnpaidOutcome(failed, attempt).catch(() => false);
-  if (!changed) return resumeCardCheckout(order.id);
+  if (!changed) return resumeStoredCheckout(order.id);
   saveOrder(failed);
   releaseOrderKey(order.idempotencyKey);
   logIntegrationEvent({
@@ -423,9 +423,9 @@ async function submitOnce(
   if (!order) return orderFailure("order_not_found");
   // Never answer a retry with an earlier failed attempt as if it had been placed.
   if (order.status === "FAILED") return orderFailure("provider_unavailable");
-  if (order.status === "SUBMITTED" && order.paymentMethod !== "INTERAC" && isDurable(order)) {
-    // A webhook on another process may already have settled this card payment.
-    return resumeCardCheckout(order.id);
+  if (order.status === "SUBMITTED" && isDurable(order)) {
+    // A provider callback on another process may already have settled this order.
+    return resumeStoredCheckout(order.id);
   }
   if (order.status !== "CREATED") return { ok: true, data: order };
 
@@ -460,7 +460,7 @@ async function submitOnce(
   if (attempt) {
     const db = await durableOrders();
     const claimed = await db.claimCardCheckout(order.id, attempt).catch(() => false);
-    if (!claimed) return resumeCardCheckout(order.id);
+    if (!claimed) return resumeStoredCheckout(order.id);
   }
 
   const result = await adapter
@@ -510,8 +510,10 @@ async function submitInteracOrder(
     await import("@/lib/integration/providers/clover/orders");
   const priced = await priceForInterac(orderToUniversalDraft(order), order.id);
   if (!priced.ok) return fail(order, priced.error.code);
-  const updated = updateOrder(order.id, {
+  const updated: InternalOrder = {
+    ...order,
     status: "SUBMITTED",
+    updatedAt: new Date().toISOString(),
     providerStatus: "awaiting_interac",
     orderNumber: websiteOrderNumber(order.id),
     subtotal: priced.data.subtotal,
@@ -523,15 +525,13 @@ async function submitInteracOrder(
       lines: priced.data.lines,
       updatedAt: new Date().toISOString(),
     },
-  });
-  if (!updated) return orderFailure("order_not_found");
+  };
   if (durable) {
-    try {
-      await (await durableOrders()).recordInteracPending(updated);
-    } catch {
-      return fail(updated, "provider_unavailable");
-    }
+    const db = await durableOrders();
+    const first = await db.recordInteracPending(updated).catch(() => false);
+    if (!first) return resumeStoredCheckout(order.id);
   }
+  saveOrder(updated);
   const { announceInteracOrder } = await import("@/lib/payments/interac.server");
   await announceInteracOrder(updated).catch(() => undefined);
   return { ok: true, data: updated };

@@ -274,7 +274,7 @@ export function startCloverFulfillmentLoop(): void {
 }
 
 /** Interac: the priced, unpaid order now waits for the restaurant's money request. */
-export async function recordInteracPending(order: InternalOrder): Promise<void> {
+export async function recordInteracPending(order: InternalOrder): Promise<boolean> {
   const result = await withPppTenantTransaction(await pppDatabasePool(), pppTenantId(), (client) =>
     client.query(
       `UPDATE ppp.orders
@@ -284,7 +284,9 @@ export async function recordInteracPending(order: InternalOrder): Promise<void> 
         WHERE id = $1
           AND tenant_id = current_setting('ppp.tenant_id', true)
           AND payment_status = 'UNPAID'
-          AND order_status IN ('CREATED', 'SUBMITTED')`,
+          AND order_status = 'CREATED'
+          AND provider = 'clover' AND provider_order_id IS NULL
+          AND order_document->>'paymentMethod' = 'INTERAC'`,
       [
         order.id,
         JSON.stringify({
@@ -300,7 +302,8 @@ export async function recordInteracPending(order: InternalOrder): Promise<void> 
       ],
     ),
   );
-  if (!result.rowCount) throw new Error("Interac order could not be stored");
+  // Only the worker that changed CREATED to SUBMITTED may announce this request.
+  return result.rowCount === 1;
 }
 
 export type InteracChange =

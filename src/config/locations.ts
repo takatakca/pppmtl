@@ -291,10 +291,12 @@ export const restaurantLocations: RestaurantLocation[] = [
     },
     social: emptySocial,
     // DoorDash lists this store as inactive in both languages (2026-12-10).
-    // Restore the local link only after a storefront check, never substitute NDG.
+    // Keep the historical storefront only in project records: runtime location
+    // data is serialized into SSR HTML, so stale inactive URLs must stay out.
+    // Restore a local link only after a fresh storefront check, never substitute NDG.
     ordering: emptyOrdering,
     discovery: { birdeye: null, restoEnLigne: null },
-    legacy: { doorDash: "https://www.doordash.com/en-CA/store/33598081/" },
+    legacy: {},
     support: {
       directPhone: pppBusiness.phone.e164,
       directPhoneDisplay: pppBusiness.phone.display,
