@@ -1,6 +1,6 @@
-import { locationLabel, locationHoursText } from "@/lib/location-hours";
+import { locationHoursText, locationLabel } from "@/lib/location-hours";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -8,23 +8,21 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { canOrder, comingSoonLocations, openLocations, pastLocations } from "@/config/locations";
+import { openLocations, restaurantLocations, type LocationLifecycle } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+
+const neighborhoods = new Intl.ListFormat("en-CA").format(openLocations.map((l) => l.neighborhood));
+const description = neighborhoods
+  ? `Find PPP Pizzeria addresses, hours, phone numbers and ordering options in ${neighborhoods}. Check planned openings and closures across Greater Montréal.`
+  : "Check PPP Pizzeria locations, planned openings and closures across Greater Montréal.";
 
 export const Route = createFileRoute("/locations/")({
   head: () => ({
     meta: [
       { title: "PPP Pizzeria Locations | Montréal & Area" },
-      {
-        name: "description",
-        content:
-          "Find PPP Pizzeria in Notre-Dame-de-Grâce and Saint-Léonard. See regular hours, directions, and updates for our other locations.",
-      },
+      { name: "description", content: description },
       { property: "og:title", content: "PPP Pizzeria Locations" },
-      {
-        property: "og:description",
-        content: "Find an open PPP, see what's coming soon, and read our location history.",
-      },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/locations") },
       { name: "twitter:card", content: "summary" },
@@ -42,29 +40,34 @@ function LocationsPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Our locations", "Nos succursales", "Nuestras sucursales")}
+          {t("Our locations", "Nos restaurants", "Nuestros restaurantes")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            "Choose a restaurant for hours, directions and ordering options.",
-            "Choisissez un restaurant pour consulter ses heures, son itinéraire et ses options de commande.",
-            "Elige una sucursal para ver horarios, indicaciones y opciones de pedido.",
+            "Choose a restaurant to see ordering options. Call before you visit to confirm today’s hours.",
+            "Sélectionnez un restaurant pour voir les options de commande. Avant de vous déplacer, appelez pour confirmer l’horaire du jour.",
+            "Elige un restaurante para ver cómo hacer tu pedido. Antes de ir, llama para confirmar el horario de hoy.",
           )}
         </p>
 
         <Section
-          title={t("Our restaurants", "Nos restaurants", "Nuestros restaurantes")}
-          locations={openLocations}
+          title={t("Operating restaurants", "Restaurants en activité", "Restaurantes en actividad")}
+          status="open"
           badgeClass="border-primary text-foreground"
         />
         <Section
-          title={t("Opening soon", "Ouvertures prévues", "Próximas aperturas")}
-          locations={comingSoonLocations}
+          title={t("Temporary closures", "Fermetures temporaires", "Cierres temporales")}
+          status="temporarily_closed"
+          badgeClass="border-border text-muted-foreground"
+        />
+        <Section
+          title={t("Planned openings", "Ouvertures prévues", "Próximas aperturas")}
+          status="coming_soon"
           badgeClass="border-accent text-accent"
         />
         <Section
-          title={t("Closed locations", "Succursales fermées", "Sucursales cerradas")}
-          locations={pastLocations}
+          title={t("Former locations", "Anciens restaurants", "Antiguos locales")}
+          status="closed"
           badgeClass="border-border text-muted-foreground"
         />
       </main>
@@ -79,14 +82,15 @@ function LocationsPage() {
 
 function Section({
   title,
-  locations,
+  status,
   badgeClass,
 }: {
   title: string;
-  locations: typeof openLocations;
+  status: LocationLifecycle;
   badgeClass: string;
 }) {
   const { t, lang } = usePPP();
+  const locations = restaurantLocations.filter((l) => l.lifecycleStatus === status);
   if (locations.length === 0) return null;
 
   return (
@@ -96,31 +100,44 @@ function Section({
         {locations.map((l) => (
           <li key={l.id} className="border border-border bg-card p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <p className="font-display text-xl uppercase leading-tight">{l.neighborhood}</p>
+              <h3 className="font-display text-xl uppercase leading-tight">{l.neighborhood}</h3>
               <span
-                className={`shrink-0 border px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest ${badgeClass}`}
+                className={`border px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${badgeClass}`}
               >
                 {locationLabel(l, lang)}
               </span>
             </div>
             <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <span>
-                {l.address}, {l.city} ({l.province})
+                {l.address}, {l.city} ({l.province}) {l.postalCode}
               </span>
             </p>
-            {l.lifecycleStatus === "open" && (
-              <p className="mt-2 text-sm">{locationHoursText(l, lang)}</p>
+            {status === "open" && (
+              <p className="mt-2 text-sm font-semibold">{locationHoursText(l, lang)}</p>
             )}
-            <Link
-              to="/locations/$slug"
-              params={{ slug: l.slug }}
-              className="mt-3 inline-block border border-border px-4 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
-            >
-              {canOrder(l)
-                ? t("Order / details", "Commander / détails", "Pedir / detalles")
-                : t("View details", "Voir les détails", "Ver detalles")}
-            </Link>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Link
+                to="/locations/$slug"
+                params={{ slug: l.slug }}
+                className="inline-flex min-h-11 items-center border border-border px-4 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
+              >
+                {t("View details", "Voir les détails", "Ver detalles")}
+                <span className="sr-only"> — {l.neighborhood}</span>
+              </Link>
+              {status === "open" && l.phone && (
+                <a
+                  href={`tel:${l.phone.e164}`}
+                  className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold underline underline-offset-4 focus-ppp"
+                >
+                  <Phone aria-hidden="true" className="h-4 w-4 text-primary" />
+                  <span className="sr-only">
+                    {t("Call", "Appeler", "Llamar a")} {l.neighborhood}{" "}
+                  </span>
+                  {l.phone.display}
+                </a>
+              )}
+            </div>
           </li>
         ))}
       </ul>

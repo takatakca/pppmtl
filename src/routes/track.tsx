@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink, Phone } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -7,12 +7,11 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
-import { OrderTimeline } from "@/components/order/order-timeline";
+import { DirectOrderLookup } from "@/components/support/direct-order-lookup";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { trackExternalOrder, trackProviderSelected } from "@/lib/analytics";
 import { orderingChannels } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
-import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
 
 export const Route = createFileRoute("/track")({
   head: () => ({
@@ -61,55 +60,12 @@ const marketplaceMeta: Record<
 };
 
 function TrackPage() {
-  const { t, tr, lang } = usePPP();
+  const { t, tr } = usePPP();
   const location = useSelectedRestaurantLocation();
   const [provider, setProvider] = useState<Provider>(null);
-  const [phone, setPhone] = useState("");
-  const [code, setCode] = useState("");
-  const [lookupState, setLookupState] = useState<
-    "idle" | "loading" | "invalid" | "empty" | "unavailable"
-  >("idle");
-  const request = useRef(0);
-  const [foundOrder, setFoundOrder] = useState<OrderView | null>(null);
-
   function choose(p: Exclude<Provider, null>) {
     setProvider(p);
-    resetLookup();
     trackProviderSelected(p);
-    if (p === "uber_eats" || p === "doordash" || p === "skip") {
-      trackExternalOrder(p, location.id, "/track");
-    }
-  }
-
-  function resetLookup() {
-    request.current += 1;
-    setLookupState("idle");
-    setFoundOrder(null);
-  }
-
-  async function handleLookup(e: React.FormEvent) {
-    e.preventDefault();
-    const current = ++request.current;
-    setFoundOrder(null);
-    const digits = phone.replace(/\D/g, "");
-    const receipt = code.trim().replace(/^#/, "").trim().toLowerCase();
-    if (digits.length < 10 || receipt.length < 4) {
-      setLookupState("invalid");
-      return;
-    }
-    setLookupState("loading");
-    try {
-      // Only receipts this browser or the signed-in customer can already access.
-      const result = await listMyOrders({ data: { customerId: null, phone: digits } });
-      if (request.current !== current) return;
-      const match = result.orders.find(
-        (o) => o.orderNumber?.toLowerCase() === receipt || o.id.toLowerCase().endsWith(receipt),
-      );
-      setLookupState(match ? "idle" : "empty");
-      setFoundOrder(match ?? null);
-    } catch {
-      if (request.current === current) setLookupState("unavailable");
-    }
   }
 
   return (
@@ -167,125 +123,13 @@ function TrackPage() {
           {provider === "ppp_direct" && (
             <div className="mt-8 border border-border p-5">
               <h2 className="font-display text-2xl uppercase leading-none">
-                {t("PPP Direct receipts", "Reçus PPP Direct", "Recibos de PPP Direct")}
+                {t("PPP Direct orders", "Commandes PPP Direct", "Pedidos PPP Direct")}
               </h2>
-              <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-                {t(
-                  "Use the browser you ordered from or sign in to the same TAKATAK account. Enter your phone number and order code to find a receipt you can access.",
-                  "Utilisez le navigateur de la commande ou connectez-vous au même compte TAKATAK. Entrez le numéro de téléphone et le code de commande pour retrouver votre reçu.",
-                  "Usa el navegador donde hiciste el pedido o inicia sesión con la misma cuenta de TAKATAK. Introduce el teléfono y el código del pedido para buscar tu recibo.",
-                )}
-              </p>
-              <form
-                onSubmit={handleLookup}
-                className="mt-5 grid max-w-md gap-3"
-                aria-busy={lookupState === "loading"}
-              >
-                <label className="grid gap-1 text-sm">
-                  {t(
-                    "Phone number used for the order",
-                    "Numéro utilisé pour la commande",
-                    "Teléfono del pedido",
-                  )}
-                  <input
-                    value={phone}
-                    onChange={(e) => {
-                      resetLookup();
-                      setPhone(e.target.value);
-                    }}
-                    type="tel"
-                    autoComplete="tel"
-                    required
-                    className="h-11 min-w-0 border border-border bg-background px-3 text-base focus-ppp"
-                  />
-                </label>
-                <label className="grid gap-1 text-sm">
-                  {t("Order code", "Code de commande", "Código del pedido")}
-                  <input
-                    value={code}
-                    onChange={(e) => {
-                      resetLookup();
-                      setCode(e.target.value);
-                    }}
-                    autoComplete="off"
-                    required
-                    className="h-11 min-w-0 border border-border bg-background px-3 text-base focus-ppp"
-                  />
-                </label>
-                {lookupState === "invalid" && (
-                  <p role="alert" className="text-sm text-foreground">
-                    {t(
-                      "Enter at least 10 phone digits and 4 characters from the order code.",
-                      "Entrez au moins 10 chiffres pour le téléphone et 4 caractères pour le code de commande.",
-                      "Introduce al menos 10 dígitos del teléfono y 4 caracteres del código de pedido.",
-                    )}
-                  </p>
-                )}
-                {lookupState === "unavailable" && (
-                  <p role="alert" className="text-sm">
-                    {t(
-                      "We couldn’t check your order. Try again or contact support.",
-                      "La vérification a échoué. Réessayez ou contactez le service à la clientèle.",
-                      "No pudimos consultar tu pedido. Vuelve a intentarlo o contacta con atención al cliente.",
-                    )}
-                  </p>
-                )}
-                {lookupState === "empty" && (
-                  <p
-                    role="status"
-                    className="border border-border bg-card/50 p-3 text-sm text-muted-foreground"
-                  >
-                    {t(
-                      "No matching receipt is available here. Check your details or open My orders in the browser you used at checkout.",
-                      "Aucun reçu correspondant ici. Vérifiez les renseignements ou ouvrez Mes commandes dans le navigateur utilisé lors du paiement.",
-                      "No se encontró un recibo aquí. Comprueba los datos o abre Mis pedidos en el navegador que usaste al pagar.",
-                    )}
-                  </p>
-                )}
-                <button
-                  type="submit"
-                  disabled={lookupState === "loading"}
-                  className="press-tap h-11 bg-primary font-display text-sm uppercase leading-none text-primary-foreground focus-ppp"
-                >
-                  {lookupState === "loading"
-                    ? t("Checking…", "Vérification…", "Consultando…")
-                    : t("Check status", "Vérifier l’état", "Consultar estado")}
-                </button>
-              </form>
-
-              {foundOrder && (
-                <div role="status" className="mt-6 border border-border bg-card p-5">
-                  <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-                    {t("Order", "Commande", "Pedido")} #{foundOrder.orderNumber ?? foundOrder.id}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {new Date(foundOrder.createdAt).toLocaleString(
-                      lang === "fr" ? "fr-CA" : lang === "es" ? "es" : "en-CA",
-                    )}
-                  </p>
-                  <div className="mt-4">
-                    <OrderTimeline status={foundOrder.status} />
-                  </div>
-                  <Link
-                    to="/orders/$orderId"
-                    params={{ orderId: foundOrder.id }}
-                    className="mt-4 inline-block border border-border px-4 py-2 font-display text-sm uppercase leading-none focus-ppp hover:border-primary"
-                  >
-                    {t("View receipt", "Voir le reçu", "Ver recibo")}
-                  </Link>
-                </div>
-              )}
-
-              <div className="mt-6 flex flex-wrap gap-2">
-                <Link
-                  to="/orders"
-                  className="press-tap inline-flex items-center border border-border px-4 py-3 font-display text-sm uppercase hover:border-primary focus-ppp"
-                >
-                  {tr("navigation.myOrders")}
-                </Link>
+              <DirectOrderLookup />
+              <div>
                 <Link
                   to="/support"
-                  className="press-tap inline-flex items-center border border-border px-4 py-3 font-display text-sm uppercase hover:border-primary focus-ppp"
+                  className="inline-flex py-3 text-sm font-semibold underline focus-ppp"
                 >
                   {tr("navigation.support")}
                 </Link>

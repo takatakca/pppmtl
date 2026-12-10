@@ -344,9 +344,8 @@ export const restaurantLocations: RestaurantLocation[] = [
     seo: {
       titleEn: "PPP Pizzeria Chambly — Coming Soon",
       titleFr: "PPP Pizzeria Chambly — Bientôt ouvert",
-      descriptionEn: "PPP Pizzeria is coming to Rue Saint-Pierre in Chambly. Get opening updates.",
-      descriptionFr:
-        "PPP Pizzeria arrive rue Saint-Pierre à Chambly. Recevez les nouvelles d'ouverture.",
+      descriptionEn: "PPP Pizzeria is coming to Rue Saint-Pierre in Chambly.",
+      descriptionFr: "PPP Pizzeria arrive rue Saint-Pierre à Chambly.",
     },
     storyEn: null,
     storyFr: null,
@@ -382,9 +381,8 @@ export const restaurantLocations: RestaurantLocation[] = [
     seo: {
       titleEn: "PPP Pizzeria Brossard — Coming Soon",
       titleFr: "PPP Pizzeria Brossard — Bientôt ouvert",
-      descriptionEn: "PPP Pizzeria is coming to Bd Taschereau in Brossard. Get opening updates.",
-      descriptionFr:
-        "PPP Pizzeria arrive sur le boul. Taschereau à Brossard. Recevez les nouvelles d'ouverture.",
+      descriptionEn: "PPP Pizzeria is coming to Bd Taschereau in Brossard.",
+      descriptionFr: "PPP Pizzeria arrive sur le boul. Taschereau à Brossard.",
     },
     storyEn: null,
     storyFr: null,

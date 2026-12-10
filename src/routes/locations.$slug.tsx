@@ -147,7 +147,7 @@ function LocationDetailPage() {
                   {loc.city}, {loc.province} {loc.postalCode ?? ""}
                 </span>
               </p>
-              {loc.phone ? (
+              {loc.lifecycleStatus === "open" && loc.phone && (
                 <a
                   href={`tel:${loc.phone.e164}`}
                   className="mt-2 flex items-center gap-2 text-base hover:text-accent focus-ppp"
@@ -155,11 +155,6 @@ function LocationDetailPage() {
                   <Phone className="h-4 w-4 shrink-0 text-primary" />
                   {loc.phone.display}
                 </a>
-              ) : (
-                <p className="mt-2 flex items-center gap-2 text-base text-muted-foreground">
-                  <Phone className="h-4 w-4 shrink-0 text-primary" />
-                  {t("No phone listed", "Aucun numéro publié", "Sin teléfono publicado")}
-                </p>
               )}
             </address>
 
@@ -193,9 +188,9 @@ function LocationDetailPage() {
                   )}
                 </Link>
               ) : null}
-              {(loc.google.directionsUrl ?? undefined) && (
+              {loc.lifecycleStatus === "open" && loc.google.directionsUrl && (
                 <a
-                  href={loc.google.directionsUrl!}
+                  href={loc.google.directionsUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
@@ -283,8 +278,8 @@ function LocationDetailPage() {
             )}
           </div>
 
-          <div className="border border-border">
-            {loc.google.embedUrl ? (
+          {loc.lifecycleStatus === "open" && loc.google.embedUrl && (
+            <div className="border border-border">
               <iframe
                 title={t(`Map to ${loc.neighborhood}`, `Carte vers ${loc.neighborhood}`)}
                 src={loc.google.embedUrl}
@@ -292,15 +287,8 @@ function LocationDetailPage() {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-72 w-full grayscale-[0.35] contrast-[1.1] lg:h-full"
               />
-            ) : (
-              <div className="flex h-72 items-center justify-center p-6 text-center text-sm text-muted-foreground lg:h-full">
-                {t(
-                  "Map not available for this location yet.",
-                  "Carte non disponible pour cet emplacement.",
-                )}
-              </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </main>
       <PPPFooter pageLocation={loc} />
