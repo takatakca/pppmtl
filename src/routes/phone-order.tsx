@@ -91,7 +91,7 @@ function PhoneOrderPage() {
                   </p>
                   <Link
                     to="/locations"
-                    className="mt-3 inline-block font-display text-sm uppercase leading-none text-primary hover:underline"
+                    className="mt-3 inline-block font-display text-sm uppercase leading-none text-foreground underline decoration-primary underline-offset-4 hover:decoration-current"
                   >
                     {t("Browse all locations", "Voir tous les emplacements")}
                   </Link>
@@ -159,7 +159,7 @@ function PhoneOrderPage() {
                 </p>
                 <Link
                   to="/order"
-                  className="mt-2 inline-block font-display text-sm uppercase leading-none text-primary hover:underline"
+                  className="mt-2 inline-block font-display text-sm uppercase leading-none text-foreground underline decoration-primary underline-offset-4 hover:decoration-current"
                 >
                   {t("Go to PPP Direct ordering", "Aller à la commande PPP Direct")}
                 </Link>

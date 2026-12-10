@@ -137,12 +137,13 @@ function AboutPage() {
                     { n: soonCount, l: t("Coming soon", "Bientôt") },
                     { n: pastCount, l: t("In our history", "Dans notre histoire") },
                   ].map((s) => (
-                    <div key={s.l} className="min-w-[5.5rem]">
-                      <dt className="sr-only">{s.l}</dt>
-                      <dd className="font-display text-3xl leading-none sm:text-4xl">{s.n}</dd>
-                      <p className="mt-1 text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">
+                    <div key={s.l} className="flex min-w-[5.5rem] flex-col">
+                      <dt className="order-2 mt-1 text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">
                         {s.l}
-                      </p>
+                      </dt>
+                      <dd className="order-1 font-display text-3xl leading-none sm:text-4xl">
+                        {s.n}
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -284,7 +285,12 @@ function AboutPage() {
 
             {/* overlapping editorial food composition */}
             <Reveal delay={120} className="relative min-w-0">
-              <div className="no-scrollbar -mx-3 flex max-w-[100vw] gap-3 overflow-x-auto px-3 lg:mx-0 lg:block lg:w-full lg:px-0">
+              <div
+                role="region"
+                tabIndex={0}
+                aria-label={t("Food photos", "Photos des plats", "Fotos de los platos")}
+                className="focus-ppp no-scrollbar -mx-3 flex max-w-[100vw] gap-3 overflow-x-auto px-3 lg:mx-0 lg:block lg:w-full lg:px-0"
+              >
                 <figure className="food-pop relative w-[70vw] shrink-0 overflow-hidden border border-border sm:w-80 lg:w-[78%]">
                   <img
                     src={foodPizza}

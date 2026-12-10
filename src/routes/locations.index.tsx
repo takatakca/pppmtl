@@ -53,7 +53,7 @@ function LocationsPage() {
         <Section
           title={t("Open now", "Ouverts")}
           locations={openLocations}
-          badgeClass="border-primary text-primary"
+          badgeClass="border-primary text-foreground"
         />
         <Section
           title={t("Coming soon", "Bientôt ouvert")}
