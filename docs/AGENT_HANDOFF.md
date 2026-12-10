@@ -1,8 +1,22 @@
+PR #46 integrates the public contact, navigation and accessibility changes already merged by #44 (240d64b1). The prior location branch head b2b658d8 passed both CI jobs. Verify the combined head and public runtime.
+
 ## 2026-12-10 — PPP storefront and location-page continuation
 
 PR #42 merged at 0f21fe54. Its final CI 48654999650 passed both jobs. The 16:49 HNE public health check still served 361439ca. HTTP audit at that baseline returned 200 for 44 first-party URLs including all 23 sitemap entries, and 324 distinct image URLs. The /around-the-web canonical, Open Graph and breadcrumb had a localhost origin; the corrected server rendered all three against the requested host in isolated tests.
 
 Follow-on: location detail headers, mobile navigation and footers now use the viewed restaurant for local information. NDG and Saint-Léonard keep their existing distinct marketplace URLs. Closed and future locations do not offer local ordering, and the Hochelaga detail follows the registry's temporary closure status. Spanish ordering controls now use explicit strings and existing product translations where available. Six locations were tested in Chromium at 390 and 1440 px, including the DoorDash links, keyboard focus target, and Spanish order title, search and pickup controls. Check the CI and public runtime after release. Remaining operational gates and photos are tracked in issue #37. Completion email held.
+
+## 10 décembre 2026, 16 h 49 HNE — PPP, reprise de la PR nº 44
+
+La fiche maître et le ticket [#37](https://github.com/takatakca/pppmtl/issues/37) rattachent Pizza Montréal et PPP au même dépôt. En début de reprise, le domaine public servait le commit `361439ca2fed9c950b1017e60bd3d77376c0675e`. Les 42 pages du contrôle HTTP répondaient en 200. Sur 41 pages, le lien Franchise pointait vers une ancre absente. Le formulaire en pied de page ignorait l'envoi. Carrières et Franchise affichaient une confirmation sans remettre la demande à PPP. Le titre espagnol de l'accueil restait en anglais.
+
+La [PR nº 42](https://github.com/takatakca/pppmtl/pull/42), publiée simultanément, a été fusionnée dans main au SHA `0f21fe54f5b8f03da70d3eae76e9702c444da7c9`. Sa version du menu mobile, du pied de page et des liens constitue la base retenue. Le premier commit de la [PR nº 44](https://github.com/takatakca/pppmtl/pull/44), `fea0f3411b9e448c70761baaf72fb95b16e3f49d`, a passé la [CI](https://github.com/takatakca/pppmtl/actions/runs/48655109202). La réconciliation conserve les deux historiques. Le complément utilise le numéro public de PPP pour les demandes d'emploi et de franchise, renvoie aux offres depuis la page Connect, traduit les titres et actions principales du menu et de l'accueil en espagnol, améliore les contrastes, les noms accessibles et la navigation clavier, puis ajoute Aide et Récompenses au sitemap.
+
+Build réconcilié testé dans Chromium à 390 × 844 et 1 366 × 900. Vérifications des destinations, de la fermeture du menu avec retour du focus, des liens téléphoniques, des titres FR/EN/ES, des fiches produit et de la largeur du document. Sur sept pages à 390 px, axe-core ne relève aucune violation des règles WCAG 2/2.1 A et AA testées. Cela couvre l'accueil, le menu, Carrières, Franchise, Contact, Saint-Léonard et la commande. La vérification ne comprend aucun appel, aucune soumission ni transaction. La production et la CI de la réconciliation sont à confirmer séparément dans le ticket nº 37.
+
+Les six certifications opérationnelles restent ouvertes : PostgreSQL et restauration, commande et paiement Clover, webhook signé, remboursement, impression cuisine et réception SMTP. Réutiliser les justificatifs existants dans les consoles autorisées. Les photos officielles et exceptions du catalogue restent dans la PR nº 39, les prérequis Express et métier dans la PR nº 36 et le statut local Saint-Léonard dans la PR nº 41. Le benchmark Pizza Pizza, 5050 rue Jean-Talon Est, montre une fiche avec horaires et services par succursale. Une validation opérationnelle de Saint-Léonard reste nécessaire. Avis de fin NON ENVOYÉ. [Journal Drive](https://docs.google.com/document/d/1M9aEd9S-IN-oH_ZcMB5i5cCFgd5Q2CFCXzACnQxP83k/edit).
+
+---
 
 ## 2026-12-10 16:47 HNE — PPP PR #36 continuation audit — NOT FINALIZED
 

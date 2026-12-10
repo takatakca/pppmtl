@@ -107,7 +107,7 @@ export function LocationsSection() {
                 <span className="block text-[0.6rem] uppercase tracking-widest text-muted-foreground">
                   {googleProfile.reviewCount} {t("Google reviews", "avis Google")}
                 </span>
-                <span className="block text-[0.5rem] uppercase tracking-widest text-muted-foreground/60">
+                <span className="block text-[0.5rem] uppercase tracking-widest text-muted-foreground">
                   {t("synced", "màj")} {googleProfile.lastSyncedAt}
                 </span>
               </a>

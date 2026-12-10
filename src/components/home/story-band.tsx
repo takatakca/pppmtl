@@ -56,10 +56,18 @@ export function StoryBand() {
           </Link>
         </Reveal>
 
-        <Reveal delay={100} className="mt-10 overflow-x-auto">
-          <ol className="flex min-w-max items-start gap-0">
+        <Reveal delay={100} className="mt-10">
+          <ol
+            tabIndex={0}
+            aria-label={t(
+              "PPP locations over time",
+              "Historique des emplacements PPP",
+              "Historia de las sucursales de PPP",
+            )}
+            className="flex items-start gap-0 overflow-x-auto focus-ppp"
+          >
             {timeline.map((s, i) => (
-              <li key={`${s.place.en}-${i}`} className="flex items-start">
+              <li key={`${s.place.en}-${i}`} className="flex shrink-0 items-start">
                 <div className="flex w-36 flex-col items-start gap-2 sm:w-44">
                   <span
                     className={`h-3 w-3 shrink-0 rounded-full ${dotClass[s.status]}`}

@@ -59,11 +59,11 @@ export function Rewards() {
   return (
     <section id="rewards" className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
       <div className="grid gap-2 lg:grid-cols-[1.4fr_1fr]">
-        <Reveal className="relative overflow-hidden border border-border bg-primary p-6 lg:p-10">
+        <Reveal className="relative overflow-hidden border border-border bg-red-800 p-6 lg:p-10">
           <div className="flex flex-wrap items-center gap-6">
             <TierDial />
             <div>
-              <p className="font-display text-xs uppercase tracking-[0.35em] text-primary-foreground/80">
+              <p className="font-display text-xs uppercase tracking-[0.35em] text-primary-foreground">
                 PPP Rewards
               </p>
               <h2 className="mt-2 font-display text-5xl uppercase leading-[0.9] text-primary-foreground lg:text-7xl">
@@ -75,7 +75,7 @@ export function Rewards() {
               </h2>
             </div>
           </div>
-          <p className="mt-4 max-w-md text-sm text-primary-foreground/85">
+          <p className="mt-4 max-w-md text-sm text-primary-foreground">
             {t(
               "PPP Rewards is in preparation. Points are not being earned or tracked yet, and registration is not available.",
               "Les récompenses PPP sont en préparation. Aucun point n'est actuellement accumulé ou comptabilisé et l'inscription n'est pas disponible.",

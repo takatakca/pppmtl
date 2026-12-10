@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, MapPin, Menu, Mic, Search, User, X } from "lucide-react";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
@@ -46,6 +46,7 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
   const selectedLocation = useSelectedRestaurantLocation();
   const location = pageLocation ?? selectedLocation;
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const brand = useBrand();
   const isPPP = brand.id === "ppp";
@@ -70,6 +71,18 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", dismiss);
+    return () => window.removeEventListener("keydown", dismiss);
+  }, [open]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-[60]">
@@ -220,7 +233,13 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
             </button>
             <button
               onClick={() => setOpen((v) => !v)}
-              aria-label={t("Open menu", "Ouvrir le menu", "Abrir el menú")}
+              ref={menuButton}
+              aria-label={
+                open
+                  ? t("Close menu", "Fermer le menu", "Cerrar el menú")
+                  : t("Open menu", "Ouvrir le menu", "Abrir el menú")
+              }
+              aria-controls={open ? "mobile-navigation" : undefined}
               aria-expanded={open}
               className="inline-flex h-9 w-9 items-center justify-center border border-border focus-ppp lg:hidden"
             >
@@ -231,7 +250,11 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
       </div>
 
       {open && (
-        <nav className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden">
+        <nav
+          id="mobile-navigation"
+          aria-label={t("Main menu", "Menu principal", "Menú principal")}
+          className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden"
+        >
           <button
             onClick={() => {
               setOpen(false);
