@@ -6,6 +6,35 @@ import re
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.error import HTTPError
 from collections import Counter
+from html.parser import HTMLParser
+
+class AnchorCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            values = dict(attrs)
+            self.current = {
+                'href': values.get('href', ''),
+                'aria': values.get('aria-label', ''),
+                'text': '',
+            }
+        elif self.current is not None and tag == 'img':
+            alt = dict(attrs).get('alt', '')
+            if alt:
+                self.current['text'] += ' ' + alt
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current['text'] += data
+
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.current is not None:
+            self.links.append(self.current)
+            self.current = None
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):
@@ -75,8 +104,17 @@ for host in ['https://pppmtl.com','https://www.pppmtl.com']:
         body=fetch(path).decode('utf-8','ignore')
         if path.endswith('saint-leonard'):
             print('old DD links in HTML',[(k,k in body) for k in ['33598081','28040070']], 'hours unconfirmed', 'Hours not confirmed' in body)
+            anchors = AnchorCollector()
+            anchors.feed(body)
+            for link in anchors.links:
+                label = (link['text'] + ' ' + link['aria']).strip()
+                if re.search(r'PPP Direct|Uber Eats|DoorDash|SkipTheDishes|Skip', label, re.I):
+                    print('location ordering anchor', repr(label), 'href', link['href'])
         elif path=='/':
             print('support link', 'href="/support"' in body)
+        elif path=='/order':
+            headings = re.findall(r'<h1[^>]*>(.*?)</h1>', body, re.I|re.S)
+            print('order page h1', [re.sub('<[^>]+>', ' ', x).strip() for x in headings[:3]])
         else:
             print('html bytes',len(body.encode()))
     last = health()
