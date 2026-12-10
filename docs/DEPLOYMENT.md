@@ -1,3 +1,12 @@
+## 2026-12-10 — PPP successor: état réel de déploiement (NON FINALISÉ)
+
+- Main actuel au contrôle: `eebae5d2fb6224ccebdf56e599eb1be75d49d199`, main CI run [48662725585](https://github.com/takatakca/pppmtl/actions/runs/48662725585) SUCCESS 2/2. PR #57 head réconcilié par merge à deux parents `9a0cafeea3ba9872885500e94cfc4f7daba8890c`; aucun déploiement n'a été demandé.
+- Le run CI [48662362150](https://github.com/takatakca/pppmtl/actions/runs/48662362150) certifie l'ancien head `8d232a2`, non le nouveau commit de fusion. Le commit Git Database/refs n'a pas déclenché de run visible; le push de mise à jour documentaire doit produire un nouveau run et être vérifié.
+- Preuve publique: page d'accueil consultable; `/healthz` inaccessible à l'outil web sur `pppmtl.com` et `www.pppmtl.com`. Dernière réponse GET confirmée par runner (notes du 10 décembre, run 48661033411/job 149561689486): 200/status ok/service pppmtl, SHA `240d64b1613a6e1d2d87203f60e2c3089c61c797`; cet SHA est antérieur aux intégrations #54/#59 et au head courant. Aucune preuve du runtime post-merge.
+- Diagnostic Coolify PR #58: aucun secret de lecture présent dans l'environnement Actions; aucun endpoint Coolify n'a été appelé. Ce résultat ne prouve ni panne ni état déployé. Mode auto-déploiement natif historique non revérifié; fallback GitHub Actions reste désactivé/à ne pas activer pour éviter deux mécanismes.
+- Ne pas modifier DNS, secrets, variables, domaine, TLS, hébergement ou mode de déploiement. L'inspection doit être strictement lecture seule et ne montrer que présence booléenne/état de service, jamais valeurs sensibles.
+- Test staging préparatoire: environnement isolé, SHA identique à la branche candidate, secrets absents ou sandbox uniquement, checkout fail-closed, DB jetable avec rôle limité, webhook HMAC de test/rejeu, worker et outbox, reçu de test vers sink SMTP, tests d'accessibilité et de navigation; enregistrer URL, SHA, étapes, résultats et logs sans données client. Les tests ne doivent pas atteindre un compte Clover de production.
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.

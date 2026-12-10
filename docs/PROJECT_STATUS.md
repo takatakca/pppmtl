@@ -1,3 +1,12 @@
+## 2026-12-10 — continuation PPP: PR #57 réconciliée, statut NON FINALISÉ
+
+- Main vérifié: `eebae5d2fb6224ccebdf56e599eb1be75d49d199`. PR #57 est sur la branche `port/ppp-express-voice-after-support-20261210`, merge commit `9a0cafeea3ba9872885500e94cfc4f7daba8890c` à deux parents (main + head Express/Voice `8d232a2`); compare main → branche: 4 ahead / 0 behind. PR ouverte, brouillon, mergeable.
+- Source Express/Voice: 15 fichiers conservés; favoris locaux; voix EN/FR/ES avec aperçu/révision/confirmation explicite. Pas de synchronisation interappareils (backend client TAKATAK non activé), pas d'action de paiement vocal.
+- CI: main `eebae5d` run 48662725585 SUCCESS 2/2; head précédent de PR #57 `8d232a2`, run 48662362150 SUCCESS 2/2 (qualité + PostgreSQL). Le nouveau merge commit n'a pas encore de run exact; le commit des notes déclenchera un push CI qui doit être contrôlé.
+- LIVE: accueil PPP public consultable, 173 articles / 17 catégories. Rewards et cartes-cadeaux toujours explicitement inactifs. Le SHA runtime exact n'est pas vérifié: dernier GET runner documenté 240d64b (17:19/17:25 HNE) avant les merges récents; `/healthz` n'a pas pu être ouvert par le vérificateur web sur les deux hôtes. Ne pas assimiler page accessible ou CI verte à un déploiement du head actuel.
+- Production/owner: PostgreSQL production et sauvegarde/restauration, Clover Hosted Checkout/webhook/rejeu/rapprochement/remboursement, impression cuisine/worker, SMTP/TLS, E2E mobile/micro/clavier/lecteur d'écran, Loi 25/consentement et décisions de catalogue/contact restent non démontrés. Pas de changement des tâches NDG ou Saint-Léonard gérées par les chats séparés.
+- Drive non accessible (`DISABLED_BY_ADMIN / NOT_AVAILABLE`). Aucun secret, paiement, remboursement, réglage marchand, DNS, déploiement, commande ou courriel externe modifié. **NON FINALISÉ.**
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
