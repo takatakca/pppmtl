@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Heart, Minus, Plus, X } from "lucide-react";
 import type { MenuItem } from "@/data/menu";
 import { usePPP } from "@/context/ppp-store";
+import { localizedDescription, localizedName } from "@/lib/search";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import type { LineSelections } from "@/lib/cart";
 import { menuRepository } from "@/lib/menu-repository";
@@ -65,8 +66,8 @@ export function ItemSheet({
   );
 
   if (!item) return null;
-  const name = lang === "fr" ? item.nameFr : item.nameEn;
-  const description = lang === "fr" ? item.descriptionFr : item.descriptionEn;
+  const name = localizedName(item, lang);
+  const description = localizedDescription(item, lang);
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center bg-background/85 backdrop-blur-sm sm:items-center">
