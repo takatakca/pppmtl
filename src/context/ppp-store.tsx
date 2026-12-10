@@ -23,8 +23,16 @@ import { keepKnownSelections } from "@/lib/modifiers";
 import { menuRepository } from "@/lib/menu-repository";
 import { isLang } from "@/i18n/types";
 import { translate, type TranslationKey } from "@/i18n";
+import { addFavouriteId, removeFavouriteId } from "@/lib/customer/favourites";
 
 const KEY = "ppp.session.v1";
+
+function browserDefaultLanguage(): Lang {
+  const locale = window.navigator.language.toLowerCase();
+  if (locale.startsWith("fr")) return "fr";
+  if (locale.startsWith("es")) return "es";
+  return "en";
+}
 
 export type SupportOrderChannel =
   "direct" | "phone" | "uber_eats" | "doordash" | "skip" | "not_yet";
@@ -144,8 +152,13 @@ export function PPPProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
+    const browserLang = browserDefaultLanguage();
     try {
       const raw = window.localStorage.getItem(KEY);
+      if (!raw) {
+        setState((s) => ({ ...s, lang: browserLang }));
+        return;
+      }
       if (raw) {
         const stored = JSON.parse(raw) as Partial<Persisted>;
         // Older sessions predate Spanish / preferredLanguage — keep them loadable.
@@ -184,7 +197,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
             /* storage unavailable */
           }
         }
-        setState((s) => ({ ...s, ...stored }));
+        setState((s) => ({ ...s, ...stored, lang: stored.preferredLanguage ?? browserLang }));
       }
     } catch {
       /* ignore unreadable storage */
@@ -284,13 +297,14 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         return en;
       },
       addFavourite: (itemId) => {
-        if (state.favourites.includes(itemId)) return;
+        const favourites = addFavouriteId(state.favourites, itemId);
+        if (favourites === state.favourites) return;
         track("favourite_added", { itemId });
-        persist({ ...state, favourites: [...state.favourites, itemId] });
+        persist({ ...state, favourites });
       },
       removeFavourite: (itemId) => {
         track("favourite_removed", { itemId });
-        persist({ ...state, favourites: state.favourites.filter((id) => id !== itemId) });
+        persist({ ...state, favourites: removeFavouriteId(state.favourites, itemId) });
       },
       isFavourite: (itemId) => state.favourites.includes(itemId),
       addSavedAddress: (address) => {
