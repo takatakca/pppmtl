@@ -184,7 +184,7 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     expect((await getOrderById(created.id))?.paymentUrl ?? null).toBeNull();
     restart();
     expect((await getOrderById(created.id))?.paymentUrl ?? null).toBeNull();
-  }
+  });
 
   function webhook(extra: Record<string, unknown> = {}, sessionId = session) {
     const raw = JSON.stringify({
