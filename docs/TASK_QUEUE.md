@@ -1,3 +1,14 @@
+## 2026-12-10 01:39 HE — Next gates for pppmtl.com ON2GO completion
+
+1. **Matt/admin access:** provide authenticated ON2GO/Contabo panel session or supported connector. Begin read-only: determine whether `pppmtl.com` is already in the domain inventory, identify registrar/DNS nameservers, inspect current A/AAAA/CNAME and MX/TXT mail records, and verify the existing app/server binding.
+2. **Zero-cost gate:** do not submit any domain registration/order or paid option. Confirm in the panel that the requested service is included at $0 under the existing subscription. Contabo public docs show .com domain registration pricing and an order/payment step; do not assume the domain itself is free.
+3. **If already attached:** capture evidence and do not create a duplicate. If not attached, only propose the minimal change after Matt approves the exact zero-cost DNS/domain action and a mail-DNS preservation/rollback plan.
+4. **Production verification:** after an approved change, verify public DNS, HTTPS certificate, exact Coolify running commit, and `https://pppmtl.com/healthz`. CI green alone is not production proof.
+5. **Drive:** Workspace admin enables Google Drive connector; then mirror the verified status to the canonical PPP Drive notes.
+
+No unconfirmed prices, location facts or Hochelaga activation. No completion email until all checks are proven.
+
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
 
 Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
