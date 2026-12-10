@@ -1,3 +1,18 @@
+## 2026-12-10 17:03 HNE — current PPP closeout queue (PR #47 source CI passed; NOT LIVE-certified)
+
+1. **P0 — Human review and acceptance for PR #47:** review clean port `16775b8649cc92d9c6caff333a7d2a275eddfd16`; exact-head CI [48657767135](https://github.com/takatakca/pppmtl/actions/runs/48657767135) SUCCESS 2/2 (36 files passed / 4 skipped; 330 passed / 14 skipped; Express 4/4; Voice 31/31; PostgreSQL isolation/payment/worker/order checks passed). Keep draft until review and authorized browser/mobile tests complete.
+2. **P0 — LIVE runtime certification:** obtain authorized read-only Coolify/operator evidence for running SHA and deployment state; verify `/healthz`, app SSR and server-side functionality. Main 256e CI [48657663436](https://github.com/takatakca/pppmtl/actions/runs/48657663436) SUCCESS 2/2; Coolify Actions fallback [48657785238](https://github.com/takatakca/pppmtl/actions/runs/48657785238) SKIPPED. This does not identify native Coolify state.
+3. **P0 — Browser/mobile acceptance:** isolated preview matching candidate SHA; EN/FR/ES Voice, microphone permissions, Express favorites, item sheet modifiers/review/cancel, cart totals, keyboard/screen-reader/mobile layout, location-specific order channels. No E2E test is currently certified.
+4. **P0 — Production operations:** authorized evidence for DB connectivity/migrations, backup/restore, signed Clover webhook/replay, worker recovery and print-once. Do not run real payment/refund without separate explicit merchant test approval (none requested or performed).
+5. **P1 — Rewards / LOY4LTY:** resolve issue #5; merchant installation, webhook auth, Food Hub bridge, supported phone capture, authoritative refund/idempotency contract and written approved earn/redeem economics/terms. Keep rewards inactive.
+6. **P1 — Schedule:** owner selects provider and provides per-location enablement/future-order proof; approve timezone, hours, capacity, cutoff, payment, cancellation and refund semantics. No date picker until this exists.
+7. **P1 — Group:** owner approves roles/invites/expiry/revocation, cart ownership/repricing, payer/split payment, cancellation/refunds and abuse controls; durable tenant-scoped backend required.
+8. **P1 — Privacy, consent and coupons:** privacy officer/legal approval for data inventory and rights workflow, working consent enforcement, and written coupon value/eligibility/expiry/funding plus redemption backend.
+9. **P2 — Saint-Léonard factual hours:** official location page still states hours unconfirmed; do not publish 11:00–23:00 until owner/official evidence resolves discrepancy.
+10. **P2 — Drive:** remains DISABLED_BY_ADMIN / NOT_AVAILABLE. Do not retry connection; mirror only when admin enables it or an owner-supplied export becomes available.
+11. **Closeout:** after actual LIVE SHA, browser/mobile and operational proofs are captured, update handoff/status/queue/worklog and only then send the requested completion email.
+
+PR #36 remains historical OPEN/DRAFT/UNMERGED; clean replacement is PR #47 on branch `port/ppp-express-voice-20261210`. Status EN COURS — NON FINALISÉ.
 ## 2026-12-10 16:47 HNE — verified continuation queue (PR #36 NOT FINALIZED)
 
 1. **P0 — History-safe PR reconciliation:** review the 20 main-only commits and the PR's feature commits; preserve Lovable history; no blind merge/rebase. PR #36 remains OPEN/DRAFT/UNMERGED and GitHub says mergeable=false.

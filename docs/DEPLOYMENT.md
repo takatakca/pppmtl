@@ -1,3 +1,22 @@
+## Current evidence — 2026-12-10 17:03 HNE (supersedes older unverified claims)
+
+- Release `main`: `256e200a2edc933e165381d05eb83928fb8c8c0d`; CI [48657663436](https://github.com/takatakca/pppmtl/actions/runs/48657663436) COMPLETED SUCCESS 2/2.
+- Opt-in GitHub Actions Coolify fallback run [48657785238](https://github.com/takatakca/pppmtl/actions/runs/48657785238) on this main SHA is COMPLETED / SKIPPED. Per workflow design this path is opt-in; this result does not prove the status of native Coolify GitHub App deployment.
+- Current native Coolify deployment/run status and exact container SHA were not accessible from the connected tools. Public `https://pppmtl.com/healthz` could not be retrieved by the Web verifier. Therefore no exact production runtime SHA or current backend health is certified.
+- Public homepage and `/order` were crawlable on 2026-12-10. The crawler shows NDG storefront/173 items/17 order categories and truthful inactive Rewards text, but it still exposes an email-offers input/button on `/order` while current source uses an unavailable notice. Treat this as a source/runtime-or-cache discrepancy to investigate with authorized browser/runtime evidence, not proof of a specific deployed SHA.
+- Saint-Léonard location crawl (page last crawled 2 days before 2026-12-10) shows 5839 Rue Jean-Talon E, H1S 1M4 and (450) 999-4999; hours explicitly say not confirmed. Do not assume the 11:00–23:00 value is current.
+- No deployment, configuration edit, secret change, migration, payment, refund, order, DNS write, or merchant action was initiated in this continuation.
+- PR #47 latest source head `16775b8649cc92d9c6caff333a7d2a275eddfd16` CI [48657767135](https://github.com/takatakca/pppmtl/actions/runs/48657767135) SUCCESS 2/2 is a test result, not a deployment result.
+
+### Still required for LIVE certification
+1. Authorized read-only native Coolify/operator evidence of running application SHA, status, target URL and health. Keep production secret values hidden; only report presence/configuration flags.
+2. Verify public `/healthz`, SSR pages and location hosts against exact running SHA.
+3. Verify production DB readiness/migration history and backup/restore; signed Clover webhook authenticity/replay, worker recovery and print-once.
+4. Browser/mobile E2E on an isolated preview matching the candidate SHA. Merchant checkout/payment/refund requires separate explicit owner authorization; none was conducted.
+5. Do not enable the Actions fallback while native auto-deploy remains the intended path.
+
+---
+
 # PPPMTL — deployment and verification
 
 The application is a **server-rendered TanStack Start / Nitro Node application**. Static shared hosting by itself cannot receive Clover signed webhooks or keep checkout secrets.

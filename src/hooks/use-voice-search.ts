@@ -30,6 +30,12 @@ function getRecognitionCtor(): (new () => SpeechRecognitionLike) | null {
     (new () => SpeechRecognitionLike) | null;
 }
 
+export function speechRecognitionLanguage(lang: Lang): string {
+  if (lang === "fr") return "fr-CA";
+  if (lang === "es") return "es";
+  return "en-CA";
+}
+
 export function useVoiceSearch(lang: Lang, onTranscript: (text: string) => void) {
   const [status, setStatus] = useState<VoiceStatus>("idle");
   const [transcript, setTranscript] = useState("");
@@ -56,7 +62,7 @@ export function useVoiceSearch(lang: Lang, onTranscript: (text: string) => void)
     }
     try {
       const recognition = new Ctor();
-      recognition.lang = lang === "fr" ? "fr-CA" : "en-CA";
+      recognition.lang = speechRecognitionLanguage(lang);
       recognition.continuous = false;
       recognition.interimResults = true;
       recognition.onresult = (event: SpeechRecognitionEventLike) => {
