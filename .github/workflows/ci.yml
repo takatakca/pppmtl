@@ -111,3 +111,56 @@ jobs:
         env:
           PPP_TEST_DATABASE_URL: postgres://ppp_ci_role:ppp-ci-tenant-test-password@127.0.0.1:5432/postgres
         run: bunx vitest run src/lib/orders/__tests__/durable-orders.pg.test.ts src/lib/delivery/__tests__/dispatch.pg.test.ts src/lib/payments/__tests__/interac.pg.test.ts src/lib/payments/bmo/__tests__/bmo.pg.test.ts
+
+
+  live-readonly-probe:
+    name: Public LIVE read-only probe
+    if: ${{ github.event_name == 'pull_request' && github.head_ref == 'audit/ppp-live-readonly-probe-20261210' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe production with GET only
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "=== health: apex ==="
+          curl --fail --silent --show-error --location --max-time 20 \
+            --header 'Accept: application/json' \
+            https://pppmtl.com/healthz | tee /tmp/health-apex.json
+          python3 - <<'PY'
+          import json
+          data=json.load(open("/tmp/health-apex.json"))
+          print("apex.status=", data.get("status"))
+          print("apex.service=", data.get("service"))
+          print("apex.commit=", data.get("commit"))
+          PY
+
+          echo "=== health: www ==="
+          curl --fail --silent --show-error --location --max-time 20 \
+            --header 'Accept: application/json' \
+            https://www.pppmtl.com/healthz | tee /tmp/health-www.json
+          python3 - <<'PY'
+          import json
+          data=json.load(open("/tmp/health-www.json"))
+          print("www.status=", data.get("status"))
+          print("www.service=", data.get("service"))
+          print("www.commit=", data.get("commit"))
+          PY
+
+          curl --fail --silent --show-error --location --max-time 20 https://pppmtl.com/ > /tmp/home.html
+          curl --fail --silent --show-error --location --max-time 20 https://pppmtl.com/careers > /tmp/careers.html
+          curl --fail --silent --show-error --location --max-time 20 https://pppmtl.com/franchise > /tmp/franchise.html
+
+          echo "=== current public markup markers ==="
+          printf 'home.support_href='
+          grep -o 'href="/support"' /tmp/home.html | wc -l
+          printf 'home.support_aria='
+          grep -o 'Help and support' /tmp/home.html | wc -l
+          printf 'careers.new_cta='
+          grep -o 'Ask how to apply' /tmp/careers.html | wc -l
+          printf 'careers.old_submit='
+          grep -o 'Submit application' /tmp/careers.html | wc -l
+          printf 'franchise.new_cta='
+          grep -o 'Ask about franchising' /tmp/franchise.html | wc -l
+          printf 'franchise.old_submit='
+          grep -o 'Submit inquiry' /tmp/franchise.html | wc -l
