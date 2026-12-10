@@ -1,3 +1,16 @@
+## 2026-12-10 18:42 HNE — PPP NDG post-PR66 : SHA LIVE post-fusion en attente
+
+Référence de preuve : [journal PPP NDG post-PR66](agent-notes/2026-12-10-ppp-ndg-post66-continuation.md).
+
+- Main 3be6e3b1c4a2fefe51d6f93dfe481d2b768d9688 ; PR #66 fusionnée, CI de PR 48673851994 SUCCESS 2/2. Main post-merge CI 48674563037 partiellement terminée (PostgreSQL SUCCESS; build/typecheck/lint/tests encore en cours à 18:42 HNE). Coolify Actions deploy 48674801793 SKIPPED.
+- Dernier SHA LIVE mesuré par GET-only sur les deux hôtes à 18:38 HNE avant PR #66 : c091af6cfc26e84fbc1c25e560eac9f987fca8ad. Post-merge main 3be n'a pas encore de preuve /healthz. Nouveau GET-only PR #68 run 48674815436 queued sur la base 3be.
+- /order et /menu publics confirment NDG, 17 catégories/173 produits. /orders web crawler rend encore l'ancien texte d'ouverture; PR66 en prod post-merge non prouvée.
+- PR #67 head 73ca574 corrige la syntaxe de test, mais CI 48674677263 encore queued/in progress. Ancien head 69e8b24 a échoué au typecheck et ne vaut pas pour la nouvelle révision.
+- A partielle; B partielle; C Rewards non actifs et backendEnabled=false; D partielle (Uber code postal H4B 2V5 vs site H3X 2B6, DoorDash civique non prouvé); E bloqué avec 0/6 preuves opérationnelles production.
+- Drive indisponible (DISABLED_BY_ADMIN / NOT_AVAILABLE); GitHub seulement. Aucun paiement/commande/refund, changement marchand ou déploiement. NON FINALISÉ; pas de mail de clôture.
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
