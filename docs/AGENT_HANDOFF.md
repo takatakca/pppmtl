@@ -1,3 +1,13 @@
+## 2026-12-10 02:45 EST — Po Poulet Saint-Léonard live-ordering audit — BLOCKED
+
+Read-only audit filed at [docs/agent-notes/2026-12-10-po-poulet-live-ordering-audit.md](docs/agent-notes/2026-12-10-po-poulet-live-ordering-audit.md) on branch `docs/po-poulet-live-audit-20261210`. GitHub access is restored; `takatakca/pppmtl` confirmed with admin/push permissions. PR #36 is PPP Express (OPEN/DRAFT/UNMERGED), not a Po Poulet implementation PR; PR #38 is a separate ON2GO domain audit. No open Po Poulet PR exists.
+
+Live public checks: `popoulet.ca` says its new site is coming soon and links to ON2GO. The current ON2GO Po Poulet page shows 5839 Rue Jean-Talon E, H1S 1M4, 09:00–21:00 and says “not yet on delivery apps; come to the counter”; menu prices are counter prices. This is not proof of online checkout/payment. DoorDash indexed store 32501399 is labelled Virtual Brand, with broad menu and hours 16:30–02:55; its identity/address does not match the verified Po Poulet storefront. Source code maps 32501399 under Poulet Poulet/Poulet Express, while Po Poulet has 34494017 set `live: false`; 27982486 is explicitly prohibited. No DoorDash store was activated.
+
+Owner rules and code disagree on Po Poulet location scope: docs/comment say Saint-Léonard only, while `popoulet.kitchens` and tests include Hochelaga. Hours also conflict (current ON2GO 09:00–21:00; older ON2GO 09:00–23:00; company/Yelp/FindOpen reference 11:00–23:00). Do not change code or listings until Matt confirms hours, location scope and exact DoorDash store ID.
+
+Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`; canonical Drive notes cannot be read or updated. Gmail remains `not_installed`; no email sent. No authenticated merchant portal, checkout/payment test, refund, order, code edit or deployment was performed. Next: Matt confirms business facts and merchant mapping; admin restores Drive; owner connects Gmail; then conduct authorized sandbox/merchant E2E checks. Status remains **BLOCKED — NOT FINALIZED**.
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain / restaurant-host expansion — BLOCKED, no changes to hosting
 
 Matt's explicit decision: create `pppmtl.com` as a domain in ON2GO (ON2GO/Contabo server), connect it to the existing PPP site at no cost, then replicate the site to the other restaurant-name `.on2go.ca` hosts, each with its own logo.
