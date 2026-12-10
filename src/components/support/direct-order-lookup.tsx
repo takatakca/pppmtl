@@ -1,3 +1,4 @@
+import { receiptMatch } from "@/lib/orders/receipt-match";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
@@ -5,25 +6,6 @@ import { OrderTimeline } from "@/components/order/order-timeline";
 import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
 
 type Result = "idle" | "invalid" | "pending" | "missing" | "error" | OrderView;
-
-// Only filter receipts already authorized by listMyOrders. A fragment must
-// never select a different order with a coincidentally similar identifier.
-export function receiptMatch<T extends Pick<OrderView, "id" | "orderNumber">>(
-  orders: T[],
-  raw: string,
-) {
-  const code = raw.trim().replace(/^#\s*/, "").toUpperCase();
-  if (!code) return;
-  const matches = orders.filter((order) => {
-    const number = order.orderNumber?.toUpperCase();
-    return (
-      order.id.toUpperCase() === code ||
-      number === code ||
-      (/^[A-Z0-9]{5}$/.test(code) && number === "PPP-" + code)
-    );
-  });
-  return matches.length === 1 ? matches[0] : undefined;
-}
 
 export function DirectOrderLookup() {
   const { t, lang } = usePPP();
@@ -35,7 +17,7 @@ export function DirectOrderLookup() {
     const data = new FormData(event.currentTarget);
     const phone = String(data.get("phone") ?? "").replace(/\D/g, "");
     const code = String(data.get("code") ?? "").trim();
-    if (phone.length < 10 || phone.length > 15 || !code.replace(/^#\s*/, "")) {
+    if (phone.length < 10 || phone.length > 15 || code.replace(/^#\s*/, "").length < 4) {
       setResult("invalid");
       return;
     }
@@ -58,6 +40,7 @@ export function DirectOrderLookup() {
       </p>
       <form
         method="post"
+        aria-busy={busy}
         onSubmit={lookup}
         onChange={() => setResult("idle")}
         className="mt-5 grid max-w-md gap-3"

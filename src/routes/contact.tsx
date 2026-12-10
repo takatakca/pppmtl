@@ -7,10 +7,10 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
-import { hoursLabel } from "@/config/restaurant-hours";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { locationSocial, restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { locationHoursText, locationLabel } from "@/lib/location-hours";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Contact a PPP Pizzeria location by phone or directions, or reach the PPP team about franchise, careers or a general question.",
+          "Find restaurant phone numbers and directions or contact PPP Pizzeria about careers, franchises and general enquiries.",
       },
       { property: "og:title", content: "PPP Contact" },
       {
@@ -27,6 +27,7 @@ export const Route = createFileRoute("/contact")({
         content: "Per-location contact info plus general brand, franchise and careers contact.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: canonicalUrl("/contact") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/contact") }],
@@ -41,7 +42,7 @@ type GeneralTopic = "brand" | "franchise" | "careers" | "press";
 const LEGACY_OWNER_EMAIL = "on2go.ca@gmail.com";
 
 function ContactPage() {
-  const { t } = usePPP();
+  const { t, lang } = usePPP();
   const [topic, setTopic] = useState<Topic>("location");
   const selected = useSelectedRestaurantLocation();
   const [locSlug, setLocSlug] = useState<string | null>(null);
@@ -49,33 +50,45 @@ function ContactPage() {
 
   const location = restaurantLocations.find((l) => l.slug === locSlug) ?? selected;
   const social = locationSocial(location);
+  const active = location.lifecycleStatus === "open";
+  const hours = locationHoursText(location, lang);
 
-  const generalLabels: Record<GeneralTopic, { en: string; fr: string; es: string }> = {
-    brand: { en: "General question", fr: "Question générale", es: "Consulta general" },
-    franchise: { en: "Franchise", fr: "Franchise", es: "Franquicias" },
-    careers: { en: "Careers", fr: "Carrières", es: "Empleo" },
-    press: { en: "Press", fr: "Presse", es: "Prensa" },
+  const generalLabels: Record<GeneralTopic, string> = {
+    brand: t("General question", "Question générale", "Consulta general"),
+    franchise: t("Franchise", "Franchise", "Franquicia"),
+    careers: t("Careers", "Carrières", "Empleo"),
+    press: t("Press", "Presse", "Prensa"),
   };
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
-      <PPPHeader />
+      <PPPHeader {...(topic === "location" ? { pageLocation: location } : {})} />
       <main className="pt-14 lg:pt-24">
         <section className="border-b border-border bg-card/40">
           <div className="mx-auto max-w-[110rem] px-3 py-6 sm:px-6 sm:py-12">
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              {t("Contact PPP", "Contactez PPP", "Contacta a PPP")}
+              {t("Contact PPP", "Contactez PPP", "Contacta con PPP")}
             </p>
             <h1 className="mt-1 font-display text-4xl uppercase leading-none sm:text-7xl">
               {t("Talk to us", "Parlez-nous", "Habla con nosotros")}
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {t(
-                "Choose a location for phone, directions and social — or reach the PPP team directly for franchise, careers or a general question.",
-                "Choisissez un emplacement pour le téléphone, l'itinéraire et les réseaux sociaux — ou joignez directement l'équipe PPP pour la franchise, les carrières ou une question générale.",
-                "Elige un restaurante para consultar su teléfono, ubicación y redes sociales. Para franquicias, empleo o prensa, elige la opción general.",
+                "Choose a restaurant for its phone number and directions. For careers, franchises or media enquiries, select General / corporate.",
+                "Choisissez une succursale pour obtenir son numéro et l’itinéraire. Pour les emplois, les franchises ou les médias, sélectionnez Général / corporatif.",
+                "Elige una sucursal para ver su teléfono y cómo llegar. Para empleo, franquicias o prensa, selecciona General / empresa.",
               )}
             </p>
+            <Link
+              to="/support"
+              className="mt-4 inline-flex min-h-11 items-center font-display text-sm uppercase underline decoration-primary underline-offset-4 focus-ppp"
+            >
+              {t(
+                "Get help with an order",
+                "Obtenir de l’aide pour une commande",
+                "Obtener ayuda con un pedido",
+              )}
+            </Link>
           </div>
         </section>
 
@@ -91,7 +104,7 @@ function ContactPage() {
                   : "border-border text-muted-foreground hover:text-foreground"
               }`}
             >
-              {t("Location", "Emplacement", "Restaurante")}
+              {t("Location", "Succursale", "Sucursal")}
             </button>
             <button
               type="button"
@@ -103,7 +116,7 @@ function ContactPage() {
                   : "border-border text-muted-foreground hover:text-foreground"
               }`}
             >
-              {t("General / corporate", "Général / corporatif", "Consultas generales")}
+              {t("General / corporate", "Général / corporatif", "General / empresa")}
             </button>
           </div>
 
@@ -124,23 +137,19 @@ function ContactPage() {
                   >
                     {l.neighborhood}
                     {l.lifecycleStatus !== "open" && (
-                      <span className="ml-1.5 text-[0.6rem] font-normal normal-case opacity-70">
-                        {l.lifecycleStatus === "coming_soon"
-                          ? t("(planned)", "(en projet)", "(en proyecto)")
-                          : l.lifecycleStatus === "temporarily_closed"
-                            ? t(
-                                "(temporarily closed)",
-                                "(fermé temporairement)",
-                                "(cerrado temporalmente)",
-                              )
-                            : t("(closed)", "(fermé)", "(cerrado)")}
+                      <span className="ml-1.5 text-xs font-normal normal-case">
+                        ({locationLabel(l, lang)})
                       </span>
                     )}
                   </button>
                 ))}
               </div>
 
-              <div className="border border-border bg-card p-4 sm:p-6">
+              <div
+                id="location-options"
+                tabIndex={-1}
+                className="scroll-mt-28 border border-border bg-card p-4 focus-ppp sm:p-6"
+              >
                 <h2 className="font-display text-2xl uppercase leading-none">
                   {location.displayName}
                 </h2>
@@ -150,37 +159,44 @@ function ContactPage() {
                   {location.postalCode ? ` ${location.postalCode}` : ""}
                 </p>
 
-                {location.lifecycleStatus === "open" && (
-                  <>
-                    <p className="mt-3 text-sm font-semibold">{hoursLabel(location, t)}</p>
-                    <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                      {location.phone && (
-                        <a
-                          href={`tel:${location.phone.e164}`}
-                          className="flex items-center gap-2 border border-border px-3 py-3 text-sm font-bold hover:border-primary focus-ppp"
-                        >
-                          <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
-                          {location.phone.display}
-                        </a>
+                {hours && <p className="mt-2 text-sm">{hours}</p>}
+                {active ? (
+                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                    {location.phone && (
+                      <a
+                        href={`tel:${location.phone.e164}`}
+                        className="flex items-center gap-2 border border-border px-3 py-3 text-sm font-bold uppercase tracking-wide transition-colors hover:border-primary focus-ppp"
+                      >
+                        <Phone className="h-4 w-4 text-primary" />
+                        {location.phone.display}
+                      </a>
+                    )}
+                    {location.google.directionsUrl && (
+                      <a
+                        href={location.google.directionsUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center gap-2 border border-border px-3 py-3 text-sm font-bold uppercase tracking-wide transition-colors hover:border-primary focus-ppp"
+                      >
+                        <MapPin className="h-4 w-4 text-primary" />
+                        {t("Directions", "Itinéraire", "Cómo llegar")}
+                        <ExternalLink className="ml-auto h-3.5 w-3.5 text-muted-foreground" />
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <p className="mt-4 border border-border bg-background p-3 text-sm">
+                    {locationLabel(location, lang)}.{" "}
+                    <Link to="/locations" className="underline underline-offset-4 focus-ppp">
+                      {t(
+                        "Find another restaurant",
+                        "Trouver une autre succursale",
+                        "Buscar otra sucursal",
                       )}
-                      {location.google.directionsUrl && (
-                        <a
-                          href={location.google.directionsUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center gap-2 border border-border px-3 py-3 text-sm font-bold hover:border-primary focus-ppp"
-                        >
-                          <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
-                          {t("Directions", "Itinéraire", "Cómo llegar")}
-                          <ExternalLink
-                            className="ml-auto h-3.5 w-3.5 text-muted-foreground"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      )}
-                    </div>
-                  </>
+                    </Link>
+                  </p>
                 )}
+
                 <div className="mt-3 flex gap-2">
                   {social.facebook && (
                     <a
@@ -205,30 +221,6 @@ function ContactPage() {
                     </a>
                   )}
                 </div>
-
-                {location.lifecycleStatus === "open" ? (
-                  <Link
-                    to="/support"
-                    className="mt-4 inline-block py-3 text-sm font-semibold underline focus-ppp"
-                  >
-                    {t(
-                      "Get help with an order",
-                      "Obtenir de l’aide pour une commande",
-                      "Obtener ayuda con un pedido",
-                    )}
-                  </Link>
-                ) : (
-                  <Link
-                    to="/locations"
-                    className="mt-4 inline-block py-3 text-sm font-semibold underline focus-ppp"
-                  >
-                    {t(
-                      "Find another restaurant",
-                      "Trouver un autre restaurant",
-                      "Buscar otro restaurante",
-                    )}
-                  </Link>
-                )}
               </div>
             </div>
           ) : (
@@ -246,43 +238,39 @@ function ContactPage() {
                         : "border-border text-foreground hover:border-primary"
                     }`}
                   >
-                    {t(generalLabels[k].en, generalLabels[k].fr, generalLabels[k].es)}
+                    {generalLabels[k]}
                   </button>
                 ))}
               </div>
 
               <div className="border border-border bg-card p-4 sm:p-6">
                 <h2 className="font-display text-2xl uppercase leading-none">
-                  {t(
-                    generalLabels[generalTopic].en,
-                    generalLabels[generalTopic].fr,
-                    generalLabels[generalTopic].es,
-                  )}
+                  {generalLabels[generalTopic]}
                 </h2>
                 <p className="mt-2 max-w-md text-sm text-muted-foreground">
                   {generalTopic === "franchise" &&
                     t(
-                      "For franchise enquiries, include your preferred city and your questions.",
-                      "Pour une demande de franchise, précisez la ville envisagée et vos questions.",
-                      "Para consultas de franquicia, indica la ciudad y tus preguntas.",
+                      "Interested in a PPP franchise? Tell us which area you have in mind.",
+                      "Une franchise PPP vous intéresse? Indiquez le secteur que vous envisagez.",
+                      "¿Te interesa una franquicia de PPP? Indica en qué zona.",
                     )}
                   {generalTopic === "careers" &&
                     t(
                       "Looking for kitchen, counter or delivery work? Tell us which location and role interests you.",
-                      "À la recherche d'un poste en cuisine, au comptoir ou en livraison? Dites-nous quel emplacement et quel poste vous intéresse.",
-                      "Indica el restaurante y el puesto que te interesan.",
+                      "Vous cherchez un emploi en cuisine, au comptoir ou en livraison? Précisez la succursale et le poste qui vous intéressent.",
+                      "¿Buscas trabajo en cocina, mostrador o reparto? Indica la sucursal y el puesto que te interesan.",
                     )}
                   {generalTopic === "press" &&
                     t(
                       "Media and press enquiries can be sent to the address below.",
                       "Les demandes des médias peuvent être envoyées à l'adresse ci-dessous.",
-                      "Para consultas de prensa, usa el correo indicado.",
+                      "Envía tus consultas de prensa a la dirección indicada abajo.",
                     )}
                   {generalTopic === "brand" &&
                     t(
-                      "Anything else about PPP as a brand — send it here.",
-                      "Toute autre question sur la marque PPP — envoyez-la ici.",
-                      "Envía tus preguntas sobre PPP a este correo.",
+                      "For general questions about PPP, use the address below.",
+                      "Pour toute question générale sur PPP, écrivez à l’adresse ci-dessous.",
+                      "Para preguntas generales sobre PPP, escribe a la dirección de abajo.",
                     )}
                 </p>
 
@@ -295,9 +283,9 @@ function ContactPage() {
                 </a>
                 <p className="mt-2 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
                   {t(
-                    "Temporary PPP inbox for general enquiries. For order updates, call the restaurant.",
-                    "Adresse temporaire de PPP pour les demandes générales. Pour le suivi d’une commande, appelez le restaurant.",
-                    "Correo temporal de PPP para consultas generales. Para saber el estado de un pedido, llama al restaurante.",
+                    "Temporary contact for PPP. For an order in progress, call the restaurant.",
+                    "Adresse temporaire de PPP. Pour une commande en cours, appelez la succursale.",
+                    "Correo temporal de PPP. Para un pedido en curso, llama a la sucursal.",
                   )}
                 </p>
               </div>
@@ -305,11 +293,11 @@ function ContactPage() {
           )}
         </div>
       </main>
-      <PPPFooter />
-      <MobileOrderBar />
+      <PPPFooter pageLocation={topic === "location" ? location : selected} />
+      <MobileOrderBar locationDetails={topic === "location"} />
       <SearchOverlay />
       <LocationSheet />
-      <OrderSheet />
+      <OrderSheet pageLocation={topic === "location" ? location : selected} />
     </div>
   );
 }

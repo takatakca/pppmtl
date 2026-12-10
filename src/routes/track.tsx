@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink, Phone } from "lucide-react";
-import { openLocations } from "@/config/locations";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -29,6 +28,7 @@ export const Route = createFileRoute("/track")({
         content: "Pick the way you ordered to find the right place to check its status.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: canonicalUrl("/track") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/track") }],
@@ -60,7 +60,7 @@ const marketplaceMeta: Record<
 };
 
 function TrackPage() {
-  const { t } = usePPP();
+  const { t, tr } = usePPP();
   const location = useSelectedRestaurantLocation();
   const [provider, setProvider] = useState<Provider>(null);
   function choose(p: Exclude<Provider, null>) {
@@ -82,9 +82,9 @@ function TrackPage() {
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {t(
-                "Tell us how you ordered and we'll point you to the right place to check its status.",
-                "Dites-nous comment vous avez commandé et nous vous dirigerons au bon endroit pour vérifier son état.",
-                "Indica cómo hiciste el pedido para saber dónde consultar su estado.",
+                "Select how you ordered to find your receipt or contact the right team.",
+                "Choisissez votre mode de commande pour retrouver votre reçu ou joindre la bonne équipe.",
+                "Elige cómo hiciste el pedido para ver tu recibo o contactar con el equipo correspondiente.",
               )}
             </p>
           </div>
@@ -92,7 +92,7 @@ function TrackPage() {
 
         <div className="mx-auto max-w-[70rem] px-3 py-6 sm:px-6 lg:py-12">
           <p className="mb-3 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-            {t("How did you order?", "Comment avez-vous commandé?", "¿Cómo hiciste tu pedido?")}
+            {t("How did you order?", "Comment avez-vous commandé?", "¿Cómo hiciste el pedido?")}
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {(
@@ -128,72 +128,66 @@ function TrackPage() {
               <DirectOrderLookup />
               <div>
                 <Link
-                  to="/contact"
+                  to="/support"
                   className="inline-flex py-3 text-sm font-semibold underline focus-ppp"
                 >
-                  {t("Contact a restaurant", "Joindre un restaurant", "Contactar a un restaurante")}
+                  {tr("navigation.support")}
                 </Link>
               </div>
             </div>
           )}
 
           {provider === "phone" && (
-            <section className="mt-8 border border-border p-5">
+            <div className="mt-8 border border-border p-5">
               <h2 className="font-display text-2xl uppercase leading-none">
                 {t(
-                  "Call about a phone order",
-                  "Suivi d’une commande téléphonique",
-                  "Consulta sobre un pedido telefónico",
+                  "Check a phone order",
+                  "Suivre une commande téléphonique",
+                  "Consultar un pedido telefónico",
                 )}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  "Call PPP and tell us which restaurant took your order and when you called. Have your order number handy if you have one.",
-                  "Appelez PPP et précisez le restaurant et l’heure de votre appel. Si vous avez un numéro de commande, gardez-le à portée de main.",
-                  "Llama a PPP e indica el restaurante y la hora de tu llamada. Ten a mano el número de pedido si lo tienes.",
+                  "Call the restaurant where you placed the order. Mention the location, the name on the order and when you called.",
+                  "Appelez le restaurant où vous avez commandé. Précisez la succursale, le nom sur la commande et l’heure de votre appel.",
+                  "Llama al restaurante donde hiciste el pedido. Indica la sucursal, el nombre del pedido y la hora de tu llamada.",
                 )}
               </p>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {openLocations
-                  .filter((store) => store.phone)
-                  .map((store) => (
-                    <li className="border border-border p-4" key={store.id}>
-                      <h3 className="font-semibold">{store.neighborhood}</h3>
-                      <p className="text-sm">{store.address}</p>
-                      <a
-                        href={`tel:${store.phone!.e164}`}
-                        className="mt-3 inline-flex min-h-11 items-center gap-2 bg-primary px-4 text-primary-foreground focus-ppp"
-                      >
-                        <Phone className="h-4 w-4" aria-hidden="true" />
-                        <span className="sr-only">
-                          {t("Call", "Appeler", "Llamar a")} {store.neighborhood}
-                        </span>
-                        {store.phone!.display}
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-              <Link to="/locations" className="mt-4 inline-block py-3 text-sm underline focus-ppp">
-                {t(
-                  "Restaurant details",
-                  "Fiches des restaurants",
-                  "Información de los restaurantes",
+              <div className="mt-4 flex flex-wrap gap-2">
+                {location.lifecycleStatus === "open" && location.phone && (
+                  <a
+                    href={`tel:${location.phone.e164}`}
+                    className="press-tap inline-flex items-center gap-2 bg-primary px-4 py-3 font-display text-sm uppercase text-primary-foreground focus-ppp"
+                  >
+                    <Phone className="h-4 w-4" />
+                    {location.neighborhood} {location.phone.display}
+                  </a>
                 )}
-              </Link>
-            </section>
+                <Link
+                  to="/phone-order"
+                  className="press-tap inline-flex items-center gap-2 border border-border px-4 py-3 font-display text-sm uppercase hover:border-primary focus-ppp"
+                >
+                  {t(
+                    "Phone ordering and hours",
+                    "Commande par téléphone et horaires",
+                    "Pedidos por teléfono y horarios",
+                  )}
+                </Link>
+              </div>
+            </div>
           )}
 
           {(provider === "uber_eats" || provider === "doordash" || provider === "skip") && (
             <div className="mt-8 border border-border p-5">
               <h2 className="font-display text-2xl uppercase leading-none">
-                {t("Tracked on ", "Suivie sur ", "Seguimiento en ")}
+                {t("Tracked on ", "Suivi sur ", "Seguimiento en ")}
                 {marketplaceMeta[provider].labelEn}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
                   `Orders placed on ${marketplaceMeta[provider].labelEn} are tracked entirely in that app or on its website — PPP does not have access to live status for marketplace orders.`,
-                  `Les commandes passées sur ${marketplaceMeta[provider].labelFr} sont suivies entièrement dans cette application ou sur son site — PPP n'a pas accès à l'état en direct des commandes de plateformes tierces.`,
-                  `Consulta el estado de tu pedido en la aplicación o el sitio web de ${marketplaceMeta[provider].labelEn}.`,
+                  `Les commandes passées sur ${marketplaceMeta[provider].labelFr} se suivent dans l’application ou sur le site de cette plateforme.`,
+                  `Consulta tu pedido de ${marketplaceMeta[provider].labelEn} en la aplicación o el sitio web de esa plataforma.`,
                 )}
               </p>
               <a
@@ -206,20 +200,11 @@ function TrackPage() {
                 {t(
                   `Open ${marketplaceMeta[provider].labelEn} orders`,
                   `Ouvrir les commandes ${marketplaceMeta[provider].labelFr}`,
-                  `Abrir pedidos de ${marketplaceMeta[provider].labelEn}`,
+                  `Abrir los pedidos de ${marketplaceMeta[provider].labelEn}`,
                 )}
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>
-          )}
-
-          {!provider && (
-            <Link
-              to="/contact"
-              className="mt-6 inline-block py-3 text-sm font-semibold underline focus-ppp"
-            >
-              {t("Contact a restaurant", "Joindre un restaurant", "Contactar a un restaurante")}
-            </Link>
           )}
         </div>
       </main>

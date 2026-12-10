@@ -1,4 +1,4 @@
-import { hoursLabel } from "@/config/restaurant-hours";
+import { locationHoursText, locationLabel } from "@/lib/location-hours";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin, Phone } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -13,7 +13,7 @@ import { canonicalUrl } from "@/config/site";
 
 const neighborhoods = new Intl.ListFormat("en-CA").format(openLocations.map((l) => l.neighborhood));
 const description = neighborhoods
-  ? `Find PPP Pizzeria addresses, phone numbers and ordering options in ${neighborhoods}. Check planned openings and closures across Greater Montréal.`
+  ? `Find PPP Pizzeria addresses, hours, phone numbers and ordering options in ${neighborhoods}. Check planned openings and closures across Greater Montréal.`
   : "Check PPP Pizzeria locations, planned openings and closures across Greater Montréal.";
 
 export const Route = createFileRoute("/locations/")({
@@ -53,25 +53,21 @@ function LocationsPage() {
         <Section
           title={t("Operating restaurants", "Restaurants en activité", "Restaurantes en actividad")}
           status="open"
-          badge={t("Active", "En activité", "Activo")}
           badgeClass="border-primary text-foreground"
         />
         <Section
           title={t("Temporary closures", "Fermetures temporaires", "Cierres temporales")}
           status="temporarily_closed"
-          badge={t("Temporarily closed", "Fermé temporairement", "Cerrado temporalmente")}
           badgeClass="border-border text-muted-foreground"
         />
         <Section
           title={t("Planned openings", "Ouvertures prévues", "Próximas aperturas")}
           status="coming_soon"
-          badge={t("Planned", "En projet", "En proyecto")}
           badgeClass="border-accent text-accent"
         />
         <Section
           title={t("Former locations", "Anciens restaurants", "Antiguos locales")}
           status="closed"
-          badge={t("Closed", "Fermé", "Cerrado")}
           badgeClass="border-border text-muted-foreground"
         />
       </main>
@@ -87,15 +83,13 @@ function LocationsPage() {
 function Section({
   title,
   status,
-  badge,
   badgeClass,
 }: {
   title: string;
   status: LocationLifecycle;
-  badge: string;
   badgeClass: string;
 }) {
-  const { t } = usePPP();
+  const { t, lang } = usePPP();
   const locations = restaurantLocations.filter((l) => l.lifecycleStatus === status);
   if (locations.length === 0) return null;
 
@@ -110,7 +104,7 @@ function Section({
               <span
                 className={`border px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${badgeClass}`}
               >
-                {badge}
+                {locationLabel(l, lang)}
               </span>
             </div>
             <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
@@ -119,7 +113,9 @@ function Section({
                 {l.address}, {l.city} ({l.province}) {l.postalCode}
               </span>
             </p>
-            {status === "open" && <p className="mt-2 text-sm font-semibold">{hoursLabel(l, t)}</p>}
+            {status === "open" && (
+              <p className="mt-2 text-sm font-semibold">{locationHoursText(l, lang)}</p>
+            )}
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <Link
                 to="/locations/$slug"

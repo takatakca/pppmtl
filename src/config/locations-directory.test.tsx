@@ -20,7 +20,10 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
 
 const locale = vi.hoisted(() => ({ index: 0 }));
 vi.mock("@/context/ppp-store", () => ({
-  usePPP: () => ({ t: (...values: string[]) => values[locale.index] }),
+  usePPP: () => ({
+    lang: ["en", "fr", "es"][locale.index],
+    t: (...values: string[]) => values[locale.index],
+  }),
 }));
 
 describe("PPP location directory", () => {
@@ -45,9 +48,9 @@ describe("PPP location directory", () => {
   });
 
   it.each([
-    [0, "Temporarily closed", "Closed", "Planned"],
-    [1, "Fermé temporairement", "Fermé", "En projet"],
-    [2, "Cerrado temporalmente", "Cerrado", "En proyecto"],
+    [0, "Temporarily closed", "Closed", "Opening soon"],
+    [1, "Fermé temporairement", "Fermé", "Ouverture prévue"],
+    [2, "Cerrado temporalmente", "Cerrado", "Próxima apertura"],
   ] as const)(
     "distinguishes every store and contact in locale %i",
     (index, paused, closed, planned) => {
@@ -55,6 +58,7 @@ describe("PPP location directory", () => {
       const html = renderToStaticMarkup(<Page />);
       const cards = html.match(/<li\b.*?<\/li>/g) ?? [];
       expect(cards).toHaveLength(restaurantLocations.length);
+      expect(html).toContain(["the next day", "le lendemain", "del día siguiente"][index]);
       expect(html).not.toMatch(/open now|ouvert maintenant|abierto ahora/i);
       for (const location of restaurantLocations) {
         const card = cards.find((item) => item.includes(`href="/locations/${location.slug}"`));

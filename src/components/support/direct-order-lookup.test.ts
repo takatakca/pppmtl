@@ -1,7 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
-import { receiptMatch } from "./direct-order-lookup";
-vi.mock("@/lib/orders/orders.functions", () => ({ listMyOrders: vi.fn() }));
-vi.mock("@/context/ppp-store", () => ({ usePPP: vi.fn() }));
+import { describe, expect, it } from "vitest";
+import { receiptMatch } from "@/lib/orders/receipt-match";
 
 describe("authorized PPP Direct receipt selection", () => {
   const first = { id: "real-order-abcde", orderNumber: "PPP-ABCDE" };

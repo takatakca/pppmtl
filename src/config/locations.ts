@@ -10,7 +10,6 @@
  *   Never invent a phone, hour, price or storefront link.
  */
 
-import { weeklyHours } from "@/config/restaurant-hours";
 import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
 
@@ -120,8 +119,8 @@ export const restaurantLocations: RestaurantLocation[] = [
     postalCode: pppBusiness.address.postalCode,
     phone: { display: pppBusiness.phone.display, e164: pppBusiness.phone.e164 },
     lifecycleStatus: "open",
-    statusNote: pppBusiness.hours.currentStatusNote,
-    openingHours: weeklyHours("ndg"),
+    statusNote: null,
+    openingHours: null,
     specialHours: null,
     google: {
       listingUrl: pppBusiness.google.listingUrl,
@@ -206,9 +205,9 @@ export const restaurantLocations: RestaurantLocation[] = [
       titleEn: "PPP Pizzeria Sainte-Catherine E — Montréal",
       titleFr: "PPP Pizzeria Sainte-Catherine E — Montréal",
       descriptionEn:
-        "PPP Pizzeria in Hochelaga is temporarily closed. Find another PPP location in Montréal.",
+        "PPP Pizzeria on Rue Sainte-Catherine E is temporarily closed. Find another PPP location in Montréal.",
       descriptionFr:
-        "PPP Pizzeria à Hochelaga est temporairement fermée. Trouvez un autre restaurant PPP à Montréal.",
+        "PPP Pizzeria de la rue Sainte-Catherine E est temporairement fermée. Trouvez une autre succursale à Montréal.",
     },
     storyEn: "PPP's Sainte-Catherine E kitchen — temporarily paused.",
     storyFr: "La cuisine PPP de Sainte-Catherine E — en pause temporaire.",
@@ -272,7 +271,15 @@ export const restaurantLocations: RestaurantLocation[] = [
     phone: { display: pppBusiness.phone.display, e164: pppBusiness.phone.e164 },
     lifecycleStatus: "open",
     statusNote: null,
-    openingHours: weeklyHours("st-leonard"),
+    openingHours: {
+      monday: [{ opens: "11:00", closes: "23:00" }],
+      tuesday: [{ opens: "11:00", closes: "23:00" }],
+      wednesday: [{ opens: "11:00", closes: "23:00" }],
+      thursday: [{ opens: "11:00", closes: "23:00" }],
+      friday: [{ opens: "11:00", closes: "23:00" }],
+      saturday: [{ opens: "11:00", closes: "23:00" }],
+      sunday: [{ opens: "11:00", closes: "23:00" }],
+    },
     specialHours: null,
     google: {
       listingUrl: null,
@@ -283,12 +290,11 @@ export const restaurantLocations: RestaurantLocation[] = [
       lastSyncedAt: null,
     },
     social: emptySocial,
-    ordering: {
-      ...emptyOrdering,
-      doorDash: "https://www.doordash.com/en-CA/store/33598081/",
-    },
+    // DoorDash lists this store as inactive in both languages (2026-12-10).
+    // Restore the local link only after a storefront check, never substitute NDG.
+    ordering: emptyOrdering,
     discovery: { birdeye: null, restoEnLigne: null },
-    legacy: {},
+    legacy: { doorDash: "https://www.doordash.com/en-CA/store/33598081/" },
     support: {
       directPhone: pppBusiness.phone.e164,
       directPhoneDisplay: pppBusiness.phone.display,
@@ -300,9 +306,9 @@ export const restaurantLocations: RestaurantLocation[] = [
       titleEn: "PPP Pizzeria Saint-Léonard — 5839 Rue Jean-Talon E, Montréal",
       titleFr: "PPP Pizzeria Saint-Léonard — 5839 rue Jean-Talon E, Montréal",
       descriptionEn:
-        "Order pizza, rotisserie and fried chicken, poutine and subs for pickup or delivery from PPP Pizzeria in Saint-Léonard.",
+        "Find PPP Pizzeria on Jean-Talon East in Saint-Léonard. See regular hours, phone number and directions.",
       descriptionFr:
-        "Commandez pizza, poulet rôti et frit, poutine et sous-marins pour emporter ou en livraison chez PPP Pizzeria à Saint-Léonard.",
+        "Consultez les heures habituelles, le numéro de téléphone et l’itinéraire du PPP Pizzeria de Saint-Léonard.",
     },
     storyEn: null,
     storyFr: null,

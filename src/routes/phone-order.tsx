@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Phone, MapPin } from "lucide-react";
+import { Phone, Info } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
-import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
-import { hoursLabel } from "@/config/restaurant-hours";
 import { canOrder } from "@/config/locations";
+import { locationHoursText, locationLabel } from "@/lib/location-hours";
+import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/phone-order")({
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/phone-order")({
       {
         name: "description",
         content:
-          "Find the phone number, address and regular hours of your PPP Pizzeria restaurant. Check what to have ready when you call.",
+          "Find the phone number and ordering options for your PPP Pizzeria location in Montréal. Check what to have ready when you call.",
       },
       { property: "og:title", content: "Order by phone" },
       {
@@ -26,6 +26,7 @@ export const Route = createFileRoute("/phone-order")({
         content: "Everything you need before calling PPP Pizzeria to place an order.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: canonicalUrl("/phone-order") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/phone-order") }],
@@ -34,108 +35,131 @@ export const Route = createFileRoute("/phone-order")({
 });
 
 function PhoneOrderPage() {
-  const { t } = usePPP();
+  const { t, lang, openLocationSheet } = usePPP();
   const location = useSelectedRestaurantLocation();
-  const phone = location.lifecycleStatus === "open" ? location.phone : null;
+  const active = location.lifecycleStatus === "open";
+  const phone = active ? location.phone : null;
+  const hours = active ? locationHoursText(location, lang) : null;
+  const direct = canOrder(location);
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
-      <PPPHeader />
+      <PPPHeader {...(direct ? {} : { pageLocation: location })} />
       <main className="pt-14 lg:pt-24">
         <section className="border-b border-border bg-card/40">
           <div className="mx-auto max-w-[70rem] px-3 py-6 sm:px-6 sm:py-12">
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              PPP Pizzeria
+              {location.neighborhood}
             </p>
             <h1 className="mt-1 font-display text-4xl uppercase leading-none sm:text-7xl">
-              {t("Order by phone", "Commander par téléphone", "Pedidos por teléfono")}
+              {t("Order by phone", "Commander par téléphone", "Pedir por teléfono")}
             </h1>
           </div>
         </section>
-        <div className="mx-auto grid max-w-[70rem] gap-6 px-3 py-6 sm:px-6 lg:grid-cols-2 lg:py-12">
-          <section className="border border-border p-5">
-            <h2 className="font-display text-2xl uppercase leading-none">
-              {location.neighborhood}
-            </h2>
-            <p className="mt-3 flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-              {location.address}, {location.city}
-            </p>
-            {phone ? (
-              <>
-                <p className="mt-3 text-sm font-semibold">{hoursLabel(location, t)}</p>
-                <a
-                  href={`tel:${phone.e164}`}
-                  className="press-tap mt-5 inline-flex items-center gap-3 bg-primary px-5 py-4 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-                >
-                  <Phone className="h-5 w-5" aria-hidden="true" />
-                  <span className="sr-only">
-                    {t("Call", "Appeler", "Llamar a")} {location.neighborhood}
-                  </span>
-                  {phone.display}
-                </a>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  {t(
-                    "Mention this restaurant when you call the shared PPP number.",
-                    "Précisez le restaurant lorsque vous appelez le numéro commun de PPP.",
-                    "Indica el restaurante al llamar al número compartido de PPP.",
-                  )}
-                </p>
-              </>
-            ) : (
-              <p className="mt-3">
-                {t(
-                  "Choose another restaurant to order by phone.",
-                  "Choisissez un autre restaurant pour commander par téléphone.",
-                  "Elige otro restaurante para pedir por teléfono.",
-                )}
-              </p>
-            )}
-            <Link
-              to="/locations"
-              className="mt-4 block py-3 text-sm font-semibold underline focus-ppp"
+
+        <div className="mx-auto max-w-[70rem] px-3 py-6 sm:px-6 lg:py-12">
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+            <div
+              id="location-options"
+              tabIndex={-1}
+              className="scroll-mt-28 border border-border p-5 focus-ppp"
             >
-              {t("All restaurants and hours", "Restaurants et horaires", "Restaurantes y horarios")}
-            </Link>
-          </section>
-          <section className="border border-border p-5">
-            <h2 className="font-display text-xl uppercase leading-none">
-              {t("What to have ready", "Avant d’appeler", "Antes de llamar")}
-            </h2>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
-              <li>
-                {t(
-                  "Your dishes, sizes and any changes",
-                  "Vos plats, les formats et les modifications souhaitées",
-                  "Los platos, tamaños y cambios que quieres",
-                )}
-              </li>
-              <li>
-                {t(
-                  "Pickup or delivery, with the delivery address if needed",
-                  "Cueillette ou livraison et, au besoin, l’adresse de livraison",
-                  "Recogida o entrega y, si corresponde, la dirección de entrega",
-                )}
-              </li>
-              <li>
-                {t(
-                  "Confirm the total, payment options and estimated time before hanging up.",
-                  "Avant de raccrocher, confirmez le total, les modes de paiement et le délai prévu.",
-                  "Antes de colgar, confirma el total, los métodos de pago y el tiempo estimado.",
-                )}
-              </li>
-            </ul>
-            <div className="mt-5 grid gap-3 border-t border-border pt-5">
-              {canOrder(location) ? (
-                <Link to="/order" className="py-2 font-semibold underline focus-ppp">
-                  {t("Order with PPP Direct", "Commander avec PPP Direct", "Pedir con PPP Direct")}
-                </Link>
+              <h2 className="font-display text-2xl uppercase leading-none">
+                {location.displayName}
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {location.address}, {location.city}, {location.province} {location.postalCode}
+              </p>
+              {hours && <p className="mt-1 text-sm">{hours}</p>}
+
+              {phone ? (
+                <>
+                  <a
+                    href={`tel:${phone.e164}`}
+                    className="press-tap mt-5 inline-flex items-center gap-3 bg-primary px-6 py-4 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
+                    style={{ boxShadow: "var(--shadow-glow)" }}
+                  >
+                    <Phone className="h-6 w-6" />
+                    {phone.display}
+                  </a>
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    {t(
+                      `Ask for ${location.neighborhood} when you call. Confirm the pickup or delivery time with the team.`,
+                      `Demandez la succursale de ${location.neighborhood} et confirmez l’heure de cueillette ou de livraison.`,
+                      `Pide la sucursal de ${location.neighborhood} y confirma la hora de recogida o entrega.`,
+                    )}
+                  </p>
+                </>
               ) : (
-                location.lifecycleStatus === "open" && (
+                <p className="mt-5 flex items-center gap-2 border border-border bg-card/50 p-4 text-sm">
+                  <Info className="h-4 w-4 shrink-0 text-primary" />
+                  {active
+                    ? t(
+                        "No published phone number.",
+                        "Aucun numéro de téléphone publié.",
+                        "No hay teléfono publicado.",
+                      )
+                    : locationLabel(location, lang)}
+                </p>
+              )}
+
+              <button
+                type="button"
+                onClick={openLocationSheet}
+                className="mt-4 min-h-11 font-display text-sm uppercase underline decoration-primary underline-offset-4 focus-ppp"
+              >
+                {t(
+                  "Choose another location",
+                  "Choisir une autre succursale",
+                  "Elegir otra sucursal",
+                )}
+              </button>
+            </div>
+
+            <div className="border border-border p-5">
+              <h2 className="font-display text-xl uppercase leading-none">
+                {t("Before you call", "Avant d’appeler", "Antes de llamar")}
+              </h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+                <li>
+                  {t(
+                    "Choose your items, sizes and extras.",
+                    "Choisissez vos plats, leurs formats et vos extras.",
+                    "Elige tus platos, tamaños y extras.",
+                  )}
+                </li>
+                <li>
+                  {t(
+                    "For delivery, have your address and phone number ready.",
+                    "Pour la livraison, préparez votre adresse et votre numéro de téléphone.",
+                    "Para entrega a domicilio, ten a mano tu dirección y tu teléfono.",
+                  )}
+                </li>
+                <li>
+                  {t(
+                    "Ask which payment methods are accepted.",
+                    "Vérifiez les modes de paiement acceptés.",
+                    "Pregunta qué formas de pago se aceptan.",
+                  )}
+                </li>
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-3 border-t border-border pt-4">
+                {direct ? (
+                  <Link
+                    to="/order"
+                    className="press-tap border border-border px-4 py-3 font-display text-sm uppercase hover:border-primary focus-ppp"
+                  >
+                    {t(
+                      "Order with PPP Direct",
+                      "Commander avec PPP Direct",
+                      "Pedir con PPP Direct",
+                    )}
+                  </Link>
+                ) : active ? (
                   <Link
                     to="/locations/$slug"
                     params={{ slug: location.slug }}
-                    className="py-2 font-semibold underline focus-ppp"
+                    className="press-tap border border-border px-4 py-3 font-display text-sm uppercase hover:border-primary focus-ppp"
                   >
                     {t(
                       "See ordering options",
@@ -143,17 +167,20 @@ function PhoneOrderPage() {
                       "Ver opciones de pedido",
                     )}
                   </Link>
-                )
-              )}
-              <Link to="/track" className="py-2 font-semibold underline focus-ppp">
-                {t("Track an order", "Suivre une commande", "Seguir un pedido")}
-              </Link>
+                ) : null}
+                <Link
+                  to="/track"
+                  className="press-tap border border-border px-4 py-3 font-display text-sm uppercase hover:border-primary focus-ppp"
+                >
+                  {t("Track an order", "Suivre une commande", "Seguir un pedido")}
+                </Link>
+              </div>
             </div>
-          </section>
+          </div>
         </div>
       </main>
       <PPPFooter />
-      <MobileOrderBar />
+      <MobileOrderBar locationDetails={!direct} />
       <SearchOverlay />
       <LocationSheet />
       <OrderSheet />

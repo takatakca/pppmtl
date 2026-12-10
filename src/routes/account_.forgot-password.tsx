@@ -3,10 +3,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { MailCheck } from "lucide-react";
 import { AuthShell } from "@/components/account/auth-shell";
 import { Field } from "@/components/account/field";
-import { PPPHeader } from "@/components/layout/ppp-header";
-import { PPPFooter } from "@/components/layout/ppp-footer";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
+import { PPPFooter } from "@/components/layout/ppp-footer";
+import { PPPHeader } from "@/components/layout/ppp-header";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { usePPP } from "@/context/ppp-store";
 import { authRepository, backendEnabled } from "@/lib/customer/repositories";
@@ -15,7 +15,7 @@ import { canonicalUrl } from "@/config/site";
 
 const pageTitle = backendEnabled ? "Reset your PPP password" : "PPP account help";
 const description = backendEnabled
-  ? "Request a secure password reset link for your PPP customer account."
+  ? "Request a password reset link for your PPP account."
   : "Order as a guest or get help with an existing PPP order.";
 
 export const Route = createFileRoute("/account_/forgot-password")({
@@ -31,42 +31,38 @@ export const Route = createFileRoute("/account_/forgot-password")({
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/account/forgot-password") }],
   }),
-  component: ForgotPasswordPage,
+  component: backendEnabled ? ForgotPasswordPage : GuestHelp,
 });
 
-function ForgotPasswordPage() {
-  if (backendEnabled) return <PasswordResetForm />;
-  return <GuestAccountHelp />;
-}
-
-function GuestAccountHelp() {
+// Old bookmarks still work without collecting an email or advertising account benefits.
+function GuestHelp() {
   const { t } = usePPP();
   return (
-    <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+    <div className="min-h-dvh bg-background">
       <PPPHeader />
-      <main className="mx-auto max-w-2xl px-4 pt-24 pb-12 sm:px-6 lg:pt-36">
+      <main className="mx-auto max-w-3xl px-4 pb-16 pt-24 sm:px-6 lg:pt-32">
         <h1 className="font-display text-4xl uppercase leading-none sm:text-5xl">
-          {t("PPP account help", "Aide au compte PPP", "Ayuda con tu cuenta PPP")}
+          {t("PPP account help", "Aide au compte PPP", "Ayuda con la cuenta PPP")}
         </h1>
-        <p className="mt-4 text-muted-foreground">
+        <p className="mt-4 max-w-xl">
           {t(
-            "PPP accounts and password resets are unavailable. You can still order as a guest or get help with an order.",
-            "Les comptes PPP et la réinitialisation du mot de passe sont indisponibles. Vous pouvez commander sans compte ou obtenir de l’aide pour une commande.",
-            "Las cuentas PPP y el restablecimiento de contraseñas no están disponibles. Puedes pedir sin cuenta o recibir ayuda con un pedido.",
+            "Password resets are unavailable on this site. You can order or get help without a PPP account.",
+            "La réinitialisation du mot de passe est indisponible sur ce site. Vous pouvez commander ou obtenir de l’aide sans compte PPP.",
+            "No puedes restablecer la contraseña en este sitio. Puedes hacer un pedido o pedir ayuda sin una cuenta PPP.",
           )}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/order"
-            className="press-tap bg-primary px-5 py-3 font-display text-lg uppercase leading-tight text-primary-foreground focus-ppp"
+            className="press-tap bg-primary px-5 py-3 font-display text-xl uppercase leading-tight text-primary-foreground focus-ppp"
           >
             {t("Order as a guest", "Commander sans compte", "Pedir sin cuenta")}
           </Link>
           <Link
             to="/support"
-            className="press-tap border border-border px-5 py-3 font-display text-lg uppercase leading-tight hover:border-primary focus-ppp"
+            className="press-tap border border-border px-5 py-3 font-display text-xl uppercase leading-tight focus-ppp"
           >
-            {t("Order help", "Aide à la commande", "Ayuda con un pedido")}
+            {t("Get order help", "Aide pour une commande", "Ayuda con un pedido")}
           </Link>
         </div>
       </main>
@@ -78,7 +74,7 @@ function GuestAccountHelp() {
   );
 }
 
-function PasswordResetForm() {
+function ForgotPasswordPage() {
   const { t } = usePPP();
   const [email, setEmail] = useState("");
   const [touched, setTouched] = useState(false);
@@ -92,30 +88,40 @@ function PasswordResetForm() {
     if (emailError(email)) return;
     setPending(true);
     setNotice(null);
-    const result = await authRepository.requestPasswordReset(email.trim());
-    setPending(false);
-    if (result.ok) setSentTo(email.trim());
-    else setNotice(result.message);
+    const failure = t(
+      "We couldn't process your request. Please try again later.",
+      "Impossible de traiter la demande. Réessayez plus tard.",
+      "No pudimos procesar tu solicitud. Inténtalo más tarde.",
+    );
+    try {
+      const result = await authRepository.requestPasswordReset(email.trim());
+      if (result.ok) setSentTo(email.trim());
+      else setNotice(failure);
+    } catch {
+      setNotice(failure);
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
     <AuthShell
       eyebrow={t("Account help", "Aide au compte", "Ayuda con tu cuenta")}
-      title={t("Reset your password", "Réinitialiser le mot de passe", "Restablecer tu contraseña")}
+      title={t("Reset your password", "Réinitialiser le mot de passe", "Restablecer la contraseña")}
       intro={t(
-        "Enter the email on your PPP account and we'll send a secure reset link.",
-        "Entrez le courriel de votre compte PPP et nous enverrons un lien sécurisé.",
-        "Escribe el correo de tu cuenta PPP para recibir un enlace seguro.",
+        "Enter the email address associated with your PPP account.",
+        "Entrez l’adresse courriel associée à votre compte PPP.",
+        "Ingresa el correo electrónico de tu cuenta PPP.",
       )}
     >
       {sentTo ? (
-        <div className="rise-in border border-border bg-card p-5">
+        <div role="status" className="rise-in border border-border bg-card p-5">
           <MailCheck className="h-6 w-6 text-accent" />
           <p className="mt-3 text-sm text-muted-foreground">
             {t(
-              "If that account exists, we sent a reset link to the address below.",
-              "Si ce compte existe, nous avons envoyé un lien à l’adresse ci-dessous.",
-              "Si existe una cuenta, enviamos un enlace a la siguiente dirección.",
+              "If you have an account, check your inbox for the reset link.",
+              "Si vous avez un compte, consultez votre boîte de réception pour trouver le lien de réinitialisation.",
+              "Si tienes una cuenta, busca el enlace de restablecimiento en tu bandeja de entrada.",
             )}
           </p>
           <p className="mt-1 font-display text-2xl uppercase">{maskEmail(sentTo)}</p>
@@ -127,19 +133,24 @@ function PasswordResetForm() {
             type="email"
             autoComplete="email"
             value={email}
+            disabled={pending}
             onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={touched && !!emailError(email)}
             error={
               touched && emailError(email)
                 ? t(
                     "Enter a valid email address.",
                     "Entrez une adresse courriel valide.",
-                    "Escribe un correo electrónico válido.",
+                    "Ingresa un correo electrónico válido.",
                   )
                 : null
             }
           />
           {notice && (
-            <p className="rise-in border border-border bg-card p-3 text-[0.75rem] text-muted-foreground">
+            <p
+              role="alert"
+              className="rise-in border border-border bg-card p-3 text-[0.75rem] text-muted-foreground"
+            >
               {notice}
             </p>
           )}
@@ -152,7 +163,7 @@ function PasswordResetForm() {
           </button>
           <p className="text-center text-[0.65rem] uppercase tracking-widest text-muted-foreground">
             <Link to="/account/sign-in" className="text-accent underline focus-ppp">
-              {t("Back to sign in", "Retour à la connexion", "Volver al inicio de sesión")}
+              {t("Back to sign in", "Retour à la connexion", "Volver a iniciar sesión")}
             </Link>
           </p>
         </form>
