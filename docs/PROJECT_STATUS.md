@@ -1,3 +1,12 @@
+## 2026-12-10 16:45 HNE — OOEUF NDG live-ordering audit — NON FINALISÉ
+
+GitHub is connected; this audit is being recorded in GitHub only. Google Drive remains unavailable (`DISABLED_BY_ADMIN` / `NOT_AVAILABLE`), so no Drive journal was read or synchronized.
+
+Public checks (2026-12-09): Uber Eats O'OEUFS EXPRESS NDG page opened, showed 16:30–03:15 and sample prices Big Matt $12.00 / Hamburger $8.40 / classic poutine $8.39. Delivery showed unavailable until an address is entered; pickup was only a visible tab, not a completed test. Postal code H4B 2V5 conflicts with earlier H3X 2B6 source. Item details failed to load; no cart, fees, tax, checkout or receipt verified. Official DoorDash 34525477 inaccessible / previously shown inactive; alternative 27870472 cannot be attributed to NDG. Clover 6280 returned JavaScript-only shell. No order/payment/refund or merchant portal changes.
+
+PR #43 proposes hiding the unverified official NDG DoorDash link (`live:false`) and adds a regression test. PR is OPEN, UNMERGED, GitHub reports mergeable=false; exact-head CI and deployment not verified. Uber Eats source link remains unchanged and its live orderability is not established. No deployment or customer-facing completion claimed.
+
+Next: inspect PR/CI; resolve address/postal-code mismatch; verify Uber delivery and pickup, item modifiers and cart totals; confirm DoorDash store 34525477 with merchant; get Clover page functional; run only authorized test flows; verify production runtime SHA. Real payment/refund needs explicit approval. Status EN COURS — NON FINALISÉ; no TERMINÉ email.
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
 
 Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
