@@ -119,3 +119,41 @@ for host in ['https://pppmtl.com','https://www.pppmtl.com']:
             print('html bytes',len(body.encode()))
     last = health()
     print('same version at start and end',first == last and first!='None','counts',dict(counts))
+
+    # Per-host reference check. Only fixed public paths generated from the checked-in ID map.
+    import http.client, time
+    from urllib.parse import urlsplit
+    conn=http.client.HTTPSConnection(urlsplit(host).hostname, timeout=8)
+    wanted=sorted({mapping[i['id']] for i in items if dedicated(i)})
+    ok=set()
+    errors=[]
+    started=time.monotonic()
+    for key in wanted:
+        if len(errors)>=3:
+            break
+        for width in (400,1200):
+            path=f'/menu/clover/{key}-{width}.webp'
+            expected=Path('public'+path).read_bytes()
+            if not expected.startswith(b'RIFF') or expected[8:12]!=b'WEBP':
+                raise ValueError('unexpected source format')
+            begin=time.monotonic()
+            try:
+                conn.request('GET',path,headers={'User-Agent':'PPPMTL-photo-check/1.0'})
+                response=conn.getresponse()
+                payload=response.read(len(expected)+1)
+                if response.status in (429,503):
+                    raise SystemExit('stopping after a rate or service limit')
+                if response.status==200 and sha256(payload).digest()==sha256(expected).digest():
+                    ok.add((key,width))
+                else:
+                    errors.append((key,width,response.status))
+                    conn.close()
+            except (OSError,http.client.HTTPException) as err:
+                conn.close()
+                errors.append((key,width,type(err).__name__))
+            time.sleep(max(0,0.22-time.monotonic()+begin))
+    conn.close()
+    print(host,'photo checks',len(wanted),'unique IDs',len(ok),'matching files',
+          sum((key,400) in ok and (key,1200) in ok for key in wanted),'complete pairs',
+          'seconds',round(time.monotonic()-started),'mismatches',errors,flush=True)
+    health()

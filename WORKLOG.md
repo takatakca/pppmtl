@@ -197,4 +197,4 @@ Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`- 2026-1
 
 - 2026-12-10 18:00 HNE | Codex | PPP, PR #60 fusionnée à 3d3fa422 et complément mobile 9f2ad75b58651bb035c482ba592fd26fb6f5e12a | Déploiement à confirmer | Les 17 fiches mobiles utilisent les cuisines actives et les liens du répertoire. À Saint-Léonard, Uber Eats permet de consulter le menu. La livraison reste à vérifier par adresse. | Contrôler la CI du complément, le SHA public sur les deux hôtes, les quatre WebP et le catalogue. Suivi dans #37.
 
-- 2026-12-10 | ChatGPT | PR #68 | active | Contrôler les deux hôtes et le panier local, toutes les soumissions bloquées. | Fermer sans fusion après capture des preuves dans #37.
+- 2026-12-10 | ChatGPT | PR #68 | relevé isolé | À 18 h 38 et 18 h 43 HNE, les deux hôtes répondent à c091af6c. Clavier et tactile simulé réussis. | Vérifier les empreintes, puis fermer sans fusion. Voir #37.
