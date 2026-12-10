@@ -19,8 +19,6 @@ import { getSummariesSync } from "@/lib/reputation/repositories";
 import { NDG_LOCATION_ID, restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 
-const CANONICAL = canonicalUrl("/around-the-web");
-
 export const Route = createFileRoute("/around-the-web")({
   head: () => ({
     meta: [
@@ -36,10 +34,10 @@ export const Route = createFileRoute("/around-the-web")({
         content: "A single directory of PPP Pizzeria's real online presence, current and historic.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: CANONICAL },
+      { property: "og:url", content: canonicalUrl("/around-the-web") },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: CANONICAL }],
+    links: [{ rel: "canonical", href: canonicalUrl("/around-the-web") }],
     scripts: [
       {
         type: "application/ld+json",
@@ -52,7 +50,7 @@ export const Route = createFileRoute("/around-the-web")({
               "@type": "ListItem",
               position: 2,
               name: "Around the Web",
-              item: CANONICAL,
+              item: canonicalUrl("/around-the-web"),
             },
           ],
         }),
