@@ -1,3 +1,13 @@
+## 2026-12-10 — PPP Saint-Léonard live link audit — NOT FINALIZED
+
+The location's official page is public and identifies 5839 Rue Jean-Talon E, Saint-Léonard, QC H1S 1M4, phone (450) 999-4999, status Open; it explicitly states hours are not confirmed. Source configuration's daily 11:00–23:00 is not owner-confirmed.
+
+Direct public retrieval confirmed the page's PPP Direct path lands on Order NDG / 6280 Av. Somerled; Uber Eats footer goes to NDG; DoorDash footer goes to a generic Montréal listing; Skip footer goes to NDG. The location-specific DoorDash 33598081 currently displays “PPP Pizzeria is not active”. The canonical Uber Eats Saint-Léonard listing has the correct address/menu but shows Delivery unavailable; Pickup is visible but checkout has not been tested. No ordering link was corrected or activated.
+
+GitHub audit note and documentation PR #41 are in progress. Main SHA 361439ca2fed9c950b1017e60bd3d77376c0675e has exact-head CI 48588635933 SUCCESS; Coolify fallback is SKIPPED. PR #36 is still OPEN/DRAFT/UNMERGED and dirty, 22 ahead / 184 behind main. No source changes, merge, deployment, payment, refund, webhook, physical print, database/backup check or runtime SHA verification was performed.
+
+Google Drive remains DISABLED_BY_ADMIN / NOT_AVAILABLE, so GitHub-only notes. Gmail is connected but no TERMINÉ email sent. Status NON FINALISÉ pending owner-confirmed hours/PPP Direct/Skip URLs, merchant activation and test access, plus Rewards/Schedule/Groups and production operational gates.
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
 
 Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
