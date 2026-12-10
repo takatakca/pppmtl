@@ -106,6 +106,9 @@ export interface Brand {
   id: BrandId;
   /** Main host, without www (the canonical address). */
   domain: string;
+  /** Public directory page while a dedicated domain is unavailable. */
+  publicListingUrl?: string;
+  directOrdering?: false;
   name: string;
   /** Other names the same restaurant is known by (schema.org alternateName). */
   alternateNames?: string[];
@@ -130,7 +133,12 @@ export interface Brand {
   /** Clover item ids shown in the hero composition (first three). */
   heroItems: string[];
   /** googleCid: the Google Maps place id (cid) of that kitchen's verified profile, for schema.org sameAs. */
-  kitchens: Array<{ kitchen: KitchenId; orderLinks: OrderLink[]; googleCid?: string }>;
+  kitchens: Array<{
+    kitchen: KitchenId;
+    orderLinks: OrderLink[];
+    googleCid?: string;
+    hours?: Kitchen["hours"];
+  }>;
   phone: { display: string; e164: string } | null;
   email: string | null;
 }
@@ -632,6 +640,8 @@ export const BRANDS: Brand[] = [
   {
     id: "pitalibanais",
     domain: "pitalibanais.pppmtl.com",
+    publicListingUrl: "https://pppmtl.com/marques/pitalibanais",
+    directOrdering: false,
     name: "Pita Libanais",
     icon: "pita",
     primary: "#b3261e",
@@ -662,12 +672,12 @@ export const BRANDS: Brand[] = [
     seoDish: { fr: "shish taouk et shawarma libanais", en: "Lebanese shish taouk and shawarma" },
     hook: { en: ["Lebanese", "to share?"], fr: ["Libanais", "à partager ?"] },
     description: {
-      fr: `Pita Libanais, ce sont les repas libanais à partager : quatre assiettes ou quatre pitas pour la famille, trios pour deux, et le shish taouk et le shawarma en sous-marin, en poutine ou sur pizza, ${KITCHENS_FR}.`,
-      en: `Pita Libanais is Lebanese food to share: four plates or four pitas for the family, combos for two, and shish taouk and shawarma as a sub, a poutine or a pizza, ${KITCHENS_EN}.`,
+      fr: `Pita Libanais, ce sont les repas libanais à partager : quatre assiettes ou quatre pitas pour la famille, trios pour deux, et le shish taouk et le shawarma en sous-marin, en poutine ou sur pizza, à Notre-Dame-de-Grâce et à Saint-Léonard, à Montréal.`,
+      en: `Pita Libanais is Lebanese food to share: four plates or four pitas for the family, combos for two, and shish taouk and shawarma as a sub, a poutine or a pizza, in Notre-Dame-de-Grâce and Saint-Léonard, Montréal.`,
     },
     about: {
       fr: [
-        "Pour la famille : quatre assiettes libanaises ou quatre pitas au choix, avec frites et boissons. Pour deux : deux pitas avec deux mini poutines, ou deux assiettes avec deux breuvages.",
+        "Pour la famille : quatre assiettes libanaises ou quatre pitas au choix, avec frites et breuvages. Pour deux : deux pitas avec deux mini poutines, ou deux assiettes avec deux breuvages.",
         "Le shish taouk et le shawarma se prennent aussi en sous-marin, en poutine ou sur une pizza.",
       ],
       en: [
@@ -694,31 +704,40 @@ export const BRANDS: Brand[] = [
           "3KEZ2GZT59MC2",
         ],
       },
+      {
+        title: { fr: "Pitas, assiettes et salades", en: "Pitas, plates and salads" },
+        items: [
+          "597X8A3860936",
+          "WVP2PV58R83VT",
+          "MKHYNCFYDQXQY",
+          "4MY54W143VJKA",
+          "KAHRY3GB43ZR8",
+          "727Z9F3YVT1HW",
+          "9WJ119FVZ9CZG",
+          "4BZ1WR4YF7QDT",
+        ],
+      },
     ],
     heroItems: ["G52E2A8PG9WZC", "PJE3BX3HBY6XM", "TFF125JTRPYZ6"],
-    kitchens: both(
-      [
-        { platform: "doordash", store: "28719391", live: false, note: "inactive (POS outage)" },
-        {
-          platform: "ubereats",
-          uuid: "ad89eb6f-9244-53fc-b6a7-cd0086e70b43",
-          slug: "pita-libanais-montreal",
-          live: false,
-          note: "hidden",
-        },
-      ],
-      [
-        {
-          platform: "ubereats",
-          uuid: "c6b9e38d-15da-4771-9bcc-7cfa9f9abea9",
-          slug: "pita-libanais-hochelaga",
-          live: false,
-          note: "hidden",
-        },
-      ],
-    ),
+    kitchens: [
+      {
+        kitchen: "ndg",
+        hours: { opens: "11:00", closes: "23:00" },
+        orderLinks: [
+          { platform: "doordash", store: "28719391", live: false, note: "inactive (POS outage)" },
+          {
+            platform: "ubereats",
+            uuid: "ad89eb6f-9244-53fc-b6a7-cd0086e70b43",
+            slug: "pita-libanais-montreal",
+            live: false,
+            note: "hidden",
+          },
+        ],
+      },
+      { kitchen: "st-leonard", orderLinks: [] },
+    ],
     phone: null,
-    email: null,
+    email: "pitalibanais.ca@gmail.com",
   },
   {
     id: "mythos",
@@ -1885,6 +1904,20 @@ export function isPreviewHost(rawHost: string | null | undefined): boolean {
 
 export function brandOrigin(brand: Brand): string {
   return `https://${brand.domain}`;
+}
+
+export function brandPageUrl(brand: Brand): string {
+  return brand.publicListingUrl ?? `${brandOrigin(brand)}/`;
+}
+
+export function brandKitchen(brand: Brand, id: KitchenId): Kitchen {
+  const kitchen = KITCHENS[id];
+  const hours = brand.kitchens.find((entry) => entry.kitchen === id)?.hours;
+  return hours === undefined ? kitchen : { ...kitchen, hours };
+}
+
+export function canOrderDirectly(brand: Brand): boolean {
+  return brand.directOrdering !== false && brand.kitchens.some((entry) => entry.kitchen === "ndg");
 }
 
 export function brandPhone(brand: Brand): { display: string; e164: string } {
