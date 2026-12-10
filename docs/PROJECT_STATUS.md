@@ -1,3 +1,13 @@
+## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
+
+Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
+
+No ON2GO/Contabo/DNS/Coolify write access was available in this session. Google Drive connector remains `DISABLED_BY_ADMIN`; PPP Library search returned no note. Connected browser access required approval/login and was declined. Thus no live panel inspection, domain creation, DNS change, host attachment, TLS issuance, logo upload, copy, deployment or payment occurred. The domain inventory and full restaurant-host list remain unverified. Existing mail DNS must remain untouched. The previously documented Coolify target and `pppmtl.com` host mapping are historical, not current-state proof.
+
+Latest observed CI: [48411590557](https://github.com/takatakca/pppmtl/actions/runs/48411590557) SUCCESS on `67914b0db2dca657aa38a17a419cb24396b231be`; Coolify deployment workflow for that SHA was SKIPPED. No LIVE production certification. Matt needs to provide authenticated ON2GO/Contabo management access and the exact list of restaurant-name hosts; each brand needs its confirmed official logo. No TERMINÉ email.
+
+---
+
 ## 2026-12-09 — Pita Libanais status reconciliation
 
 Pita Libanais is present as a brand on the shared PPPMTL platform: public route `https://www.pppmtl.com/marques/pitalibanais` was found in a current web crawl. This confirms indexed page/menu content, not direct browser checkout. Its source config has two menu rails, shared NDG/SL/Hochelaga kitchen entries, phone/email null, and all external DoorDash/Uber Eats links `live: false`. The standalone `pitalibanais.ca` is not verified as a purchased/hosted website; the recorded master company list says “à commander”. The connected mailbox `pitalibanais.ca@gmail.com` remains unconfirmed as this brand's account and was rejected in the 2026-10-30 TAKATAK email OTP test. No dedicated master fact sheet found in the recorded audit. Do not merge with Pi Pita or claim/create external accounts until Pierre/Matt confirms mailbox mapping and approves each action. ON2GO hours differ from source hours and require owner-approved correction; no external listing was changed. Google Drive is currently disabled by admin, so this audit is GitHub-only. ${noteLink}
