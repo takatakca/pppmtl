@@ -1,3 +1,13 @@
+## 2026-12-10 18:55 HNE — preuve HTTP GET de production (révision OOEUF non publiée)
+
+Un relevé public GET-only indépendant lancé depuis la PR #68 [workflow 48675101892](https://github.com/takatakca/pppmtl/actions/runs/48675101892), terminé SUCCESS, a mesuré les deux hôtes `https://pppmtl.com` et `https://www.pppmtl.com` le 10 décembre vers 18:44 HNE. Dans chaque hôte, `GET /healthz` a répondu 200, `healthy=True`, avec exactement le même SHA **`c091af6cfc26e84fbc1c25e560eac9f987fca8ad`** au début et à la fin du relevé. Le main actuel est `e702685501316304b17375675988c60799dac4c0`; donc le runtime public est antérieur au main actuel et ne contient pas la correction OOEUF de cette PR. Cela concorde avec la page publique PPP où le CTA DoorDash inactif demeure visible. Le workflow de déploiement Coolify lié au main e7026855 a été SKIPPED. Aucun déploiement n'a été demandé.
+
+Le relevé GET-only a aussi observé 173 IDs mobiles uniques / 17 catégories, descriptions FR/EN/ES pour les 173 articles et 17 catégories, 169 paires d'images dédiées, 1 147 groupes / 7 276 choix, ainsi que l'API publique Clover 200 avec 173/173 IDs, prix, états de disponibilité et descriptions FR. Les quatre WebP de deux produits testés ont répondu 200 et concordé avec leur SHA-256 de source. Le smoke navigateur public a réussi sur trois profils (1366 FR, 390 ES, 390 EN), avec soumissions bloquées, 1 requête non-GET bloquée par profil et aucune erreur page JS. C'est une preuve de fonctionnement du site PPP général; ce n'est pas une preuve de la disponibilité marchande des trois parcours OOEUF ni un test de commande/paiement.
+
+La CI OOEUF exacte [48675777533](https://github.com/takatakca/pppmtl/actions/runs/48675777533), sur `914102f1f0eb9af317f78b3e1a46ae26723a37eb`, est toujours `pending` sans jobs publiés. Le dépôt montre simultanément plusieurs CI d'autres PR en attente; aucune réussite exacte n'est revendiquée.
+
+---
+
 ## 2026-12-10 18:53 HNE — OOEUF NDG — resynchronisation de PR #43 et état des trois parcours
 
 PR #43 est resynchronisée en partant de la tête `main` `e702685501316304b17375675988c60799dac4c0`, et conserve la précédente branche comme second parent. Seuls les changements OOEUF sont réappliqués sur les versions courantes des six fichiers. Aucun commit de main plus récent n'est remplacé.
