@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useOrderHistory } from "@/components/order/use-order-history";
+import { OrderLoadState } from "@/components/order/order-load-state";
 import { Link } from "@tanstack/react-router";
 import { Clock, Gift, Heart, LogOut, MapPin, Star, Trash2 } from "lucide-react";
 import { LocationPreference } from "@/components/account/location-preference";
@@ -7,7 +8,7 @@ import { usePPP } from "@/context/ppp-store";
 import { useCustomerSession } from "@/lib/customer/session";
 import { pppBusiness } from "@/config/business";
 import type { RestaurantCustomer } from "@/lib/customer/types";
-import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
+import type { OrderView } from "@/lib/orders/orders.functions";
 import { menuRepository } from "@/lib/menu-repository";
 import { localizedName } from "@/lib/search";
 
@@ -16,21 +17,7 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
     usePPP();
   const { signOut } = useCustomerSession();
   const name = customer.preferredName ?? customer.firstName ?? customer.username ?? "";
-  const [orders, setOrders] = useState<OrderView[] | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    listMyOrders({ data: { customerId: customer.id ?? null, phone: customer.phone ?? null } })
-      .then((result) => {
-        if (alive) setOrders(result.orders);
-      })
-      .catch(() => {
-        if (alive) setOrders([]);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [customer.id, customer.phone]);
+  const { orders, retry } = useOrderHistory(customer.id ?? null, customer.phone ?? null);
 
   const favouriteItems = favourites
     .map((id) => menuRepository.getItem(id))
@@ -107,7 +94,9 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
             <Clock className="h-5 w-5 text-primary" />
             <h2 className="font-display text-2xl uppercase leading-none">{tr("account.orders")}</h2>
           </div>
-          {orders && orders.length > 0 ? (
+          {orders === undefined || orders === "error" ? (
+            <OrderLoadState failed={orders === "error"} retry={retry} />
+          ) : orders.length > 0 ? (
             <ul className="mt-3 space-y-2">
               {orders.slice(0, 4).map((order) => (
                 <li

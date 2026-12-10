@@ -12,6 +12,7 @@ import {
   isGuestOrderListInput,
   isGuestOrderReadInput,
 } from "./guest-request-input";
+import { matchesReceiptPhone } from "./receipt-phone";
 import { safeCloverCheckoutUrl } from "./payment-links";
 import type { OrderError } from "./errors";
 import type { InternalOrder, OrderStatus, OrderType } from "./types";
@@ -211,15 +212,14 @@ export const listMyOrders = createServerFn({ method: "POST" })
     const { getOrderById: findOrder, listOrdersOfTakatakCustomer } =
       await import("./order-service");
     const { currentTakatakCustomer } = await import("@/lib/security/takatak-auth.server");
-    const phone = data.phone?.replace(/\D/g, "") ?? "";
     // This browser's receipts, plus every order of the signed-in TAKATAK customer (any device).
     const signedIn = currentTakatakCustomer();
     const byId = new Map<string, InternalOrder>();
     for (const o of await Promise.all(readableOrderIds().map(findOrder))) if (o) byId.set(o.id, o);
     if (signedIn)
       for (const o of await listOrdersOfTakatakCustomer(signedIn.sub)) byId.set(o.id, o);
-    const orders = [...byId.values()].filter(
-      (o) => !phone || (o.customer.phone ?? "").replace(/\D/g, "") === phone,
+    const orders = [...byId.values()].filter((o) =>
+      matchesReceiptPhone(o.customer.phone, data.phone),
     );
     return { orders: orders.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(toView) };
   });
