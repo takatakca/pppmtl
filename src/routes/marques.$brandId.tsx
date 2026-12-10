@@ -1,7 +1,7 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { FranchiseShell } from "@/components/franchise/franchise-shell";
 import { BrandStorePage } from "@/components/franchise/brand-store";
-import { BRANDS, brandOrigin, getBrand, type Brand } from "@/config/brands";
+import { BRANDS, brandOrigin, brandPageUrl, getBrand, type Brand } from "@/config/brands";
 import { brandJsonLd } from "@/lib/brand/schema";
 import { brandSeo } from "@/lib/brand/facts";
 import { currentOrigin } from "@/lib/brand/current";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/marques/$brandId")({
     const brand = findBrand(params.brandId);
     if (!brand) return {};
     const { title, description } = brandSeo(brand);
-    const canonical = `${brandOrigin(brand)}/`;
+    const canonical = brandPageUrl(brand);
     return {
       meta: [
         { title },
