@@ -173,7 +173,11 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
   it("preserves the linked session and its verified event after a delayed failure", async () => {
     const { created, submitted } = await checkout();
     expect(submitted.ok).toBe(true);
-    await recordUnpaidOutcome({ ...created, status: "FAILED", failureCode: "provider_unavailable" });
+    await recordUnpaidOutcome({
+      ...created,
+      status: "FAILED",
+      failureCode: "provider_unavailable",
+    });
     restart();
     expect(await loadDurableOrder(created.id)).toMatchObject({
       status: "SUBMITTED",
@@ -228,9 +232,10 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
 
     // Simulate a process exiting without completing the request. No real timer.
     await withPppTenantTransaction(await pppDatabasePool(), pppTenantId(), (client) =>
-      client.query("UPDATE ppp.orders SET updated_at = now() - interval '3 minutes' WHERE id = $1", [
-        cart.id,
-      ]),
+      client.query(
+        "UPDATE ppp.orders SET updated_at = now() - interval '3 minutes' WHERE id = $1",
+        [cart.id],
+      ),
     );
     expect(await claimCardCheckout(cart.id, replacement)).toBe(true);
     const candidate = { ...cart, providerOrderId: session, paymentUrl: paymentHref };
@@ -240,7 +245,10 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     expect(linked.status).toBe("SUBMITTED");
     expect(linked).not.toHaveProperty("checkoutAttempt");
     // The local cache still says CREATED, but SQL already owns the session.
-    expect(await submitOrder(cart.id)).toMatchObject({ ok: true, data: { paymentUrl: paymentHref } });
+    expect(await submitOrder(cart.id)).toMatchObject({
+      ok: true,
+      data: { paymentUrl: paymentHref },
+    });
     expect(calls.filter((url) => url.includes("/checkouts"))).toHaveLength(0);
   });
 
