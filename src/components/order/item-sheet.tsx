@@ -226,8 +226,8 @@ export function ItemSheet({
               type="button"
               aria-label={
                 favourited
-                  ? t("Remove from favourites", "Retirer des favoris")
-                  : t("Add to favourites", "Ajouter aux favoris")
+                  ? t("Remove from favourites", "Retirer des favoris", "Quitar de favoritos")
+                  : t("Add to favourites", "Ajouter aux favoris", "Añadir a favoritos")
               }
               onClick={() => {
                 if (favourited) removeFavourite(item.id);

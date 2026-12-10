@@ -110,6 +110,7 @@ function OrderPage() {
 
   const [voiceDraft, setVoiceDraft] = useState<string | null>(null);
   const voice = useVoiceSearch(lang, (text: string) => {
+    setVoiceResolution(null);
     setVoiceDraft(text.trim() || null);
   });
   const listening = voice.status === "listening";
@@ -172,6 +173,7 @@ function OrderPage() {
                 ref={inputRef}
                 value={query}
                 onChange={(e) => {
+                  setVoiceResolution(null);
                   setQuery(e.target.value);
                   clearDeepLink();
                 }}
@@ -186,7 +188,10 @@ function OrderPage() {
               />
               {query && (
                 <button
-                  onClick={() => setQuery("")}
+                  onClick={() => {
+                    setVoiceResolution(null);
+                    setQuery("");
+                  }}
                   aria-label={t("Clear search", "Effacer", "Borrar búsqueda")}
                   className="p-1 focus-ppp"
                 >
@@ -229,21 +234,6 @@ function OrderPage() {
                   "Revisa cada artículo reconocido y sus opciones. Confirma o cancela cada artículo por separado.",
                 )}
               </p>
-              {voiceResolution !== null && (
-                <p className="mt-2 text-xs text-primary" role="status">
-                  {voiceResolution === "ambiguous"
-                    ? t(
-                        "Several catalog items match. Choose the exact product from the results below.",
-                        "Plusieurs articles correspondent. Choisissez le bon produit dans les résultats ci-dessous.",
-                        "Coinciden varios artículos. Elige el producto correcto en los resultados.",
-                      )
-                    : t(
-                        "No exact catalog match. Refine the phrase or choose from the search results below.",
-                        "Aucune correspondance exacte. Précisez la phrase ou choisissez dans les résultats ci-dessous.",
-                        "No hay coincidencia exacta. Ajusta la frase o elige entre los resultados.",
-                      )}
-                </p>
-              )}
               <div className="mt-2 flex gap-2">
                 <button
                   type="button"
@@ -300,6 +290,22 @@ function OrderPage() {
                 </button>
               </div>
             </div>
+          )}
+
+          {voiceResolution !== null && (
+            <p className="mt-2 text-xs text-primary" role="status">
+              {voiceResolution === "ambiguous"
+                ? t(
+                    "Several catalog items match. Choose the exact product from the results below.",
+                    "Plusieurs articles correspondent. Choisissez le bon produit dans les résultats ci-dessous.",
+                    "Coinciden varios artículos. Elige el producto correcto en los resultados.",
+                  )
+                : t(
+                    "No exact catalog match. Refine the phrase or choose from the search results below.",
+                    "Aucune correspondance exacte. Précisez la phrase ou choisissez dans les résultats ci-dessous.",
+                    "No hay coincidencia exacta. Ajusta la frase o elige entre los resultados.",
+                  )}
+            </p>
           )}
 
           {voiceUnavailable && (
