@@ -53,7 +53,14 @@ export type BrandIcon =
 
 export type OrderLink =
   | { platform: "doordash"; store: string; live: boolean; note?: string }
-  | { platform: "ubereats"; uuid: string; slug: string; live: boolean; note?: string }
+  | {
+      platform: "ubereats";
+      uuid: string;
+      slug: string;
+      live: boolean;
+      menuOnly?: boolean;
+      note?: string;
+    }
   | { platform: "skip"; url: string; live: boolean; note?: string };
 
 export interface Kitchen {
@@ -220,6 +227,14 @@ const KITCHENS_FR =
 const KITCHENS_EN =
   "in our kitchens in Notre-Dame-de-Grâce (NDG), Saint-Léonard and Hochelaga, Montréal";
 
+/** The app lists active kitchens separately from the brand introduction. */
+export function mobileBrandDescription(brand: Brand): BrandText {
+  return {
+    fr: brand.description.fr.replace(KITCHENS_FR, "à Montréal"),
+    en: brand.description.en.replace(KITCHENS_EN, "in Montréal"),
+  };
+}
+
 export const BRANDS: Brand[] = [
   {
     // PPP keeps its own home page; these values feed the shared parts (head, logo, schema, links).
@@ -266,9 +281,10 @@ export const BRANDS: Brand[] = [
           {
             platform: "ubereats",
             uuid: "627d09f0-8fb4-57f2-8ec1-6a71984ad267",
-            slug: "ppp-pizzeria-hochelaga",
+            slug: "ppp-pizzeria-saint-leonard",
             live: false,
-            note: "Different kitchen label. Verify the store address before publishing for Saint-Léonard.",
+            menuOnly: true,
+            note: "Menu confirmed at 5839 Jean-Talon E on 2026-12-10. Delivery unavailable without a destination, so this is a menu link only.",
           },
         ],
       },
