@@ -1,5 +1,17 @@
 # PPPMTL — deployment and verification
 
+## 2026-12-10 17:03 HNE — release state after PR #49 (NOT LIVE-SHA VERIFIED)
+
+- Current release branch head before this docs-only commit: 95d745676c1f4ca848fb54acae9f6403c6c91b47.
+- Main CI 48657984133 SUCCESS 2/2 on this exact SHA.
+- Coolify GitHub Actions workflow 48658131376 SKIPPED. This workflow is opt-in; the repository guide says native Coolify auto-deploy is the alternative, and they must never both run.
+- Historical evidence of native Coolify auto-deploy (2026-10-26) is not a current status read. No authenticated Coolify connector or approved read-only panel access is present in this session. Do not modify deployment variables or enable the Actions fallback to work around this.
+- Last direct public GET /healthz evidence before today's release PR merges was at 16:52 HNE on 361439ca2fed9c950b1017e60bd3d77376c0675e; this predates source merges #44/#46/#48/#49. After-merge runtime SHA for 95d74567 is unverified. Public web crawl opened / and /menu, but /healthz and /sitemap.xml were inaccessible; the crawl still exposed demo/subscribe markup not present in current source. Container DNS could not resolve the host; this is not a production outage determination.
+- **Next exact step:** Matt provides an approved read-only Coolify session (do not share credentials in chat) or an authorized HTTP probe from a network that can reach production; capture timestamp, URL, status and exact runtime SHA. Compare it with main and inspect only presence/health/migration status without exposing secret values. Then record deploy logs and verify public routes, checkout disabled/sandbox-safe, order flow, DB migrations/backups and Clover webhooks under separate approved scope.
+- Status: CI GREEN; deploy method unresolved; runtime SHA NOT VERIFIED; no claim of 100% LIVE.
+
+
+
 The application is a **server-rendered TanStack Start / Nitro Node application**. Static shared hosting by itself cannot receive Clover signed webhooks or keep checkout secrets.
 
 ## Current evidence

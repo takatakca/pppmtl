@@ -1,3 +1,22 @@
+## 2026-12-10 17:03 HNE — current verified queue (source merged; PPP remains NOT FINALIZED)
+
+1. **P0 — prove current release is LIVE:** current main 95d745676c1f4ca848fb54acae9f6403c6c91b47; main CI 48657984133 SUCCESS 2/2. Coolify fallback 48658131376 SKIPPED. Get Matt-authorized read-only Coolify runtime evidence or direct timestamped /healthz with exact SHA. Do not enable Actions fallback until the native deployment mode is known; never run both.
+2. **P0 — production data/payment safety:** read-only DB migration/backup/restore evidence, env-presence flags (never values), Clover merchant/Hosted Checkout configuration, webhook signature/replay, durable order + worker, kitchen print-once, SMTP and per-location marketplace readiness. No real charge/refund without separate explicit approval.
+3. **P0 — authoritative contacts:** Matt confirms a monitored corporate/careers/franchise email or form endpoint; code currently routes Careers/Franchise to /contact, and on2go.ca@gmail.com is a legacy fallback only.
+4. **P1 — catalogue master reconciliation:** Matt resolves Poutine Steak $7.56 (master) vs $9.00 (Clover), PPP Direct treatment of three Chef's Choice bowls, 14 other master rows without Clover/site mapping, six active SKUs lacking verified Clover photos. No price or SKU change pending confirmation; acquire original official assets and verify them visually.
+5. **P1 — promotions / conversion:** PPP Offers currently shows zero live deals; compare Pizza Expresso's permanent 2-for-1, free zone delivery, $5-off-$30 and 30–45m advertised ETA. Matt must approve margins, scope, exclusions and delivery promise before publishing any PPP promotion. Do not copy competitor terms.
+6. **P1 — ON2GO domain expansion:** obtain approved ON2GO/Contabo access, exact .on2go.ca host inventory, zero-cost confirmation and official logo per host; inspect DNS/ownership/TLS and rollback before any write; preserve all mail records.
+7. **P1 — Rewards / LOY4LTY:** merchant installation, authenticated webhook, Food Hub bridge, phone capture, refund/idempotency, economics and terms; keep inactive until full test.
+8. **P1 — schedule and group ordering:** owner contract for slot capacity/payment/cancellation, group roles/invitations/cart/payer/split/refund and durable tenant-scoped service; no UI claims until implemented.
+9. **P1 — privacy / Loi 25:** legal review, complete FR/EN/ES disclosures, consent persistence/enforcement and rights workflows.
+10. **P2 — PPP Express / Voice:** PR #47 is draft, branch 5 commits ahead / 2 behind main and exact PR CI passed on head 16775b8649cc92d9c6caff333a7d2a275eddfd16; reconcile safely, then real mic/browser/mobile and order-review acceptance. Older #36 is stale; no blind merge.
+11. **P2 — stale documentation work:** #38/#40/#41 use older bases; review, consolidate and close only after contents are reconciled. #43 (OOEUF) and #45 (Po Poulet) are separate brands; do not touch in PPP closeout.
+12. **Closeout:** re-read WORKLOG, AGENT_HANDOFF, PROJECT_STATUS, TASK_QUEUE and DEPLOYMENT after the next update. Mark 100% / LIVE only with exact served-SHA and operational proofs. Prepare the requested completion email only after true completion; send only on Matt's separate explicit approval.
+
+Audit: docs/agent-notes/2026-12-10-ppp-finalization-audit.md. Google Drive unavailable (DISABLED_BY_ADMIN / NOT_AVAILABLE), so GitHub is the only updated record. Status **NOT FINALIZED**.
+
+---
+
 ## 2026-12-10 16:47 HNE — verified continuation queue (PR #36 NOT FINALIZED)
 
 1. **P0 — History-safe PR reconciliation:** review the 20 main-only commits and the PR's feature commits; preserve Lovable history; no blind merge/rebase. PR #36 remains OPEN/DRAFT/UNMERGED and GitHub says mergeable=false.

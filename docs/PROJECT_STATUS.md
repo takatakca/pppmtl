@@ -1,3 +1,19 @@
+## 2026-12-10 17:03 HNE — PPP finalization checkpoint: source CI green, production/runtime certification BLOCKED
+
+- Exact repository: takatakca/pppmtl; latest main code SHA before documentation update: 95d745676c1f4ca848fb54acae9f6403c6c91b47.
+- Merged PRs: #42 0f21fe54, #44 240d64b, #46 80a4138, #48 256e200, #49 95d7456. Each PR head and resulting main CI passed 2/2. See the top of docs/AGENT_HANDOFF.md and the dated audit note.
+- Public UX improvements delivered: working mobile navigation/product interactions; corrected public route/contact destinations; Career/Franchise CTAs no longer point to the restaurant line; per-location ordering channels and temporary/closed state labels; more Spanish ordering copy; corrected combo 6–8 copy; improved accessibility across five pages.
+- Exact main CI 48657984133 SUCCESS 2/2 on 95d74567. Coolify Actions deployment 48658131376 SKIPPED. No post-merge runtime SHA proof for 95d74567; last direct /healthz proof was pre-merge 361439ca at 16:52 HNE. **Status: NOT FINALIZED / LIVE SHA unverified.**
+- Public crawl currently shows 173 products / 17 categories, zero active offers, Rewards not yet earning/tracking, and no online gift-card purchase. The crawler still surfaces legacy demo/subscribe markup that conflicts with current source; this increases the need to prove actual served SHA.
+- Competitor gap: Pizza Expresso (NDG) advertises permanent 2-for-1 pizza, free delivery in its service zone, a $5-off-$30 coupon and 30–45m advertised ETA. PPP should not copy these offers until Matt approves the economics; PPP currently has 0 deals published.
+- Google Drive is not available here (DISABLED_BY_ADMIN / NOT_AVAILABLE); do not retry. GitHub canonical notes updated.
+- Remaining P0: Matt-authorized read-only Coolify/HTTP runtime proof and production DB/Clover/webhook/backup/print/SMTP evidence. Remaining owner approvals: permanent corporate/careers/franchise contact; ON2GO/Contabo hosts and logos; Poutine Steak price mismatch; three bowls and 14 missing master rows; official product images. Rewards, scheduled/group orders, coupons, privacy/legal and consent certification remain open.
+- PR #47 Express/Voice remains draft, 5 commits ahead / 2 behind main; no merge until reconciled and real voice/browser acceptance completed. Old PR #36 is stale. PR #39 is superseded/closed; #48 is merged. #43 (OOEUF) and #45 (Po Poulet) are distinct brands and were not touched.
+- No production secret, payment/refund, merchant configuration, DNS, paid trial, customer data or external communication performed. No completion email sent.
+- Status: **SOURCE CHANGES MERGED + CI GREEN; NOT 100% FINALIZED; POST-MERGE LIVE SHA UNVERIFIED.**
+
+---
+
 ## 2026-12-10 16:47 HNE — PR #36 and downstream readiness (NOT FINALIZED)
 
 - PR #36 remains OPEN / DRAFT / UNMERGED; head `31862cfecce7826e3205d14517d93f5964e6f54b`, base recorded as `1d368f1499d6cfc79580dfa879ba2acb037a6e18`; GitHub says `mergeable=false`.

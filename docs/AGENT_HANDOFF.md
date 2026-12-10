@@ -1,3 +1,42 @@
+## 2026-12-10 17:03 HNE — PPP public release work completed; project NOT FINALIZED
+
+**Repository/source of truth:** takatakca/pppmtl, release branch main. Latest source main at the start of this closeout: 95d745676c1f4ca848fb54acae9f6403c6c91b47. The canonical notes were read before changes. No JOURNAL-AGENTS / RELEVE file exists in the repository tree; WORKLOG.md and this handoff are the journal equivalents. Google Drive is unavailable in the connected session (existing status DISABLED_BY_ADMIN / NOT_AVAILABLE); GitHub is the only updated record.
+
+### Code changes merged and verified
+
+- PR #42 merged at 0f21fe54f5b8f03da70d3eae76e9702c444da7c9; main CI 48655264318 SUCCESS.
+- PR #44 merged at 240d64b1613a6e1d2d87203f60e2c3089c61c797; reconciled PR head e10fe9542eed3b418d39b2d3965298cc93ca20ec, exact-head CI 48656062112 SUCCESS and main CI 48656409969 SUCCESS. Career and franchise CTAs now route to /contact, not the restaurant/kitchen phone line. **Correction to the earlier 16:49 note below:** that note describes an intermediate branch state; the final merged commit removed the phone CTA. The general/corporate inbox is still identified in code as a legacy fallback and is not a confirmed permanent corporate contact.
+- PR #46 merged at 80a41382f74a82648db57a7ff421f117f20d51e1; final PR head e2808d75950e6995da0ec57be989d2af3469c361, exact-head CI 48656847325 SUCCESS and main CI 48657091687 SUCCESS. Location detail pages now scope navigation/footer/order channels to that location; temporary/closed states and Spanish controls are clearer.
+- PR #48 merged at 256e200a2edc933e165381d05eb83928fb8c8c0d; final PR head 057cf432e7fca743fe1772ef12b110789731f07a, exact-head CI 48657459527 SUCCESS and main CI 48657663436 SUCCESS. Combo #6–#8 descriptions no longer promise a fries substitution absent from the published item names; prices, item IDs, images and modifiers were not changed. Stale duplicate PR #39 was closed with a superseding note to #48; its history was not rewritten.
+- PR #49 merged at 95d745676c1f4ca848fb54acae9f6403c6c91b47; exact-head CI 48657786223 SUCCESS and main CI 48657984133 SUCCESS. Accessibility improvements: semantic definition-list order, keyboard access to the food-photo region, accessible external channel names and contrast improvements on five routes. PR report: axe scan zero violations across 25 routes at 390 px; manual review still required.
+
+### Production / public verification — NOT PROVEN at latest main
+
+The last exact direct public health evidence recorded in issue #37 comment 7601719326 was at **16:52 HNE**, before #44/#46/#48/#49 merges: GET https://pppmtl.com/healthz returned HTTP 200 with runtime SHA 361439ca2fed9c950b1017e60bd3d77376c0675e. The later production SHA for main 95d74567 has **not** been verified. The public web verifier could open the homepage and /menu, but /healthz and /sitemap.xml were inaccessible; the connected work container cannot resolve pppmtl.com, which is an environment limitation, not evidence of an outage. The web crawl surfaced 173 items / 17 categories, but it also still showed “Web app preview · demo content” and a “Subscribe” footer that do not match the current source (AppMenu is backed by real popular menu items and the footer states email offers are not available). Treat this as a served-markup/cache discrepancy, not a passing deployment check.
+
+Main CI 48657984133 is green 2/2 on 95d74567. Coolify Actions fallback 48658131376 is **SKIPPED**. The deployment guide explicitly says native Coolify auto-deploy and Actions fallback must not both be active. Native Coolify is only documented as historically enabled (2026-10-26); there is no connected Coolify management tool or authenticated read-only session here. Do not activate the Actions fallback to work around the missing access.
+
+### Public business and competitor findings
+
+Current public PPP crawl: home/menu describe 173 products and 17 categories. Offers page lists zero live deals; Rewards explicitly says points are not being earned/tracked and registration is unavailable. Gift-card online purchase is not available. Do not claim offers, loyalty, gift cards or subscriptions are operational. Current source routes Careers/Franchise to Contact; the contact implementation's on2go.ca@gmail.com is documented as a legacy fallback and needs Matt's approval as a permanent channel.
+
+Direct NDG competitor Pizza Expresso advertises an always-on 2-for-1 on pizzas, free delivery in a declared zone, a $5 coupon on orders of $30+, and typical 30–45 minute delivery; its menu publishes family combos, hours and delivery areas (official specials: https://pizzaexpressondg.com/en/specials/, official menu: https://pizzaexpressondg.com/en/menu/). PPP's current public offers page says zero deals. This is a clear conversion/price-promise gap; do **not** copy competitor promotions without Matt's margin/eligibility approval. No Lighthouse/PageSpeed/Core Web Vitals run was available, so no LCP/INP/CLS claim is made.
+
+### Remaining owner/operator gates
+
+1. **Exact LIVE SHA:** Matt must provide an approved read-only Coolify view (or an authenticated public /healthz probe with timestamp) to prove the running SHA after 95d74567, and confirm which documented deploy mechanism is active. Preserve the no-double-deploy rule.
+2. **Production operations:** verify runtime variable-presence flags without reading values, PostgreSQL migration history and backup/restore, Clover merchant/checkout credentials presence, signed webhook/replay, durable order/worker behavior, print-once output, SMTP and per-marketplace merchant status. CI only exercises ephemeral PostgreSQL/tests; it is not production certification. No paid order/refund was run.
+3. **Catalogue owner decisions:** Poutine Steak master store price $7.56 vs Clover $9.00; whether the three Chef's Choice bowls belong on PPP Direct; 14 other master items absent from Clover/site mapping; six active product images without Clover photos and official Canva files needing visual verification. Keep disputed price and unmapped SKUs unchanged.
+4. **Corporate contact:** Matt to confirm a permanent monitored contact email/URL for Careers, Franchise, press and corporate enquiries; current legacy mailbox is only a fallback.
+5. **ON2GO / host expansion:** supply authenticated ON2GO/Contabo management access, the complete exact .on2go.ca host list, verified zero-cost terms and each official logo. Preserve MX/SPF/DKIM/DMARC; no DNS or TLS change was made.
+6. **Feature readiness:** Rewards/LOY4LTY, scheduling, group orders, coupons and email capture remain inactive or unverified; keep truthful “in preparation/not available” copy until backend, merchant, owner economics/terms and end-to-end proof exist.
+7. **Privacy:** Loi 25/legal review, FR/EN/ES disclosures, persisted consent and operational access/correction/deletion workflow remain partial/unverified.
+8. **PPP Express / Voice:** PR #47 remains DRAFT with 5 commits ahead and 2 behind current main; it requires history-safe reconciliation plus real mobile/browser/microphone and voice-order acceptance. The older #36 remains a stale draft; do not merge either automatically.
+
+Open PRs after this audit: #47 (PPP Express/Voice draft), #36 (older Express draft), #38/#40/#41 (stale documentation audits), #43 (OOEUF; separate brand—do not touch), #45 (Po Poulet; separate brand—do not touch). No changes were made to these branches in this session. Final completion email is held; **do not send** until verified production and operational completion and Matt's separate explicit go-ahead.
+
+---
+
 PR #46 integrates the public contact, navigation and accessibility changes already merged by #44 (240d64b1). The prior location branch head b2b658d8 passed both CI jobs. Verify the combined head and public runtime.
 
 ## 2026-12-10 — PPP storefront and location-page continuation
