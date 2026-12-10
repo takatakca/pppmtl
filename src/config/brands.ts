@@ -446,7 +446,12 @@ export const BRANDS: Brand[] = [
           slug: "ooeufs-express-ndg",
           live: true,
         },
-        { platform: "doordash", store: "34525477", live: false, note: "official NDG store could not be verified active on 2026-12-09; alternative 27870472 is not attributable to NDG" },
+        {
+          platform: "doordash",
+          store: "34525477",
+          live: false,
+          note: "official NDG store could not be verified active on 2026-12-09; alternative 27870472 is not attributable to NDG",
+        },
       ],
       [
         {
