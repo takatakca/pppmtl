@@ -6,7 +6,6 @@
 import snapshotJson from "./inventory.snapshot.json";
 import { cloverPhotoIds } from "./photos.generated";
 import { poutineTranslations } from "./poutine-copy";
-import dishCopy from "./dish-copy.json";
 import { cloverItemMap } from "@/config/clover-item-map";
 import type { GeneratedItem, ModifierGroup } from "@/data/catalog-types";
 import type { CloverInventory, CloverItem } from "@/lib/integration/providers/clover/catalog";
@@ -17,7 +16,6 @@ export const cloverSnapshot = snapshotJson as CloverInventory;
 const itemsById = new Map(cloverSnapshot.items.map((i) => [i.id, i]));
 const slotBySite = new Map(cloverItemMap.map((s) => [s.site, s]));
 const photos = new Set(cloverPhotoIds);
-const translations = new Map([...Object.entries(dishCopy), ...poutineTranslations]);
 
 /** The Clover item id a site item is sold as, or undefined when the slot is not mapped. */
 export function cloverSlotFor(siteItemId: string): string | undefined {
@@ -59,7 +57,7 @@ export function withClover<T extends GeneratedItem>(item: T): T & CloverMenuFiel
     compareAtPrice: null,
     descriptionFr: clover.description ?? item.descriptionFr.replace(PRICED_BY_KITCHEN, ""),
     descriptionEn: item.descriptionEn.replace(PRICED_BY_KITCHEN, ""),
-    ...translations.get(clover.id),
+    ...poutineTranslations.get(clover.id),
     image: cloverPhotoUrl(clover.id) ?? item.image,
     modifierGroups: siteModifierGroups(clover.id),
     cloverItemId: clover.id,

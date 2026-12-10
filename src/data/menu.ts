@@ -1,3 +1,4 @@
+import { itemCopy, categoryCopy } from "./menu-copy";
 import foodPizza from "@/assets/food-pizza.jpg";
 import foodChicken from "@/assets/food-chicken.jpg";
 import foodPoutine from "@/assets/food-poutine.jpg";
@@ -13,7 +14,6 @@ import { externalPresence } from "@/config/external-presence";
 import { generatedCategories, generatedItems } from "@/data/catalog.generated";
 import { mostOrderedItemIds } from "@/data/collections.generated";
 import { withClover } from "@/data/clover/overlay";
-import { withCategoryCopy } from "./category-copy";
 import type { ModifierChoice, ModifierGroup } from "@/data/catalog-types";
 
 export type { ModifierChoice, ModifierGroup };
@@ -120,10 +120,10 @@ export interface Location {
 
 const NDG = "loc-ndg-somerled";
 
-export const categories: MenuCategory[] = generatedCategories.map(withCategoryCopy);
+export const categories: MenuCategory[] = generatedCategories.map(categoryCopy);
 
 /**
- * 175 published NDG items across 17 categories, generated from the restaurant's
+ * NDG menu items across 17 categories, generated from the restaurant's
  * live ordering menu. Facts (names, prices, promos, option groups) are real;
  * customer-facing wording is PPP's own.
  */
@@ -134,7 +134,7 @@ const popularSet = new Set(mostOrderedItemIds);
  * names, categories and placement stay the site's own.
  */
 export const menuItems: MenuItem[] = generatedItems.map((generated) => {
-  const i = withClover(generated);
+  const i = itemCopy(withClover(generated));
   return {
     ...i,
     badges: [
