@@ -32,7 +32,8 @@ describe("PPP directory and store status", () => {
     expect(stl.lifecycleStatus).toBe("open");
     expect(canOrder(stl)).toBe(false);
     expect(stl.ordering.doorDash).toBeNull();
-    expect(stl.legacy["doorDash"]).toContain("33598081");
+    expect(stl.legacy).toEqual({});
+    expect(JSON.stringify(stl)).not.toContain("33598081");
     expect(stl.phone).not.toBeNull();
   });
   it("filters by open kitchen and leaves the other brand sites unchanged", () => {
