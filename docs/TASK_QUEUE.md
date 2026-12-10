@@ -1,3 +1,23 @@
+## 2026-12-10 — PPP closeout priority queue (current main b1eae3; NOT FINALIZED)
+
+1. **P0 — PR #52 exact CI and review:** clean single-parent branch from current main `b1eae300092dfc85c72301630234fa2d26cc07a4`; 17 Express/Voice code/test paths plus continuity docs. Run exact-head CI and human review; keep draft until green and accepted.
+2. **P0 — LIVE SHA:** current main CI [48659731601](https://github.com/takatakca/pppmtl/actions/runs/48659731601) SUCCESS 2/2. Last recorded public /healthz was HTTP 200 / runtime SHA 240d64b at 17:04:47 HNE on both hosts, before #46/#48/#49/#50. Obtain a new authorized timestamped GET /healthz and exact served SHA; connected browser/Web and container DNS cannot retrieve it.
+3. **P0 — Native Coolify:** fallback runs 48659736319 and 48659863492 SKIPPED; do not enable fallback while native deployment method is unknown. Obtain approved read-only Coolify status and exact deployment SHA.
+4. **P0 — Six operations proof controls:** PostgreSQL readiness/migrations/limited role/forced RLS/isolated backup restore; durable order/Hosted Checkout; signed HMAC webhook/replay; refund/idempotency; kitchen title/physical print-once/manual review; SMTP/TLS/reception.
+5. **P0 — Browser/mobile E2E:** isolated preview on exact PR52 SHA; EN/FR/ES Voice/mic, Express favorites, modifier selection/read-back/review/cancel, cart/order, keyboard/screen-reader, location-specific paths, contact and footer links.
+6. **P1 — Saint-Léonard channel/hours:** verify the correct DoorDash store ID 33598081 on both hosts and official restaurant hours; public listing says hours not confirmed. Don't publish 11:00–23:00 from inference.
+7. **P1 — Catalogue/asset owners:** resolve Poutine Steak master $7.56 vs Clover $9.00; Chef's Choice bowl direct-sale inclusion; 14 missing master rows; official photos for six active SKUs and two Canva originals. Do not alter prices/SKUs/photos without approved evidence.
+8. **P1 — Rewards / LOY4LTY:** merchant install/webhook/Food Hub phone capture/refund idempotency and approved earn/redeem economics, expiry, eligibility, liability/terms. Keep points inactive.
+9. **P1 — Schedule:** owner/provider chooses Clover OLO handoff or server-authoritative PPP scheduledAt/slot contract; per-location future order proof, hours/timezone/capacity/cutoff/cancellation/payment.
+10. **P1 — Group:** durable tenant-scoped groups/invitations/roles/cart merge/price revalidation/payer/cancellation/refund and abuse policy.
+11. **P1 — Privacy/cookies/coupons:** privacy/legal review, effective consent and rights workflow; owner-approved coupon terms/funding and redemption backend.
+12. **P2 — Drive:** DISABLED_BY_ADMIN / NOT_AVAILABLE; do not retry connector. Mirror only when admin enables or owner supplies export.
+13. **Closeout:** only after actual latest SHA is proven LIVE, E2E and six operational checks done, update all canonical notes and send TERMINÉ mail.
+
+PR #36 is historical; #47/#51 are superseded drafts. New clean replacement PR #52 carries this Express/Voice scope. Keep other brand work (#43/#45/#50) separate.
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.

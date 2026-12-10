@@ -1,3 +1,13 @@
+## 2026-12-10 — PPP current source and production status (NOT FINALIZED)
+
+- Current `main`: `b1eae300092dfc85c72301630234fa2d26cc07a4`, includes merged PR #50 (Pita Libanais brand-specific update). Main CI [48659731601](https://github.com/takatakca/pppmtl/actions/runs/48659731601) SUCCESS 2/2; 33 test files passed / 4 skipped, 293 passed / 14 skipped.
+- Coolify Actions fallback runs [48659736319](https://github.com/takatakca/pppmtl/actions/runs/48659736319) and [48659863492](https://github.com/takatakca/pppmtl/actions/runs/48659863492) SKIPPED; native Coolify state unknown.
+- Last recorded direct /healthz after public work was at 17:04:47 HNE on 10 Dec: HTTP 200, SHA `240d64b1613a6e1d2d87203f60e2c3089c61c797` on apex and www. This predates #46/#48/#49/#50. No exact runtime SHA for current main.
+- PR #52 is a new single-parent current-main replacement port for Express/Voice, with 17 code/test paths and 6 GitHub continuity docs. PR #36 old branch is divergent; PR #47/#51 are superseded drafts. Do not merge until PR52 exact CI and browser review pass.
+- Previous Codex records reported 173 website products vs 195 Clover, 173/173 mapped products with price/availability parity, six location pages Chromium-tested at 390/1440 px, 25 mobile pages axe WCAG 2/2.1 A/AA scan no violations. These are recorded evidence from prior work, not repeated here; manual checks remain.
+- Public crawl indicates Offers 0 active, Rewards inactive, gift cards not purchasable. /order footer crawl still appears to show Subscribe markup although source has an unavailable notice. Saint-Léonard has official address/phone listed but hours unconfirmed, DoorDash destination needs store ID 33598081 check on latest runtime.
+- Production exact SHA/current /healthz, DB/migration/backup/restore, signed webhook/replay, refund/idempotency, worker recovery, print-once, SMTP and marketplace operation by location remain unverified. R/H/G, coupon and privacy/legal gates remain open. Favorites are browser-only, TAKATAK identity backend disabled.
+- Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`; no Drive read/write. No payments/purchases/refunds/deploy/merchant mutation/DNS write/email. **Status EN COURS — NON FINALISÉ.**
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.

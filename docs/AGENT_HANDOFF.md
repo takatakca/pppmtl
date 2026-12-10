@@ -1,3 +1,33 @@
+## 2026-12-10 — PPP final clean port on latest main (NOT FINALIZED)
+
+### Source-of-truth and concurrent work
+Re-read `AGENTS.md`, top of `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/DEPLOYMENT.md` and `docs/DECISIONS.md` before starting. Current GitHub main: `b1eae300092dfc85c72301630234fa2d26cc07a4` (merge PR #50, Pita Libanais). Main CI [48659731601](https://github.com/takatakca/pppmtl/actions/runs/48659731601) SUCCESS 2/2: 33 Vitest files passed / 4 skipped; 293 tests passed / 14 skipped; both quality and PostgreSQL jobs all steps green. PR #50 exact-head CI [48658994886](https://github.com/takatakca/pppmtl/actions/runs/48658994886) SUCCESS 2/2. PR #50 is a separate Pita Libanais brand scope; not modified by this PPP task.
+
+Google Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`; no Drive read/write in this ChatGPT session. Preserve notes in GitHub; do not retry the connector.
+
+### PPP Express/Voice clean replacement
+- Current replacement PR: [#52 — PPP Express + Voice, clean port onto current main](https://github.com/takatakca/pppmtl/pull/52), branch `port/ppp-express-voice-current-main-20261210`, base exact current main `b1eae300092dfc85c72301630234fa2d26cc07a4`.
+- This PR is single-parent from current main, preserving latest repository history and concurrent merges. It includes 17 Express/Voice source/test paths and 6 continuity files. It does not include privacy-officer attribution or the cookie-consent banner, which still need legal/privacy approval.
+- Includes browser-local PPP Express favorites/availability filtering, EN/FR/ES voice intent/quantity/multi-item/modifier parsing with conservative ambiguity/negation handling, item-sheet review/read-back, explicit user confirmation, support shortcut, browser-language default and acquisition-prompt behavior. Voice never initiates payment; favorites remain local only because TAKATAK customer backend is disabled (`backendEnabled=false`).
+- Regression coverage includes blank and duplicate favorite IDs; this new test has not yet been certified by a successful CI run on PR #52's own head.
+- Earlier PR #36 remains OPEN/DRAFT/UNMERGED with divergent history; no rebasing/force pushing. PR #47 and #51 are superseded replacement drafts and should be closed with a note after PR #52 is confirmed healthy; their history stays unchanged.
+- No work from concurrent Pita Libanais (#50), OOEuf (#43), Po Poulet (#45), or other brand projects was copied. Existing merged PR #42/#44/#46/#48/#49 work remains in current main.
+
+### Production proof and live storefront
+- Codex/GitHub handoff records a direct read-only GET /healthz at **17:04:47 HNE on 10 Dec 2026** returning HTTP 200 and runtime SHA `240d64b1613a6e1d2d87203f60e2c3089c61c797` on both `pppmtl.com` and `www.pppmtl.com`. This is valid evidence for that time only. It includes #42 and #44, but predates main source merges #46, #48, #49 and #50. It is therefore not current release certification.
+- Public Web verifier and this execution environment cannot retrieve `/healthz`; direct urllib GET from this container to both hosts failed DNS resolution. This is an access/resolver limitation, not evidence that the site is down.
+- Main b1eae3 CI run [48659731601](https://github.com/takatakca/pppmtl/actions/runs/48659731601) SUCCESS 2/2. Coolify Actions fallback runs [48659736319](https://github.com/takatakca/pppmtl/actions/runs/48659736319) and [48659863492](https://github.com/takatakca/pppmtl/actions/runs/48659863492) SKIPPED. This fallback is opt-in; SKIPPED does not establish the native Coolify deployment result. No Coolify connector or authorized read-only console is available.
+- Public site crawl shows 173 website items / 17 categories, zero current offers, Rewards inactive and no gift-card online purchase. /order crawl still extracts old Subscribe markup while current source shows an unavailability notice; this source/public discrepancy needs authenticated browser/runtime verification.
+- Handoff by Codex at 17:10 reports that both domains still served SHA `240d64b` then. It reports 173 public mobile items vs 195 Clover items, all 173 matched IDs with corresponding base price/availability, six location pages checked Chromium at 390/1440 px and 25 mobile pages with zero axe WCAG2/2.1 A/AA violations. These are prior-session records, not tests executed in this pass; manual checks remain.
+- Saint-Léonard public record shows 5839 Rue Jean-Talon E, H1S 1M4, (450) 999-4999, but explicitly says hours not confirmed. Do not set 11:00–23:00 based on prior user note alone. Codex handoff also says DoorDash footer at SL was still routing to NDG at 17:10; verify store ID 33598081 on both hosts after a current runtime SHA is established.
+
+### Operational and business gates (tracked separately in issue #37)
+No purchase/payment/order/refund or merchant write was done. Still require authorized evidence for six production checks: (1) PostgreSQL connection/migrations/limited role/forced RLS/backup-restore; (2) durable order + Hosted Checkout session/paid reconciliation; (3) HMAC-signed Clover webhook and replay/dedup; (4) Clover refunds and idempotency; (5) kitchen title/physical print-once and manual review; (6) SMTP/TLS and actual receipt. Also reconcile marketplace channels by location, official photo originals, Poutine Steak master $7.56 vs Clover $9.00, three Chef’s Choice bowls and 14 master rows absent from site mapping, permanent corporate contact and the per-location official hours. R/H/G features remain gated: Rewards/LOY4LTY economics and refund semantics; Schedule provider/time-slot/capacity contract; Group durable tenant-scoped invites/members/payer/cancellation. Privacy/cookie compliance and coupon terms/service remain owner/legal gated.
+
+**Status: EN COURS — NON FINALISÉ.** No production runtime SHA after #46/#48/#49/#50, no browser/mobile E2E on PR52, no 6/6 operational certification, no Drive update and no completion email.
+
+---
+
 ## 10 décembre 2026, 17 h 10 HNE — PPP, vérification publique et catalogue
 
 Les deux domaines publics ont servi le commit 240d64b1613a6e1d2d87203f60e2c3089c61c797. Les fiches de produit du menu sont actives. Les pages Carrières et Franchise proposent désormais le contact public, sans formulaire de confirmation fictif. À 17 h 10, le pied de page de Saint-Léonard renvoyait encore au DoorDash NDG. Le correctif est fusionné dans la PR nº 46 au commit 80a41382f74a82648db57a7ff421f117f20d51e1. La PR nº 49 porte les cinq derniers correctifs d’accessibilité au commit 95d745676c1f4ca848fb54acae9f6403c6c91b47. La CI de ce commit a réussi ses deux tâches (48657984133). Vérifier sa présence sur les deux domaines et le lien DoorDash 33598081 à Saint-Léonard.

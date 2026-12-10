@@ -1,3 +1,21 @@
+## Current release evidence — 2026-12-10 (LIVE SHA NOT CURRENTLY CERTIFIED)
+
+- Current main: `b1eae300092dfc85c72301630234fa2d26cc07a4`.
+- Main GitHub Actions [48659731601](https://github.com/takatakca/pppmtl/actions/runs/48659731601) SUCCESS 2/2. Vitest 33 files passed / 4 skipped, 293 tests passed / 14 skipped. PostgreSQL migration, limited role, tenant isolation, atomic payments, worker leases, durable Clover order and courier dispatch steps all passed.
+- Coolify Actions fallback runs [48659736319](https://github.com/takatakca/pppmtl/actions/runs/48659736319) and [48659863492](https://github.com/takatakca/pppmtl/actions/runs/48659863492) SKIPPED. Native Coolify is historically documented, but no current read-only Coolify status or native deployment SHA is available. Do not enable fallback; prevent dual deployment.
+- Last recorded direct GET /healthz: **10 Dec 2026 17:04:47 HNE**, HTTP 200, runtime SHA `240d64b1613a6e1d2d87203f60e2c3089c61c797` on both `pppmtl.com` and `www.pppmtl.com` (recorded in issue #37 comment 7602085795). This is before main source merges #46 `80a4138`, #48 `256e200`, #49 `95d7456`, and #50 `b1eae3`. No later served SHA is proven.
+- Public crawl and Web verifier cannot retrieve /healthz. This execution container's direct GET for apex and www failed DNS resolution; no outage inference.
+- Codex public record at 17:10: both domains still serving 240d64b; 173 public item identifiers and 195 Clover products; all 173 mapped products matched base price/availability; six location pages Chromium-tested 390/1440; 25 pages axe WCAG 2/2.1 A/AA no violations. These findings are historical records from that pass, not evidence that current b1eae3 is deployed.
+- Public web crawls show NDG home/order and Rewards inactive; crawler still exposes footer Subscribe markup although latest source says offers cannot be saved. Saint-Léonard page shows correct address/phone but hours unconfirmed; DoorDash link must be verified as store ID 33598081.
+- PR #52 exact source SHA requires CI; previous green Express/Voice run 48657767135 applied to pre-extra-test source SHA 16775b8, not this new exact head.
+
+### Remaining LIVE checks
+1. Approved read-only native Coolify status + current deployment/container SHA.
+2. Timestamped /healthz HTTP 200 + exact runtime SHA on apex/www.
+3. Production DB migration history, role permissions/forced RLS, isolated backup/restore.
+4. Real signed webhook/replay/dedup + worker recovery, print-once and SMTP evidence.
+5. Authorized isolated preview/browser/mobile E2E at exact PR52 candidate SHA.
+6. Merchant checkout/refund only after explicit separate approval; none performed here.
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
