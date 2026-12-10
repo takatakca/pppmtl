@@ -1,3 +1,15 @@
+## 2026-12-10 16:45 HNE — OOEUF NDG — remaining operational gates (PR #43)
+
+1. Review [PR #43](https://github.com/takatakca/pppmtl/pull/43), confirm exact-head CI and mergeability; do not merge on a failing/unverified run.
+2. Resolve Uber Eats postal-code discrepancy (H4B 2V5 on Uber page vs H3X 2B6 in earlier PPP/counter source) from an authoritative merchant record.
+3. Verify Uber Eats NDG delivery with an actual in-zone address and pickup availability. Inspect item detail/modifiers, taxes, fees and total through cart review; stop before placing the order.
+4. Keep DoorDash store 34525477 hidden until the official NDG merchant listing is accessible and confirmed active. Do not substitute 27870472 without authoritative proof it is the same 6280 Somerled kitchen.
+5. Obtain a functional Clover Online Ordering merchant page for /online-ordering/6280 and verify store identity, menu, pickup, options, cart and totals. Do not submit payment.
+6. Any real payment/refund, merchant portal edits, production deployment or external customer message requires appropriate explicit authorization and independently recorded proof.
+7. Verify production runtime SHA / deployment separately from GitHub PR and CI. Update this queue only with evidence.
+8. Google Drive remains disabled/unavailable on this account; keep project journal in GitHub and state the limitation. No “TERMINÉ” email while these gates remain open.
+
+Disposition: EN COURS — NON FINALISÉ.
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
 
 Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
