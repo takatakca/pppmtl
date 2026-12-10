@@ -1,3 +1,8 @@
+## 2026-12-10 18:55 HNE — OOEUF NDG — runtime actuel et CI
+
+- Le relevé GET-only PR #68 / workflow 48675101892 a trouvé les deux domaines pppmtl.com et www à SHA c091af6... et health 200, stable pendant le relevé de 18:44 HNE. Le main courant e7026855... est plus récent; le fix DoorDash OOEUF n'est pas publié. Le workflow Coolify pour e7026855 est SKIPPED. Ne pas activer le fallback.
+- CI OOEUF exacte 48675777533 sur 914102f1f0eb9af317f78b3e1a46ae26723a37eb est pending sans jobs; plusieurs autres CI PR sont aussi en attente. Pas de vert certifié.
+- Les contrôles GET-only PPP (catalogue, Clover API, quatre images, 3 profils navigateur) sont verts mais ne certifient pas les trois parcours marchands OOEUF.
 ## 2026-12-10 18:53 HNE — OOEUF NDG — prochaines actions
 
 1. Vérifier CI verte sur le SHA exact actuel de la PR #43 resynchronisée avec `main`; ne pas utiliser les anciennes exécutions de CI.
