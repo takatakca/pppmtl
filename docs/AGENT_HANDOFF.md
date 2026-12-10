@@ -1,3 +1,9 @@
+## 10 décembre 2026, 17 h 10 HNE — PPP, vérification publique et catalogue
+
+Les deux domaines publics ont servi le commit 240d64b1613a6e1d2d87203f60e2c3089c61c797. Les fiches de produit du menu sont actives. Les pages Carrières et Franchise proposent désormais le contact public, sans formulaire de confirmation fictif. À 17 h 10, le pied de page de Saint-Léonard renvoyait encore au DoorDash NDG. Le correctif est fusionné dans la PR nº 46 au commit 80a41382f74a82648db57a7ff421f117f20d51e1. La PR nº 49 porte les cinq derniers correctifs d’accessibilité au commit 95d745676c1f4ca848fb54acae9f6403c6c91b47. La CI de ce commit a réussi ses deux tâches (48657984133). Vérifier sa présence sur les deux domaines et le lien DoorDash 33598081 à Saint-Léonard.
+
+Les API publiques ont renvoyé 173 articles mobiles et 195 articles Clover. Les prix de base et la disponibilité correspondent pour chacun des 173 identifiants rapprochés. Six fiches de succursales ont passé les essais Chromium à 390 et 1440 px. Sur 25 pages mobiles, axe n’a détecté aucune violation des règles WCAG 2 et 2.1 A/AA testées. Des contrôles manuels restent nécessaires. Les six preuves opérationnelles de production, les deux exports Canva originaux et la validation des horaires locaux restent en attente. Relève détaillée dans le [ticket nº 37](https://github.com/takatakca/pppmtl/issues/37) et le [journal Drive](https://docs.google.com/document/d/1M9aEd9S-IN-oH_ZcMB5i5cCFgd5Q2CFCXzACnQxP83k/edit). Avis de fin NON ENVOYÉ.
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
