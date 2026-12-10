@@ -1,3 +1,17 @@
+## 2026-12-10 — PPP Saint-Léonard location / ordering audit — IN PROGRESS
+
+Dedicated audit note: [2026-12-10 live audit](agent-notes/2026-12-10-ppp-saint-leonard-live-audit.md). Documentation PR: [#41](https://github.com/takatakca/pppmtl/pull/41).
+
+- Current main at this recheck: 361439ca2fed9c950b1017e60bd3d77376c0675e. Exact-main CI 48588635933 SUCCESS; Coolify workflows 48653723153 / 48653581419 SKIPPED. No current runtime SHA or deployment success is established by these records.
+- Official Saint-Léonard page confirms address/phone/open status but explicitly says hours are not confirmed. Source config's 11:00–23:00 is provisional only.
+- Direct public checks: PPP Direct and global footer links route to NDG; Uber Eats footer is NDG; DoorDash footer is generic Montréal; Skip footer is NDG. Saint-Léonard's own DoorDash store 33598081 says not active. Canonical Uber Eats Saint-Léonard page shows correct address/menu but Delivery unavailable; visible Pickup tab is not a completed checkout.
+- No source/code or production changes. Do not enable unsupported links or alter hours until Matt confirms exact PPP Direct/Skip URLs, official hours and merchant activation.
+- PR #36 remains OPEN/DRAFT/UNMERGED, dirty/not mergeable; latest compare to main is 22 commits ahead / 184 behind, diverged. Its older green run 48170817390 does not certify current main or a rebased head. Do not merge/rebase/force-push without a separate maintainer reconciliation and exact-head CI.
+- Google Drive is DISABLED_BY_ADMIN / NOT_AVAILABLE; no Drive sync. Gmail connected, but no completion email while blockers remain.
+- Remaining gates: owner hours and URLs; Uber/Doordash merchant activation and isolated cart tests; authenticated Coolify/runtime, DB/backup, Clover merchant/webhook, preview/browser and authorized payment/refund/print tests; Rewards/Schedule/Groups commercial and product decisions.
+
+Status: NON FINALISÉ. Preserve closed accounts, tenant boundaries, server pricing and Lovable history.
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain / restaurant-host expansion — BLOCKED, no changes to hosting
 
 Matt's explicit decision: create `pppmtl.com` as a domain in ON2GO (ON2GO/Contabo server), connect it to the existing PPP site at no cost, then replicate the site to the other restaurant-name `.on2go.ca` hosts, each with its own logo.
