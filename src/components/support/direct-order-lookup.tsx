@@ -1,3 +1,4 @@
+import { phoneDigits } from "@/lib/orders/receipt-phone";
 import { receiptMatch } from "@/lib/orders/receipt-match";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -15,7 +16,7 @@ export function DirectOrderLookup() {
     event.preventDefault();
     if (busy) return;
     const data = new FormData(event.currentTarget);
-    const phone = String(data.get("phone") ?? "").replace(/\D/g, "");
+    const phone = phoneDigits(String(data.get("phone") ?? ""));
     const code = String(data.get("code") ?? "").trim();
     if (phone.length < 10 || phone.length > 15 || code.replace(/^#\s*/, "").length < 4) {
       setResult("invalid");
@@ -103,7 +104,7 @@ export function DirectOrderLookup() {
               {t("Order", "Commande", "Pedido")} #{result.orderNumber ?? result.id} ·{" "}
               {new Date(result.createdAt).toLocaleString(lang === "es" ? "es" : lang + "-CA")}
             </p>
-            <OrderTimeline status={result.status} />
+            <OrderTimeline order={result} />
             <Link
               to="/orders/$orderId"
               params={{ orderId: result.id }}
