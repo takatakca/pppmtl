@@ -1,3 +1,18 @@
+## 2026-12-10 16:35 HNE — PPP NDG finalization blockers (A–E)
+
+1. **P0 — Production proof:** authorized read-only Coolify/PostgreSQL session; exact runtime SHA and /healthz; non-secret env readiness; actual migration history 0001–0004; backup/restore; worker/outbox state. Resolve conflict between SQL headers marked NOT APPLIED and historical claim of migrations applied.
+2. **P0 — Checkout E2E:** isolated preview/browser with desktop/mobile FR/EN/ES; product modifiers, cart CRUD, totals, pickup/delivery validation, customer form, sandbox checkout, signed webhook, durable order, kitchen title/print and notifications. Real transaction/refund/print requires explicit Matt authorization.
+3. **P0 — Owner-confirmed facts:** confirm H3X 2B6 vs Uber Eats H4B 2V5 for 6280 Somerled; verify DoorDash NDG merchant ID and full address. Do not edit listings before proof.
+4. **P1 — Catalogue/prices:** owner decision on Poutine Steak $7.56 master vs $9.00 Clover; three Chef Choice bowls and 14 unmapped master rows; verify six active missing photo IDs and approve genuine image assets. No price/menu/photo changes without approval.
+5. **P1 — Hours:** canonical NDG weekly hours currently null; get owner-approved weekly schedule and special/holiday hours before publishing schema hours.
+6. **P1 — Rewards:** keep inactive until TAKATAK identity, points ledger, earn/redeem/refund, terms and backend are implemented and verified.
+7. **P1 — Marketplace:** verify Uber Eats/Skip live store, address, menu and hours; prove DoorDash store mapping through merchant portal. No orders/payments.
+8. **P2 — Drive:** unavailable on Free per owner; no Drive read/write. GitHub is current audit record.
+
+Detailed evidence and acceptance criteria: [PPP NDG live verification](docs/agent-notes/2026-12-10-ppp-ndg-live-verification.md). Main CI 48447438328 SUCCESS 2/2; Coolify 48447660311 SKIPPED; PR #36 remains draft/unmerged. Overall NON FINALISÉ; no completion email.
+
+---
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
 
 Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
