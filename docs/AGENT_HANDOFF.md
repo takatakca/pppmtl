@@ -1,3 +1,24 @@
+## 2026-12-10 16:47 HNE — PPP PR #36 continuation audit — NOT FINALIZED
+
+Re-read `AGENTS.md`, the top of `WORKLOG.md`, and canonical handoff/status/queue/deployment/decisions. GitHub connector is available. Google Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`; no Drive note was read or updated.
+
+PR #36 “PPP Express — favorites and repeat orders” is OPEN / DRAFT / UNMERGED and GitHub reports `mergeable=false`. PR head is `31862cfecce7826e3205d14517d93f5964e6f54b`; recorded base is `1d368f1499d6cfc79580dfa879ba2acb037a6e18`. Current main observed at audit start: `2784fba1d97b3f414d4cfaf4caff8c7e78ca9a98`. Main has 20 commits beyond the historical PR base; PR and current main have diverged (PR side ahead 184 and behind 20 in compare). Preserve published Lovable history. No merge/rebase or feature push.
+
+Exact PR-head CI [48170817390](https://github.com/takatakca/pppmtl/actions/runs/48170817390) SUCCESS 2/2: Nitro build, TypeScript, lint, Vitest, ephemeral PostgreSQL migrations, limited role, tenant isolation, atomic payments, worker leases, durable Clover order and courier dispatch checks. Vitest 35 files passed / 4 skipped; 326 tests passed / 14 skipped; Express tests 4/4; Voice tests 31/31. CI is not browser/mobile or production proof.
+
+Express favorites are browser-local only; TAKATAK customer repository remains disabled (`backendEnabled=false`), so no cross-device account sync. Voice code parses EN/FR/ES and requires normal item review/confirmation; voice does not trigger payment. Browser speech, mobile UX and full order E2E remain untested.
+
+Rewards R: blocked/not run; /rewards remains inactive; LOY4LTY issue #5, merchant install/webhook, Food Hub bridge, approved economics/terms and authoritative refund/idempotency contract remain open.
+Schedule H: blocked/not run; no PPP scheduledAt/slot/capacity contract. NDG Clover OLO URL does not prove enabled service or Saint-Léonard capability. Owner must choose external OLO handoff vs server-authoritative schedule.
+Group G: blocked/not run; no durable tenant-scoped groups/invitations/roles/payer/shared cart/cancellation contract. No localStorage substitute.
+Privacy/consent and coupon redemption need browser/legal validation and owner-approved terms. Production SHA, DB, backup/restore, signed webhook, print-once and real payment/refund remain unverified. Opera/browser access was previously declined; do not retry.
+
+Documentation-only audit note: `docs/agent-notes/2026-12-10-pr36-continuation-audit.md` (commit `373fd7e3af7dbe4c21b989bf98a56bdbd78689a0`). Work claim logged on main at `361439ca2fed9c950b1017e60bd3d77376c0675e`. The current documentation head must receive its own CI before certification. No source changes, merge, deploy, production/merchant mutation, payment/refund, Android signing/upload, or email.
+
+Next: reconcile 20 main-only commits without rewriting history; obtain owner contracts/approvals for Rewards, Schedule, Group, privacy and coupons; run authorized isolated-preview browser/mobile acceptance; obtain read-only production evidence and separately authorized payment/refund test. Do not send TERMINÉ email before actual completion.
+
+---
+
 ## 2026-12-10 — PPP public storefront, 16:37 HNE continuation
 
 Baseline verified directly on pppmtl.com/healthz and main: `361439ca2fed9c950b1017e60bd3d77376c0675e`. The public order page displayed the inactive Subscribe form and linked Franchise to a missing local anchor. Classic Poutine opened its size and modifier controls. This release candidate repairs the navigation, uses the already-reviewed footer implementation from PR #36, and replaces the simulated phone cart with three live catalogue shortcuts using the existing item sheet. It keeps the install action when supported and removes the inactive Rewards claim from the homepage social description.
