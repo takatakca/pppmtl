@@ -1,3 +1,20 @@
+## 2026-12-10 01:39 HE — PPP / pppmtl.com LIVE public-page recheck; ON2GO ownership still unverified
+
+Matt requested a 100% LIVE finalization without cost, purchases, unconfirmed DNS changes, unverified prices, or edits to NDG / Saint-Léonard / Hochelaga facts.
+
+**GitHub/Drive preflight:** Re-read `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/DEPLOYMENT.md`, and `docs/DECISIONS.md`. Repeated Drive Library search for PPP/pppmtl/ON2GO returned no result; Google Drive connector still reports `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`. Drive notes therefore could not be read or written.
+
+**Current public evidence:** public web retrieval successfully opened both `https://pppmtl.com/` and `https://www.pppmtl.com/`; both show the PPP homepage and ordering/menu content. The web source reports crawl age of 2 days, so this is public web visibility evidence, not a fresh direct HTTP/healthcheck or proof of the origin host. `https://pppmtl.com/healthz` was inaccessible through the available web retrieval. Do not overstate exact runtime SHA or production health.
+
+**CI:** latest main source/document CI [48447438328](https://github.com/takatakca/pppmtl/actions/runs/48447438328) SUCCESS on `2784fba1d97b3f414d4cfaf4caff8c7e78ca9a98`; typecheck, lint, tests, Node/Nitro build and PostgreSQL schema/tenant-isolation tests passed. Associated Coolify GitHub workflow [48447660311](https://github.com/takatakca/pppmtl/actions/runs/48447660311) is SKIPPED. No direct Coolify API runtime SHA was verified.
+
+**ON2GO/domain:** `pppmtl.com` already resolves to a publicly visible PPP site, so no duplicate domain registration was attempted. Public visibility does not establish that ON2GO/Contabo owns the registration, hosts DNS, or routes to the current Coolify app. No ON2GO/Contabo/DNS/Coolify authenticated write access is exposed in the current Chat-only tools. No domain was created, no DNS record or nameserver changed, no TLS/domain attachment performed, no site deployed, no payment or purchase made. Existing mail DNS must remain untouched. Contabo documentation says .com registrations are priced and registration ends with an order/payment step; free domain use depends on an eligible subscription, so never submit a registration order without panel proof that it is included at zero cost.
+
+**Content safeguards:** no price/menu data or restaurant-location facts changed. Hochelaga remains unactivated; NDG and Saint-Léonard details were not edited. No customer-facing code or configuration changed.
+
+**Next required owner access:** provide an approved, authenticated ON2GO/Contabo session (or supported connector access) and allow read-only inspection of domain inventory, DNS zone, server/app binding and free-inclusion entitlement. If `pppmtl.com` is already attached, capture that exact panel proof and avoid duplicate creation. Only after verifying zero cost and preserving mail records can a narrowly scoped domain/app binding be considered. Then verify live DNS/TLS, exact running revision and HTTPS health. Drive must be enabled by its administrator to mirror this note. No `TERMINÉ` email until the complete production target is certified.
+
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain / restaurant-host expansion — BLOCKED, no changes to hosting
 
 Matt's explicit decision: create `pppmtl.com` as a domain in ON2GO (ON2GO/Contabo server), connect it to the existing PPP site at no cost, then replicate the site to the other restaurant-name `.on2go.ca` hosts, each with its own logo.
