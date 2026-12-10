@@ -1868,9 +1868,9 @@ export const generatedItems: GeneratedItem[] = [
     nameEn: "Poutine Steak",
     nameFr: "Poutine Steak",
     descriptionEn:
-      "Built with poutine Bacon. Choose mini to large. Extras are confirmed and priced by the kitchen.",
+      "Fries, cheese curds and gravy topped with pieces of beef steak. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec poutine Bacon. Choisissez du mini au grand format. Les extras sont confirmés et facturés par la cuisine.",
+      "Frites, fromage en grains, sauce et morceaux de steak. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["poutine", "fries", "cheese curds"],
     aliasesFr: ["poutine", "frites", "fromage"],
     price: 10.8,

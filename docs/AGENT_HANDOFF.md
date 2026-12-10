@@ -1,3 +1,11 @@
+## 10 décembre 2026, 18 h 13 HNE — PPP, catalogue trilingue et destinations des commandes
+
+Les PR nº 60 et 62 ont intégré le répertoire, les parcours client et les choix de succursales. Les deux contrôles après fusion de la [PR nº 62](https://github.com/takatakca/pppmtl/actions/runs/48669123989) sont verts à 7c476955. Le répertoire PPP exclut trois autres liens de commande dont deux fiches DoorDash inactives et la fiche Pizza Algérie NDG qui pointe vers Jean-Talon Est. Les 17 destinations de marques ont répondu HTTP 200. La page Skip de PPP NDG indique le 6280, avenue Somerled. Les quatre photos Skip ne respectent pas la décision nº 18.
+
+Le [complément au menu](https://github.com/takatakca/pppmtl/commit/1f9c63d76f78eb11566a614a5894c5d161e03d59) part de la PR nº 63 à 972c7ecd. Il conserve les dix traductions de poutines et complète 163 fiches par identifiant Clover, 17 catégories, 107 libellés de groupe et 303 libellés de choix. Les 173 descriptions sont disponibles en français, anglais et espagnol dans les données Web et l’API mobile. La langue de l’application native reste à vérifier séparément. Localement, 13 tests de catalogue et de reçus passent. Sur 1 147 groupes et 7 276 choix, comparaison sans écart des identifiants, contraintes et prix. Le prix de la Poutine Steak reste inchangé.
+
+Le 10 décembre à 18 h 08 HNE, les deux domaines servaient encore 240d64b1 selon la vérification de production consignée au [ticket nº 37](https://github.com/takatakca/pppmtl/issues/37). Vérifier la CI du complément puis la révision réellement publiée avant de tester le menu et le panier trilingues. Vérifier les quatre WebP, les canaux de commande, les quatre photos manquantes et les six preuves d’exploitation. Avis de fin NON ENVOYÉ.
+
 ## 10 décembre 2026, 18 h 07 HNE — Pizza Montréal, fiches de poutine et suivi de publication
 
 [PR nº 61](https://github.com/takatakca/pppmtl/pull/61) fusionnée dans 34e01ad6. Les deux contrôles de la [PR](https://github.com/takatakca/pppmtl/actions/runs/48667278699) et ceux de [main](https://github.com/takatakca/pppmtl/actions/runs/48668120076) ont réussi. La [PR nº 62](https://github.com/takatakca/pppmtl/pull/62) est intégrée à 7c476955. À 18 h 06 HNE, les deux domaines servaient encore 240d64b1. La fiche Saint-Léonard indiquait un horaire non confirmé et pointait encore vers DoorDash NDG dans son pied de page.

@@ -60,8 +60,8 @@ function thumbOf(src: string): string {
 export interface MobileItem {
   id: string;
   categoryId: string;
-  name: { en: string; fr: string };
-  description: { en: string; fr: string };
+  name: { en: string; fr: string; es?: string };
+  description: { en: string; fr: string; es?: string };
   /** CAD dollars, as on the website menu (the server prices the order again from Clover). */
   price: number | null;
   compareAtPrice: number | null;
@@ -78,8 +78,12 @@ function toMobileItem(item: MenuItem, origin: string): MobileItem {
   return {
     id: item.id,
     categoryId: item.categoryId,
-    name: { en: item.nameEn, fr: item.nameFr },
-    description: { en: item.descriptionEn, fr: item.descriptionFr },
+    name: { en: item.nameEn, fr: item.nameFr, ...(item.nameEs ? { es: item.nameEs } : {}) },
+    description: {
+      en: item.descriptionEn,
+      fr: item.descriptionFr,
+      ...(item.descriptionEs ? { es: item.descriptionEs } : {}),
+    },
     price: item.price,
     compareAtPrice: item.compareAtPrice ?? null,
     image: abs(origin, item.image),
@@ -87,7 +91,7 @@ function toMobileItem(item: MenuItem, origin: string): MobileItem {
     badges: item.badges,
     orderable: item.isAvailable && item.price !== null && item.cloverItemId !== null,
     modifierGroups: item.modifierGroups ?? [],
-    search: [item.nameEn, item.nameFr, ...item.aliasesEn, ...item.aliasesFr]
+    search: [item.nameEn, item.nameFr, item.nameEs ?? "", ...item.aliasesEn, ...item.aliasesFr]
       .join(" ")
       .toLowerCase(),
   };
@@ -156,8 +160,12 @@ export function mobileCatalog(
     .map((c) => ({
       id: c.id,
       slug: c.slug,
-      name: { en: c.nameEn, fr: c.nameFr },
-      description: { en: c.descriptionEn, fr: c.descriptionFr },
+      name: { en: c.nameEn, fr: c.nameFr, ...(c.nameEs ? { es: c.nameEs } : {}) },
+      description: {
+        en: c.descriptionEn,
+        fr: c.descriptionFr,
+        ...(c.descriptionEs ? { es: c.descriptionEs } : {}),
+      },
       image: abs(origin, c.image),
       sortOrder: c.sortOrder,
       count: items.filter((i) => i.categoryId === c.id).length,
