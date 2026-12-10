@@ -197,6 +197,13 @@ describe("links and facts", () => {
     );
   });
 
+  it("keeps OOEUF's NDG DoorDash link hidden until the official store is verified active", () => {
+    const ooeuf = BRANDS.find((b) => b.id === "ooeuf")!;
+    const ndg = ooeuf.kitchens.find((k) => k.kitchen === "ndg")!;
+    const doordash = ndg.orderLinks.find((link) => link.platform === "doordash")!;
+    expect(doordash).toMatchObject({ store: "34525477", live: false });
+  });
+
   it("writes hours the Québec way", () => {
     expect(formatTime("16:30", "fr")).toBe("16 h 30");
     expect(formatTime("03:15", "en")).toBe("3:15 AM");

@@ -1,3 +1,24 @@
+## 2026-12-10 18:53 HNE — OOEUF NDG — resynchronisation de PR #43 et état des trois parcours
+
+PR #43 est resynchronisée en partant de la tête `main` `e702685501316304b17375675988c60799dac4c0`, et conserve la précédente branche comme second parent. Seuls les changements OOEUF sont réappliqués sur les versions courantes des six fichiers. Aucun commit de main plus récent n'est remplacé.
+
+**Changement source :** le lien DoorDash NDG officiel `34525477` est `live:false`; une note rappelle que la page officielle affiche « OOeuf is not active ». Test de régression ajouté pour empêcher sa réactivation par inadvertance. Le CTA de production est encore visible tant que ce changement n'est pas publié.
+
+**Dernier relevé public du 10 décembre :**
+- PPP `/marques/ooeuf` indique NDG, 6280 Av Somerled, H3X 2B6, 16:00–03:00, et affiche Clover, Uber Eats et DoorDash. Prix comptoir visible : Big Matt 10,00 $, cheeseburger 8,30 $, hamburger 7,00 $.
+- Le lien DoorDash officiel mène au magasin 34525477, qui indique explicitement « OOeuf is not active ». Le menu et les heures résiduels à l'écran ne signifient pas que le magasin accepte des commandes. Le lien alternatif 27870472 ne possède pas d'adresse suffisamment vérifiée et ne remplace pas le magasin NDG.
+- Uber Eats O'OEUFS EXPRESS (NDG) affiche 6280 Avenue Somerled, H4B 2V5, 16:30–03:15, un onglet Ramassage et « Delivery unavailable » jusqu'à la saisie d'une adresse. Les vues rapides des articles ont échoué; aucun détail d'options, panier ni total n'a été vérifié. PPP et ON2GO affichent H3X 2B6 et 16:00–03:00 : adresse et heures conflictuelles, à confirmer par une source marchand autorisée.
+- Clover 6280 renvoie seulement un shell exigeant JavaScript via la lecture publique; aucun menu ou panier Clover n'a été certifié.
+- `ooeuf.ca` décrit encore une vitrine de déjeuner pour 6241 Montréal-Nord (ancienne adresse à ne pas réutiliser) et 5839 Saint-Léonard, sans fiche NDG 6280. Domaine/site laissé intact.
+
+**Production et sécurité :** aucun déploiement Coolify, achat, commande, panier soumis, paiement, remboursement, changement de portail marchand ou DNS. Le SHA servi en production n'est pas prouvé; le GET public de `/healthz` n'a pas été accessible via le lecteur. Les workflows de déploiement de secours précédents étaient SKIPPED; ne pas les activer sans confirmer le mode natif.
+
+**Accès notes :** GitHub accessible. Google Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE`; les notes de cette reprise sont GitHub seulement, sans prétendre à une synchro Drive.
+
+**CI/PR :** vérifier le run sur la tête exacte après resynchronisation; les deux anciens échecs 48654986404 et 48655050577 portent sur des têtes antérieures et ne certifient pas la tête courante. Garder la PR non fusionnée tant que CI exacte n'est pas verte. Statut **EN COURS — NON FINALISÉ**; aucun courriel « TERMINÉ ».
+
+---
+
 ## 10 décembre 2026, 18 h 34 HNE — PPP Direct, reçus et historique
 
 La [PR nº 66](https://github.com/takatakca/pppmtl/pull/66) part de la nº 65, `c091af6c`. La [révision fonctionnelle](https://github.com/takatakca/pppmtl/commit/796b843d2a3ed6b5af94edd3203cf7737bf1ed37) harmonise la recherche avec et sans +1 après autorisation, distingue un historique vide d’une erreur, évite d’annoncer la cuisine avant le paiement et affiche les montants enregistrés sans recalcul. Les écrans FR, EN et ES conservent la distinction entre un montant à zéro et un montant inconnu.

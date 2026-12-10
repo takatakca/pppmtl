@@ -1,3 +1,14 @@
+## 2026-12-10 18:53 HNE — OOEUF NDG — prochaines actions
+
+1. Vérifier CI verte sur le SHA exact actuel de la PR #43 resynchronisée avec `main`; ne pas utiliser les anciennes exécutions de CI.
+2. Confirmer le résultat de fusion/mergeability de GitHub; fusionner seulement quand CI exacte est verte et les six fichiers sont les seuls concernés.
+3. Après intégration, vérifier le déploiement natif Coolify et le SHA réellement servi; ne pas démarrer le workflow Actions de secours tant que le mode natif n'est pas clarifié.
+4. Contrôler que le CTA DoorDash a disparu du PPP public; garder le store 34525477 masqué tant qu'il indique « OOeuf is not active ». Ne pas substituer 27870472 sans preuve d'adresse.
+5. Faire confirmer par le marchand l'adresse et les heures NDG (Uber H4B 2V5 / 16:30–03:15 vs PPP/ON2GO H3X 2B6 / 16:00–03:00).
+6. Uber Eats : vérifier livraison avec une adresse NDG autorisée et ramassage, puis options et totaux, sans soumettre de commande.
+7. Clover : obtenir un rendu authentifié/autorisé lisible pour 6280, contrôler identité, menu, options et panier, sans paiement.
+8. Google Drive indisponible; consigner dans GitHub uniquement. Aucun achat, commande, paiement ou remboursement. Ne pas envoyer « TERMINÉ » avant preuve LIVE complète.
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.

@@ -1,3 +1,11 @@
+## 2026-12-10 18:53 HNE — OOEUF NDG — dernière reprise, NON FINALISÉ
+
+PR #43 est construite sur la tête main `e702685501316304b17375675988c60799dac4c0`, en gardant main comme premier parent. La source masque le DoorDash officiel 34525477 (`live:false`) puisque sa page affiche explicitement « OOeuf is not active »; test de régression ajouté. Le PPP public affiche toutefois encore le CTA, donc le correctif n'est pas encore en production.
+
+Uber Eats NDG : fiche publique, H4B 2V5, 16:30–03:15, livraison non disponible avant saisie d'une adresse, Ramassage visible; détails d'articles en erreur. PPP/ON2GO : H3X 2B6, 16:00–03:00. Confirmation marchand requise. Clover 6280 : shell JavaScript seulement. ooeuf.ca : fiche déjeuner 6241 Montréal-Nord + 5839 Saint-Léonard, pas NDG; 6241 reste non actuel. Aucune commande, aucun paiement, remboursement, changement marchand, DNS ou déploiement.
+
+CI précédente 48675421095 était pending sur l'ancienne tête 03fbe868; elle ne certifie pas la tête resynchronisée. Vérifier la nouvelle CI exacte et le SHA de production après intégration. Drive reste indisponible (DISABLED_BY_ADMIN / NOT_AVAILABLE); journal GitHub uniquement. **EN COURS — NON FINALISÉ**.
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
