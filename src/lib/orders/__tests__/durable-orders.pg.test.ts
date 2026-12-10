@@ -11,7 +11,7 @@ import { resetCloverCachesForTests } from "@/lib/integration/providers/clover/ap
 import { handleCloverHostedCheckoutWebhook } from "@/lib/integration/providers/clover/webhook";
 import { defaultSelections, toggleChoice } from "@/lib/modifiers";
 import { closePppDatabaseForTests, pppDatabasePool, pppTenantId } from "../database.server";
-import { loadDurableOrder, runCloverFulfillment } from "../durable-orders.server";
+import { loadDurableOrder, recordUnpaidOutcome, runCloverFulfillment } from "../durable-orders.server";
 import { resetIdempotencyForTests } from "../idempotency";
 import {
   createOrder,
@@ -124,7 +124,7 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     await closePppDatabaseForTests();
   });
 
-  async function checkout() {
+  function newCart() {
     const created = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "PICKUP",
@@ -141,7 +141,49 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
       notes: "",
     });
     if (!created.ok) throw new Error(`order not created: ${created.error.code}`);
-    return { created: created.data, submitted: await submitOrder(created.data.id) };
+    return created.data;
+  }
+
+  async function checkout() {
+    const created = newCart();
+    return { created, submitted: await submitOrder(created.id) };
+  }
+
+  it("shares a single checkout for simultaneous submissions of one order", async () => {
+    const cart = newCart();
+    const results = await Promise.all([submitOrder(cart.id), submitOrder(cart.id)]);
+    for (const result of results) {
+      expect(result).toMatchObject({
+        ok: true,
+        data: { id: cart.id, providerOrderId: session, paymentUrl: paymentHref },
+      });
+    }
+    expect(calls.filter((u) => u.includes("/checkouts"))).toHaveLength(1);
+  });
+
+  it("preserves the linked session and its verified event after a delayed failure", async () => {
+    const { created, submitted } = await checkout();
+    expect(submitted.ok).toBe(true);
+    await recordUnpaidOutcome({ ...created, status: "FAILED", failureCode: "provider_unavailable" });
+    restart();
+    expect(await loadDurableOrder(created.id)).toMatchObject({
+      status: "SUBMITTED",
+      providerOrderId: session,
+      paymentUrl: paymentHref,
+    });
+    expect(await (await webhook()).json()).toMatchObject({ applied: true, duplicate: false });
+    restart();
+    expect(await (await webhook()).json()).toMatchObject({ applied: true, duplicate: true });
+    expect(printed).toBe(1);
+  });
+
+  it("keeps a rejected session out of the receipt even across a restart", async () => {
+    paymentHref = "https://checkout.clover.com.evil.example/pay";
+    const { created, submitted } = await checkout();
+    expect(submitted.ok).toBe(false);
+    expect((await getOrderById(created.id))?.paymentUrl ?? null).toBeNull();
+    restart();
+    expect((await getOrderById(created.id))?.paymentUrl ?? null).toBeNull();
   }
 
   function webhook(extra: Record<string, unknown> = {}, sessionId = session) {
