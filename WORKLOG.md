@@ -197,4 +197,4 @@ Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`- 2026-1
 
 - 2026-12-10 18:00 HNE | Codex | PPP, PR #60 fusionnée à 3d3fa422 et complément mobile 9f2ad75b58651bb035c482ba592fd26fb6f5e12a | Déploiement à confirmer | Les 17 fiches mobiles utilisent les cuisines actives et les liens du répertoire. À Saint-Léonard, Uber Eats permet de consulter le menu. La livraison reste à vérifier par adresse. | Contrôler la CI du complément, le SHA public sur les deux hôtes, les quatre WebP et le catalogue. Suivi dans #37.
 
-- 2026-12-10 18:34 HNE | ChatGPT | fix/ppp-checkout-retry-20261210 | active | Vérifier les reprises du même panier PPP Direct sur PostgreSQL isolé avec Clover simulé. | Vérifier la CI, garder la publication native distincte et consigner les preuves publiques dans #37.
+- 2026-12-10 18:42 HNE | ChatGPT | fix/ppp-checkout-retry-20261210 → PR #67 | PR #67 | 4f7235f19d54529d25d9854cbb08cf99034a9cdd protège la reprise du même panier dans PPP Direct et ajoute cinq essais isolés. | Lire les contrôles à la tête de la PR et les observations des deux domaines dans #37. Les preuves de production restent ouvertes.
