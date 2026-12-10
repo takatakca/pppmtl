@@ -1,0 +1,22 @@
+name: PPP public release observations
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  public:
+    if: github.head_ref == 'audit/ppp-release-post70-20261210'
+    name: PPP public GET observations (no deploy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record both public versions and compare catalogue with public Clover data
+        run: python3 scripts/ppp-public-observations.py
+      - name: Install pinned test harness for the hosted runner's Chrome
+        run: python3 -m pip install --quiet playwright==1.51.0
+      - name: Check keyboard and touch interactions with all submissions blocked
+        run: python3 -u scripts/ppp-storefront-smoke.py
