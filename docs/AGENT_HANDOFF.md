@@ -1,3 +1,7 @@
+## 2026-12-10 12:23 HNE — Chat isolated combo copy correction
+
+Base 361439ca2fed9c950b1017e60bd3d77376c0675e; Work owns visual/console verification. Only six FR/EN description lines for combos 6–8 corrected; no names, prices, modifiers or payment settings changed. Regression test added. The upstream generator /tmp/ppp/gen2.py is external; retain the same correction on regeneration. No deployment or merge. CI of this branch pending. Work approved Végé Burger GX9APBAA9SG9W (DAHL3zR7z1s) and Tacos Bœuf K199BVVZJ3WEP (DAHL_-9YXhM); individual original bytes not obtained in Chat; do not use the PDF contact sheet as an original. Remaining four images not approved. LIVE 0/6. See issue #37 and Drive journal.
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain / restaurant-host expansion — BLOCKED, no changes to hosting
 
 Matt's explicit decision: create `pppmtl.com` as a domain in ON2GO (ON2GO/Contabo server), connect it to the existing PPP site at no cost, then replicate the site to the other restaurant-name `.on2go.ca` hosts, each with its own logo.
