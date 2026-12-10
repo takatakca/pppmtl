@@ -13,7 +13,7 @@ import { Rewards } from "@/components/home/rewards";
 import { DealBanner } from "@/components/marketing/deal-banner";
 import { StickyOrderCTA } from "@/components/layout/sticky-order-cta";
 import { AccountModule } from "@/components/home/account-module";
-import { MobileMenu } from "@/components/home/mobile-menu";
+import { AppMenu } from "@/components/home/app-preview";
 import { GiftCardBlock } from "@/components/home/gift-card-block";
 import { OrderYourWay } from "@/components/home/order-your-way";
 import { FreshFromPPP } from "@/components/home/fresh-from-ppp";
@@ -76,7 +76,7 @@ function pppHomeHead() {
       {
         property: "og:description",
         content:
-          "Voice and text food search, pickup or delivery, combos and PPP Rewards — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
+          "Explore the PPP Pizzeria menu, prices and pickup or delivery options at 6280 Av. Somerled, Notre-Dame-de-Grâce.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -113,7 +113,7 @@ function PPPIndex() {
         <OrderYourWay />
         <Rewards />
         <AccountModule />
-        <MobileMenu />
+        <AppMenu />
         <GiftCardBlock />
         <LocationsSection />
         <LocationStrip />

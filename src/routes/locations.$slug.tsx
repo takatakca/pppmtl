@@ -99,7 +99,7 @@ function LocationDetailPage() {
                 ? "border-border text-muted-foreground"
                 : isComingSoon
                   ? "border-accent text-accent"
-                  : "border-primary text-primary"
+                  : "border-primary text-foreground"
             }`}
           >
             {isClosed

@@ -115,6 +115,13 @@ function PPPOwnFooter() {
                   : t("View location", "Voir l'emplacement", "Ver sucursal")}
               </Link>
             )}
+            <p className="mt-6 max-w-sm text-xs leading-relaxed text-muted-foreground">
+              {t(
+                "Email offers are not available yet.",
+                "Les offres par courriel ne sont pas encore disponibles.",
+                "Las ofertas por correo electrónico aún no están disponibles.",
+              )}
+            </p>
 
             <ul className="mt-6 flex flex-wrap gap-2">
               {pppSocials
@@ -253,7 +260,7 @@ function PPPOwnFooter() {
             {location.neighborhood} · Montréal
           </span>
         </div>
-        <p className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-foreground/8 lg:text-[13vw]">
+        <p className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-muted-foreground lg:text-[13vw]">
           PPP Pizzeria
         </p>
         <div className="mt-4 flex justify-start">

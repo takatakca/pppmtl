@@ -59,11 +59,11 @@ export function Rewards() {
   return (
     <section id="rewards" className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
       <div className="grid gap-2 lg:grid-cols-[1.4fr_1fr]">
-        <Reveal className="relative overflow-hidden border border-border bg-primary p-6 lg:p-10">
+        <Reveal className="relative overflow-hidden border border-border bg-red-800 p-6 lg:p-10">
           <div className="flex flex-wrap items-center gap-6">
             <TierDial />
             <div>
-              <p className="font-display text-xs uppercase tracking-[0.35em] text-primary-foreground/80">
+              <p className="font-display text-xs uppercase tracking-[0.35em] text-primary-foreground">
                 PPP Rewards
               </p>
               <h2 className="mt-2 font-display text-5xl uppercase leading-[0.9] text-primary-foreground lg:text-7xl">
@@ -75,7 +75,7 @@ export function Rewards() {
               </h2>
             </div>
           </div>
-          <p className="mt-4 max-w-md text-sm text-primary-foreground/85">
+          <p className="mt-4 max-w-md text-sm text-primary-foreground">
             {t(
               "PPP Rewards is in preparation. Points are not being earned or tracked yet, and registration is not available.",
               "Les récompenses PPP sont en préparation. Aucun point n'est actuellement accumulé ou comptabilisé et l'inscription n'est pas disponible.",
@@ -121,20 +121,20 @@ export function Rewards() {
           <Reveal delay={140} className="border border-border bg-card p-5">
             <Smartphone className="h-5 w-5 text-accent" />
             <h3 className="mt-3 font-display text-3xl uppercase leading-none">
-              {t("Order from your phone", "Commander sur mobile", "Pide desde tu móvil")}
+              {t("Mobile menu", "Menu mobile", "Menú móvil")}
             </h3>
             <p className="mt-2 text-sm text-muted-foreground">
               {t(
-                "Browse the menu and choose your options.",
-                "Consultez le menu et choisissez vos options.",
-                "Consulta el menú y elige tus opciones.",
+                "Browse dishes and customize your selection on your phone.",
+                "Consultez les plats et personnalisez votre sélection sur votre téléphone.",
+                "Consulta los platos y personaliza tu selección desde tu teléfono.",
               )}
             </p>
             <a
-              href="/order"
+              href="#app"
               className="mt-3 inline-block text-[0.65rem] font-bold uppercase tracking-[0.25em] text-accent focus-ppp"
             >
-              {t("Order online", "Commander en ligne", "Pedir en línea")}
+              {t("Explore the menu", "Explorer le menu", "Explorar el menú")}
             </a>
           </Reveal>
         </div>
