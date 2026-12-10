@@ -145,9 +145,9 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
           <Link
             to="/"
             className="flex shrink-0 items-center gap-2 focus-ppp"
-            aria-label={`${brand.name} ${kitchenLabel}`}
           >
-            <PPPLogo variant="header" />
+            <span aria-hidden="true"><PPPLogo variant="header" /></span>
+            <span className="sr-only sm:hidden">{brand.name}</span>
             <span className="hidden font-display text-lg uppercase leading-none tracking-wide sm:inline">
               {brand.name}
               <span className="block text-[0.55rem] tracking-[0.3em] text-muted-foreground">
