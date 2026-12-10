@@ -1,3 +1,19 @@
+## 10 décembre 2026, 18 h 42 HNE — PPP NDG, vérification post-fusion PR66 (NON FINALISÉ)
+
+Le [journal A–E post-PR66](agent-notes/2026-12-10-ppp-ndg-post66-continuation.md) contient les résultats détaillés et les liens de preuve. PR #40 a été fermée sans fusion et supersédée. PR #66 a ensuite été fusionnée à main au SHA 3be6e3b1c4a2fefe51d6f93dfe481d2b768d9688 ; CI exacte PR #66 48673851994 SUCCESS 2/2. Main post-fusion CI 48674563037 : PostgreSQL job SUCCESS, typecheck/lint/tests/build encore IN_PROGRESS au dernier relevé. Coolify Actions deploy 48674801793 SKIPPED.
+
+**Production :** le contrôle GET-only réussi 48674005933 prouve que les deux hôtes servaient c091af6cfc26e84fbc1c25e560eac9f987fca8ad à 18:38 HNE, avant la fusion PR #66. À ce moment, chaque hôte avait 173 produits uniques, 17 catégories, descriptions trilingues 173/173, prix/disponibilité/IDs Clover 173/173, 169 paires de photos, quatre WebP ciblés conformes au SHA Git et les pages principales HTTP 200. Ce relevé ne prouve pas la version post-fusion. Le nouveau test GET-only PR #68, base main 3be, run 48674815436, est encore QUEUED ; il doit relever le SHA /healthz à l'apex et sur www avant/après les lectures. Le crawler web affiche encore l'ancien texte /orders, et /order sur www et apex montre des fragments de footer différents ; ne pas supposer que PR #66 est déjà LIVE.
+
+**CI parallèle :** PR #67 (prévention de double checkout) head actuel 73ca574 ; l'ancien head 69e8b24 avait échoué en TypeScript sur une syntaxe de test, maintenant corrigée dans une nouvelle tête ; CI exacte 48674677263 en attente. Ne pas réutiliser l'ancien verdict pour le nouveau head. PR #68 reste diagnostic draft et doit être fermée sans fusion après consignation. Aucun merge additionnel ou déploiement manuel.
+
+**A–E :** A partielle (coordonnées et catalogue publics ; heures hebdomadaires canoniques nulles). B partielle (pages visibles et améliorations reçus en source ; aucune acceptance UI/checkout complète). C Rewards non actif (backendEnabled=false). D partielle (Uber Eats/Skip identifiables, code postal Uber H4B 2V5 vs canonique H3X 2B6 ; DoorDash ne révèle pas l'adresse civique). E bloqué : SHA post-fusion non établi et 0/6 preuves opérations production du ticket #37 (DB/migrations/restore, paiement/order persistant, webhook signé idempotent, remboursement, print one-shot, SMTP).
+
+Google Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE, compte Free ; aucune écriture Drive n'est revendiquée. Aucun paiement, commande, remboursement, changement marchand, prix, menu, DNS ou déploiement. Courriel TERMINÉ non envoyé.
+
+Prochaine étape : conclure CI 48674563037, obtenir résultat 48674815436, puis consigner le SHA réellement servi des deux hôtes ; continuer PR #67 CI 48674677263. Accès opérateur read-only Coolify/PostgreSQL/Clover requis pour les preuves E.
+
+---
+
 ## 10 décembre 2026, 18 h 34 HNE — PPP Direct, reçus et historique
 
 La [PR nº 66](https://github.com/takatakca/pppmtl/pull/66) part de la nº 65, `c091af6c`. La [révision fonctionnelle](https://github.com/takatakca/pppmtl/commit/796b843d2a3ed6b5af94edd3203cf7737bf1ed37) harmonise la recherche avec et sans +1 après autorisation, distingue un historique vide d’une erreur, évite d’annoncer la cuisine avant le paiement et affiche les montants enregistrés sans recalcul. Les écrans FR, EN et ES conservent la distinction entre un montant à zéro et un montant inconnu.
