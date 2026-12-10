@@ -142,12 +142,11 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
         }`}
       >
         <div className="mx-auto grid h-14 max-w-[110rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:px-6 lg:h-16 lg:gap-4">
-          <Link
-            to="/"
-            className="flex shrink-0 items-center gap-2 focus-ppp"
-            aria-label={brand.name}
-          >
-            <PPPLogo variant="header" />
+          <Link to="/" className="flex shrink-0 items-center gap-2 focus-ppp">
+            <span aria-hidden="true">
+              <PPPLogo variant="header" />
+            </span>
+            <span className="sr-only sm:hidden">{brand.name}</span>
             <span className="hidden font-display text-lg uppercase leading-none tracking-wide sm:inline">
               {brand.name}
               <span className="block text-[0.55rem] tracking-[0.3em] text-muted-foreground">
@@ -206,11 +205,12 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
           <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={() => openSearch()}
-              aria-label={t("Search the menu", "Rechercher au menu", "Buscar en el menú")}
               className="inline-flex h-9 items-center gap-2 border border-border px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp lg:h-10 lg:px-3"
             >
               <Search className="h-4 w-4" />
-              <span className="hidden lg:inline">{t("Search food", "Chercher", "Buscar")}</span>
+              <span className="sr-only lg:not-sr-only">
+                {t("Search the menu", "Rechercher au menu", "Buscar en el menú")}
+              </span>
               <Mic className="hidden h-4 w-4 text-primary lg:inline" />
             </button>
             {backendEnabled && (
