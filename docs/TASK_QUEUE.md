@@ -1,3 +1,19 @@
+## 2026-12-10 18:42 HNE — PPP NDG priorités de finalisation après PR66
+
+1. **P0 — Version exacte après fusion PR66 :** terminer run public GET-only PR #68 [48674815436](https://github.com/takatakca/pppmtl/actions/runs/48674815436) sur les deux hôtes ; comparer SHA /healthz apex/www au main 3be6e3b1 ; vérifier que /orders contient bien le nouveau parcours de reçus. Ne pas fusionner le PR de diagnostic #68.
+2. **P0 — CI main post-merge :** suivre [48674563037](https://github.com/takatakca/pppmtl/actions/runs/48674563037) (job PostgreSQL déjà SUCCESS; job qualité en cours).
+3. **P1 — CI checkout concurrent :** suivre PR #67 head 73ca574 et run [48674677263](https://github.com/takatakca/pppmtl/actions/runs/48674677263). L'ancien head a échoué au typecheck avec une erreur de syntaxe désormais corrigée ; seul le contrôle exact du head actuel compte. Ne pas fusionner avant CI vert, revue et cohérence avec le main actuel.
+4. **P0 — Coolify/runtime :** le workflow GitHub deploy 48674801793 est SKIPPED ; ne pas déclencher un autre mode de déploiement. Obtenir l'historique natif Coolify autorisé et relever le SHA réel si le GET-only ne prouve pas 3be.
+5. **P0 — E opérations production :** rôle DB, migrations réellement appliquées 0001–0004, sauvegarde/restauration ; checkout persistant, webhook signé/idempotent, refund, print-once, SMTP. Les preuves production restent 0/6 ; aucune transaction réelle à lancer sans autorisation spécifique.
+6. **P1 — A identité/heures :** demander confirmation propriétaire du code postal du 6280 Somerled (H3X 2B6 canonique vs H4B 2V5 Uber). Hours weekly canonique toujours null; n'afficher pas 7 jours sans preuve propriétaire.
+7. **P1 — D plateformes :** confirmer par portail marchand le bon ID DoorDash NDG et l'adresse ; Uber Eats/Skip identifiables mais ne pas confondre disponibilité web et ordre exécuté.
+8. **P1 — C Rewards :** garder désactivé jusqu'à identité TAKATAK, ledger, règles économiques et événements de refund entièrement vérifiés.
+9. **P2 — Drive :** indisponible sur ce compte Free ; aucun miroir possible. Maintenir l'historique GitHub et expliciter le blocage.
+
+État de détail : [audit post-PR66](agent-notes/2026-12-10-ppp-ndg-post66-continuation.md). Statut NON FINALISÉ ; ne pas envoyer TERMINÉ.
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
