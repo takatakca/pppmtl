@@ -5,15 +5,16 @@ import type { GeneratedCategory, GeneratedItem, ModifierGroup } from "./catalog-
 // Presentation only. Clover remains authoritative for IDs, prices, availability,
 // modifier order, selection limits and the original French descriptions.
 const items: Record<string, string[] | undefined> = copy.items;
-const categories: Record<string, string[] | undefined> = copy.categories;
+type CategoryCopy = Required<
+  Pick<GeneratedCategory, "nameEs" | "descriptionEs" | "descriptionFr" | "descriptionEn">
+>;
+const categories: Record<string, CategoryCopy | undefined> = copy.categories;
 const groups: Record<string, string[] | undefined> = labels.groups;
 const choices: Record<string, string[] | undefined> = labels.choices;
 
 export function categoryCopy(category: GeneratedCategory): GeneratedCategory {
   const text = categories[category.id];
-  if (!text) return category;
-  const [nameEs, descriptionEs] = text;
-  return nameEs && descriptionEs ? { ...category, nameEs, descriptionEs } : category;
+  return text ? { ...category, ...text } : category;
 }
 
 function localizeGroup(group: ModifierGroup): ModifierGroup {
