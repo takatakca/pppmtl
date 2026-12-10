@@ -1,0 +1,83 @@
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.error import HTTPError
+from collections import Counter
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+client = build_opener(NoRedirect())
+mapping = dict(re.findall(r'site:\s*"([^"]+)",\s*clover:\s*"([A-Z0-9]+)"', Path('src/config/clover-item-map.ts').read_text()))
+assert len(mapping) >= 173
+def fetch(path):
+    code, data = 0, b''
+    try:
+        with client.open(Request(host+path, headers={'Cache-Control':'no-cache','User-Agent':'PPPMTL-release-check/1.0'}), timeout=12) as r:
+            code, data = r.status, r.read(12000000)
+    except HTTPError as e:
+        code = e.code
+    except Exception as e:
+        print('network', path, type(e).__name__)
+    counts[code] += 1
+    print(path, code, end=' ')
+    return data
+
+def read_json(path):
+    raw = fetch(path)
+    try:
+        return json.loads(raw)
+    except (ValueError, UnicodeError):
+        return {}
+
+def health():
+    body = read_json('/healthz')
+    sha = str(body.get('commit'))
+    print(datetime.now(timezone.utc).isoformat(), 'healthy', body.get('status')=='ok' and body.get('service')=='pppmtl', 'commit', sha if re.fullmatch('[0-9a-f]{40}',sha) else 'unknown')
+    return sha
+
+for host in ['https://pppmtl.com','https://www.pppmtl.com']:
+    print(host)
+    counts = Counter()
+    first = health()
+    catalog = read_json('/api/mobile/v1/catalog')
+    items = catalog.get('items',[])
+    categories = catalog.get('categories',[])
+    print('items',len(items),'unique',len({i['id'] for i in items}),'categories',len(categories))
+    for k,rows in [('items',items),('categories',categories)]:
+        for language in ['fr','en','es']:
+            print(k, language, 'descriptions',sum(bool((i.get('description',{}).get(language) or '').strip()) for i in rows))
+    def dedicated(i):
+        key=mapping.get(i['id'])
+        return bool(key) and i['image'].endswith('/menu/clover/'+key+'-1200.webp') and i['thumb'].endswith('/menu/clover/'+key+'-400.webp')
+    print('dedicated pairs',sum(map(dedicated,items)))
+    print('kitchens',[k['id'] for k in catalog.get('kitchens',[]) if re.fullmatch('[a-z_-]+',k['id'])])
+    print('brands with hochelaga',sum(any(k.get('kitchen')=='hochelaga' for k in b['kitchens']) for b in catalog.get('brands',[])))
+    print('groups',sum(len(i['modifierGroups']) for i in items),'choices',sum(len(g['choices']) for i in items for g in i['modifierGroups']))
+    for i in items:
+        if i['id']=='poutine-steak':
+            print('steak cents',round(i['price']*100),'mentions bacon in EN', 'bacon' in i['description']['en'].lower())
+    clover=read_json('/api/public/clover-menu')
+    inventory={i['id']:i for i in clover.get('items',[])}
+    pairs=[(i,inventory.get(mapping.get(i['id']),{})) for i in items]
+    print('ids',sum(bool(b) for _,b in pairs),'prices',sum(round(a['price']*100)==b.get('price') for a,b in pairs if a['price'] is not None),'orderable',sum(a['orderable']==b.get('available') for a,b in pairs),'FR',sum(a['description']['fr']==b.get('description') for a,b in pairs))
+    for key in ['GX9APBAA9SG9W','K199BVVZJ3WEP']:
+        for width in [400,1200]:
+            url=f'/menu/clover/{key}-{width}.webp'
+            expected=sha256(Path('public'+url).read_bytes()).hexdigest()
+            data=fetch(url)
+            print('expected SHA256',expected,'match',sha256(data).hexdigest()==expected)
+    for path in ['/','/menu','/order','/orders','/support','/locations/saint-leonard','/careers','/franchise']:
+        body=fetch(path).decode('utf-8','ignore')
+        if path.endswith('saint-leonard'):
+            print('old DD links in HTML',[(k,k in body) for k in ['33598081','28040070']], 'hours unconfirmed', 'Hours not confirmed' in body)
+        elif path=='/':
+            print('support link', 'href="/support"' in body)
+        else:
+            print('html bytes',len(body.encode()))
+    last = health()
+    print('same version at start and end',first == last and first!='None','counts',dict(counts))
