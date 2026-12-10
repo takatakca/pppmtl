@@ -33,6 +33,14 @@ describe("PPP Express persistence boundary", () => {
     expect(initial).toEqual(["pizza-one"]);
   });
 
+
+  it("ignores blank and duplicate favourite identifiers", () => {
+    const initial = ["pizza-one"];
+    expect(addFavouriteId(initial, "")).toBe(initial);
+    expect(addFavouriteId(initial, "pizza-one")).toBe(initial);
+    expect(initial).toEqual(["pizza-one"]);
+  });
+
   it("shows only favourited products that are currently available", () => {
     const available = menuRepository.getItems(null)[0];
     expect(available).toBeDefined();
