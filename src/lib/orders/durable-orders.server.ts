@@ -140,11 +140,29 @@ export async function recordUnpaidOutcome(
         WHERE id = $1
           AND tenant_id = current_setting('ppp.tenant_id', true)
           AND payment_status = 'UNPAID'
-          AND order_status IN ('CREATED', 'SUBMITTED')
-          AND ($2::text = 'CANCELLED' OR (
-            order_status = 'CREATED' AND provider_order_id IS NULL
-            AND (order_document->>'checkoutAttempt') IS NOT DISTINCT FROM $4::text
-          ))`,
+          AND (
+            (
+              $2::text = 'FAILED'
+              AND order_status = 'CREATED'
+              AND provider_order_id IS NULL
+              AND (order_document->>'checkoutAttempt') IS NOT DISTINCT FROM $4::text
+            )
+            OR (
+              $2::text = 'CANCELLED'
+              AND (
+                (
+                  coalesce(order_document->>'paymentMethod', 'CARD') = 'INTERAC'
+                  AND order_status = 'SUBMITTED'
+                )
+                OR (
+                  coalesce(order_document->>'paymentMethod', 'CARD') = 'CARD'
+                  AND order_status = 'CREATED'
+                  AND provider_order_id IS NULL
+                  AND order_document->>'checkoutAttempt' IS NULL
+                )
+              )
+            )
+          )`,
       [
         order.id,
         order.status,
