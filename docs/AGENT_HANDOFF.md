@@ -1,3 +1,21 @@
+## 2026-12-10 18:42 HNE — OOEUF NDG — reprise publique et synchronisation PR #43 (NON FINALISÉ)
+
+La PR #43 est reprise à partir de son état courant. `main` a avancé depuis sa base initiale; la branche est réintégrée sur la dernière tête main sans restaurer les anciennes versions de fichiers.
+
+**Preuves publiques du 10 décembre :**
+- Uber Eats [fiche O'OEUFS EXPRESS (NDG)](https://www.ubereats.com/ca/store/ooeufs-express-ndg/bLs3TMOiWVG4jBEUK9USGg) ouverte. Nom, 6280 Avenue Somerled, heure affichée 16 h 30–3 h 15, onglets Livraison/Ramassage et prix visibles (Big Matt 12,00 $, Quesadillas Poulet 15,59 $, Poutine classique 8,39 $). La page indique « Delivery unavailable » et demande une adresse pour calculer le délai de livraison. Les détails rapides d'articles renvoient une erreur interne. Le moteur/indexeur retourne aussi une autre fiche Uber « O'OEUFS Express » avec code postal H3X 2B6 et horaire 16 h 30–3 h, tandis que la fiche suffixée NDG affiche H4B 2V5 et 3 h 15. Le site PPP public /marques/ooeuf et ON2GO indiquent H3X 2B6, donc la divergence postale et horaire est toujours à résoudre; le statut public ne permet pas de certifier une livraison dans une zone donnée. Aucun panier/total n'a été soumis.
+- DoorDash [magasin officiel 34525477](https://www.doordash.com/en-CA/store/34525477/) reste inaccessible par lecture publique. La fiche alternative [27870472](https://www.doordash.com/en-CA/store/ooeuf-27870472/) s'ouvre, présente 11 h–22 h 40, sans adresse complète visible et avec d'anciennes évaluations évoquant une activité 24/7; elle ne prouve pas le magasin NDG actuel 6280 Somerled ni le magasin officiel demandé. Le lien officiel NDG reste donc masqué (`live: false`).
+- Clover [6280](https://www.clover.com/online-ordering/6280) renvoie uniquement « You need to enable JavaScript to run this app » dans l'outil de lecture; aucune identité marchand, option, panier ou total ne peut être confirmée par ce résultat.
+- Aucune commande, aucun paiement, remboursement, modification de portail marchand ou déploiement n'a été effectué.
+
+**Correctif source proposé :** `src/config/brands.ts` masque le DoorDash NDG non vérifié et conserve une note datée; un test empêche de le réactiver accidentellement. Le lien Uber reste tel quel, mais `live: true` dans la configuration ne prouve pas à lui seul la disponibilité à une adresse client.
+
+**Drive :** toujours indisponible dans ce compte (`DISABLED_BY_ADMIN` / `NOT_AVAILABLE` rapporté précédemment). Le présent addendum est GitHub uniquement; aucun document Drive n'a été lu ni écrit.
+
+**Suite exacte :** exécuter la CI sur le commit exact de la branche synchronisée; résoudre tout conflit restant; faire confirmer l'adresse/code postal et les heures par une source marchand autorisée; valider livraison et ramassage Uber par adresse sans passer de commande; obtenir une confirmation officielle DoorDash pour 34525477; obtenir une page Clover fonctionnelle. Les paiements réels demeurent hors périmètre sans autorisation distincte. Vérifier ensuite le SHA réellement servi par Coolify, indépendamment de la CI. Statut **EN COURS — NON FINALISÉ**; aucun courriel « TERMINÉ ».
+
+---
+
 ## 10 décembre 2026, 18 h 34 HNE — PPP Direct, reçus et historique
 
 La [PR nº 66](https://github.com/takatakca/pppmtl/pull/66) part de la nº 65, `c091af6c`. La [révision fonctionnelle](https://github.com/takatakca/pppmtl/commit/796b843d2a3ed6b5af94edd3203cf7737bf1ed37) harmonise la recherche avec et sans +1 après autorisation, distingue un historique vide d’une erreur, évite d’annoncer la cuisine avant le paiement et affiche les montants enregistrés sans recalcul. Les écrans FR, EN et ES conservent la distinction entre un montant à zéro et un montant inconnu.

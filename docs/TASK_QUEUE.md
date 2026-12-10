@@ -1,3 +1,14 @@
+## 2026-12-10 18:42 HNE — OOEUF NDG — tâches restantes après resynchronisation PR #43
+
+1. Confirmer l'adresse postale officielle (H3X 2B6 vs H4B 2V5) et les heures NDG auprès d'un relevé marchand faisant autorité; ne pas corriger le contenu public sur une simple supposition.
+2. Vérifier Uber Eats livraison et ramassage avec une adresse NDG de test autorisée (sans soumettre de commande), puis relever les détails produits, options, taxes, frais et total du panier.
+3. Confirmer l'état du magasin DoorDash NDG 34525477 avec le portail marchand ou une source officielle. Garder `live: false` tant que non prouvé. Ne pas attribuer la fiche 27870472 à NDG sans adresse/confirmation.
+4. Obtenir un rendu Clover fonctionnel du magasin 6280; valider identité, menu, choix, ramassage, panier et frais sans paiement.
+5. Faire passer CI sur le SHA exact de PR #43 synchronisée; examiner les conflits/mergeability avant de fusionner.
+6. Vérifier la révision réelle servie en production et les parcours publics après déploiement autorisé; CI seule n'est pas preuve LIVE.
+7. Drive indisponible (`DISABLED_BY_ADMIN` / `NOT_AVAILABLE`); garder les notes dans GitHub et mentionner la limitation.
+8. Aucun achat, paiement, commande ou remboursement. Ne pas envoyer « TERMINÉ — OOeuf NDG » avant toutes les preuves LIVE.
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.

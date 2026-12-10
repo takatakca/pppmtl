@@ -1,3 +1,12 @@
+## 2026-12-10 18:42 HNE — OOEUF NDG — reprise et preuves publiques; NON FINALISÉ
+
+- PR #43 a été resynchronisée sur la tête main récente en préservant les changements récents des fichiers du dépôt. Correction : le magasin DoorDash NDG officiel 34525477 est désormais `live: false` tant que l'activité ne peut pas être confirmée; test de régression ajouté.
+- Uber Eats O'OEUFS EXPRESS (NDG) est publiquement visible avec adresse 6280 Avenue Somerled, heures 16:30–03:15, articles/prix et ramassage visible. La page affiche aussi Livraison non disponible jusqu'à saisie d'une adresse; les détails rapides d'articles échouent. Divergence d'adresse H4B 2V5 sur la fiche suffixée NDG contre H3X 2B6 sur le site PPP et d'autres données Uber; heures 3 h 15 vs 3 h également divergentes. Disponibilité réelle à l'adresse client non certifiée.
+- DoorDash 34525477 reste inaccessible. L'autre fiche 27870472 montre des horaires et une identité d'adresse non attribuables de façon fiable à 6280 Somerled; aucune substitution. Clover 6280 reste JavaScript-only.
+- Pas de commande, paiement, remboursement, édition de marchand ou déploiement. Pas de test d'achat.
+- Google Drive reste indisponible; cette note et le journal sont uniquement dans GitHub.
+- Statut : **EN COURS — NON FINALISÉ**. CI exacte après synchronisation et validation du runtime production encore requises. Le courriel de fin n'est pas envoyé.
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
