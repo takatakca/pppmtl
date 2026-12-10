@@ -1,3 +1,18 @@
+## 2026-12-10 18:46 HNE — PPP NDG prochaines étapes après observation post-PR66
+
+1. **P0 — runtime Coolify :** les deux hôtes reportent /healthz SHA c091af6, alors que main est 3be6e3b1. Obtenir une vue native Coolify en lecture seule autorisée et réconcilier la source du déploiement ; ne pas déclencher de déploiement depuis cette session. Vérifier les deux hôtes SHA 3be après un rollout natif autorisé.
+2. **P0 — maintenir les 6 preuves opérations production :** rôle DB + migrations + backup/restore ; checkout/payment persistant ; webhook signé idempotent ; refund ; titre/impression cuisine une fois ; SMTP. Aucun n'est encore prouvé (0/6). Jamais de commande ou paiement réel sans approbation spécifique de Matt.
+3. **P1 — PR #67 :** head exact 958610c20ef32fa6b615ab500ab49f4672fe954b, run CI 48675482424 pending/in progress. La tête précédente 2940b842 a passé 21 tests PostgreSQL mais échoué sur deux erreurs Prettier ; la nouvelle tête reformatte le fichier. La tête 73ca574 précédente avait deux assertions de concurrence échouées. Examiner les logs exacts avant fusion/correction.
+4. **P1 — cohérence site/navigateur :** comparer la page /orders hydratée avec le texte du crawler statique. Le GET/Playwright 48674815436 a réussi sur c091 ; aucun checkout soumis. Rejouer après publication de 3be.
+5. **A — heures/adresse :** les heures hebdomadaires canoniques sont nulles ; code postal Uber H4B 2V5 vs site H3X 2B6 ; confirmation propriétaire nécessaire.
+6. **D — plateformes :** Uber Eats et Skip identifiables NDG ; adresse DoorDash à prouver par portail marchand. Pas de commande.
+7. **C — Rewards :** conserver inactif jusqu'à approbation des conditions et services TAKATAK/ledger/refund.
+8. **Drive :** indisponible sur Free (DISABLED_BY_ADMIN) ; GitHub uniquement.
+
+PR diagnostique #68 fermée sans fusion ; preuves consignées dans [l'audit](docs/agent-notes/2026-12-10-ppp-ndg-post66-continuation.md). PR documentaire #71 (draft, non fusionnée). Pas de courriel de fin.
+
+---
+
 ## 2026-12-10 18:42 HNE — PPP NDG priorités de finalisation après PR66
 
 1. **P0 — Version exacte après fusion PR66 :** terminer run public GET-only PR #68 [48674815436](https://github.com/takatakca/pppmtl/actions/runs/48674815436) sur les deux hôtes ; comparer SHA /healthz apex/www au main 3be6e3b1 ; vérifier que /orders contient bien le nouveau parcours de reçus. Ne pas fusionner le PR de diagnostic #68.
