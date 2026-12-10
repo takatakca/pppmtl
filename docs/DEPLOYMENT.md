@@ -1,3 +1,23 @@
+## Current release evidence — 2026-12-10 (support shortcut merged; LIVE SHA not current)
+
+- Current main `f1d360674de8c570cd5c09ed6501198a2c069212` includes PR #52 persistent support shortcut. Main CI [48660754420](https://github.com/takatakca/pppmtl/actions/runs/48660754420) SUCCESS 2/2.
+- Coolify Actions fallback [48660903254](https://github.com/takatakca/pppmtl/actions/runs/48660903254) SKIPPED; native Coolify status unknown. Do not enable fallback before native path is confirmed.
+- Last recorded direct GET `/healthz`: 10 Dec 17:04:47 HNE, HTTP 200, runtime SHA `240d64b1613a6e1d2d87203f60e2c3089c61c797` on pppmtl.com and www. This predates #46/#48/#49/#50/#52. No later exact SHA.
+- PR #56 branch-only public probe run [48661033411](https://github.com/takatakca/pppmtl/actions/runs/48661033411) was queued at last check. It performs GET-only health/page-marker checks; do not change or duplicate.
+- Direct container DNS retrieval to both `/healthz` hosts failed. This is a verification access limit, not proof of outage.
+- Public crawl shows 173 products/17 categories, Rewards inactive, no active offers/gift-card sale. `/order` crawler still extracts stale Subscribe markup against current source notice. Saint-Léonard address/phone appear; hours unconfirmed. DoorDash store ID 33598081 needs live verification.
+- Prior Codex evidence: 173 public item IDs / 195 Clover records, 173/173 mapped price/availability matches; six location pages Chromium-tested at 390/1440, axe WCAG2/2.1 A/AA zero tested violations. Historical record, not exact current runtime proof.
+- No deployment, config/secret edit, DB migration, purchase/order/payment/refund, merchant mutation or DNS write.
+
+### Remaining LIVE certification
+1. Current `/healthz` HTTP 200 and exact served SHA on both hosts from PR56 or authorized operator.
+2. Authorized native Coolify status, deployment ID/time and running revision.
+3. Production DB/RLS/migrations/backup restore and six operational controls.
+4. Browser/mobile E2E on isolated preview matching exact PR57 SHA.
+5. Preserve native deploy path; do not enable Actions fallback while native state unknown.
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.

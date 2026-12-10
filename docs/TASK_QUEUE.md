@@ -1,3 +1,21 @@
+## 2026-12-10 — PPP closeout queue after support shortcut merged (NOT FINALISÉ)
+
+1. **P0 — PR #57 exact CI/review:** 15 Express/Voice source/test paths; support shortcut already merged in #52. Require exact-head Nitro, TypeScript, lint, Vitest and PostgreSQL success. Keep draft pending review.
+2. **P0 — Await distinct PR #56 LIVE probe:** GET-only apex/www `/healthz` and public page markers. Run [48661033411](https://github.com/takatakca/pppmtl/actions/runs/48661033411) was queued at handoff. Do not duplicate its branch/actions; use results in issue #37.
+3. **P0 — Current runtime SHA:** last prior `/healthz` was 17:04:47 HNE HTTP 200 / SHA 240d64b, before #46/#48/#49/#50/#52. Use PR56 results; if unavailable, obtain authorized read-only native Coolify status and exact deploy SHA. Fallback [48660903254](https://github.com/takatakca/pppmtl/actions/runs/48660903254) SKIPPED; do not activate it.
+4. **P0 — Six production controls:** PostgreSQL/RLS/migrations/backup restore; durable order + Hosted Checkout; signed webhook/replay; refund/idempotency; kitchen print-once/manual review; SMTP/TLS/reception.
+5. **P0 — Browser/mobile QA:** isolated preview at exact PR57 SHA; EN/FR/ES voice/mic, favourites/modifiers/read-back/review/cancel, cart/checkout, keyboard/screen reader, location-specific ordering.
+6. **P1 — Saint-Léonard:** verify hours and DoorDash store ID 33598081 on current runtime; public listing still says hours unconfirmed.
+7. **P1 — Catalogue/owner facts:** Poutine Steak master $7.56 vs Clover $9; Chef’s Choice bowls; 14 master rows absent; six active photo originals; corporate contact and verified hours.
+8. **P1 — Rewards / LOY4LTY:** approved economics/terms; merchant installation/webhook/Food Hub/phone capture/refund idempotency. Keep inactive.
+9. **P1 — Schedule:** owner/provider future-slot decision and per-location proof/timezone/hours/capacity/cutoff/payment/cancel contract.
+10. **P1 — Group:** approved roles/invites/expiry/revocation/cart merge/reprice/payer/cancellation and durable tenant-scoped API.
+11. **P1 — Privacy/cookies/coupons:** legal review, functioning consent/rights workflow, approved coupon terms/backend.
+12. **P2 — Drive:** `DISABLED_BY_ADMIN / NOT_AVAILABLE`; do not retry. Mirror if admin enables or owner provides export.
+13. **Closeout:** only after exact runtime SHA, browser E2E and six production controls are proven, synchronize final notes and send completion mail.
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.

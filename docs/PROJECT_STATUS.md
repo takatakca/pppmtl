@@ -1,3 +1,17 @@
+## 2026-12-10 — PPP status after PR #52 support shortcut (NOT FINALISÉ)
+
+- Current `main`: `f1d360674de8c570cd5c09ed6501198a2c069212`; PR #52 persistent support shortcut is already merged. New Express/Voice PR #57 excludes the already-shipped support component/root integration.
+- Main docs CI [48660754420](https://github.com/takatakca/pppmtl/actions/runs/48660754420) SUCCESS 2/2; Coolify fallback [48660903254](https://github.com/takatakca/pppmtl/actions/runs/48660903254) SKIPPED. Native Coolify/live SHA unknown.
+- PR #57 is a single-parent current-main port with 15 Express/Voice source/test files and continuity docs; exact-head CI pending. PR #56 is a distinct GET-only live probe (run 48661033411 queued); do not duplicate.
+- Favorites remain local-only (TAKATAK backend disabled). Voice requires customer review/explicit confirmation and cannot trigger payment. Blank/duplicate favorites regression added.
+- Last direct `/healthz` evidence: 17:04:47 HNE SHA `240d64b`, before #46/#48/#49/#50/#52; no current runtime SHA. PR56 probe should produce current apex/www evidence.
+- Public crawl shows 173 products/17 categories, Rewards inactive, no active deals or gift-card sales. Footer crawl/source discrepancy remains. Saint-Léonard address/phone listed; hours unconfirmed; DoorDash store ID 33598081 needs current verification.
+- Prior Codex records: 173/173 mapped price/availability matches to Clover; six location pages Chromium-tested 390/1440; axe scan of 25 pages zero tested WCAG 2/2.1 A/AA violations; manual review remains.
+- Six operational controls, browser/mobile/mic E2E, R/H/G, privacy/legal, coupons, catalogue/photo and location facts remain open. Drive unavailable.
+- No purchase/order/payment/refund/deploy/merchant/DNS write, Android signing/upload or completion email. Status EN COURS — NON FINALISÉ.
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
