@@ -17,6 +17,7 @@ import {
   loadDurableOrder,
   persistNewOrder,
   recordUnpaidOutcome,
+  recordVerifiedPayment,
   runCloverFulfillment,
 } from "../durable-orders.server";
 import { toView } from "../orders.functions";
@@ -253,6 +254,37 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     }
     expect(toView({ ...order, paymentStatus: "PAID" }).paymentUrl).toBeNull();
     expect(toView({ ...order, paymentMethod: "INTERAC" }).paymentUrl).toBeNull();
+  });
+
+  it("reads a payment recorded by another process before resuming a cached checkout", async () => {
+    const { created, submitted } = await checkout();
+    expect(submitted.ok).toBe(true);
+    await recordVerifiedPayment({
+      checkoutSessionId: session,
+      paymentId: payment,
+      deliveryKey: randomUUID(),
+      payloadDigest: "a".repeat(64),
+      result: "APPROVED",
+    });
+    expect(await submitOrder(created.id)).toMatchObject({
+      ok: true,
+      data: { paymentStatus: "PAID", paymentUrl: null },
+    });
+    expect(calls.filter((url) => url.includes("/checkouts"))).toHaveLength(1);
+  });
+
+  it("withholds cached card links if PostgreSQL goes away during a retry", async () => {
+    const { created, submitted } = await checkout();
+    expect(submitted.ok).toBe(true);
+    await closePppDatabaseForTests();
+    vi.stubEnv("DATABASE_URL", "postgres://ppp_app:wrong@127.0.0.1:1/pppmtl");
+    try {
+      expect(await submitOrder(created.id)).toMatchObject({ ok: false });
+      expect(await getOrderById(created.id)).toMatchObject({ paymentUrl: null });
+      expect(calls.filter((url) => url.includes("/checkouts"))).toHaveLength(1);
+    } finally {
+      await closePppDatabaseForTests();
+    }
   });
 
   it("stores the order before the redirect and finds it again after a restart", async () => {

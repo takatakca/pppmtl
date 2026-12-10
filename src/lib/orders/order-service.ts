@@ -423,6 +423,10 @@ async function submitOnce(
   if (!order) return orderFailure("order_not_found");
   // Never answer a retry with an earlier failed attempt as if it had been placed.
   if (order.status === "FAILED") return orderFailure("provider_unavailable");
+  if (order.status === "SUBMITTED" && order.paymentMethod !== "INTERAC" && isDurable(order)) {
+    // A webhook on another process may already have settled this card payment.
+    return resumeCardCheckout(order.id);
+  }
   if (order.status !== "CREATED") return { ok: true, data: order };
 
   const providerLocationId = order.providerLocationId;
@@ -618,6 +622,11 @@ export function applyProviderStatusUpdate(
   return applyStatus(order.id, status, providerStatus);
 }
 
+// Receipts can fall back to a cached summary, never to an unconfirmed payment link.
+function cachedSummary(order: InternalOrder): InternalOrder {
+  return order.paymentUrl ? { ...order, paymentUrl: null } : order;
+}
+
 /** The stored copy when there is one (it survives restarts), refreshed into this process; else memory. */
 export async function getOrderById(orderId: string): Promise<InternalOrder | null> {
   if (durableOrderStoreConfigured()) {
@@ -625,8 +634,10 @@ export async function getOrderById(orderId: string): Promise<InternalOrder | nul
       const stored = await (await durableOrders()).loadDurableOrder(orderId);
       if (stored) return saveOrder(stored);
     } catch {
-      // Database briefly unreachable: this process's copy is the best answer.
+      // A read failure cannot confirm an outstanding balance.
     }
+    const cached = readOrder(orderId);
+    return cached ? cachedSummary(cached) : null;
   }
   return readOrder(orderId);
 }
@@ -640,7 +651,9 @@ export async function listOrdersOfTakatakCustomer(takatakSub: string): Promise<I
       // Database briefly unreachable: fall back to this process's copies.
     }
   }
-  return listAllOrders(500).filter((o) => o.customer.takatakCustomerId === takatakSub);
+  return listAllOrders(500)
+    .filter((o) => o.customer.takatakCustomerId === takatakSub)
+    .map((order) => (isDurable(order) ? cachedSummary(order) : order));
 }
 
 export function listCustomerOrders(customerId: string | null, phone: string | null) {
