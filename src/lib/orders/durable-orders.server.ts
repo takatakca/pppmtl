@@ -116,6 +116,36 @@ export async function recordUnpaidOutcome(order: InternalOrder): Promise<void> {
   );
 }
 
+/**
+ * Persist a cancellation only if the provider link is still exactly the one this worker read.
+ * This prevents a stale worker that saw `null` from cancelling a row another worker has
+ * since linked to Clover. A legitimate cancellation after provider cancellation still
+ * succeeds because its provider id matches the durable row.
+ */
+export async function recordCancellationIfCurrent(order: InternalOrder): Promise<boolean> {
+  if (order.status !== "CANCELLED") return false;
+  const result = await withPppTenantTransaction(await pppDatabasePool(), pppTenantId(), (client) =>
+    client.query(
+      `UPDATE ppp.orders
+          SET order_status = 'CANCELLED',
+              idempotency_key = idempotency_key || ':cancelled:' || id,
+              order_document = order_document || $2::jsonb,
+              updated_at = now()
+        WHERE id = $1
+          AND tenant_id = current_setting('ppp.tenant_id', true)
+          AND payment_status = 'UNPAID'
+          AND order_status IN ('CREATED', 'SUBMITTED')
+          AND provider_order_id IS NOT DISTINCT FROM $3::text`,
+      [
+        order.id,
+        JSON.stringify({ status: order.status, failureCode: order.failureCode }),
+        order.providerOrderId ?? null,
+      ],
+    ),
+  );
+  return result.rowCount === 1;
+}
+
 export async function loadDurableOrder(orderId: string): Promise<InternalOrder | null> {
   const result = await withPppTenantTransaction(await pppDatabasePool(), pppTenantId(), (client) =>
     client.query<{ order_document: InternalOrder }>(
