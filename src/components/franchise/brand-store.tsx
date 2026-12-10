@@ -14,6 +14,8 @@ import { usePPP } from "@/context/ppp-store";
 import { brandKitchens, railItems, useBrand } from "@/context/brand";
 import {
   KITCHENS,
+  brandKitchen,
+  canOrderDirectly,
   defaultKitchen,
   listKitchens,
   brandPhone,
@@ -149,7 +151,7 @@ function OrderButtons({
   const { t, lang } = usePPP();
   const phone = brandPhone(brand);
   const primary = primaryOrderUrl(origin);
-  const hasNdg = brand.kitchens.some((k) => k.kitchen === "ndg");
+  const directOrdering = canOrderDirectly(brand);
   const apps = useMemo(() => {
     const seen = new Set<string>();
     return brandKitchens(brand, lang)
@@ -161,7 +163,7 @@ function OrderButtons({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {/* Clover online ordering first: pickup at the NDG kitchen only. */}
-      {hasNdg && (
+      {directOrdering && (
         <a
           href={primary.external ? primary.url : "/order"}
           {...(primary.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -205,9 +207,9 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
   const [active, setActive] = useState<MenuItem | null>(null);
   const l = lang === "fr" ? "fr" : "en";
   const banner = bannerItem(brand);
-  const kitchens = brand.kitchens.map((k) => KITCHENS[k.kitchen]);
+  const kitchens = brand.kitchens.map((k) => brandKitchen(brand, k.kitchen));
   const phone = brandPhone(brand);
-  const hasNdg = brand.kitchens.some((k) => k.kitchen === "ndg");
+  const directOrdering = canOrderDirectly(brand);
   const rails = brand.menu.map((rail, i) => ({
     rail,
     id: `section-${i + 1}`,
@@ -423,13 +425,13 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
         item={active}
         onClose={() => setActive(null)}
         onSelectItem={setActive}
-        {...(hasNdg
+        {...(directOrdering
           ? {}
           : {
               orderAlternative: {
                 note: t(
-                  "Online ordering for this kitchen is coming soon. Call us to order.",
-                  "La commande en ligne arrive bientôt pour cette cuisine. Appelez-nous pour commander.",
+                  "Call the restaurant to order this item.",
+                  "Appelez le restaurant pour commander cet article.",
                 ),
                 href: `tel:${phone.e164}`,
                 label: phone.display,
@@ -610,6 +612,7 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
       <ul className="mx-auto mt-8 grid max-w-6xl gap-4 px-4 pb-24 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
         {brands.map((b, index) => {
           const banner = bannerItem(b);
+          const cardKitchen = brandKitchen(b, kitchen);
           const dishes = b.id === "ppp" ? null : brandItems(b).length;
           return (
             <li key={b.id}>
@@ -647,8 +650,11 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
                         ? t("Full menu", "Menu complet")
                         : t(`${dishes} dishes`, `${dishes} plats`)}
                       {" · "}
-                      {k.hours
-                        ? t(hoursRange(k, "en") ?? "", hoursRange(k, "fr") ?? "")
+                      {cardKitchen.hours
+                        ? t(
+                            hoursRange(cardKitchen, "en") ?? "",
+                            hoursRange(cardKitchen, "fr") ?? "",
+                          )
                         : t("Call for hours", "Appelez pour les heures")}
                     </p>
                   </div>

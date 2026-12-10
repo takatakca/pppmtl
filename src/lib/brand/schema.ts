@@ -3,8 +3,9 @@
  * with every dish and its price, opening hours, and sameAs links to its Google profile and live delivery-app pages.
  */
 import {
-  KITCHENS,
-  brandOrigin,
+  brandKitchen,
+  brandPageUrl,
+  canOrderDirectly,
   brandPhone,
   liveLinks,
   orderLinkUrl,
@@ -54,7 +55,8 @@ function extraItemLd(item: ExtraItem) {
 }
 
 export function brandJsonLd(brand: Brand) {
-  const origin = brandOrigin(brand);
+  const page = brandPageUrl(brand);
+  const origin = new URL(page).origin;
   const phone = brandPhone(brand);
   const heroImages = brand.heroItems
     .map(itemForClover)
@@ -63,16 +65,16 @@ export function brandJsonLd(brand: Brand) {
   const order = primaryOrderUrl(origin);
 
   const restaurants = brand.kitchens.map(({ kitchen: id, googleCid }) => {
-    const k = KITCHENS[id];
+    const k = brandKitchen(brand, id);
     const links = liveLinks(brand, id).map((l) => orderLinkUrl(l, "fr"));
     return {
       "@type": "Restaurant",
-      "@id": `${origin}/#${id}`,
+      "@id": `${page}#${id}`,
       name: brand.name,
       ...(brand.alternateNames?.length ? { alternateName: brand.alternateNames } : {}),
       description: brandSeo(brand).description,
       keywords: brandKeywords(brand).join(", "),
-      url: `${origin}/`,
+      url: page,
       telephone: phone.e164,
       ...(heroImages.length ? { image: heroImages } : {}),
       servesCuisine: ["Fast food", ...brand.cuisine.fr],
@@ -99,12 +101,15 @@ export function brandJsonLd(brand: Brand) {
             ],
           }
         : {}),
-      hasMenu: { "@id": `${origin}/#menu` },
+      hasMenu: { "@id": `${page}#menu` },
       acceptsReservations: false,
       ...(googleCid ? { hasMap: googleMapsUrl(googleCid) } : {}),
       sameAs: [...(googleCid ? [googleMapsUrl(googleCid)] : []), ...links],
       // Clover online ordering is pickup at NDG only.
-      potentialAction: [...(id === "ndg" ? [order.url] : []), ...links].map((target) => ({
+      potentialAction: [
+        ...(id === "ndg" && canOrderDirectly(brand) ? [order.url] : []),
+        ...links,
+      ].map((target) => ({
         "@type": "OrderAction",
         target: { "@type": "EntryPoint", urlTemplate: target },
         deliveryMethod: ["http://purl.org/goodrelations/v1#DeliveryModePickUp"],
@@ -114,7 +119,7 @@ export function brandJsonLd(brand: Brand) {
 
   const menu = {
     "@type": "Menu",
-    "@id": `${origin}/#menu`,
+    "@id": `${page}#menu`,
     name: `Menu ${brand.name}`,
     inLanguage: "fr-CA",
     hasMenuSection: brand.menu.map((rail) => ({
@@ -132,8 +137,8 @@ export function brandJsonLd(brand: Brand) {
 
   const website = {
     "@type": "WebSite",
-    "@id": `${origin}/#website`,
-    url: `${origin}/`,
+    "@id": `${page}#website`,
+    url: page,
     name: brand.name,
     inLanguage: ["fr-CA", "en-CA"],
   };
@@ -151,7 +156,7 @@ export function kitchenListJsonLd(origin: string, brands: Brand[], kitchenLabel:
     itemListElement: brands.map((b, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `${brandOrigin(b)}/`,
+      url: brandPageUrl(b),
       name: b.name,
     })),
   };

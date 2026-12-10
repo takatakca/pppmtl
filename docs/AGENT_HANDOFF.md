@@ -1,3 +1,7 @@
+## 10 décembre 2026 — PR nº 47, contrôle du parcours vocal en aperçu
+
+Le commit b7db57a590b5eac1ee00d5053fe5343155e73b83 conserve à l’écran les indications après une reconnaissance ambiguë ou sans résultat. Il traduit le bouton de favoris de la fiche en espagnol. Dans Chromium mobile, les essais avec transcription simulée ont couvert la révision avant ouverture de la fiche, la clarification en français, la saisie après un échec, le refus du micro et le libellé espagnol. Le favori a persisté après rechargement. Le microphone physique et le fonctionnement en production restent à vérifier. Voir le ticket nº 37 et la PR nº 47.
+
 ## 2026-12-10 17:08 HNE — latest PPP Express/Voice reconciliation (NOT FINALIZED)
 
 Current `main` is `690b04c8c9fac880a19961a2647fae3f85403e0c`, parent `c41f3b257250dc171f62f7825281edb0353fcd23`. Application source includes PR #49 accessibility merge at `95d745676c1f4ca848fb54acae9f6403c6c91b47`; the two latest main commits are documentation-only. Main CI for `c41f3b` [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) SUCCESS 2/2. Current docs head `690b04c` run [48658975984](https://github.com/takatakca/pppmtl/actions/runs/48658975984) IN_PROGRESS at last check. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) SKIPPED; native Coolify remains unknown.
@@ -19,6 +23,11 @@ Current `main` is `690b04c8c9fac880a19961a2647fae3f85403e0c`, parent `c41f3b2572
 **Status EN COURS — NON FINALISÉ.**
 
 ---
+## 10 décembre 2026, 17 h 10 HNE — PPP, vérification publique et catalogue
+
+Les deux domaines publics ont servi le commit 240d64b1613a6e1d2d87203f60e2c3089c61c797. Les fiches de produit du menu sont actives. Les pages Carrières et Franchise proposent désormais le contact public, sans formulaire de confirmation fictif. À 17 h 10, le pied de page de Saint-Léonard renvoyait encore au DoorDash NDG. Le correctif est fusionné dans la PR nº 46 au commit 80a41382f74a82648db57a7ff421f117f20d51e1. La PR nº 49 porte les cinq derniers correctifs d’accessibilité au commit 95d745676c1f4ca848fb54acae9f6403c6c91b47. La CI de ce commit a réussi ses deux tâches (48657984133). Vérifier sa présence sur les deux domaines et le lien DoorDash 33598081 à Saint-Léonard.
+
+Les API publiques ont renvoyé 173 articles mobiles et 195 articles Clover. Les prix de base et la disponibilité correspondent pour chacun des 173 identifiants rapprochés. Six fiches de succursales ont passé les essais Chromium à 390 et 1440 px. Sur 25 pages mobiles, axe n’a détecté aucune violation des règles WCAG 2 et 2.1 A/AA testées. Des contrôles manuels restent nécessaires. Les six preuves opérationnelles de production, les deux exports Canva originaux et la validation des horaires locaux restent en attente. Relève détaillée dans le [ticket nº 37](https://github.com/takatakca/pppmtl/issues/37) et le [journal Drive](https://docs.google.com/document/d/1M9aEd9S-IN-oH_ZcMB5i5cCFgd5Q2CFCXzACnQxP83k/edit). Avis de fin NON ENVOYÉ.
 
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
@@ -862,3 +871,8 @@ Requested run [48317964794](https://github.com/takatakca/pppmtl/actions/runs/483
 Freshest public crawl (4 days old) still indexes Pita page with restaurant phone (450) 999-4999, NDG 16:00–03:00, Saint-Léonard 11:00–23:00, Hochelaga “call for hours”, the current family/duo and shish taouk/shawarma menu, and an Order online CTA. Direct web open of www and apex failed twice; CTA destination and guest checkout remain unverified. Google Drive rechecked: DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. No code or external changes, no deploy/payment/domain/DNS/order/email. Detailed evidence and exact gates: [CI/page recheck note](agent-notes/2026-12-09-pita-libanais-ci-page-recheck.md).
 
 ---
+
+## 10 décembre 2026 — Fiche publique Pita Libanais
+
+La fiche https://pppmtl.com/marques/pitalibanais répondait en HTTP 200 sur le service PPP, version 57a02598. Elle affichait dix plats, Hochelaga et une fermeture à 3 h à NDG. Le domaine dédié et le sous-domaine historique renvoyaient NXDOMAIN chez Google et Cloudflare. Le dépôt de la marque contient dix-huit plats avec des photos et deux cuisines ouvertes de 11 h à 23 h. La fiche partagée reprend ces données, désigne sa propre URL comme canonique et propose le téléphone en attendant la confirmation d’un canal de commande propre à la marque. Le code source et les contrôles de la boutique dédiée se trouvent dans https://github.com/takatakca/pitalibanais.ca/pull/2 au commit 345a8f15034b3fae8041eba4525fb59c967d11c2. Vérifier le SHA de production, les horaires en HTML et JSON-LD et les dix-huit fiches après déploiement. Aucun achat, paiement ou envoi de courriel.
+Rendu serveur local vérifié sur la branche de la PR nº 50. Les 18 photos répondent en HTTP 200, les deux restaurants ont les heures attendues et l’URL canonique est celle de la fiche publique.
