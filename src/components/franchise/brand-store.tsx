@@ -220,9 +220,19 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
     <div className="pt-14 lg:pt-24">
       <section aria-labelledby="brand-name">
         <div className="relative h-40 overflow-hidden sm:h-60 lg:h-72">
-          {banner && (
-            <MenuItemImage src={banner.image} alt="" variant="hero" priority className="h-full" />
-          )}
+          {banner &&
+            (brand.id === "pitalibanais" && banner.image?.endsWith("-1200.webp") ? (
+              <img
+                src={banner.image}
+                srcSet={`${thumb(banner.image)} 400w, ${banner.image} 1200w`}
+                sizes="100vw"
+                alt=""
+                fetchPriority="high"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <MenuItemImage src={banner.image} alt="" variant="hero" priority className="h-full" />
+            ))}
           <span
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent"
