@@ -28,7 +28,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             ? franchise
             : [
                 { path: "/marques", changefreq: "weekly", priority: "0.8" },
-                ...BRANDS.flatMap((brand) =>
+                ...BRANDS.flatMap<SitemapEntry>((brand) =>
                   brand.publicListingUrl
                     ? [
                         {
