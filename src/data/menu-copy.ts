@@ -13,7 +13,7 @@ export function categoryCopy(category: GeneratedCategory): GeneratedCategory {
   const text = categories[category.id];
   if (!text) return category;
   const [nameEs, descriptionEs] = text;
-  return { ...category, nameEs, descriptionEs };
+  return nameEs && descriptionEs ? { ...category, nameEs, descriptionEs } : category;
 }
 
 function localizeGroup(group: ModifierGroup): ModifierGroup {
@@ -21,10 +21,12 @@ function localizeGroup(group: ModifierGroup): ModifierGroup {
   return {
     ...group,
     labelEn: wording?.[0] ?? group.labelEn,
-    labelEs: wording?.[1] ?? group.labelEs,
+    ...(wording?.[1] ? { labelEs: wording[1] } : {}),
     choices: group.choices.map((choice) => {
       const text = choices[choice.labelEn];
-      return text ? { ...choice, labelEn: text[0] ?? choice.labelEn, labelEs: text[1] } : choice;
+      return text?.[1]
+        ? { ...choice, labelEn: text[0] ?? choice.labelEn, labelEs: text[1] }
+        : choice;
     }),
   };
 }
@@ -35,7 +37,7 @@ export function itemCopy<T extends GeneratedItem & { cloverItemId: string | null
   const text = items[item.cloverItemId];
   return {
     ...item,
-    ...(text
+    ...(text?.[1] && text[2]
       ? { descriptionEn: text[0] ?? item.descriptionEn, nameEs: text[1], descriptionEs: text[2] }
       : {}),
     modifierGroups: item.modifierGroups.map(localizeGroup),

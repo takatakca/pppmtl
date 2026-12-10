@@ -78,8 +78,12 @@ function toMobileItem(item: MenuItem, origin: string): MobileItem {
   return {
     id: item.id,
     categoryId: item.categoryId,
-    name: { en: item.nameEn, fr: item.nameFr, es: item.nameEs },
-    description: { en: item.descriptionEn, fr: item.descriptionFr, es: item.descriptionEs },
+    name: { en: item.nameEn, fr: item.nameFr, ...(item.nameEs ? { es: item.nameEs } : {}) },
+    description: {
+      en: item.descriptionEn,
+      fr: item.descriptionFr,
+      ...(item.descriptionEs ? { es: item.descriptionEs } : {}),
+    },
     price: item.price,
     compareAtPrice: item.compareAtPrice ?? null,
     image: abs(origin, item.image),
@@ -156,8 +160,12 @@ export function mobileCatalog(
     .map((c) => ({
       id: c.id,
       slug: c.slug,
-      name: { en: c.nameEn, fr: c.nameFr, es: c.nameEs },
-      description: { en: c.descriptionEn, fr: c.descriptionFr, es: c.descriptionEs },
+      name: { en: c.nameEn, fr: c.nameFr, ...(c.nameEs ? { es: c.nameEs } : {}) },
+      description: {
+        en: c.descriptionEn,
+        fr: c.descriptionFr,
+        ...(c.descriptionEs ? { es: c.descriptionEs } : {}),
+      },
       image: abs(origin, c.image),
       sortOrder: c.sortOrder,
       count: items.filter((i) => i.categoryId === c.id).length,
