@@ -70,3 +70,32 @@ SHA exact seulement prouvé pour `c091af6` avant PR #66. SHA post-merge `3be6e3b
 6. Pour E, obtenir une vue Coolify/PostgreSQL/Clover en lecture seule autorisée pour relever le runtime, l'état DB/migrations/backup, la configuration webhook et les preuves déjà existantes. Ne réaliser aucun paiement/refund réel.
 
 Aucune modification de code applicatif, aucun déploiement, changement DNS/merchant, prix/catalogue, paiement, remboursement, commande, notification ou email n'a été fait dans cette reprise. Aucun secret affiché. Drive non disponible. Avis « TERMINÉ — PPP NDG » NON ENVOYÉ.
+
+
+## Mise à jour 18 h 46 HNE — résultat du contrôle post-fusion et CI concurrente
+
+### Relevé post-PR66 : résultat concluant sur l'état réellement publié
+
+Le run GET-only [48674815436](https://github.com/takatakca/pppmtl/actions/runs/48674815436) est terminé SUCCESS sur PR #68, head diagnostic `c07c6cd30f6712693433653c48fd14e9418adde0`, base main `3be6e3b1`. Job [149609951803](https://github.com/takatakca/pppmtl/actions/runs/48674815436) :
+- Les deux hôtes `pppmtl.com` et `www.pppmtl.com` ont répondu HTTP 200 avec le même SHA `c091af6cfc26e84fbc1c25e560eac9f987fca8ad` au début et à la fin de chaque lecture. SHA post-merge 3be non servi selon /healthz à 18:43 HNE.
+- 173 IDs produit uniques, 17 catégories, descriptions produits FR/EN/ES 173/173 et catégories FR/EN/ES 17/17.
+- 169 paires d'images dédiées ; 1 147 groupes et 7 276 choix ; Clover public menu 173/173 IDs/prix/disponibilité/descriptions FR ; Poutine Steak 900 cents, anglais sans mention bacon.
+- Quatre variantes WebP ciblées (2 produits × 400/1200) HTTP 200 et SHA-256 Git identiques.
+- 16 probes par hôte HTTP 200 : /, /menu, /order, /orders, /support, /locations/saint-leonard, /careers, /franchise, API catalogue et menu Clover, health avant/après et quatre fichiers WebP.
+- Smoke Playwright du même job : desktop FR 1366 sur apex, mobile ES 390 sur www, mobile EN 390 sur apex ; locale correcte, six groupes et un choix exercés, ajout de deux portions dans le panier local puis panier vidé, en-têtes /support et /orders visibles, aucun débordement horizontal ni erreur page. Le script dit que l'ancien texte « orders open » n'était pas présent dans le DOM hydraté ; le web-crawler statique l'avait montré plus tôt. Cette différence révèle un écart crawler/hydratation à suivre, sans invalider le SHA /healthz.
+- Le script a aussi trouvé dans le HTML de Saint-Léonard la référence de l'ancien DoorDash 33598081, pas 28040070. Ce test porte sur Saint-Léonard, pas sur l'attribution du DoorDash NDG.
+
+**Conséquence :** les domaines sont accessibles, catalogue/assets/parcours local de base fonctionnent, mais le runtime backend déclaré par /healthz demeure c091 au lieu de main 3be. Cela peut être un déploiement natif retardé ou des artefacts mixtes/cache. Il n'est pas prudent d'affirmer que les nouvelles routes/reçus de PR #66 sont LIVE, même si le smoke hydraté ne retrouve pas l'ancien texte. Coolify natif n'a pas été inspecté et tous les workflows deploy GitHub associés à main 3be ont été SKIPPED.
+
+### CI main et PR67
+
+- Main post-merge `3be6e3b1` : CI [48674563037](https://github.com/takatakca/pppmtl/actions/runs/48674563037) SUCCESS 2/2 (build/typecheck/lint/tests + PostgreSQL schema/tenant isolation).
+- PR #67 : tête courante au dernier contrôle `958610c20ef32fa6b615ab500ab49f4672fe954b`, CI exacte [48675482424](https://github.com/takatakca/pppmtl/actions/runs/48675482424) encore QUEUED/IN_PROGRESS à 18:46 HNE.
+- Sur l'head précédent `2940b842`, les 21 tests PostgreSQL ciblés ont tous passé après corrections ; le job TypeScript/build a échoué uniquement au lint avec deux erreurs Prettier du fichier `durable-orders.pg.test.ts`. La tête actuelle `958610c2` inclut une correction de formatage ; seul le run 48675482424 peut la certifier.
+- L'ancienne tête `73ca574b` avait échoué à deux assertions PostgreSQL : deux appels /checkouts au lieu d'un et un enregistrement FAILED écrasant une session déjà liée. Ne pas fusionner tant que la nouvelle tête n'a pas une CI entièrement verte et une revue.
+
+### PR #68 et documentation
+
+PR #68 a été fermée sans fusion à 18:46 HNE, conformément à sa description « Fermer sans fusion » ; les preuves sont consignées sur l'issue #37. PR #69 reste fermée sans fusion. PR #40 reste supersédée, fermée sans fusion. La mise à jour de ce journal est préparée dans PR documentaire #71, toujours draft/non fusionnée.
+
+Aucun checkout envoyé, paiement, refund, webhook marchand, print, changement de configuration, DNS ou déploiement. Google Drive reste indisponible sur le compte Free. Production opérations reste 0/6 ; A–E ne sont pas fermées. Aucun courriel TERMINÉ.
