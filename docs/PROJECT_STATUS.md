@@ -1,3 +1,14 @@
+## 2026-12-10 01:39 HE — pppmtl.com public page visible; ON2GO attachment not certified
+
+Public retrieval opened `https://pppmtl.com/` and `https://www.pppmtl.com/` and displayed the PPP homepage/menu. Crawl age was 2 days; `/healthz` was inaccessible through the available retrieval. This proves public page visibility in the indexed crawl, not a direct real-time HTTP check, origin host, ON2GO domain assignment, or exact running SHA.
+
+Main CI [48447438328](https://github.com/takatakca/pppmtl/actions/runs/48447438328) SUCCESS on `2784fba1` (full TypeScript/lint/test/build and PostgreSQL tenant isolation). Coolify GitHub deploy workflow [48447660311](https://github.com/takatakca/pppmtl/actions/runs/48447660311) SKIPPED; no live Coolify runtime revision or health was certified.
+
+ON2GO/Contabo/DNS console access remains unavailable. No domain creation, purchase, DNS/nameserver change, TLS binding, deployment or customer-facing configuration change occurred. `pppmtl.com` is already publicly visible; confirm current registration, DNS provider, and ON2GO/Contabo attachment before considering any duplicate create. No prices or NDG / Saint-Léonard / Hochelaga facts changed; Hochelaga was not activated.
+
+Drive connector remains `DISABLED_BY_ADMIN` and Library search found no PPP project note; Drive could not be read or updated. Owner must provide authenticated ON2GO/Contabo read-only access and the admin must enable Drive. Do not send completion email until exact host/runtime/HTTPS health are certified.
+
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
 
 Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
