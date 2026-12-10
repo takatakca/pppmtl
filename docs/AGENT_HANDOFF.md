@@ -1,3 +1,26 @@
+## 2026-12-10 16:45 HNE — OOEUF NDG live-ordering audit — NOT FINALIZED (PR #43)
+
+**Scope:** OOEUF / O'OEUFS EXPRESS (NDG), source brand `ooeuf`, official Uber Eats NDG slug and DoorDash store `34525477`, Clover URL `https://www.clover.com/online-ordering/6280`.
+
+**Canonical instructions followed:** read `AGENTS.md`, the top of `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/DEPLOYMENT.md` and `docs/DECISIONS.md` before changes. The repo requires one active worklog line, a PR for details, CI before merge, and an updated handoff/worklog before stopping. No direct main-branch source modification or force push was made.
+
+**Access:** GitHub connector is connected and repository `takatakca/pppmtl` is accessible. Google Drive remains unavailable on this account (`DISABLED_BY_ADMIN` / `NOT_AVAILABLE` per prior connector check); therefore no Drive note could be read or written. This audit and its journal are GitHub-only. No private Drive material was used.
+
+**Live public evidence carried forward from 2026-12-09:**
+- Uber Eats public listing opened for **O'OEUFS EXPRESS (NDG)**, 6280 Avenue Somerled. It displayed hours 16:30–03:15 and sampled prices (Big Matt $12.00, Hamburger $8.40, classic poutine $8.39). At page load it showed “Delivery unavailable” and requested a delivery address to calculate availability. Pickup tab was visible, but pickup checkout was not tested. Uber page postal code **H4B 2V5** conflicts with the earlier PPP/counter source postal code **H3X 2B6**; identity/address mismatch is unresolved. Product detail links failed with an internal access error. Taxes, fees, totals, cart, checkout and receipt were not verified.
+- Official DoorDash listing **34525477** was inaccessible / previously reported inactive. Alternative listing **27870472** opened but did not expose a street address and cannot be attributed to 6280 Somerled/NDG. It is not valid evidence to activate the NDG store link.
+- Clover URL returned only “You need to enable JavaScript to run this app.” No merchant, menu, cart, pickup, checkout or payment state was verified.
+- No marketplace merchant portal session was available. No real order, payment, refund, external menu change or customer communication was performed.
+
+**Source change proposed on an isolated branch:** `docs/ooeuf-ndg-order-audit-20261209`. In `src/config/brands.ts`, the NDG DoorDash link for store `34525477` is now `live: false` with a dated note explaining that official NDG activity was not verified and alternative `27870472` is not attributable to NDG. A regression test asserts that this official store remains hidden. Uber Eats remains configured as before; do not infer actual availability from `live: true` alone.
+
+**PR:** [#43 — OOEUF NDG: hide unverified DoorDash ordering and document live audit](https://github.com/takatakca/pppmtl/pull/43). Branch head at creation: `1eda79591bd1fd6ded2cea70ebc56ac4deb7a3df`; two source/test commits, 2 changed files at PR creation. PR is OPEN, not merged; GitHub reports `mergeable: false`. The branch was created from main at `361439ca2fed9c950b1017e60bd3d77376c0675e`. CI for the exact PR head has not yet been verified. No deployment occurred.
+
+**Remaining before any “TERMINÉ” claim:** inspect the updated PR file list and CI; resolve the postal-code/address conflict from an authoritative merchant source; verify Uber Eats delivery/pickup with a real NDG address and inspect item options/cart/tax/fees without placing an order; obtain official DoorDash merchant confirmation for store 34525477 or leave it hidden; obtain a functioning Clover merchant ordering session and verify its full non-payment flow; only then assess authorized sandbox/live merchant testing. Any real payment/refund requires separate explicit authorization. Confirm production runtime SHA/deployment independently; a PR or green CI is not a deployment.
+
+**Disposition:** EN COURS — NON FINALISÉ. No production deploy, merge, customer order, payment, refund, Clover setting, marketplace merchant edit, or “TERMINÉ” email.
+
+---
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain / restaurant-host expansion — BLOCKED, no changes to hosting
 
 Matt's explicit decision: create `pppmtl.com` as a domain in ON2GO (ON2GO/Contabo server), connect it to the existing PPP site at no cost, then replicate the site to the other restaurant-name `.on2go.ca` hosts, each with its own logo.
