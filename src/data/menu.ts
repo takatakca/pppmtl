@@ -13,6 +13,7 @@ import { externalPresence } from "@/config/external-presence";
 import { generatedCategories, generatedItems } from "@/data/catalog.generated";
 import { mostOrderedItemIds } from "@/data/collections.generated";
 import { withClover } from "@/data/clover/overlay";
+import { withCategoryCopy } from "./category-copy";
 import type { ModifierChoice, ModifierGroup } from "@/data/catalog-types";
 
 export type { ModifierChoice, ModifierGroup };
@@ -119,7 +120,7 @@ export interface Location {
 
 const NDG = "loc-ndg-somerled";
 
-export const categories: MenuCategory[] = generatedCategories.map((c) => ({ ...c }));
+export const categories: MenuCategory[] = generatedCategories.map(withCategoryCopy);
 
 /**
  * 175 published NDG items across 17 categories, generated from the restaurant's

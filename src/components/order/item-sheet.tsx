@@ -238,13 +238,13 @@ export function ItemSheet({
                       >
                         <MenuImage
                           src={p.image}
-                          alt={lang === "fr" ? p.nameFr : p.nameEn}
+                          alt={localizedName(p, lang)}
                           variant="hero"
                           className="h-20 w-full"
                         />
                         <span className="block px-2 py-2">
                           <span className="line-clamp-2 block font-display text-sm uppercase leading-tight">
-                            {lang === "fr" ? p.nameFr : p.nameEn}
+                            {localizedName(p, lang)}
                           </span>
                           <span className="mt-1 block font-display text-sm leading-none text-accent">
                             {p.price !== null

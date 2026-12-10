@@ -35,6 +35,7 @@ import {
 import { getInteracOption } from "@/lib/payments/interac.functions";
 import { cartTotals, selectionLabels } from "@/lib/cart";
 import { menuRepository } from "@/lib/menu-repository";
+import { localizedName } from "@/lib/search";
 import {
   DELIVERY_FEE_CENTS,
   deliveryAddressLine,
@@ -356,7 +357,7 @@ function CheckoutPage() {
         return {
           id: line.lineId,
           quantity: line.quantity,
-          name: item ? (lang === "fr" ? item.nameFr : item.nameEn) : line.itemId,
+          name: item ? localizedName(item, lang) : line.itemId,
           options: selectionLabels(item, line.selections ?? {}, lang === "fr"),
           instructions: line.instructions ?? "",
           price: line.unitPrice === null ? null : line.unitPrice * line.quantity,
