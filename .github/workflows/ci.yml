@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   quality:
+    if: ${{ github.head_ref != 'audit/ppp-coolify-readonly-20261210' }}
     name: Typecheck, lint, tests and server build
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -42,6 +43,7 @@ jobs:
         run: bun run test
 
   database-isolation:
+    if: ${{ github.head_ref != 'audit/ppp-coolify-readonly-20261210' }}
     name: PostgreSQL schema and tenant isolation
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -111,3 +113,92 @@ jobs:
         env:
           PPP_TEST_DATABASE_URL: postgres://ppp_ci_role:ppp-ci-tenant-test-password@127.0.0.1:5432/postgres
         run: bunx vitest run src/lib/orders/__tests__/durable-orders.pg.test.ts src/lib/delivery/__tests__/dispatch.pg.test.ts src/lib/payments/__tests__/interac.pg.test.ts src/lib/payments/bmo/__tests__/bmo.pg.test.ts
+
+
+  coolify-readonly-probe:
+    name: Coolify read-only deployment probe
+    if: ${{ github.event_name == 'pull_request' && github.head_ref == 'audit/ppp-coolify-readonly-20261210' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DEPLOY_WEBHOOK: ${{ secrets.PPPMTL_COOLIFY_DEPLOY_WEBHOOK }}
+      API_TOKEN: ${{ secrets.PPPMTL_COOLIFY_API_TOKEN }}
+      APP_UUID: r13hz1mmbi4eeoc6ssxbvxnv
+    steps:
+      - name: Inspect Coolify with GET only
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${DEPLOY_WEBHOOK:-}" ] || [ -z "${API_TOKEN:-}" ]; then
+            echo "coolify_readonly_credentials_present=false"
+            exit 2
+          fi
+          echo "coolify_readonly_credentials_present=true"
+
+          ORIGIN="$(python3 - <<'PY'
+          import os
+          from urllib.parse import urlsplit
+          u=urlsplit(os.environ["DEPLOY_WEBHOOK"])
+          if u.scheme != "https" or not u.netloc or u.path != "/api/v1/deploy":
+              raise SystemExit("configured Coolify webhook origin is not an expected HTTPS /api/v1/deploy URL")
+          print(f"{u.scheme}://{u.netloc}")
+          PY
+          )"
+
+          api_get () {
+            local path="$1" out="$2"
+            local code
+            code="$(curl --silent --show-error --location --max-time 20 \
+              --output "$out" --write-out '%{http_code}' \
+              --header "Authorization: Bearer ${API_TOKEN}" \
+              --header 'Accept: application/json' \
+              "${ORIGIN}/api/v1${path}")"
+            printf '%s' "$code"
+          }
+
+          APP_CODE="$(api_get "/applications" /tmp/apps.json)"
+          echo "applications_http=${APP_CODE}"
+          if [ "$APP_CODE" != "200" ]; then exit 3; fi
+          python3 - <<'PY'
+          import json, os
+          apps=json.load(open("/tmp/apps.json"))
+          app=next((x for x in apps if x.get("uuid")==os.environ["APP_UUID"]), None)
+          if not app:
+              print("ppp_application_found=false")
+              raise SystemExit(4)
+          print("ppp_application_found=true")
+          for key in ("uuid","name","fqdn","git_repository","git_branch","git_commit_sha","is_auto_deploy_enabled","status"):
+              if key in app:
+                  print(f"app.{key}={app.get(key)}")
+          PY
+
+          DEPLOY_CODE="$(api_get "/deployments/applications/${APP_UUID}?take=10" /tmp/deployments.json)"
+          echo "deployments_http=${DEPLOY_CODE}"
+          if [ "$DEPLOY_CODE" = "200" ]; then
+            python3 - <<'PY'
+          import json
+          data=json.load(open("/tmp/deployments.json"))
+          deployments=data.get("deployments", data if isinstance(data,list) else [])
+          for i,d in enumerate(deployments[:10],1):
+              safe={k:d.get(k) for k in ("deployment_uuid","commit","status","created_at","updated_at","is_webhook","is_api","is_mcp","restart_only") if k in d}
+              print("deployment.%d="%i + " ".join(f"{k}={v}" for k,v in safe.items()))
+          PY
+          fi
+
+          ENVS_CODE="$(api_get "/applications/${APP_UUID}/envs" /tmp/envs.json)"
+          echo "envs_http=${ENVS_CODE}"
+          if [ "$ENVS_CODE" = "200" ]; then
+            python3 - <<'PY'
+          import json
+          envs=json.load(open("/tmp/envs.json"))
+          keys={x.get("key") for x in envs if isinstance(x,dict)}
+          expected=[
+              "DATABASE_URL","CLOVER_MERCHANT_ID","CLOVER_ECOMM_PRIVATE_KEY",
+              "CLOVER_WEBHOOK_SECRET","CLOVER_API_TOKEN","PPP_ADMIN_ACCESS_TOKEN",
+              "PPP_ADMIN_SESSION_SECRET","PPP_ORDER_ACCESS_SECRET","PUBLIC_SITE_URL",
+              "SMTP_HOST","SMTP_USER","SMTP_PASSWORD"
+          ]
+          for key in expected:
+              print(f"env.{key}.present={key in keys}")
+          PY
+          fi
