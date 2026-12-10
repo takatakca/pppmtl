@@ -1,3 +1,25 @@
+## 2026-12-10 17:08 HNE — latest PPP Express/Voice reconciliation (NOT FINALIZED)
+
+Current `main` is `690b04c8c9fac880a19961a2647fae3f85403e0c`, parent `c41f3b257250dc171f62f7825281edb0353fcd23`. Application source includes PR #49 accessibility merge at `95d745676c1f4ca848fb54acae9f6403c6c91b47`; the two latest main commits are documentation-only. Main CI for `c41f3b` [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) SUCCESS 2/2. Current docs head `690b04c` run [48658975984](https://github.com/takatakca/pppmtl/actions/runs/48658975984) IN_PROGRESS at last check. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) SKIPPED; native Coolify remains unknown.
+
+### Express/Voice PR #47
+- Replacement PR #47 remains OPEN/DRAFT/UNMERGED; original PR #36 remains OPEN/DRAFT/UNMERGED and was not rebased or force-pushed.
+- Previous PR47 head `34f8d6edacb9bc451bbd23a8d4b09ee20cabe229` was 7 ahead / 2 behind current main because current main had two documentation commits touching shared handoff files. The current operation preserves latest main notes and both histories through a two-parent merge; exact new compare and CI must be checked before claiming clean.
+- Seventeen intended Express/Voice source/test paths remain isolated; PR #49 accessibility changes on five other pages and PR #50 Pita Libanais remain untouched.
+- Last exact source CI green SHA: `16775b8649cc92d9c6caff333a7d2a275eddfd16`, run [48657767135](https://github.com/takatakca/pppmtl/actions/runs/48657767135) SUCCESS 2/2: Nitro, TypeScript, lint; 36 test files passed /4 skipped, 330 tests passed /14 skipped; Express 4/4; Voice 31/31; PostgreSQL 16 migrations, limited role, tenant isolation, atomic payment, worker lease, durable Clover order and dispatch passed. This does not certify a newer reconciliation commit or production.
+- Favorites remain browser-local (`backendEnabled=false`); Voice requires normal customer review/confirmation and does not initiate payment. Cookie-consent and privacy attribution remain excluded pending legal/privacy approval.
+
+### LIVE gates
+- No authorized Coolify view/connector or exact running SHA. Public `/healthz` cannot be retrieved by the Web verifier. Fallback SKIPPED does not prove native Coolify state.
+- Public homepage and `/order` crawls show NDG storefront; footer crawl still extracts old Subscribe markup despite source unavailable-notice copy. Verify served HTML/runtime by authorized browser.
+- Saint-Léonard page shows 5839 Rue Jean-Talon E, H1S 1M4, (450) 999-4999; hours explicitly unconfirmed. Do not infer 11:00–23:00.
+- Browser/mobile EN/FR/ES, microphone, accessibility keyboard/screen-reader and order/cart E2E NOT RUN. Rewards, Schedule, Group, privacy/coupons, DB backups, signed webhook/replay, worker recovery, print-once and real checkout/refund remain blocked/not run.
+- Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE`; GitHub only. No purchase, order, payment, refund, deployment, merchant/DNS write, Android signing/upload or completion email.
+
+**Status EN COURS — NON FINALISÉ.**
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
