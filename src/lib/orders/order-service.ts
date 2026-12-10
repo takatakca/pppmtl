@@ -522,11 +522,33 @@ export async function cancelOrder(
     if (result && !result.ok) return orderFailure(result.error.code);
   }
 
+  if (isDurable(order)) {
+    const cancelled: InternalOrder = {
+      ...order,
+      status: "CANCELLED",
+      updatedAt: new Date().toISOString(),
+    };
+    const db = await durableOrders();
+    let persisted: boolean;
+    try {
+      persisted = await db.recordCancellationIfCurrent(cancelled);
+    } catch {
+      return orderFailure("provider_unavailable");
+    }
+    if (!persisted) {
+      const stored = await db.loadDurableOrder(order.id).catch(() => null);
+      if (stored) saveOrder(stored);
+      if (stored && (stored.status === "CANCELLED" || stored.status === "FAILED")) {
+        return { ok: true, data: stored };
+      }
+      return orderFailure("not_cancellable");
+    }
+    releaseOrderKey(cancelled.idempotencyKey);
+    return { ok: true, data: saveOrder(cancelled) };
+  }
+
   const updated = applyStatus(order.id, "CANCELLED");
   if (updated) releaseOrderKey(updated.idempotencyKey);
-  if (updated && isDurable(updated)) {
-    await (await durableOrders()).recordUnpaidOutcome(updated).catch(() => undefined);
-  }
   return updated ? { ok: true, data: updated } : orderFailure("order_not_found");
 }
 
