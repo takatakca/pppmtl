@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -35,6 +36,15 @@ export const Route = createFileRoute("/account")({
 function AccountPage() {
   const { t } = usePPP();
   const { status, customer, accountsAvailable } = useCustomerSession();
+
+  useEffect(() => {
+    if (status !== "member") return;
+    try {
+      window.localStorage.setItem("ppp.welcome.joined.v1", "1");
+    } catch {
+      /* ignore unavailable storage */
+    }
+  }, [status]);
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">

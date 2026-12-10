@@ -16,6 +16,11 @@ import { menuRepository } from "@/lib/menu-repository";
 import { localizedName, localizedDescription } from "@/lib/search";
 import { cartTotals } from "@/lib/cart";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
+import {
+  interpretVoiceOrderCommand,
+  type VoiceOrderLine,
+  type VoiceOptionMention,
+} from "@/lib/voice-order";
 import type { MenuItem } from "@/data/menu";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
@@ -61,6 +66,11 @@ function OrderPage() {
   const [query, setQuery] = useState(search.q ?? "");
   const [filter, setFilter] = useState<"all" | "popular" | "deals">("all");
   const [selected, setSelected] = useState<MenuItem | null>(null);
+  const [voiceQuantity, setVoiceQuantity] = useState(1);
+  const [voiceOptionHints, setVoiceOptionHints] = useState<string[]>([]);
+  const [voiceOptionMentions, setVoiceOptionMentions] = useState<VoiceOptionMention[]>([]);
+  const [voiceQueue, setVoiceQueue] = useState<VoiceOrderLine[]>([]);
+  const [voiceResolution, setVoiceResolution] = useState<"ambiguous" | "unmatched" | null>(null);
   const [allCategoriesOpen, setAllCategoriesOpen] = useState(false);
   const [addressOpen, setAddressOpen] = useState(false);
   const [deliveryAddress, setDeliveryAddress] = useState<string | null>(null);
@@ -74,11 +84,23 @@ function OrderPage() {
     if (search.item) {
       const item = menuRepository.getItem(search.item);
       if (item) {
+        setVoiceQuantity(1);
+        setVoiceOptionHints([]);
+        setVoiceOptionMentions([]);
+        setVoiceResolution(null);
         setSelected(item);
         setActiveCategory(item.categoryId);
       }
     }
   }, [search.category, search.item, search.q]);
+
+  const openSelectedItem = (item: MenuItem) => {
+    setVoiceQuantity(1);
+    setVoiceOptionHints([]);
+    setVoiceOptionMentions([]);
+    setVoiceResolution(null);
+    setSelected(item);
+  };
 
   const clearDeepLink = () => {
     if (search.item || search.category || search.q) {
@@ -86,7 +108,10 @@ function OrderPage() {
     }
   };
 
-  const voice = useVoiceSearch(lang, (text: string) => setQuery(text));
+  const [voiceDraft, setVoiceDraft] = useState<string | null>(null);
+  const voice = useVoiceSearch(lang, (text: string) => {
+    setVoiceDraft(text.trim() || null);
+  });
   const listening = voice.status === "listening";
   const voiceUnavailable =
     voice.status === "denied" || voice.status === "unsupported" || voice.status === "error";
@@ -171,7 +196,11 @@ function OrderPage() {
               {voice.supported && (
                 <button
                   onClick={listening ? voice.stop : voice.start}
-                  aria-label={t("Search by voice", "Rechercher par la voix", "Buscar por voz")}
+                  aria-label={t(
+                    "Build an order by voice",
+                    "Créer une commande par la voix",
+                    "Crear un pedido por voz",
+                  )}
                   className={`p-1.5 focus-ppp ${listening ? "listening-ring text-primary" : "text-primary"}`}
                 >
                   <Mic className="h-4 w-4" />
@@ -187,6 +216,91 @@ function OrderPage() {
                 t("Choose a location", "Choisir un emplacement", "Elegir una sucursal")}
             </button>
           </div>
+
+          {voiceDraft !== null && (
+            <div className="mt-2 border border-border bg-card p-3" role="status">
+              <p className="text-sm">
+                {t("PPP Voice heard:", "PPP Voice a entendu :", "PPP Voice escuchó:")} {voiceDraft}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {t(
+                  "Review each recognized item and its spoken options. Confirm or cancel each item separately.",
+                  "Vérifiez chaque article reconnu et ses options vocales. Confirmez ou annulez chaque article séparément.",
+                  "Revisa cada artículo reconocido y sus opciones. Confirma o cancela cada artículo por separado.",
+                )}
+              </p>
+              {voiceResolution !== null && (
+                <p className="mt-2 text-xs text-primary" role="status">
+                  {voiceResolution === "ambiguous"
+                    ? t(
+                        "Several catalog items match. Choose the exact product from the results below.",
+                        "Plusieurs articles correspondent. Choisissez le bon produit dans les résultats ci-dessous.",
+                        "Coinciden varios artículos. Elige el producto correcto en los resultados.",
+                      )
+                    : t(
+                        "No exact catalog match. Refine the phrase or choose from the search results below.",
+                        "Aucune correspondance exacte. Précisez la phrase ou choisissez dans les résultats ci-dessous.",
+                        "No hay coincidencia exacta. Ajusta la frase o elige entre los resultados.",
+                      )}
+                </p>
+              )}
+              <div className="mt-2 flex gap-2">
+                <button
+                  type="button"
+                  className="border border-primary px-3 py-2 text-sm focus-ppp"
+                  onClick={() => {
+                    const command = interpretVoiceOrderCommand(
+                      voiceDraft,
+                      menuRepository.getItems(locationId),
+                    );
+                    setVoiceDraft(null);
+                    if (command.status === "order" && command.lines.length > 0) {
+                      const [first, ...remaining] = command.lines;
+                      if (first) {
+                        setVoiceQueue(remaining);
+                        setVoiceQuantity(first.quantity);
+                        setVoiceOptionMentions(first.optionMentions);
+                        setVoiceOptionHints(
+                          first.optionMentions.map((option) =>
+                            lang === "fr"
+                              ? option.labelFr
+                              : lang === "es"
+                                ? option.labelEs
+                                : option.label,
+                          ),
+                        );
+                        setVoiceResolution(null);
+                        setQuery("");
+                        setSelected(first.item);
+                        clearDeepLink();
+                        return;
+                      }
+                    }
+                    if (command.status === "cancel") {
+                      setVoiceQueue([]);
+                      setVoiceDraft(null);
+                      return;
+                    }
+                    setVoiceQuantity(1);
+                    setVoiceOptionHints([]);
+                    setVoiceOptionMentions([]);
+                    setVoiceResolution(command.status === "ambiguous" ? "ambiguous" : "unmatched");
+                    setQuery(voiceDraft);
+                    clearDeepLink();
+                  }}
+                >
+                  {t("Review voice order", "Vérifier la commande vocale", "Revisar pedido por voz")}
+                </button>
+                <button
+                  type="button"
+                  className="border border-border px-3 py-2 text-sm focus-ppp"
+                  onClick={() => setVoiceDraft(null)}
+                >
+                  {t("Cancel", "Annuler", "Cancelar")}
+                </button>
+              </div>
+            </div>
+          )}
 
           {voiceUnavailable && (
             <p
@@ -254,7 +368,7 @@ function OrderPage() {
               {popular.map((item) => (
                 <li key={item.id} className="shrink-0">
                   <button
-                    onClick={() => setSelected(item)}
+                    onClick={() => openSelectedItem(item)}
                     className="press-tap food-motion w-40 border border-border text-left transition-colors hover:border-primary focus-ppp sm:w-44"
                   >
                     <MenuImage
@@ -333,7 +447,7 @@ function OrderPage() {
             {results.map((item) => (
               <li key={item.id}>
                 <button
-                  onClick={() => setSelected(item)}
+                  onClick={() => openSelectedItem(item)}
                   className="press-tap food-motion flex w-full items-stretch gap-3 border-b border-border bg-card text-left transition-colors hover:border-primary focus-ppp sm:border"
                 >
                   <span className="order-1 min-w-0 flex-1 py-2.5 pl-3 sm:order-last sm:pl-0 sm:pr-3">
@@ -440,11 +554,32 @@ function OrderPage() {
       />
       <ItemSheet
         item={selected}
-        onClose={() => {
+        onCancelOrder={() => {
+          setVoiceQueue([]);
           setSelected(null);
+          setVoiceOptionMentions([]);
+          setVoiceOptionHints([]);
+        }}
+        onClose={() => {
+          const [nextLine, ...remaining] = voiceQueue;
+          if (nextLine) {
+            setVoiceQueue(remaining);
+            setVoiceQuantity(nextLine.quantity);
+            setVoiceOptionMentions(nextLine.optionMentions);
+            setVoiceOptionHints(nextLine.optionMentions.map((option) => option.label));
+            setSelected(nextLine.item);
+          } else {
+            setVoiceQueue([]);
+            setSelected(null);
+            setVoiceOptionMentions([]);
+            setVoiceOptionHints([]);
+          }
           clearDeepLink();
         }}
-        onSelectItem={(next) => setSelected(next)}
+        initialQuantity={voiceQuantity}
+        voiceOptionHints={voiceOptionHints}
+        initialVoiceOptionMentions={voiceOptionMentions}
+        onSelectItem={openSelectedItem}
       />
       <CartPanel />
       <DeliveryAddressSheet
