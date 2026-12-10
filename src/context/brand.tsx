@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import {
   DEFAULT_BRAND_ID,
-  KITCHENS,
+  brandKitchen,
   getBrand,
   liveLinks,
   orderLinkUrl,
@@ -53,7 +53,7 @@ export interface BrandKitchenView {
 /** The brand's kitchens with their live store links in the visitor's language. */
 export function brandKitchens(brand: Brand, lang: "en" | "fr" | "es"): BrandKitchenView[] {
   return brand.kitchens.map(({ kitchen }) => ({
-    kitchen: KITCHENS[kitchen],
+    kitchen: brandKitchen(brand, kitchen),
     links: liveLinks(brand, kitchen).map((link) => ({
       link,
       name: PLATFORM_NAMES[link.platform],

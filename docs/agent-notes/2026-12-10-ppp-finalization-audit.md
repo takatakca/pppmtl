@@ -1,3 +1,11 @@
+## 2026-12-10 17:06 HNE — post-closeout branch refresh
+
+- Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
+- Concurrent PR #47 (PPP Express/Voice) advanced to head 34f8d6edacb9bc451bbd23a8d4b09ee20cabe229. Compare with current main: 7 commits ahead / 1 behind; GitHub marks it dirty / not mergeable. Exact latest-head CI has no green run. Earlier green run 48657767135 belongs to an older head 16775b8649cc92d9c6caff333a7d2a275eddfd16 and is not reusable. Keep #47 draft; no merge or rebase. Browser/microphone/mobile acceptance remains unrun.
+- Concurrent PR #50 is Pita Libanais branding/location data, not PPP public work. It was not modified or merged. Its observed CI run [48658541956](https://github.com/takatakca/pppmtl/actions/runs/48658541956) failed TypeScript; this separate brand change remains outside this PPP closeout.
+- Other distinct-brand PRs #43 (OOEUF) and #45 (Po Poulet) remain untouched. Stale audit PRs #38/#40/#41 and old #36 remain open pending reconciliation. #39 is closed as superseded by merged #48.
+- PPP status remains **SOURCE CHANGES + DOCUMENTATION CI GREEN; PRODUCTION LIVE SHA NOT VERIFIED; NOT FINALIZED**. Matt's exact next step remains an approved read-only Coolify view or authorized timestamped /healthz probe returning the served SHA, plus separate production/merchant evidence.
+
 # PPP finalization audit — 10 December 2026 (America/Toronto)
 
 **Status: NOT FINALIZED.** Source changes and CI are complete for the public work below; exact post-merge production runtime SHA and operational certification remain blocked.
@@ -50,8 +58,8 @@ Pizza Expresso NDG currently advertises on its own site an always-on 2-for-1 piz
 - **Corporate contact:** confirm a permanent monitored inbox/form for Careers, Franchise, press and corporate queries; current legacy mailbox is not authoritative.
 - **ON2GO expansion:** provide authenticated ON2GO/Contabo access, exact .on2go.ca host list, zero-cost terms and official per-brand logos. No DNS/TLS/host write was done; preserve MX/SPF/DKIM/DMARC.
 - **Product roadmap:** Rewards/LOY4LTY, scheduled orders, group orders, coupons, email capture and privacy/Loi 25 workflows remain inactive/partial until server, merchant, legal, owner economics and end-to-end proof are complete.
-- **PPP Express / Voice:** PR #47 remains draft; current branch is 5 commits ahead / 2 behind main. Exact-head CI is green on 16775b86, but real microphone/browser/mobile order acceptance remains unverified. Older #36 is a stale draft. Do not merge automatically.
-- Other open branches #38/#40/#41 are stale documentation audits; #43 (OOEUF) and #45 (Po Poulet) are other brands, untouched. No actions taken on them.
+- **PPP Express / Voice:** PR #47 remains draft; latest observed head 34f8d6edacb9bc451bbd23a8d4b09ee20cabe229 is 7 commits ahead / 1 behind current main and GitHub marks the branch dirty/not mergeable. No green CI run exists for that exact head; earlier CI 48657767135 is for obsolete head 16775b86. Real microphone/browser/mobile order acceptance remains unverified. Older #36 is a stale draft. Do not merge automatically.
+- Other open branches #38/#40/#41 are stale documentation audits; #43 (OOEUF) and #45 (Po Poulet) are other brands, untouched. New PR #50 is Pita Libanais, a separate brand scope, and was not modified; its observed CI 48658541956 failed TypeScript. No actions taken on them.
 
 No production secret access or modification, purchase, paid trial, payment, refund, merchant setting, data deletion, account change, external customer communication or email send occurred. No final completion email has been sent. **Project remains NOT FINALIZED.**
 
