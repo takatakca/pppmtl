@@ -33,6 +33,24 @@ describe("MontrealHub app catalog", () => {
     }
   });
 
+  it("keeps the app on the active kitchens and verified public listings", () => {
+    expect(catalog.kitchens.map((k) => k.id)).toEqual(["ndg", "st-leonard"]);
+    for (const brand of catalog.brands) {
+      expect(
+        brand.kitchens.every((k) => catalog.kitchens.some((entry) => entry.id === k.kitchen)),
+      ).toBe(true);
+      expect(JSON.stringify(brand.description)).not.toMatch(/Hochelaga/i);
+    }
+    expect(catalog.brands.find((b) => b.id === "inntime")?.url).toBe(
+      "https://pppmtl.com/marques/inntime",
+    );
+    expect(catalog.brands.find((b) => b.id === "popoulet")?.kitchens.map((k) => k.kitchen)).toEqual(
+      ["st-leonard"],
+    );
+    expect(catalog.brands[0]?.kitchens.flatMap((k) => k.links)).toEqual([]);
+    expect(catalog.locations[0]?.marketplaces.map((m) => m.id)).toContain("doordash");
+  });
+
   it("never exposes a credential or a Clover merchant id", () => {
     const text = JSON.stringify(catalog);
     expect(text).not.toMatch(/token|secret|merchant/i);

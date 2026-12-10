@@ -9,6 +9,7 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { canOrder, locationBySlug, locationSocial, restaurantLocations } from "@/config/locations";
+import { getBrand, orderLinkUrl } from "@/config/brands";
 import { orderingChannels } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
 
@@ -69,6 +70,12 @@ function LocationDetailPage() {
   const temporarilyClosed = loc.lifecycleStatus === "temporarily_closed";
   const isClosed = loc.lifecycleStatus === "closed" || temporarilyClosed;
   const isComingSoon = loc.lifecycleStatus === "coming_soon";
+  const menuListing =
+    loc.slug === "saint-leonard" && loc.lifecycleStatus === "open"
+      ? getBrand("ppp")
+          .kitchens.find((k) => k.kitchen === "st-leonard")
+          ?.orderLinks.find((link) => link.platform === "ubereats" && !link.live && link.menuOnly)
+      : undefined;
   const marketplaces = [
     { id: "uber_eats", url: loc.ordering.uberEats },
     { id: "doordash", url: loc.ordering.doorDash },
@@ -209,6 +216,31 @@ function LocationDetailPage() {
             {orderable && marketplaces.length === 0 && (
               <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
                 {t("PPP Direct only", "PPP Direct seulement", "Solo PPP Direct")}
+              </p>
+            )}
+
+            {menuListing && (
+              <p className="mt-4 text-sm">
+                <a
+                  className="inline-block py-2 font-semibold underline underline-offset-4 focus-ppp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={orderLinkUrl(menuListing, lang)}
+                >
+                  {t(
+                    "View the menu on Uber Eats",
+                    "Consulter le menu sur Uber Eats",
+                    "Ver el menú en Uber Eats",
+                  )}
+                  <ExternalLink aria-hidden className="ml-1 inline h-4 w-4" />
+                </a>
+                <span className="block text-muted-foreground">
+                  {t(
+                    "Enter your address on Uber Eats to check delivery availability.",
+                    "Entrez votre adresse sur Uber Eats pour vérifier si la livraison est offerte.",
+                    "Ingresa tu dirección en Uber Eats para consultar la disponibilidad de entrega.",
+                  )}
+                </span>
               </p>
             )}
 

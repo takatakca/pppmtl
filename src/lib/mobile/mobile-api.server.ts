@@ -17,6 +17,8 @@ import { menuRepository } from "@/lib/menu-repository";
 import {
   BRANDS,
   GROUP_PHONE,
+  getBrand,
+  mobileBrandDescription,
   KITCHENS,
   PLATFORM_NAMES,
   brandPhone,
@@ -24,6 +26,7 @@ import {
   orderLinkUrl,
   type Brand,
 } from "@/config/brands";
+import { directoryBrand, directoryKitchens } from "@/lib/brand/directory";
 import { itemForClover, kitchenAddress } from "@/lib/brand/facts";
 import { brandMarkSvg } from "@/components/brand/brand-mark";
 import {
@@ -96,7 +99,7 @@ function brandView(brand: Brand, origin: string) {
     id: brand.id,
     name: brand.name,
     domain: brand.domain,
-    url: `https://${brand.domain}`,
+    url: brand.publicListingUrl ?? `https://${brand.domain}`,
     icon: brand.icon,
     // PPP keeps its own artwork; the other brands use their text-logo mark (the same SVG the website shows).
     logo: brand.id === "ppp" ? abs(origin, "/brand/ppp-pizzeria-logo.png") : null,
@@ -108,7 +111,7 @@ function brandView(brand: Brand, origin: string) {
     },
     cuisine: brand.cuisine,
     hook: brand.hook,
-    description: brand.description,
+    description: mobileBrandDescription(brand),
     phone,
     heroItemIds: brand.heroItems
       .map((id) => itemForClover(id)?.id)
@@ -142,6 +145,7 @@ export function mobileCatalog(
   origin: string,
   flags: { onlineOrdering: boolean; interac: boolean },
 ) {
+  const directory = getBrand("ppp");
   const items = menuRepository
     .getItems(null)
     .filter((i) => i.isAvailable)
@@ -201,18 +205,20 @@ export function mobileCatalog(
       compareAtPrice: o.compareAtPrice ?? null,
     })),
     locations,
-    kitchens: Object.values(KITCHENS).map((k) => ({
-      id: k.id,
-      label: { en: k.labelEn, fr: k.labelFr },
-      area: k.area,
-      address: kitchenAddress(k),
-      hours: k.hours,
-    })),
+    kitchens: directoryKitchens(directory)
+      .map((id) => KITCHENS[id])
+      .map((k) => ({
+        id: k.id,
+        label: { en: k.labelEn, fr: k.labelFr },
+        area: k.area,
+        address: kitchenAddress(k),
+        hours: k.hours,
+      })),
     brands: [...BRANDS]
       .sort((a, b) =>
         a.id === "ppp" ? -1 : b.id === "ppp" ? 1 : a.name.localeCompare(b.name, "fr"),
       )
-      .map((b) => brandView(b, origin))
+      .map((b) => brandView(directoryBrand(directory, b), origin))
       .map((b) => ({
         ...b,
         heroItemIds: b.heroItemIds.filter((id) => known.has(id)),
