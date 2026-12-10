@@ -269,7 +269,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
               </span>
             ))}
           </p>
-          <div className="mt-4">
+          <div id="location-options" tabIndex={-1} className="mt-4 scroll-mt-32">
             <OrderButtons brand={brand} origin={origin} />
           </div>
         </div>
@@ -483,7 +483,7 @@ function SameKitchen({ brand }: { brand: Brand }) {
         <ul className="no-scrollbar mt-4 flex gap-3 overflow-x-auto pb-2">
           {others.map((b) => (
             <li key={b.id} className="w-40 shrink-0 sm:w-48">
-              <BrandLink brand={b} className="group block focus-ppp">
+              <BrandLink brand={b} kitchen={kitchen} className="group block focus-ppp">
                 <span className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 transition-colors group-hover:border-primary">
                   <BrandMark brand={b} className="h-10 w-10 shrink-0 rounded-lg" />
                   <span className="min-w-0">
@@ -505,14 +505,23 @@ function SameKitchen({ brand }: { brand: Brand }) {
 /** Opens a brand inside this site (same cart): its store page, or PPP's full menu. */
 function BrandLink({
   brand,
+  kitchen,
   className,
   children,
 }: {
   brand: Brand;
+  kitchen: KitchenId;
   className?: string;
   children: React.ReactNode;
 }) {
+  const ppp = useBrand().id === "ppp";
   if (brand.id === "ppp") {
+    if (ppp && kitchen === "st-leonard")
+      return (
+        <Link to="/locations/$slug" params={{ slug: "saint-leonard" }} className={className}>
+          {children}
+        </Link>
+      );
     return (
       <Link to="/menu" className={className}>
         {children}
@@ -520,7 +529,12 @@ function BrandLink({
     );
   }
   return (
-    <Link to="/marques/$brandId" params={{ brandId: brand.id }} className={className}>
+    <Link
+      to="/marques/$brandId"
+      params={{ brandId: brand.id }}
+      search={ppp ? { cuisine: kitchen } : {}}
+      className={className}
+    >
       {children}
     </Link>
   );
@@ -564,27 +578,24 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
     <div className="pt-14 lg:pt-24">
       <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-10">
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">
-          {t("Our kitchens", "Nos cuisines")}
+          {t("Our kitchens", "Nos cuisines", "Nuestras cocinas")}
         </p>
         <h1 className="mt-1 font-display text-4xl uppercase leading-none sm:text-6xl">
-          {t("All our restaurants", "Tous nos restaurants")}
+          {t("All our restaurants", "Tous nos restaurants", "Todos nuestros restaurantes")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          {kitchen === "ndg"
-            ? t(
-                "One kitchen, many restaurants: add dishes from several of them to the same cart and pay once.",
-                "Une cuisine, plusieurs restaurants : ajoutez des plats de plusieurs d’entre eux au même panier et payez une seule fois.",
-              )
-            : t(
-                "Order from these restaurants on the delivery apps or by phone.",
-                "Commandez ces restaurants sur les applications de livraison ou par téléphone.",
-              )}
+          {t(
+            "Select a restaurant to see its menu or contact details.",
+            "Choisissez un restaurant pour consulter son menu ou ses coordonnées.",
+            "Elige un restaurante para ver su menú o sus datos de contacto.",
+          )}
         </p>
 
-        <div
-          role="tablist"
-          aria-label={t("Kitchen", "Cuisine")}
-          className="mt-6 inline-flex rounded-full border border-border bg-card p-1"
+        <nav
+          id="location-options"
+          tabIndex={-1}
+          aria-label={t("Kitchen", "Cuisine", "Cocina")}
+          className="mt-6 inline-flex flex-wrap scroll-mt-32 rounded-xl border border-border bg-card p-1"
         >
           {options.map((id) => {
             const kk = KITCHENS[id];
@@ -594,8 +605,7 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
                 key={id}
                 to="/marques"
                 search={{ cuisine: id }}
-                role="tab"
-                aria-selected={selected}
+                aria-current={selected ? "page" : undefined}
                 className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-ppp ${
                   selected
                     ? "bg-primary text-primary-foreground"
@@ -606,7 +616,7 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
               </Link>
             );
           })}
-        </div>
+        </nav>
         <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="h-4 w-4 text-accent" />
@@ -626,7 +636,7 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
           const dishes = b.id === "ppp" ? null : brandItems(b).length;
           return (
             <li key={b.id}>
-              <BrandLink brand={b} className="group block h-full focus-ppp">
+              <BrandLink brand={b} kitchen={kitchen} className="group block h-full focus-ppp">
                 <article className="h-full overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-primary">
                   <div className="relative h-36 sm:h-40">
                     {banner && (
@@ -657,8 +667,10 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {dishes === null
-                        ? t("Full menu", "Menu complet")
-                        : t(`${dishes} dishes`, `${dishes} plats`)}
+                        ? kitchen === "st-leonard"
+                          ? t("Restaurant details", "Infos du restaurant", "Datos del restaurante")
+                          : t("Full menu", "Menu complet", "Menú completo")
+                        : t(`${dishes} dishes`, `${dishes} plats`, `${dishes} platos`)}
                       {" · "}
                       {cardKitchen.hours
                         ? t(

@@ -267,7 +267,8 @@ export const BRANDS: Brand[] = [
             platform: "ubereats",
             uuid: "627d09f0-8fb4-57f2-8ec1-6a71984ad267",
             slug: "ppp-pizzeria-hochelaga",
-            live: true,
+            live: false,
+            note: "Different kitchen label. Verify the store address before publishing for Saint-Léonard.",
           },
         ],
       },
@@ -479,6 +480,7 @@ export const BRANDS: Brand[] = [
   {
     id: "dejeuner",
     domain: "dejeuner.ooeuf.ca",
+    publicListingUrl: "https://pppmtl.com/marques/dejeuner",
     name: "Déjeuner Montréal",
     icon: "burger",
     primary: "#8a5a00",
@@ -742,6 +744,7 @@ export const BRANDS: Brand[] = [
   {
     id: "mythos",
     domain: "mythos.pppmtl.com",
+    publicListingUrl: "https://pppmtl.com/marques/mythos",
     name: "Mythos & Go",
     icon: "skewer",
     primary: "#1f4e9c",
@@ -1360,6 +1363,7 @@ export const BRANDS: Brand[] = [
   {
     id: "inntime",
     domain: "inntime.ca",
+    publicListingUrl: "https://pppmtl.com/marques/inntime",
     name: "Pizza Inntime",
     icon: "pizza",
     primary: "#9a1f17",
@@ -1444,6 +1448,7 @@ export const BRANDS: Brand[] = [
   {
     id: "pizzaalgerie",
     domain: "pizzaalgerie.pppmtl.com",
+    publicListingUrl: "https://pppmtl.com/marques/pizzaalgerie",
     name: "Pizza Algérie",
     icon: "pizza",
     primary: "#166534",
@@ -1604,6 +1609,7 @@ export const BRANDS: Brand[] = [
   {
     id: "pouletpoulet",
     domain: "pouletpoulet.popoulet.ca",
+    publicListingUrl: "https://pppmtl.com/marques/pouletpoulet",
     name: "Poulet Poulet",
     // Never advertise "24/7": the kitchens close at 3:15 at NDG and 23:00 at Saint-Léonard.
     alternateNames: ["Poulet Express"],
@@ -1794,6 +1800,7 @@ export const BRANDS: Brand[] = [
   {
     id: "placeafrique",
     domain: "placeafrique.bolon.ca",
+    publicListingUrl: "https://pppmtl.com/marques/placeafrique",
     name: "Place Afrique",
     alternateNames: ["Place d'Afrique"],
     icon: "flame",

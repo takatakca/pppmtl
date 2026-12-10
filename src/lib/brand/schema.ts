@@ -9,6 +9,7 @@ import {
   brandPhone,
   liveLinks,
   orderLinkUrl,
+  type KitchenId,
   type Brand,
   type ExtraItem,
 } from "@/config/brands";
@@ -147,16 +148,25 @@ export function brandJsonLd(brand: Brand) {
 }
 
 /** The all-brands page: one list of the restaurants of a kitchen. */
-export function kitchenListJsonLd(origin: string, brands: Brand[], kitchenLabel: string) {
+export function kitchenListJsonLd(
+  origin: string,
+  brands: Brand[],
+  kitchenLabel: string,
+  page = `${origin}/marques`,
+  selected?: KitchenId,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: `Restaurants · cuisine ${kitchenLabel}`,
-    url: `${origin}/marques`,
+    url: page,
     itemListElement: brands.map((b, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: brandPageUrl(b),
+      url:
+        b.id === "ppp" && selected === "st-leonard"
+          ? `${origin}/locations/saint-leonard`
+          : brandPageUrl(b),
       name: b.name,
     })),
   };

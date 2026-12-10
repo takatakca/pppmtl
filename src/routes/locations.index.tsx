@@ -1,3 +1,4 @@
+import { locationLabel, locationHoursText } from "@/lib/location-hours";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/locations/")({
       {
         name: "description",
         content:
-          "Every PPP Pizzeria location: open restaurants in Notre-Dame-de-Grâce and Sainte-Catherine E, stores coming soon, and our original Montréal-Nord kitchen.",
+          "Find PPP Pizzeria in Notre-Dame-de-Grâce and Saint-Léonard. See regular hours, directions, and updates for our other locations.",
       },
       { property: "og:title", content: "PPP Pizzeria Locations" },
       {
@@ -41,27 +42,28 @@ function LocationsPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Our locations", "Nos emplacements")}
+          {t("Our locations", "Nos succursales", "Nuestras sucursales")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            `${openLocations.length} open, ${comingSoonLocations.length} coming soon, ${pastLocations.length} part of our story.`,
-            `${openLocations.length} ouverts, ${comingSoonLocations.length} bientôt ouverts, ${pastLocations.length} dans notre histoire.`,
+            "Choose a restaurant for hours, directions and ordering options.",
+            "Choisissez un restaurant pour consulter ses heures, son itinéraire et ses options de commande.",
+            "Elige una sucursal para ver horarios, indicaciones y opciones de pedido.",
           )}
         </p>
 
         <Section
-          title={t("Open now", "Ouverts")}
+          title={t("Our restaurants", "Nos restaurants", "Nuestros restaurantes")}
           locations={openLocations}
           badgeClass="border-primary text-foreground"
         />
         <Section
-          title={t("Coming soon", "Bientôt ouvert")}
+          title={t("Opening soon", "Ouvertures prévues", "Próximas aperturas")}
           locations={comingSoonLocations}
           badgeClass="border-accent text-accent"
         />
         <Section
-          title={t("Past locations", "Anciens emplacements")}
+          title={t("Closed locations", "Succursales fermées", "Sucursales cerradas")}
           locations={pastLocations}
           badgeClass="border-border text-muted-foreground"
         />
@@ -84,7 +86,7 @@ function Section({
   locations: typeof openLocations;
   badgeClass: string;
 }) {
-  const { t } = usePPP();
+  const { t, lang } = usePPP();
   if (locations.length === 0) return null;
 
   return (
@@ -93,16 +95,12 @@ function Section({
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {locations.map((l) => (
           <li key={l.id} className="border border-border bg-card p-4">
-            <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <p className="font-display text-xl uppercase leading-tight">{l.neighborhood}</p>
               <span
                 className={`shrink-0 border px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest ${badgeClass}`}
               >
-                {l.lifecycleStatus === "open"
-                  ? t("Open", "Ouvert")
-                  : l.lifecycleStatus === "coming_soon"
-                    ? t("Coming soon", "Bientôt")
-                    : t("Closed", "Fermé")}
+                {locationLabel(l, lang)}
               </span>
             </div>
             <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
@@ -111,14 +109,17 @@ function Section({
                 {l.address}, {l.city} ({l.province})
               </span>
             </p>
+            {l.lifecycleStatus === "open" && (
+              <p className="mt-2 text-sm">{locationHoursText(l, lang)}</p>
+            )}
             <Link
               to="/locations/$slug"
               params={{ slug: l.slug }}
               className="mt-3 inline-block border border-border px-4 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
             >
               {canOrder(l)
-                ? t("Order / details", "Commander / détails")
-                : t("View details", "Voir les détails")}
+                ? t("Order / details", "Commander / détails", "Pedir / detalles")
+                : t("View details", "Voir les détails", "Ver detalles")}
             </Link>
           </li>
         ))}

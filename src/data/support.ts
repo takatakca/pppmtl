@@ -341,9 +341,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "Can I request a callback?",
     questionFr: "Puis-je demander un rappel?",
     answerEn:
-      "A dedicated callback request feature is coming. For now, the fastest way to reach a PPP location is to call it directly during open hours — see the Contact page for numbers.",
+      "We don’t accept callback requests online. Choose your restaurant on the Contact page to see its number and regular hours.",
     answerFr:
-      "Une fonction de demande de rappel dédiée s'en vient. Pour l'instant, le moyen le plus rapide de joindre un emplacement PPP est de l'appeler directement pendant les heures d'ouverture — voir la page Contact pour les numéros.",
+      "Nous ne prenons pas de demandes de rappel en ligne. Choisissez votre succursale sur la page Contact pour voir son numéro et ses heures habituelles.",
     tags: ["callback", "call me back", "request a call"],
     ctaEn: "Go to Contact",
     ctaFr: "Aller à Contact",
