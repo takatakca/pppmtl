@@ -1,3 +1,14 @@
+## 2026-12-10 17:03 HNE — latest PPP status (NOT FINALIZED / NOT LIVE-certified)
+
+- Current main: `256e200a2edc933e165381d05eb83928fb8c8c0d`; exact main CI [48657663436](https://github.com/takatakca/pppmtl/actions/runs/48657663436) SUCCESS 2/2.
+- Latest PPP Express/Voice port PR #47: OPEN / DRAFT / UNMERGED, branch `port/ppp-express-voice-20261210`, head `16775b8649cc92d9c6caff333a7d2a275eddfd16`. Compare current main → PR: 5 ahead / 0 behind; mergeable=true at last check. PR #36 remains OPEN/DRAFT/UNMERGED and unmergeable; history was not rewritten.
+- PR #47 exact-head CI [48657767135](https://github.com/takatakca/pppmtl/actions/runs/48657767135) SUCCESS 2/2: Nitro, TypeScript, lint; 36 test files passed / 4 skipped, 330 tests passed / 14 skipped; Express 4/4, Voice 31/31; ephemeral PostgreSQL migration, limited-role tenant isolation, atomic payments, worker leases, durable Clover order and dispatch checks passed. This is not production/browser/mobile certification.
+- Port carries PPP Express local favorites/availability, EN/FR/ES Voice matching/quantity/multi-item/negation safeguards and user review/confirmation, support shortcut, language/acquisition behaviors. Favorites remain browser-local; `backendEnabled=false`. Voice never initiates payment.
+- PR #44/#46/#48 merged on main, and their changes remain intact. PR #47 is isolated to 17 Express/Voice source/test paths; privacy policy and cookie-consent changes are excluded pending legal approval.
+- Public crawl (2026-12-10): homepage shows NDG, 173 items, 17 categories and Rewards inactive; /order shows NDG 17-category catalogue, but crawler still sees old email-offers form while current main source uses an unavailable notice. Saint-Léonard page retrieved 2 days ago shows 5839 Rue Jean-Talon E and (450) 999-4999, with hours unconfirmed. Public crawl is not a running-SHA check.
+- Main Coolify Actions fallback [48657785238](https://github.com/takatakca/pppmtl/actions/runs/48657785238) SKIPPED; native Coolify state unknown. /healthz not retrievable by Web verifier. No exact production SHA.
+- R/H/G, privacy/legal, coupons, backup/restore, signed webhook/replay, print-once and actual merchant operations remain blocked/not run. No purchase, order, payment, refund, deployment, merchant/DNS mutation, Android signing/upload, or email was performed.
+- Google Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`; no Drive read/write. Status EN COURS — NON FINALISÉ.
 ## 2026-12-10 16:47 HNE — PR #36 and downstream readiness (NOT FINALIZED)
 
 - PR #36 remains OPEN / DRAFT / UNMERGED; head `31862cfecce7826e3205d14517d93f5964e6f54b`, base recorded as `1d368f1499d6cfc79580dfa879ba2acb037a6e18`; GitHub says `mergeable=false`.
