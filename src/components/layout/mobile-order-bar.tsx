@@ -6,7 +6,7 @@ import { usePPP } from "@/context/ppp-store";
  * The single app-quality bottom dock: Order, Menu, Offers, Account.
  * Nothing else floats on mobile so ordering stays the dominant target.
  */
-export function MobileOrderBar() {
+export function MobileOrderBar({ locationDetails = false }: { locationDetails?: boolean }) {
   const { mode, t } = usePPP();
 
   const tabs = [
@@ -22,12 +22,17 @@ export function MobileOrderBar() {
     >
       <div className="flex items-stretch">
         <Link
-          to="/order"
+          to={locationDetails ? "." : "/order"}
+          hash={locationDetails ? "location-options" : ""}
           className="press-tap flex min-h-11 min-w-[8.5rem] flex-col items-center justify-center gap-0.5 bg-primary px-4 py-2 text-primary-foreground focus-ppp"
         >
           <ShoppingBag className="h-4 w-4" />
           <span className="font-display text-base uppercase leading-none">
-            {mode === "pickup" ? t("Order pickup", "Cueillette") : t("Order delivery", "Livraison")}
+            {locationDetails
+              ? t("Restaurant details", "Infos du restaurant", "Datos del restaurante")
+              : mode === "pickup"
+                ? t("Order pickup", "Cueillette", "Pedir para recoger")
+                : t("Order delivery", "Livraison", "Pedir a domicilio")}
           </span>
         </Link>
         {tabs.map((tab) => (

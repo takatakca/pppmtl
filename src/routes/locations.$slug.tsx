@@ -60,10 +60,11 @@ export const Route = createFileRoute("/locations/$slug")({
 
 function LocationDetailPage() {
   const loc = Route.useLoaderData();
-  const { t, openOrderSheet } = usePPP();
+  const { t } = usePPP();
   const social = locationSocial(loc);
   const orderable = canOrder(loc);
-  const isClosed = loc.lifecycleStatus === "closed" || loc.lifecycleStatus === "temporarily_closed";
+  const temporarilyClosed = loc.lifecycleStatus === "temporarily_closed";
+  const isClosed = loc.lifecycleStatus === "closed" || temporarilyClosed;
   const isComingSoon = loc.lifecycleStatus === "coming_soon";
   const marketplaces = [
     { id: "uber_eats", url: loc.ordering.uberEats },
@@ -75,7 +76,7 @@ function LocationDetailPage() {
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
-      <PPPHeader />
+      <PPPHeader pageLocation={loc} />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <Link
           to="/locations"
@@ -102,11 +103,13 @@ function LocationDetailPage() {
                   : "border-primary text-primary"
             }`}
           >
-            {isClosed
-              ? t("Closed", "Fermé")
-              : isComingSoon
-                ? t("Coming soon", "Bientôt ouvert")
-                : t("Open", "Ouvert")}
+            {temporarilyClosed
+              ? t("Temporarily closed", "Fermé temporairement", "Cerrado temporalmente")
+              : isClosed
+                ? t("Closed", "Fermé", "Cerrado")
+                : isComingSoon
+                  ? t("Coming soon", "Bientôt ouvert", "Próxima apertura")
+                  : t("Open", "Ouvert", "Abierto")}
           </span>
         </div>
 
@@ -116,7 +119,7 @@ function LocationDetailPage() {
           </p>
         )}
 
-        {isClosed && (
+        {loc.lifecycleStatus === "closed" && (
           <div className="mt-6 border border-dashed border-border p-5">
             <p className="font-display text-xl uppercase leading-none">
               {t("Part of our story", "Un chapitre de notre histoire")}
@@ -171,14 +174,18 @@ function LocationDetailPage() {
                 )}
             </p>
 
-            <div className="mt-5 grid gap-2 sm:grid-cols-2">
+            <div
+              id="location-options"
+              tabIndex={-1}
+              className="mt-5 grid scroll-mt-28 gap-2 sm:grid-cols-2"
+            >
               {orderable ? (
-                <button
-                  onClick={openOrderSheet}
+                <Link
+                  to="/order"
                   className="bg-primary px-5 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
                 >
-                  {t("Order", "Commander")}
-                </button>
+                  {t("Order", "Commander", "Pedir")}
+                </Link>
               ) : isComingSoon ? (
                 <button
                   disabled
@@ -200,9 +207,9 @@ function LocationDetailPage() {
               )}
             </div>
 
-            {!isClosed && marketplaces.length === 0 && (
+            {orderable && marketplaces.length === 0 && (
               <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
-                {t("PPP Direct only", "PPP Direct seulement")}
+                {t("PPP Direct only", "PPP Direct seulement", "Solo PPP Direct")}
               </p>
             )}
 
@@ -297,8 +304,8 @@ function LocationDetailPage() {
           </div>
         </div>
       </main>
-      <PPPFooter />
-      <MobileOrderBar />
+      <PPPFooter pageLocation={loc} />
+      <MobileOrderBar locationDetails />
       <SearchOverlay />
       <LocationSheet />
       <OrderSheet />

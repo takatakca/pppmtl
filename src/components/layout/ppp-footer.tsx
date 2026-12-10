@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 import { orderingChannels } from "@/config/external-presence";
-import { canOrder, locationSocial } from "@/config/locations";
+import { canOrder, locationSocial, type RestaurantLocation } from "@/config/locations";
 import { trackExternalOrder, trackSocialLink } from "@/lib/analytics";
 import { pppSocials } from "@/components/home/follow-ppp";
 import { GoogleGlyph } from "@/components/brand/social-icons";
@@ -39,14 +39,17 @@ const helpLinks: Array<{ key: TranslationKey; href: string }> = [
 ];
 
 /** PPP's footer on pppmtl.com; the franchise footer (its own kitchens and links) on a brand domain. */
-export function PPPFooter() {
+type FooterProps = { pageLocation?: RestaurantLocation | undefined };
+
+export function PPPFooter({ pageLocation }: FooterProps) {
   const brand = useBrand();
-  return brand.id === "ppp" ? <PPPOwnFooter /> : <BrandFooter />;
+  return brand.id === "ppp" ? <PPPOwnFooter pageLocation={pageLocation} /> : <BrandFooter />;
 }
 
-function PPPOwnFooter() {
+function PPPOwnFooter({ pageLocation }: FooterProps) {
   const { t, tr, openOrderSheet } = usePPP();
-  const location = useSelectedRestaurantLocation();
+  const selectedLocation = useSelectedRestaurantLocation();
+  const location = pageLocation ?? selectedLocation;
   const social = locationSocial(location);
   const orderable = canOrder(location);
 
@@ -67,7 +70,9 @@ function PPPOwnFooter() {
         <div className="grid gap-8 lg:grid-cols-[1fr_2fr]">
           <div>
             <p className="text-[0.55rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-              {t("Selected location", "Emplacement sélectionné", "Sucursal seleccionada")}
+              {pageLocation
+                ? t("Restaurant", "Restaurant", "Restaurante")
+                : t("Selected location", "Emplacement sélectionné", "Sucursal seleccionada")}
             </p>
             <p className="mt-1 font-display text-2xl uppercase leading-none">
               {location.neighborhood}
@@ -97,24 +102,25 @@ function PPPOwnFooter() {
               )}
             </address>
 
-            {orderable ? (
-              <button
-                onClick={openOrderSheet}
-                className="mt-4 bg-primary px-6 py-3 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-              >
-                {tr("navigation.orderNow")}
-              </button>
-            ) : (
-              <Link
-                to="/locations/$slug"
-                params={{ slug: location.slug }}
-                className="mt-4 inline-block border border-border px-6 py-3 font-display text-xl uppercase leading-none focus-ppp hover:border-primary"
-              >
-                {location.lifecycleStatus === "coming_soon"
-                  ? t("Ordering coming soon", "Commande bientôt disponible", "Pedidos muy pronto")
-                  : t("View location", "Voir l'emplacement", "Ver sucursal")}
-              </Link>
-            )}
+            {!pageLocation &&
+              (orderable ? (
+                <button
+                  onClick={openOrderSheet}
+                  className="mt-4 bg-primary px-6 py-3 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
+                >
+                  {tr("navigation.orderNow")}
+                </button>
+              ) : (
+                <Link
+                  to="/locations/$slug"
+                  params={{ slug: location.slug }}
+                  className="mt-4 inline-block border border-border px-6 py-3 font-display text-xl uppercase leading-none focus-ppp hover:border-primary"
+                >
+                  {location.lifecycleStatus === "coming_soon"
+                    ? t("Ordering coming soon", "Commande bientôt disponible", "Pedidos muy pronto")
+                    : t("View location", "Voir l'emplacement", "Ver sucursal")}
+                </Link>
+              ))}
             <p className="mt-6 max-w-sm text-xs leading-relaxed text-muted-foreground">
               {t(
                 "Email offers are not available yet.",
@@ -165,15 +171,17 @@ function PPPOwnFooter() {
                 {tr("navigation.order")}
               </h3>
               <ul className="mt-3 space-y-2">
-                <li>
-                  <Link
-                    to="/order"
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
-                  >
-                    {t("PPP Direct", "PPP Direct")}
-                  </Link>
-                </li>
-                {locationChannels.length > 0 ? (
+                {orderable && (
+                  <li>
+                    <Link
+                      to="/order"
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
+                    >
+                      {t("PPP Direct", "PPP Direct")}
+                    </Link>
+                  </li>
+                )}
+                {locationChannels.length > 0 && location.lifecycleStatus === "open" ? (
                   locationChannels.map((c) => {
                     const meta = channelMeta[c.id];
                     return (
@@ -190,11 +198,15 @@ function PPPOwnFooter() {
                       </li>
                     );
                   })
-                ) : (
+                ) : !orderable ? (
                   <li className="text-sm text-muted-foreground">
-                    {t("PPP Direct only", "PPP Direct seulement", "Solo PPP Direct")}
+                    {t(
+                      "Online ordering unavailable here",
+                      "Commande en ligne indisponible ici",
+                      "Pedidos en línea no disponibles aquí",
+                    )}
                   </li>
-                )}
+                ) : null}
               </ul>
             </div>
 
@@ -257,7 +269,8 @@ function PPPOwnFooter() {
         <div className="mt-10 flex items-center gap-3">
           <PPPLogo variant="footer" />
           <span className="font-display text-sm uppercase tracking-[0.3em] text-muted-foreground">
-            {location.neighborhood} · Montréal
+            {location.neighborhood}
+            {location.neighborhood !== location.city ? ` · ${location.city}` : ""}
           </span>
         </div>
         <p className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-foreground/8 lg:text-[13vw]">
