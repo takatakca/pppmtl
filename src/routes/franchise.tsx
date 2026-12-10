@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, MapPin } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -9,7 +9,6 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { Reveal } from "@/components/motion/reveal";
 import { usePPP } from "@/context/ppp-store";
 import { openLocations, comingSoonLocations, pastLocations } from "@/config/locations";
-import { pppBusiness } from "@/config/business";
 import storefront from "@/assets/storefront-night.jpg";
 import { canonicalUrl } from "@/config/site";
 
@@ -210,12 +209,12 @@ function FranchisePage() {
               )}
             </h2>
           </Reveal>
-          <a
-            href={pppBusiness.phone.href}
+          <Link
+            to="/contact"
             className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 font-display text-xl uppercase text-primary-foreground focus-ppp"
           >
-            {t("Call PPP", "Appeler PPP", "Llama a PPP")} · {pppBusiness.phone.display}
-          </a>
+            {t("Contact PPP", "Contacter PPP", "Contactar PPP")}
+          </Link>
         </section>
       </main>
       <PPPFooter />
