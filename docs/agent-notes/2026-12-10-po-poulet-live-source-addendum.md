@@ -25,3 +25,16 @@ Conflicting snapshots remain:
 Therefore current live page evidence leans **09:00–21:00**, but actual operating hours remain **owner-unconfirmed**. No listing or source value changed. No ordering, payment, refund, or delivery checkout was attempted.
 
 Sources: [ON2GO Po Poulet detail](https://on2go.ca/restaurants/po-poulet/); [ON2GO home snapshot](https://on2go.ca/); [older ON2GO detail snapshot](https://on2go.ca/restaurants/po-poulet/); [structured 5839 business listing](https://www.google.com/maps/search/?api=1&query=Po+Poulet%2C+5839+rue+Jean-Talon+E%2C+Montr%C3%A9al).
+
+
+## Main source re-check — 2026-12-10 18:49 EST
+
+The current `main` ref was re-read at `e702685501316304b17375675988c60799dac4c0`. This confirms the source/docs scope conflict has not been resolved:
+
+- Current `src/config/brands.ts` blob `ae454bdfd41b8e4680a61993d49ed923ea8ce504`: the code comment says Po Poulet is “Saint-Léonard only”, but its `popoulet.kitchens` array contains both `st-leonard` and `hochelaga`.
+- The Po Poulet block contains DoorDash store `34494017` with `live: false` and note “Po Poulet Hochelaga, inactive, to become Po Poulet (Jean-Talon)”.
+- The separate `pouletpoulet` block contains store `32501399` with `live: true` and note “Poulet Express, Active (closed)”; it also lists `28719392` and `33597093` as inactive. The `popoulet` block does not contain `32501399`.
+- Current `src/lib/brand/__tests__/brands.test.ts` blob `a98ed20a7066a7f36b300758aa319171a9630b92` expects `popoulet.kitchens` to equal `["st-leonard", "hochelaga"]`, while `docs/brands.md` still says Po Poulet = Saint-Léonard only and says DoorDash `27982486` must never appear.
+- A fresh public DoorDash search in this continuation returned no results for the exact `32501399` / Po Poulet queries. This does not verify current merchant state. The older DoorDash indexed page remains historical only.
+
+This is a genuine owner decision gate. Do not edit brand scope, tests, or any DoorDash `live` flag until Matt confirms the operating locations and exact merchant/store assignment. No source file or marketplace state was changed.

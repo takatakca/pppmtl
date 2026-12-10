@@ -1,3 +1,9 @@
+## 2026-12-10 18:49 EST — Source/merchant mapping follow-up
+
+Current `main` source and tests still conflict with `docs/brands.md`: the Po Poulet block/comment says Saint-Léonard only, but `popoulet.kitchens` and tests include Hochelaga. DoorDash `34494017` is `live: false` under Po Poulet; `32501399` is `live: true` under Poulet Poulet but its note says “Active (closed)”. A fresh public DoorDash search returned no results, so neither merchant assignment is confirmed. Matt must confirm Po Poulet locations and exact DoorDash merchant/store ID before any source/listing change. No code or marketplace writes performed.
+
+---
+
 ## 2026-12-10 18:43 EST — Po Poulet Saint-Léonard live ordering — BLOCKED
 
 PR [#45](https://github.com/takatakca/pppmtl/pull/45) remains OPEN / DRAFT / UNMERGED. This PR is a documentation-only continuation. ON2GO detail page and recent homepage snapshot show Po Poulet Saint-Léonard at 5839 Rue Jean-Talon E, H1S 1M4, with **09:00–21:00** and counter-only/pickup; the detail page explicitly says it is not yet on delivery apps. Older indexed ON2GO detail/area pages show **09:00–23:00**; the structured business listing for the exact address and FindOpen's 26 October snapshot show **11:00–23:00**. Do not change published hours until Matt confirms the actual schedule.

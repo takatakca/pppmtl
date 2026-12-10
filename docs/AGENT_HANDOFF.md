@@ -1,3 +1,7 @@
+## 2026-12-10 18:49 EST — Source/merchant mapping re-check — OWNER GATE
+
+Fresh read of current `main` source (`src/config/brands.ts`, blob `ae454bdfd41b8e4680a61993d49ed923ea8ce504`) and tests (`src/lib/brand/__tests__/brands.test.ts`, blob `a98ed20a7066a7f36b300758aa319171a9630b92`) confirms: Po Poulet's code comment says Saint-Léonard only, but its actual kitchen array and tests include Hochelaga. Po Poulet DoorDash `34494017` is inactive; `32501399` is enabled in the separate Poulet Poulet configuration but annotated “Poulet Express, Active (closed)”. `docs/brands.md` says Saint-Léonard only and prohibits `27982486`. A fresh public DoorDash lookup returned no results for the exact store ID. This remains an owner-only mapping decision; do not change code, tests or DoorDash settings.
+
 ## 2026-12-10 18:43 EST — Po Poulet continuation — BLOCKED, no live edits
 
 PR [#45](https://github.com/takatakca/pppmtl/pull/45) remains OPEN / DRAFT / UNMERGED. Read-only public recheck: the ON2GO Po Poulet detail page shows 5839 Rue Jean-Talon E, H1S 1M4, 09:00–21:00 and states it is not yet on delivery apps (counter only). ON2GO homepage snapshot from five days ago also displays 09:00–21:00 and counter-only pickup. Older indexed ON2GO pages show 09:00–23:00; structured business listing for the same address and FindOpen's 26 October snapshot show 11:00–23:00. Thus current ON2GO page value is 09:00–21:00, but actual hours remain unconfirmed by Matt; do not edit hours.
