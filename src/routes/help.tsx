@@ -84,13 +84,13 @@ function HelpPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <section className="border border-border bg-primary p-6 sm:p-10">
-          <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground/80">
+          <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground">
             PPP {pppBusiness.shortLocationName}
           </p>
           <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
             {tr("help.title")}
           </h1>
-          <p className="mt-3 max-w-xl text-sm text-primary-foreground/90">{tr("help.subtitle")}</p>
+          <p className="mt-3 max-w-xl text-sm text-primary-foreground">{tr("help.subtitle")}</p>
           <a
             href={pppBusiness.phone.href}
             onClick={() => trackSupportRouted("phone_order")}

@@ -75,7 +75,6 @@ function ConnectPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackExternalOrder(c.id)}
-                aria-label={c.labelEn}
                 className="press-tap group flex flex-col justify-between gap-4 border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
               >
                 <img
