@@ -1,3 +1,4 @@
+import { phoneDigits } from "@/lib/orders/receipt-phone";
 import { localizedName } from "@/lib/search";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -74,7 +75,6 @@ export const Route = createFileRoute("/checkout")({
 
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 /** Digits of a North American number, without the leading 1. */
-const phoneDigits = (v: string) => v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
 const formatPhone = (v: string) => {
   const d = phoneDigits(v);
   return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : v;
