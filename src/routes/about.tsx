@@ -133,7 +133,7 @@ function AboutPage() {
               <Reveal delay={280}>
                 <dl className="mt-6 flex flex-wrap items-stretch gap-x-6 gap-y-3 border-t border-border pt-4">
                   {[
-                    { n: openCount, l: t("Open now", "Ouverts") },
+                    { n: openCount, l: t("In operation", "En activité", "En actividad") },
                     { n: soonCount, l: t("Coming soon", "Bientôt") },
                     { n: pastCount, l: t("In our history", "Dans notre histoire") },
                   ].map((s) => (

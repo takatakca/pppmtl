@@ -21,7 +21,7 @@ const lifecycleCopy: Record<
   LocationLifecycle,
   { status: StoryStatus; note: StoryMilestone["note"] }
 > = {
-  open: { status: "present", note: { en: "Open now", fr: "Ouvert" } },
+  open: { status: "present", note: { en: "In operation", fr: "Ouvert" } },
   temporarily_closed: {
     status: "paused",
     note: { en: "Temporarily closed", fr: "Fermé temporairement" },

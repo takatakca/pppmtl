@@ -80,9 +80,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "Can I order as a guest?",
     questionFr: "Puis-je commander comme invité?",
     answerEn:
-      "Yes. You can order without an account. Creating a free account lets you save favourites, reorder faster and keep track of any rewards.",
+      "Yes. Choose your restaurant and check the available ordering options. No PPP account is required.",
     answerFr:
-      "Oui. Vous pouvez commander sans compte. Créer un compte gratuit permet d'enregistrer vos favoris, de recommander plus vite et de suivre vos récompenses.",
+      "Oui. Choisissez votre restaurant et consultez ses options de commande. Aucun compte PPP n’est requis.",
     tags: ["guest", "account required"],
   },
   {
@@ -146,9 +146,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "Who do I contact about a PPP Direct order?",
     questionFr: "Qui contacter pour une commande PPP Direct?",
     answerEn:
-      "For an order placed directly on this site, contact the restaurant location you ordered from by phone. Use the support form on the Support page to send the details as well.",
+      "Call the restaurant that took your order. Give the restaurant name and your order number from the receipt.",
     answerFr:
-      "Pour une commande passée directement sur ce site, contactez par téléphone l'emplacement où vous avez commandé. Vous pouvez aussi envoyer les détails via le formulaire de la page Support.",
+      "Appelez le restaurant où vous avez commandé. Précisez la succursale et le numéro de commande inscrit sur votre reçu.",
     tags: ["ppp direct", "direct order", "my order"],
   },
   {
@@ -233,12 +233,12 @@ export const faqEntries: FaqEntry[] = [
   {
     id: "account-why",
     category: "account",
-    questionEn: "Why should I create an account?",
-    questionFr: "Pourquoi créer un compte?",
+    questionEn: "Do I need a PPP account?",
+    questionFr: "Ai-je besoin d’un compte PPP?",
     answerEn:
-      "An account lets you save favourites, reorder in one tap, keep saved addresses and see any member offers or rewards tied to your account.",
+      "You can order as a guest. PPP account registration and password resets are unavailable.",
     answerFr:
-      "Un compte permet d'enregistrer vos favoris, de recommander en un clic, de garder des adresses enregistrées et de voir les offres ou récompenses membres liées à votre compte.",
+      "Vous pouvez commander sans compte. L’inscription aux comptes PPP et la réinitialisation du mot de passe sont indisponibles.",
     tags: ["account", "sign up", "why account"],
   },
   {
@@ -246,10 +246,8 @@ export const faqEntries: FaqEntry[] = [
     category: "account",
     questionEn: "Can I earn rewards as a guest?",
     questionFr: "Puis-je accumuler des récompenses en tant qu'invité?",
-    answerEn:
-      "Rewards and loyalty points are tracked on your PPP account. Create a free account before ordering so any eligible order counts toward your rewards.",
-    answerFr:
-      "Les récompenses et les points de fidélité sont suivis sur votre compte PPP. Créez un compte gratuit avant de commander pour qu'une commande admissible compte pour vos récompenses.",
+    answerEn: "No. PPP does not currently issue or track loyalty points.",
+    answerFr: "Non. PPP n’attribue et ne comptabilise aucun point de fidélité pour le moment.",
     tags: ["rewards", "loyalty", "points", "guest"],
   },
   {
@@ -258,9 +256,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "How do gift cards work?",
     questionFr: "Comment fonctionnent les cartes-cadeaux?",
     answerEn:
-      "Online gift-card checkout and email delivery are not yet available on this site. The gift-card page is only a preview: no payment is taken and no card is issued. Call the restaurant to confirm available cards, purchase options and redemption terms.",
+      "Call your restaurant to check gift card availability and terms. This site does not sell or issue cards.",
     answerFr:
-      "L'achat et l'envoi des cartes-cadeaux en ligne ne sont pas encore disponibles sur ce site. La page est un aperçu seulement : aucun paiement n'est perçu et aucune carte n'est émise. Appelez le restaurant pour confirmer les cartes offertes, les façons de les acheter et les conditions d'utilisation.",
+      "Appelez le restaurant pour connaître la disponibilité et les conditions des cartes-cadeaux. Le site ne vend et ne délivre aucune carte.",
     tags: ["gift card", "gift certificate"],
   },
   {
@@ -269,9 +267,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "How do I ask about a PPP franchise?",
     questionFr: "Comment me renseigner sur une franchise PPP?",
     answerEn:
-      "Use the franchise contact option on the Contact or Support page to send a request. A member of the PPP team will follow up with next steps.",
+      "Open Contact, choose General / corporate, then Franchise. Include your city and questions.",
     answerFr:
-      "Utilisez l'option de contact franchise sur la page Contact ou Support pour envoyer une demande. Un membre de l'équipe PPP fera un suivi avec les prochaines étapes.",
+      "Dans Contact, choisissez Général / corporatif puis Franchise. Précisez la ville et vos questions.",
     tags: ["franchise", "own a ppp", "franchising"],
   },
   {
@@ -313,9 +311,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "How do I track my PPP order?",
     questionFr: "Comment suivre ma commande PPP?",
     answerEn:
-      "For an order placed directly on this site (PPP Direct), use the Track Order page and choose PPP Direct. For a phone order, choose Phone order on the same page. Orders placed on Uber Eats, DoorDash or SkipTheDishes are tracked inside that app, not on this site.",
+      "For PPP Direct, open Track order in the browser or account used at checkout. For phone orders, call the restaurant. For delivery apps, open the order in the original app.",
     answerFr:
-      "Pour une commande passée directement sur ce site (PPP Direct), utilisez la page Suivi de commande et choisissez PPP Direct. Pour une commande par téléphone, choisissez Commande téléphonique sur la même page. Les commandes passées sur Uber Eats, DoorDash ou SkipTheDishes se suivent dans cette application, pas sur ce site.",
+      "Pour PPP Direct, ouvrez Suivre votre commande avec le navigateur ou le compte utilisé lors de l’achat. Pour une commande téléphonique, appelez le restaurant. Pour une commande par application, consultez son suivi dans cette application.",
     tags: ["track", "tracking", "where is my order", "status"],
     ctaEn: "Go to Support",
     ctaFr: "Aller au Support",
@@ -341,9 +339,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "Can I request a callback?",
     questionFr: "Puis-je demander un rappel?",
     answerEn:
-      "A dedicated callback request feature is coming. For now, the fastest way to reach a PPP location is to call it directly during open hours — see the Contact page for numbers.",
+      "We do not take callback requests online. Choose your restaurant on the Contact page to call PPP.",
     answerFr:
-      "Une fonction de demande de rappel dédiée s'en vient. Pour l'instant, le moyen le plus rapide de joindre un emplacement PPP est de l'appeler directement pendant les heures d'ouverture — voir la page Contact pour les numéros.",
+      "Le site ne prend pas de demandes de rappel. Choisissez votre restaurant sur la page Contact pour appeler PPP.",
     tags: ["callback", "call me back", "request a call"],
     ctaEn: "Go to Contact",
     ctaFr: "Aller à Contact",

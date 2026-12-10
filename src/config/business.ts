@@ -89,7 +89,7 @@ export const pppBusiness = {
     specialHours: null,
     holidayHours: null,
     temporaryClosure: null,
-    currentStatusNote: "Closed · Opens 4 p.m.",
+    currentStatusNote: null,
   } satisfies HoursConfig,
 
   /** Confirmed by the Google listing. */

@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LifeBuoy, MapPin, MessageCircleQuestion, Phone } from "lucide-react";
 import { AskPPP } from "@/components/support/ask-ppp";
-import { CallbackSheet } from "@/components/support/callback-sheet";
 import { SupportRouter } from "@/components/support/support-router";
 import { usePPP } from "@/context/ppp-store";
 import { restaurantLocations } from "@/config/locations";
@@ -130,11 +129,12 @@ function SupportIndexPage() {
             className="mt-4 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-accent underline focus-ppp"
           >
             <MapPin className="h-3.5 w-3.5" />
-            {t("Find a location's phone number", "Trouver le numéro d'un emplacement")}
+            {t(
+              "Find a location's phone number",
+              "Trouver le numéro d'un emplacement",
+              "Buscar el teléfono de un restaurante",
+            )}
           </Link>
-          <div className="mt-4">
-            <CallbackSheet />
-          </div>
         </div>
       </section>
     </main>

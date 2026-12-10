@@ -1,3 +1,4 @@
+import { backendEnabled } from "@/lib/customer/repositories";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -188,7 +189,17 @@ function HelpPage() {
                     to="/account/forgot-password"
                     className="press-tap border border-border px-6 py-3.5 font-display text-xl uppercase leading-none focus-ppp"
                   >
-                    {t("Reset password", "Réinitialiser le mot de passe", "Restablecer contraseña")}
+                    {backendEnabled
+                      ? t(
+                          "Reset password",
+                          "Réinitialiser le mot de passe",
+                          "Restablecer contraseña",
+                        )
+                      : t(
+                          "Guest ordering help",
+                          "Aide à la commande sans compte",
+                          "Ayuda para pedir sin cuenta",
+                        )}
                   </Link>
                 </div>
               </>

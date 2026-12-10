@@ -1,3 +1,4 @@
+import { hoursLabel } from "@/config/restaurant-hours";
 import {
   Clock,
   ExternalLink,
@@ -139,12 +140,12 @@ export function LocationsSection() {
             )}
           </address>
 
-          <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-            <Clock className="h-4 w-4 shrink-0 text-primary" />
-            {store.statusNote
-              ? t(`Google listing: ${store.statusNote}`, "Fiche Google : fermé · ouvre à 16 h")
-              : t("Hours available in the ordering experience", "Heures affichées à la commande")}
-          </p>
+          {hoursLabel(store, t) && (
+            <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+              <Clock className="h-4 w-4 shrink-0 text-primary" />
+              {hoursLabel(store, t)}
+            </p>
+          )}
           {googleProfile.priceRange && (
             <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
               {t("Typically", "Environ")} {googleProfile.priceRange}{" "}

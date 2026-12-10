@@ -10,6 +10,7 @@
  *   Never invent a phone, hour, price or storefront link.
  */
 
+import { weeklyHours } from "@/config/restaurant-hours";
 import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
 
@@ -120,7 +121,7 @@ export const restaurantLocations: RestaurantLocation[] = [
     phone: { display: pppBusiness.phone.display, e164: pppBusiness.phone.e164 },
     lifecycleStatus: "open",
     statusNote: pppBusiness.hours.currentStatusNote,
-    openingHours: null,
+    openingHours: weeklyHours("ndg"),
     specialHours: null,
     google: {
       listingUrl: pppBusiness.google.listingUrl,
@@ -205,9 +206,9 @@ export const restaurantLocations: RestaurantLocation[] = [
       titleEn: "PPP Pizzeria Sainte-Catherine E — Montréal",
       titleFr: "PPP Pizzeria Sainte-Catherine E — Montréal",
       descriptionEn:
-        "PPP Pizzeria on Rue Sainte-Catherine E in Montréal. Store details, directions and how to order.",
+        "PPP Pizzeria in Hochelaga is temporarily closed. Find another PPP location in Montréal.",
       descriptionFr:
-        "PPP Pizzeria rue Sainte-Catherine E à Montréal. Coordonnées, itinéraire et façons de commander.",
+        "PPP Pizzeria à Hochelaga est temporairement fermée. Trouvez un autre restaurant PPP à Montréal.",
     },
     storyEn: "PPP's Sainte-Catherine E kitchen — temporarily paused.",
     storyFr: "La cuisine PPP de Sainte-Catherine E — en pause temporaire.",
@@ -271,15 +272,7 @@ export const restaurantLocations: RestaurantLocation[] = [
     phone: { display: pppBusiness.phone.display, e164: pppBusiness.phone.e164 },
     lifecycleStatus: "open",
     statusNote: null,
-    openingHours: {
-      monday: [{ opens: "11:00", closes: "23:00" }],
-      tuesday: [{ opens: "11:00", closes: "23:00" }],
-      wednesday: [{ opens: "11:00", closes: "23:00" }],
-      thursday: [{ opens: "11:00", closes: "23:00" }],
-      friday: [{ opens: "11:00", closes: "23:00" }],
-      saturday: [{ opens: "11:00", closes: "23:00" }],
-      sunday: [{ opens: "11:00", closes: "23:00" }],
-    },
+    openingHours: weeklyHours("st-leonard"),
     specialHours: null,
     google: {
       listingUrl: null,
@@ -345,9 +338,8 @@ export const restaurantLocations: RestaurantLocation[] = [
     seo: {
       titleEn: "PPP Pizzeria Chambly — Coming Soon",
       titleFr: "PPP Pizzeria Chambly — Bientôt ouvert",
-      descriptionEn: "PPP Pizzeria is coming to Rue Saint-Pierre in Chambly. Get opening updates.",
-      descriptionFr:
-        "PPP Pizzeria arrive rue Saint-Pierre à Chambly. Recevez les nouvelles d'ouverture.",
+      descriptionEn: "PPP Pizzeria is coming to Rue Saint-Pierre in Chambly.",
+      descriptionFr: "PPP Pizzeria arrive rue Saint-Pierre à Chambly.",
     },
     storyEn: null,
     storyFr: null,
@@ -383,9 +375,8 @@ export const restaurantLocations: RestaurantLocation[] = [
     seo: {
       titleEn: "PPP Pizzeria Brossard — Coming Soon",
       titleFr: "PPP Pizzeria Brossard — Bientôt ouvert",
-      descriptionEn: "PPP Pizzeria is coming to Bd Taschereau in Brossard. Get opening updates.",
-      descriptionFr:
-        "PPP Pizzeria arrive sur le boul. Taschereau à Brossard. Recevez les nouvelles d'ouverture.",
+      descriptionEn: "PPP Pizzeria is coming to Bd Taschereau in Brossard.",
+      descriptionFr: "PPP Pizzeria arrive sur le boul. Taschereau à Brossard.",
     },
     storyEn: null,
     storyFr: null,
