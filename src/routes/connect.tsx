@@ -6,7 +6,6 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
-import { StayInTheLoop } from "@/components/marketing/stay-in-the-loop";
 import { pppSocials } from "@/components/home/follow-ppp";
 import { GoogleGlyph } from "@/components/brand/social-icons";
 import { usePPP } from "@/context/ppp-store";
@@ -200,9 +199,12 @@ function ConnectPage() {
           </div>
         </section>
 
-        <section className="mt-8">
-          <StayInTheLoop />
-        </section>
+        <Link
+          to="/offers"
+          className="mt-8 inline-flex border border-border px-5 py-3 font-display text-lg uppercase focus-ppp"
+        >
+          {t("See current offers", "Voir les offres en cours", "Ver las ofertas actuales")}
+        </Link>
       </main>
       <PPPFooter />
       <MobileOrderBar />

@@ -158,7 +158,7 @@ function pppHead() {
       {
         property: "og:description",
         content:
-          "Order pickup or delivery from 6280 Av. Somerled, Notre-Dame-de-Grâce, and earn PPP Rewards.",
+          "Explore the PPP menu, pickup and delivery options at 6280 Av. Somerled in Notre-Dame-de-Grâce.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

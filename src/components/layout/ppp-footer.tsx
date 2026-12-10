@@ -260,7 +260,7 @@ function PPPOwnFooter() {
             {location.neighborhood} · Montréal
           </span>
         </div>
-        <p className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-foreground/8 lg:text-[13vw]">
+        <p className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-muted-foreground lg:text-[13vw]">
           PPP Pizzeria
         </p>
         <div className="mt-4 flex justify-start">

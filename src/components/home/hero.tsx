@@ -11,12 +11,12 @@ import { pppBusiness } from "@/config/business";
 import { usePointerDepth } from "@/components/motion/reveal";
 
 const cravings = [
-  { en: "Poutine", fr: "Poutine" },
-  { en: "Chicken", fr: "Poulet" },
-  { en: "Pizza", fr: "Pizza" },
-  { en: "Shawarma", fr: "Shawarma" },
-  { en: "Burger", fr: "Burger" },
-  { en: "Combos", fr: "Combos" },
+  { en: "Poutine", fr: "Poutine", es: "Poutine" },
+  { en: "Chicken", fr: "Poulet", es: "Pollo" },
+  { en: "Pizza", fr: "Pizza", es: "Pizza" },
+  { en: "Shawarma", fr: "Shawarma", es: "Shawarma" },
+  { en: "Burger", fr: "Burger", es: "Hamburguesa" },
+  { en: "Combos", fr: "Combos", es: "Combos" },
 ];
 
 export function Hero() {
@@ -63,7 +63,7 @@ export function Hero() {
             </p>
             <h1 className="mt-1.5 font-display text-[2.9rem] uppercase leading-[0.8] sm:text-8xl lg:text-[7rem]">
               <span className="line-rise block" style={{ animationDelay: "60ms" }}>
-                {t("Craving", "Envie de")}
+                {t("Craving", "Envie de", "¿Se te antoja")}
               </span>
               <span className="line-rise block" style={{ animationDelay: "170ms" }}>
                 <span className="text-flame">{t("PPP?", "PPP?")}</span>
@@ -76,6 +76,7 @@ export function Hero() {
               {t(
                 `Chicken · pizza · poutine, from our NDG kitchen — ${itemCount} items, pickup or delivery.`,
                 `Poulet · pizza · poutine, de notre cuisine NDG — ${itemCount} articles, cueillette ou livraison.`,
+                `Pollo, pizza y poutine de nuestra cocina en NDG. Elige entre ${itemCount} artículos para recoger o recibir a domicilio.`,
               )}
             </p>
 
@@ -94,7 +95,7 @@ export function Hero() {
                 />
                 <span className="min-w-0 flex-1 py-2 pr-3">
                   <span className="sale-pop inline-block origin-left bg-primary px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest text-primary-foreground">
-                    −{topDeal.percent}% {t("off", "de rabais")}
+                    −{topDeal.percent}% {t("off", "de rabais", "de descuento")}
                   </span>
                   <span className="mt-1 line-clamp-1 block font-display text-lg uppercase leading-tight">
                     {localizedName(topDeal.item, lang)}
@@ -122,6 +123,7 @@ export function Hero() {
                     <button
                       key={m}
                       onClick={() => setMode(m)}
+                      aria-pressed={mode === m}
                       className={`press-tap inline-flex items-center justify-center gap-1.5 px-3 py-2 text-[0.62rem] font-bold uppercase tracking-widest transition-colors focus-ppp ${
                         mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground"
                       }`}
@@ -131,7 +133,9 @@ export function Hero() {
                       ) : (
                         <Bike className="h-3.5 w-3.5" />
                       )}
-                      {m === "pickup" ? t("Pickup", "Cueillette") : t("Delivery", "Livraison")}
+                      {m === "pickup"
+                        ? t("Pickup", "Cueillette", "Recoger")
+                        : t("Delivery", "Livraison", "Entrega")}
                     </button>
                   ))}
                 </div>
@@ -141,7 +145,8 @@ export function Hero() {
                 >
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
                   <span className="truncate text-[0.65rem] font-bold uppercase tracking-widest">
-                    {location?.name ?? t("Choose a location", "Choisir un emplacement")}
+                    {location?.name ??
+                      t("Choose a location", "Choisir un emplacement", "Elige una sucursal")}
                   </span>
                 </button>
               </div>
@@ -155,6 +160,7 @@ export function Hero() {
                   {t(
                     "Search or say “poutine”, “taouk”…",
                     "Cherchez ou dites « poutine », « taouk »…",
+                    "Busca o di «poutine», «taouk»…",
                   )}
                 </span>
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-primary text-primary-foreground">
@@ -172,7 +178,7 @@ export function Hero() {
                     }}
                     className="shrink-0 border border-border px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-ppp"
                   >
-                    {lang === "fr" ? c.fr : c.en}
+                    {c[lang]}
                   </button>
                 ))}
               </div>
@@ -183,8 +189,8 @@ export function Hero() {
                 className="cta-glow cta-motion press-tap mt-2 flex w-full items-center justify-center gap-2 bg-primary py-3 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp lg:py-3.5 lg:text-2xl"
               >
                 {mode === "pickup"
-                  ? t("Start pickup order", "Commander en cueillette")
-                  : t("Start delivery order", "Commander en livraison")}
+                  ? t("Start pickup order", "Commander en cueillette", "Pedir para recoger")
+                  : t("Start delivery order", "Commander en livraison", "Pedir a domicilio")}
               </Link>
             </div>
           </div>

@@ -41,11 +41,10 @@ export function FreshFromPPP() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit PPP Pizzeria on ${s.name}`}
                   className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground transition-transform duration-200 hover:scale-[1.05] hover:text-foreground focus-ppp"
                 >
                   <s.Icon className="h-3.5 w-3.5 text-primary" aria-hidden />
-                  {t("Follow", "Suivre")} {s.name}
+                  {t("Follow", "Suivre", "Seguir")} {s.name}
                 </a>
               </li>
             ))}

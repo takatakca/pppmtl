@@ -70,12 +70,11 @@ export function OrderYourWay() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackExternalOrder(c.id)}
-                aria-label={`${c.labelEn} — ${c.name}`}
                 className="press-tap group flex h-full flex-col justify-between gap-4 border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
               >
                 <img
                   src={c.logo ?? ""}
-                  alt={c.name}
+                  alt=""
                   loading="lazy"
                   className="h-10 w-auto max-w-full self-start transition-transform duration-300 group-hover:-translate-y-1"
                 />
