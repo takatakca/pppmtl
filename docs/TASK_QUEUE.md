@@ -1,3 +1,16 @@
+## 2026-12-10 — PPP Saint-Léonard remaining work (owner / operator gates)
+
+1. Matt: confirm official weekly and holiday hours; supply exact Saint-Léonard PPP Direct and Skip URLs or confirm those channels are not enabled.
+2. Uber Eats merchant operator: confirm location ownership, pickup/delivery activation and availability; test a controlled cart without payment. Public page currently shows Delivery unavailable.
+3. DoorDash operator: reactivate store 33598081 if intended, then retest; public page currently says not active. Keep the footer's generic DoorDash URL hidden/replaced.
+4. Code owner: implement location-aware footer routing only after the above facts are confirmed; run preview acceptance and exact-head CI before deployment.
+5. Provide approved read-only Coolify/runtime, database/backup, Clover merchant/webhook and isolated preview/browser access. Verify served SHA, migrations/backup restore, signed webhook/replay, print-once, and merchant-authorized sandbox/live transaction/refund only with separate test authorization.
+6. Resolve PR #36's 22-ahead / 184-behind dirty divergence in a maintainer-led pass; do not merge/rebase/force-push the draft to close this location audit.
+7. Define and approve Rewards economics/LOY4LTY, Schedule provider/slot contract, Groups roles/invitations/payer/persistence, plus privacy/coupon acceptance before enabling modules.
+8. Google Drive admin must restore connector access; until then record only in GitHub and state the Drive sync blocker.
+
+Status: NON FINALISÉ. No customer-facing channel changes, code, payments or completion email.
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
 
 Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
