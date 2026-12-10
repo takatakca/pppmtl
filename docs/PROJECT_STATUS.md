@@ -1,3 +1,19 @@
+## 2026-12-10 16:35 HNE — PPP NDG finalization: A–E partial, production blocked
+
+Current detailed evidence: [PPP NDG live verification 2026-12-10](docs/agent-notes/2026-12-10-ppp-ndg-live-verification.md). Re-read canonical GitHub instructions/notes before work. Google Drive unavailable on this Free account per owner instruction; no Drive synchronization claimed.
+
+- Identity: public PPP NDG page and /order show 6280 Av. Somerled, (450) 999-4999, 17 categories/173 products. Canonical weekly hours null. Uber Eats has same street but H4B 2V5 vs canonical H3X 2B6; verify owner facts before external edits.
+- Catalogue: source mapping 175 unique IDs; Clover snapshot 178 / 176 available; 173 orderable. Master 198 / 19 categories; one price discrepancy Poutine Steak $7.56 vs $9.00, 3 bowls +14 other master rows unmapped, 6 active products without Clover photos. Do not alter without owner decision.
+- Order: /order renders Pickup/Delivery and products, but no interactive cart/checkout/webhook/customer/kitchen handoff test; no real order/payment.
+- Rewards: publicly marked not active; customer backendEnabled=false.
+- Marketplaces: Uber Eats and Skip identifiable as NDG; DoorDash street address not exposed; no marketplace order test.
+- Production: main 2784fba1 CI 48447438328 SUCCESS 2/2; Coolify 48447660311 SKIPPED. Last runtime SHA in prior log 67914b0d (9 Dec 16:46:46), exact current SHA not remeasured. SQL migration headers 0001–0003 say NOT APPLIED / NOT YET APPLIED; old report says applied, production migration history inaccessible. DB, Clover credentials/webhook, backup/restore, worker, SMTP, refund and print not certified.
+- PR #36 remains draft/unmerged/dirty. PR #38 is documentation-only ON2GO audit. This branch adds only documentation.
+
+No code, merge, deploy, migration, DNS, menu, price, marketplace or payment change. No email. Status NON FINALISÉ.
+
+---
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
 
 Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
