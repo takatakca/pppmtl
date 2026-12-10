@@ -1,3 +1,13 @@
+## 2026-12-10 17:08 HNE — latest PPP project status (NOT FINALIZED)
+
+- Main latest `690b04c8c9fac880a19961a2647fae3f85403e0c`, parent `c41f3b257250dc171f62f7825281edb0353fcd23`. PR #49 accessibility changes remain merged in ancestor `95d745676c1f4ca848fb54acae9f6403c6c91b47`.
+- Main CI `c41f3b` run [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) SUCCESS 2/2. Latest main documentation CI `690b04c` run [48658975984](https://github.com/takatakca/pppmtl/actions/runs/48658975984) IN_PROGRESS at last check. Coolify fallback runs 48658663691/48658757354 SKIPPED; native deployment and active SHA unknown.
+- PPP Express/Voice replacement PR #47 remains OPEN/DRAFT/UNMERGED; original #36 remains old OPEN/DRAFT/UNMERGED branch. New current-main reconciliation must be rechecked for exact head/compare/CI.
+- Source implementation: 17 Express/Voice paths; last code CI-green SHA 16775b8 run 48657767135 SUCCESS2/2 (36 files passed/4 skipped; 330 tests passed/14 skipped; Express 4/4; Voice 31/31; PostgreSQL integration passed). New merge commit requires separate exact-head CI.
+- PR #44/#46/#48/#49 merged scopes remain preserved. PR #50 Pita Libanais is a distinct brand and untouched.
+- Express favorites browser-local only; Voice review/confirm only; no voice payment. R/H/G, privacy/legal, coupons, browser/mic/mobile acceptance, operational production DB/webhook/print/payment remain unverified or externally gated.
+- Public crawl doesn't establish exact serving SHA; /healthz not retrievable, /order footer crawler/source discrepancy remains. Saint-Léonard hours not confirmed.
+- Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE`. Status EN COURS — NON FINALISÉ; no payment, order, refund, deploy, merchant change or completion email.
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.

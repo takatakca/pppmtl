@@ -6,6 +6,7 @@ import { backendEnabled } from "@/lib/customer/repositories";
 const DISMISSED_KEY = "ppp.welcome.dismissed.v1";
 /** Survives the session so a second visit gets the returning-customer wording. */
 const SEEN_KEY = "ppp.welcome.seen.v1";
+const JOINED_KEY = "ppp.welcome.joined.v1";
 
 /** Routes where a welcome interruption would get in the customer's way (and staff screens: the kitchen tablet). */
 const SUPPRESSED = [
@@ -22,7 +23,10 @@ function isSuppressed(pathname: string) {
 
 function alreadyDismissed() {
   try {
-    return window.sessionStorage.getItem(DISMISSED_KEY) === "1";
+    return (
+      window.sessionStorage.getItem(DISMISSED_KEY) === "1" ||
+      window.localStorage.getItem(JOINED_KEY) === "1"
+    );
   } catch {
     return true;
   }

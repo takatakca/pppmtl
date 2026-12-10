@@ -1,3 +1,23 @@
+## Current evidence — 2026-12-10 17:08 HNE (latest main documentation refresh; production SHA unknown)
+
+- Current main `690b04c8c9fac880a19961a2647fae3f85403e0c` is a docs-only commit atop `c41f3b257250dc171f62f7825281edb0353fcd23`; PR #49 source merge `95d7456` remains in main history.
+- Main CI on `c41f3b` [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) SUCCESS 2/2; latest docs head `690b04c` run [48658975984](https://github.com/takatakca/pppmtl/actions/runs/48658975984) IN_PROGRESS at last check.
+- Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) SKIPPED. This does not establish native Coolify status.
+- No read-only native Coolify view and no exact running container SHA. Public `https://pppmtl.com/healthz` unavailable to Web verifier; no HTTP status or runtime SHA claimed.
+- Public homepage and /order crawls are not exact-runtime proof; footer crawler shows a Subscribe form conflicting with current source unavailable notice.
+- Saint-Léonard public record shows 5839 Rue Jean-Talon E, H1S 1M4, (450)999-4999; hours not confirmed.
+- No deployment, config/secret mutation, migration, purchase, order, payment, refund, merchant action or DNS write occurred.
+- PR #47 is a draft; source code CI-green evidence remains run 48657767135 on old code SHA 16775b8, while the latest merge/docs commit needs exact CI.
+
+### Remaining release proof
+1. Authorized read-only native Coolify SHA/status/deployment evidence.
+2. Timestamped health response and SSR routes compared to exact runtime SHA.
+3. Production DB/migration/backup/restore and signed webhook/replay/worker/print-once.
+4. Browser/mobile E2E for final source SHA; payment/refund only with explicit merchant authorization.
+5. No Actions fallback while native Coolify remains intended.
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.

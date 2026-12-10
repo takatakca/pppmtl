@@ -1,3 +1,21 @@
+## 2026-12-10 17:08 HNE — PPP active closeout queue (NOT FINALIZED)
+
+1. **P0 — Verify final PR #47 reconciliation:** current main `690b04c`; preserve docs commits c41f3b2/690b04c and the 17 Express/Voice files; check exact compare and run CI on final head. Keep draft until reviewed.
+2. **P0 — LIVE proof:** obtain owner-authorized read-only native Coolify status and running SHA; direct timestamped `/healthz`. Fallback SKIPPED is not evidence of native deploy state.
+3. **P0 — Browser/mobile:** isolated preview matching tested SHA; FR/EN/ES Voice, mic permissions, Express favorites, modifiers, human review/cancel, cart totals, keyboard/screen-reader/mobile, location-specific ordering and checkout E2E.
+4. **P0 — Operations:** production DB/migrations/backup/restore, signed webhook/replay, worker recovery and print-once. No real payment/refund without separate explicit merchant approval.
+5. **P1 — Rewards:** LOY4LTY issue #5, merchant/webhook/Food Hub, refund idempotency, owner-approved economics/terms. Keep inactive.
+6. **P1 — Schedule:** owner/provider choice and per-location future-slot proof, hours/timezone/capacity/cutoff/cancellation/payment contract. No date picker before proof.
+7. **P1 — Group:** approved roles/invites/expiry/revocation/cart/payer/cancel model with durable tenant-scoped service.
+8. **P1 — Privacy/coupons:** legal review, consent enforcement, rights workflow, and approved coupon terms/redemption backend.
+9. **P2 — Saint-Léonard hours:** official page says unconfirmed; don't publish 11–23 until verified.
+10. **P2 — Drive:** `DISABLED_BY_ADMIN / NOT_AVAILABLE`; do not reconnect. Mirror only when enabled or owner supplies export.
+11. **Closeout:** after exact LIVE SHA, E2E and operations/business gates, update final records and send requested email.
+
+Keep #36 historical, #47 replacement, #49 and #50 separate scopes untouched.
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
