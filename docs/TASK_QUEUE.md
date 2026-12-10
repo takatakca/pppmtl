@@ -1,3 +1,20 @@
+## 2026-12-10 16:47 HNE — verified continuation queue (PR #36 NOT FINALIZED)
+
+1. **P0 — History-safe PR reconciliation:** review the 20 main-only commits and the PR's feature commits; preserve Lovable history; no blind merge/rebase. PR #36 remains OPEN/DRAFT/UNMERGED and GitHub says mergeable=false.
+2. **P0 — Browser/mobile acceptance:** use an owner-authorized isolated preview matching the candidate SHA; test Express favorites, Voice EN/FR/ES, microphone permission, ambiguous/compound orders, modifier review, item/cart totals, consent, keyboard/screen-reader and mobile navigation. No preview/browser E2E is certified.
+3. **P0 — Production operational proof:** authorized read-only evidence for running SHA, DB readiness/migrations, backup/restore, signed Clover webhook/replay and print-once. Real charge/refund only with separate explicit merchant-test approval and reconciliation.
+4. **P1 — Rewards / LOY4LTY:** issue #5; merchant installation, authenticated webhook, Food Hub bridge, supported phone capture, authoritative refund semantics/idempotency and owner-approved economics/terms. Keep inactive.
+5. **P1 — Schedule:** owner selects Clover OLO external handoff (with per-location enabled merchant proof) or approves PPP server-authoritative slot/capacity/payment/cancellation contract. No date picker before proof.
+6. **P1 — Group:** owner approves roles, invite scope/expiry/revocation, member lifecycle, cart ownership/merge/repricing, payer/split payment, cancellation/refund and abuse/support; implement only with durable tenant-scoped service.
+7. **P1 — Privacy/consent:** privacy officer/legal review of data map, claims, FR/EN/ES policy, actual consent enforcement and rights workflows; validate banner in browser.
+8. **P1 — Coupons:** owner-approved amount, eligibility, expiration, stacking and funding; durable idempotent redemption service before display.
+9. **P2 — Drive reconciliation:** remains unavailable `DISABLED_BY_ADMIN / NOT_AVAILABLE`; do not retry connection. Mirror only after admin enables it or owner supplies export.
+10. **Closeout:** only after verified completion, update handoff/status/queue/worklog and send the requested completion email with precise done/remaining items.
+
+Audit note: `docs/agent-notes/2026-12-10-pr36-continuation-audit.md`. Current state EN COURS — NON FINALISÉ.
+
+---
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
 
 Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
