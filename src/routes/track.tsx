@@ -1,21 +1,12 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Bike,
-  ChefHat,
-  CheckCircle2,
-  ExternalLink,
-  PackageCheck,
-  Phone,
-  ShoppingBag,
-} from "lucide-react";
+import { ExternalLink, Phone } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
-import { CallbackSheet } from "@/components/support/callback-sheet";
 import { OrderTimeline } from "@/components/order/order-timeline";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { trackExternalOrder, trackProviderSelected } from "@/lib/analytics";
@@ -38,6 +29,7 @@ export const Route = createFileRoute("/track")({
         content: "Pick the way you ordered to find the right place to check its status.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: canonicalUrl("/track") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/track") }],
@@ -46,14 +38,6 @@ export const Route = createFileRoute("/track")({
 });
 
 type Provider = "ppp_direct" | "phone" | "uber_eats" | "doordash" | "skip" | null;
-
-const statusLadder = [
-  { key: "received", en: "Received", fr: "Reçue", icon: PackageCheck },
-  { key: "preparing", en: "Preparing", fr: "En préparation", icon: ChefHat },
-  { key: "ready", en: "Ready", fr: "Prête", icon: ShoppingBag },
-  { key: "out_for_delivery", en: "Out for delivery", fr: "En livraison", icon: Bike },
-  { key: "delivered", en: "Delivered", fr: "Livrée", icon: CheckCircle2 },
-] as const;
 
 const marketplaceMeta: Record<
   "uber_eats" | "doordash" | "skip",
@@ -77,51 +61,54 @@ const marketplaceMeta: Record<
 };
 
 function TrackPage() {
-  const { t, lang } = usePPP();
+  const { t, tr, lang } = usePPP();
   const location = useSelectedRestaurantLocation();
   const [provider, setProvider] = useState<Provider>(null);
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
-  const [lookupTried, setLookupTried] = useState(false);
-  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [lookupState, setLookupState] = useState<
+    "idle" | "loading" | "invalid" | "empty" | "unavailable"
+  >("idle");
+  const request = useRef(0);
   const [foundOrder, setFoundOrder] = useState<OrderView | null>(null);
 
   function choose(p: Exclude<Provider, null>) {
     setProvider(p);
-    setFoundOrder(null);
-    setLookupError(null);
-    setLookupTried(false);
+    resetLookup();
     trackProviderSelected(p);
     if (p === "uber_eats" || p === "doordash" || p === "skip") {
       trackExternalOrder(p, location.id, "/track");
     }
   }
 
+  function resetLookup() {
+    request.current += 1;
+    setLookupState("idle");
+    setFoundOrder(null);
+  }
+
   async function handleLookup(e: React.FormEvent) {
     e.preventDefault();
-    setLookupTried(true);
+    const current = ++request.current;
     setFoundOrder(null);
     const digits = phone.replace(/\D/g, "");
-    if (digits.length < 10 || code.trim().length < 4) {
-      setLookupError(
-        t(
-          "Enter the phone number used for the order and the full order code.",
-          "Entrez le numéro utilisé pour la commande et le code de commande complet.",
-        ),
-      );
+    const receipt = code.trim().replace(/^#/, "").trim().toLowerCase();
+    if (digits.length < 10 || receipt.length < 4) {
+      setLookupState("invalid");
       return;
     }
-    setLookupError(null);
+    setLookupState("loading");
     try {
+      // Only receipts this browser or the signed-in customer can already access.
       const result = await listMyOrders({ data: { customerId: null, phone: digits } });
+      if (request.current !== current) return;
       const match = result.orders.find(
-        (o) =>
-          o.orderNumber?.toLowerCase() === code.trim().toLowerCase() ||
-          o.id.toLowerCase().endsWith(code.trim().toLowerCase()),
+        (o) => o.orderNumber?.toLowerCase() === receipt || o.id.toLowerCase().endsWith(receipt),
       );
-      if (match) setFoundOrder(match);
+      setLookupState(match ? "idle" : "empty");
+      setFoundOrder(match ?? null);
     } catch {
-      /* leave not found */
+      if (request.current === current) setLookupState("unavailable");
     }
   }
 
@@ -132,15 +119,16 @@ function TrackPage() {
         <section className="border-b border-border bg-card/40">
           <div className="mx-auto max-w-[70rem] px-3 py-6 sm:px-6 sm:py-12">
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              {t("Order status", "État de la commande")}
+              {t("Order status", "État de la commande", "Estado del pedido")}
             </p>
             <h1 className="mt-1 font-display text-4xl uppercase leading-none sm:text-7xl">
-              {t("Track your order", "Suivre votre commande")}
+              {t("Track your order", "Suivre votre commande", "Sigue tu pedido")}
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {t(
-                "Tell us how you ordered and we'll point you to the right place to check its status.",
-                "Dites-nous comment vous avez commandé et nous vous dirigerons au bon endroit pour vérifier son état.",
+                "Select how you ordered to find your receipt or contact the right team.",
+                "Choisissez votre mode de commande pour retrouver votre reçu ou joindre la bonne équipe.",
+                "Elige cómo hiciste el pedido para ver tu recibo o contactar con el equipo correspondiente.",
               )}
             </p>
           </div>
@@ -148,7 +136,7 @@ function TrackPage() {
 
         <div className="mx-auto max-w-[70rem] px-3 py-6 sm:px-6 lg:py-12">
           <p className="mb-3 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-            {t("How did you order?", "Comment avez-vous commandé?")}
+            {t("How did you order?", "Comment avez-vous commandé?", "¿Cómo hiciste el pedido?")}
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {(
@@ -163,6 +151,7 @@ function TrackPage() {
               <button
                 key={p.key}
                 type="button"
+                aria-pressed={provider === p.key}
                 onClick={() => choose(p.key)}
                 className={`press-tap border px-3 py-3 text-center font-display text-sm uppercase leading-none focus-ppp ${
                   provider === p.key
@@ -170,7 +159,7 @@ function TrackPage() {
                     : "border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {t(p.en, p.fr)}
+                {t(p.en, p.fr, p.key === "phone" ? "Teléfono" : p.en)}
               </button>
             ))}
           </div>
@@ -178,52 +167,96 @@ function TrackPage() {
           {provider === "ppp_direct" && (
             <div className="mt-8 border border-border p-5">
               <h2 className="font-display text-2xl uppercase leading-none">
-                {t("Live PPP Direct tracking", "Suivi PPP Direct en direct")}
+                {t("PPP Direct receipts", "Reçus PPP Direct", "Recibos de PPP Direct")}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  "Enter the phone number and order code from your receipt to see the current status.",
-                  "Entrez le numéro de téléphone et le code de commande de votre reçu pour voir l'état actuel.",
+                  "Use the browser you ordered from or sign in to the same TAKATAK account. Enter your phone number and order code to find a receipt you can access.",
+                  "Utilisez le navigateur de la commande ou connectez-vous au même compte TAKATAK. Entrez le numéro de téléphone et le code de commande pour retrouver votre reçu.",
+                  "Usa el navegador donde hiciste el pedido o inicia sesión con la misma cuenta de TAKATAK. Introduce el teléfono y el código del pedido para buscar tu recibo.",
                 )}
               </p>
-              <form onSubmit={handleLookup} className="mt-5 grid max-w-md gap-3">
-                <input
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  type="tel"
-                  placeholder={t(
+              <form
+                onSubmit={handleLookup}
+                className="mt-5 grid max-w-md gap-3"
+                aria-busy={lookupState === "loading"}
+              >
+                <label className="grid gap-1 text-sm">
+                  {t(
                     "Phone number used for the order",
                     "Numéro utilisé pour la commande",
+                    "Teléfono del pedido",
                   )}
-                  className="h-10 border border-border bg-background px-3 text-sm focus-ppp"
-                />
-                <input
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  placeholder={t("Order code", "Code de commande")}
-                  className="h-10 border border-border bg-background px-3 text-sm focus-ppp"
-                />
-                {lookupError && <p className="text-xs text-destructive">{lookupError}</p>}
-                {lookupTried && !lookupError && !foundOrder && (
-                  <p className="border border-border bg-card/50 p-3 text-xs text-muted-foreground">
+                  <input
+                    value={phone}
+                    onChange={(e) => {
+                      resetLookup();
+                      setPhone(e.target.value);
+                    }}
+                    type="tel"
+                    autoComplete="tel"
+                    required
+                    className="h-11 min-w-0 border border-border bg-background px-3 text-base focus-ppp"
+                  />
+                </label>
+                <label className="grid gap-1 text-sm">
+                  {t("Order code", "Code de commande", "Código del pedido")}
+                  <input
+                    value={code}
+                    onChange={(e) => {
+                      resetLookup();
+                      setCode(e.target.value);
+                    }}
+                    autoComplete="off"
+                    required
+                    className="h-11 min-w-0 border border-border bg-background px-3 text-base focus-ppp"
+                  />
+                </label>
+                {lookupState === "invalid" && (
+                  <p role="alert" className="text-sm text-foreground">
                     {t(
-                      "We couldn't find a PPP Direct order with those details. Phone and marketplace orders are tracked in the app you used.",
-                      "Nous n'avons pas trouvé de commande PPP Direct avec ces détails. Les commandes téléphoniques et par plateforme se suivent dans l'application utilisée.",
+                      "Enter at least 10 phone digits and 4 characters from the order code.",
+                      "Entrez au moins 10 chiffres pour le téléphone et 4 caractères pour le code de commande.",
+                      "Introduce al menos 10 dígitos del teléfono y 4 caracteres del código de pedido.",
+                    )}
+                  </p>
+                )}
+                {lookupState === "unavailable" && (
+                  <p role="alert" className="text-sm">
+                    {t(
+                      "We couldn’t check your order. Try again or contact support.",
+                      "La vérification a échoué. Réessayez ou contactez le service à la clientèle.",
+                      "No pudimos consultar tu pedido. Vuelve a intentarlo o contacta con atención al cliente.",
+                    )}
+                  </p>
+                )}
+                {lookupState === "empty" && (
+                  <p
+                    role="status"
+                    className="border border-border bg-card/50 p-3 text-sm text-muted-foreground"
+                  >
+                    {t(
+                      "No matching receipt is available here. Check your details or open My orders in the browser you used at checkout.",
+                      "Aucun reçu correspondant ici. Vérifiez les renseignements ou ouvrez Mes commandes dans le navigateur utilisé lors du paiement.",
+                      "No se encontró un recibo aquí. Comprueba los datos o abre Mis pedidos en el navegador que usaste al pagar.",
                     )}
                   </p>
                 )}
                 <button
                   type="submit"
-                  className="press-tap h-10 bg-primary font-display text-sm uppercase leading-none text-primary-foreground focus-ppp"
+                  disabled={lookupState === "loading"}
+                  className="press-tap h-11 bg-primary font-display text-sm uppercase leading-none text-primary-foreground focus-ppp"
                 >
-                  {t("Check status", "Vérifier l'état")}
+                  {lookupState === "loading"
+                    ? t("Checking…", "Vérification…", "Consultando…")
+                    : t("Check status", "Vérifier l’état", "Consultar estado")}
                 </button>
               </form>
 
               {foundOrder && (
-                <div className="mt-6 border border-border bg-card p-5">
+                <div role="status" className="mt-6 border border-border bg-card p-5">
                   <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-                    {t("Order", "Commande")} #{foundOrder.orderNumber ?? foundOrder.id}
+                    {t("Order", "Commande", "Pedido")} #{foundOrder.orderNumber ?? foundOrder.id}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     {new Date(foundOrder.createdAt).toLocaleString(
@@ -238,19 +271,24 @@ function TrackPage() {
                     params={{ orderId: foundOrder.id }}
                     className="mt-4 inline-block border border-border px-4 py-2 font-display text-sm uppercase leading-none focus-ppp hover:border-primary"
                   >
-                    {t("View receipt", "Voir le reçu")}
+                    {t("View receipt", "Voir le reçu", "Ver recibo")}
                   </Link>
                 </div>
               )}
 
               <div className="mt-6 flex flex-wrap gap-2">
                 <Link
-                  to="/order"
-                  className="press-tap inline-flex items-center border border-border px-4 py-2.5 font-display text-sm uppercase leading-none hover:border-primary focus-ppp"
+                  to="/orders"
+                  className="press-tap inline-flex items-center border border-border px-4 py-3 font-display text-sm uppercase hover:border-primary focus-ppp"
                 >
-                  {t("Place a PPP Direct order", "Passer une commande PPP Direct")}
+                  {tr("navigation.myOrders")}
                 </Link>
-                <CallbackSheet defaultReason="order_issue" />
+                <Link
+                  to="/support"
+                  className="press-tap inline-flex items-center border border-border px-4 py-3 font-display text-sm uppercase hover:border-primary focus-ppp"
+                >
+                  {tr("navigation.support")}
+                </Link>
               </div>
             </div>
           )}
@@ -258,56 +296,39 @@ function TrackPage() {
           {provider === "phone" && (
             <div className="mt-8 border border-border p-5">
               <h2 className="font-display text-2xl uppercase leading-none">
-                {t("Look up a phone order", "Consulter une commande téléphonique")}
+                {t(
+                  "Check a phone order",
+                  "Suivre une commande téléphonique",
+                  "Consultar un pedido telefónico",
+                )}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  "Phone orders are not stored in PPP online yet. For a real-time answer, please call the location directly.",
-                  "Les commandes téléphoniques ne sont pas encore enregistrées en ligne chez PPP. Pour une réponse en temps réel, veuillez appeler l'établissement directement.",
+                  "Call the restaurant where you placed the order. Mention the location, the name on the order and when you called.",
+                  "Appelez le restaurant où vous avez commandé. Précisez la succursale, le nom sur la commande et l’heure de votre appel.",
+                  "Llama al restaurante donde hiciste el pedido. Indica la sucursal, el nombre del pedido y la hora de tu llamada.",
                 )}
               </p>
-              <form onSubmit={handleLookup} className="mt-5 grid max-w-md gap-3">
-                <input
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  type="tel"
-                  placeholder={t(
-                    "Phone number used for the order",
-                    "Numéro utilisé pour la commande",
-                  )}
-                  className="h-10 border border-border bg-background px-3 text-sm focus-ppp"
-                />
-                <input
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  placeholder={t("Order code", "Code de commande")}
-                  className="h-10 border border-border bg-background px-3 text-sm focus-ppp"
-                />
-                {lookupError && <p className="text-xs text-destructive">{lookupError}</p>}
-                {lookupTried && !lookupError && !foundOrder && (
-                  <p className="border border-border bg-card/50 p-3 text-xs text-muted-foreground">
-                    {t(
-                      "Thanks — phone order lookup isn't available yet, so we can't show a status here. Please call the location directly for an update.",
-                      "Merci — la consultation des commandes téléphoniques n'est pas encore disponible, nous ne pouvons donc pas afficher d'état ici. Veuillez appeler l'établissement directement pour un suivi.",
-                    )}
-                  </p>
-                )}
-                <button
-                  type="submit"
-                  className="press-tap h-10 bg-primary font-display text-sm uppercase leading-none text-primary-foreground focus-ppp"
-                >
-                  {t("Check status", "Vérifier l'état")}
-                </button>
-              </form>
               <div className="mt-4 flex flex-wrap gap-2">
+                {location.lifecycleStatus === "open" && location.phone && (
+                  <a
+                    href={`tel:${location.phone.e164}`}
+                    className="press-tap inline-flex items-center gap-2 bg-primary px-4 py-3 font-display text-sm uppercase text-primary-foreground focus-ppp"
+                  >
+                    <Phone className="h-4 w-4" />
+                    {location.neighborhood} {location.phone.display}
+                  </a>
+                )}
                 <Link
                   to="/phone-order"
-                  className="press-tap inline-flex items-center gap-2 border border-border px-4 py-2.5 font-display text-sm uppercase leading-none hover:border-primary focus-ppp"
+                  className="press-tap inline-flex items-center gap-2 border border-border px-4 py-3 font-display text-sm uppercase hover:border-primary focus-ppp"
                 >
-                  <Phone className="h-4 w-4 text-primary" />
-                  {t("Phone ordering info", "Infos pour commander par téléphone")}
+                  {t(
+                    "Phone ordering and hours",
+                    "Commande par téléphone et horaires",
+                    "Pedidos por teléfono y horarios",
+                  )}
                 </Link>
-                <CallbackSheet defaultReason="order_issue" />
               </div>
             </div>
           )}
@@ -315,13 +336,14 @@ function TrackPage() {
           {(provider === "uber_eats" || provider === "doordash" || provider === "skip") && (
             <div className="mt-8 border border-border p-5">
               <h2 className="font-display text-2xl uppercase leading-none">
-                {t("Tracked on ", "Suivie sur ")}
+                {t("Tracked on ", "Suivi sur ", "Seguimiento en ")}
                 {marketplaceMeta[provider].labelEn}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
                   `Orders placed on ${marketplaceMeta[provider].labelEn} are tracked entirely in that app or on its website — PPP does not have access to live status for marketplace orders.`,
-                  `Les commandes passées sur ${marketplaceMeta[provider].labelFr} sont suivies entièrement dans cette application ou sur son site — PPP n'a pas accès à l'état en direct des commandes de plateformes tierces.`,
+                  `Les commandes passées sur ${marketplaceMeta[provider].labelFr} se suivent dans l’application ou sur le site de cette plateforme.`,
+                  `Consulta tu pedido de ${marketplaceMeta[provider].labelEn} en la aplicación o el sitio web de esa plataforma.`,
                 )}
               </p>
               <a
@@ -334,19 +356,11 @@ function TrackPage() {
                 {t(
                   `Open ${marketplaceMeta[provider].labelEn} orders`,
                   `Ouvrir les commandes ${marketplaceMeta[provider].labelFr}`,
+                  `Abrir los pedidos de ${marketplaceMeta[provider].labelEn}`,
                 )}
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>
-          )}
-
-          {!provider && (
-            <p className="mt-8 max-w-xl text-sm text-muted-foreground">
-              {t(
-                "Pick an option above to continue, or leave it here if you'd rather call the location directly.",
-                "Choisissez une option ci-dessus pour continuer, ou arrêtez-vous ici si vous préférez appeler l'établissement directement.",
-              )}
-            </p>
           )}
         </div>
       </main>

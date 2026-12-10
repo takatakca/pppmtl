@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown, MapPin, Menu, Mic, Search, User, X } from "lucide-react";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { useBrand, useOrderingChannels } from "@/context/brand";
-import type { RestaurantLocation } from "@/config/locations";
+import { canOrder, NDG_LOCATION_ID, type RestaurantLocation } from "@/config/locations";
 import { KITCHENS } from "@/config/brands";
 import { trackExternalOrder, trackSocialLink } from "@/lib/analytics";
 import { pppSocials } from "@/components/home/follow-ppp";
@@ -42,7 +42,7 @@ const mobileLinks: Array<{ key: TranslationKey; href: string }> = [
 ];
 
 export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation }) {
-  const { mode, openSearch, openLocationSheet, openOrderSheet, t, tr } = usePPP();
+  const { mode, openSearch, openLocationSheet, openOrderSheet, t, tr, lang } = usePPP();
   const selectedLocation = useSelectedRestaurantLocation();
   const location = pageLocation ?? selectedLocation;
   const [open, setOpen] = useState(false);
@@ -50,19 +50,42 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
   const [scrolled, setScrolled] = useState(false);
   const brand = useBrand();
   const isPPP = brand.id === "ppp";
-  const { lang } = usePPP();
+  const linkToLocation = isPPP && !pageLocation && !canOrder(selectedLocation);
+  const showOrderLinks = !pageLocation && !linkToLocation;
   const orderingChannels = useOrderingChannels(lang);
   const kitchenLabel = isPPP
-    ? "NDG"
+    ? location.id === NDG_LOCATION_ID
+      ? "NDG"
+      : location.neighborhood
     : brand.kitchens.map((k) => KITCHENS[k.kitchen].labelFr).join(" · ");
 
   const detailsLabel = t("Restaurant details", "Infos du restaurant", "Datos del restaurante");
-  function showOrderingOptions() {
-    if (pageLocation) {
-      document.getElementById("location-options")?.focus();
-    } else {
-      openOrderSheet();
+  function orderingAction(className: string, label: string) {
+    if (linkToLocation) {
+      return (
+        <Link
+          to="/locations/$slug"
+          params={{ slug: selectedLocation.slug }}
+          onClick={() => setOpen(false)}
+          className={className}
+        >
+          {detailsLabel}
+        </Link>
+      );
     }
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          setOpen(false);
+          if (pageLocation) document.getElementById("location-options")?.focus();
+          else openOrderSheet();
+        }}
+        className={className}
+      >
+        {pageLocation ? detailsLabel : label}
+      </button>
+    );
   }
 
   useEffect(() => {
@@ -109,13 +132,10 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
             </a>
           )}
           <span className="text-border">/</span>
-          <button onClick={showOrderingOptions} className="hover:text-foreground focus-ppp">
-            {pageLocation
-              ? detailsLabel
-              : mode === "pickup"
-                ? tr("navigation.pickup")
-                : tr("navigation.delivery")}
-          </button>
+          {orderingAction(
+            "hover:text-foreground focus-ppp",
+            mode === "pickup" ? tr("navigation.pickup") : tr("navigation.delivery"),
+          )}
           <div className="ml-auto flex items-center gap-3">
             <Link
               to="/track"
@@ -124,11 +144,8 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
             >
               {tr("navigation.trackOrder")}
             </Link>
-            {!pageLocation && (
-              <button onClick={showOrderingOptions} className="hover:text-foreground focus-ppp">
-                {tr("navigation.otherWaysToOrder")}
-              </button>
-            )}
+            {showOrderLinks &&
+              orderingAction("hover:text-foreground focus-ppp", tr("navigation.otherWaysToOrder"))}
             <LanguageSwitcher variant="compact" />
           </div>
         </div>
@@ -224,13 +241,10 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
                 {tr("common.signIn")}
               </Link>
             )}
-            <button
-              onClick={showOrderingOptions}
-              className="hidden h-10 items-center bg-primary px-5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp lg:inline-flex"
-              style={{ boxShadow: "var(--shadow-glow)" }}
-            >
-              {pageLocation ? detailsLabel : tr("navigation.orderNow")}
-            </button>
+            {orderingAction(
+              "hidden h-10 items-center bg-primary px-5 font-display text-lg uppercase leading-none text-primary-foreground shadow-[var(--shadow-glow)] focus-ppp lg:inline-flex",
+              tr("navigation.orderNow"),
+            )}
             <button
               onClick={() => setOpen((v) => !v)}
               ref={menuButton}
@@ -255,17 +269,12 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
           aria-label={t("Main menu", "Menu principal", "Menú principal")}
           className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden"
         >
-          <button
-            onClick={() => {
-              setOpen(false);
-              showOrderingOptions();
-            }}
-            className="w-full bg-primary py-3.5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
-          >
-            {pageLocation ? detailsLabel : tr("navigation.orderNow")}
-          </button>
+          {orderingAction(
+            "block w-full bg-primary py-3.5 text-center font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp",
+            tr("navigation.orderNow"),
+          )}
           <div className="mt-4 divide-y divide-border border-y border-border">
-            {!pageLocation && (
+            {showOrderLinks && (
               <Link
                 to="/order"
                 onClick={() => setOpen(false)}
@@ -302,7 +311,7 @@ export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation 
               </a>
             ))}
           </div>
-          {!pageLocation && (
+          {showOrderLinks && (
             <>
               <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                 {t("Order online", "Commander en ligne", "Pedir en línea")}

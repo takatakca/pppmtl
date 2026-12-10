@@ -1,3 +1,4 @@
+import { locationHoursText, locationLabel } from "@/lib/location-hours";
 import {
   Clock,
   ExternalLink,
@@ -31,7 +32,8 @@ const serviceIcons: Record<string, typeof Wifi> = {
 export function LocationsSection() {
   const { t, lang, openOrderSheet } = usePPP();
   const store = useSelectedRestaurantLocation();
-  const { serviceOptions } = pppBusiness;
+  const isNdg = store.id === "loc-ndg-somerled";
+  const serviceOptions = isNdg ? pppBusiness.serviceOptions : [];
   const orderable = canOrder(store);
   const google = store.google;
   const googleProfile = {
@@ -47,15 +49,17 @@ export function LocationsSection() {
         {/* Store visual + map */}
         <Reveal className="relative">
           <div className="relative h-56 overflow-hidden lg:h-[22rem]">
-            <img
-              src={storefront}
-              alt={t(
-                "PPP Pizzeria on Avenue Somerled in Notre-Dame-de-Grâce at night",
-                "PPP Pizzeria sur l'avenue Somerled à Notre-Dame-de-Grâce, le soir",
-              )}
-              loading="lazy"
-              className="ken-burns h-full w-full object-cover"
-            />
+            {isNdg && (
+              <img
+                src={storefront}
+                alt={t(
+                  "PPP Pizzeria on Avenue Somerled in Notre-Dame-de-Grâce at night",
+                  "PPP Pizzeria sur l'avenue Somerled à Notre-Dame-de-Grâce, le soir",
+                )}
+                loading="lazy"
+                className="ken-burns h-full w-full object-cover"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/25 to-transparent" />
             <p className="absolute bottom-3 left-4 font-display text-4xl uppercase leading-[0.85] lg:text-6xl">
               {t("Your PPP", "Votre PPP")}
@@ -65,7 +69,11 @@ export function LocationsSection() {
           {google.embedUrl && (
             <div className="relative hidden border-t border-border lg:block">
               <iframe
-                title={t("Map to PPP NDG", "Carte vers PPP NDG")}
+                title={t(
+                  `Map to ${store.neighborhood}`,
+                  `Carte vers ${store.neighborhood}`,
+                  `Mapa de ${store.neighborhood}`,
+                )}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -141,9 +149,7 @@ export function LocationsSection() {
 
           <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
             <Clock className="h-4 w-4 shrink-0 text-primary" />
-            {store.statusNote
-              ? t(`Google listing: ${store.statusNote}`, "Fiche Google : fermé · ouvre à 16 h")
-              : t("Hours available in the ordering experience", "Heures affichées à la commande")}
+            {locationHoursText(store, lang) ?? locationLabel(store, lang)}
           </p>
           {googleProfile.priceRange && (
             <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
@@ -178,9 +184,7 @@ export function LocationsSection() {
               </button>
             ) : (
               <p className="flex items-center justify-center border border-dashed border-border px-5 py-3.5 text-center text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground">
-                {store.lifecycleStatus === "coming_soon"
-                  ? t("Opening soon", "Ouverture bientôt")
-                  : t("This location is closed", "Cet emplacement est fermé")}
+                {locationLabel(store, lang)}
               </p>
             )}
             <a
@@ -210,7 +214,11 @@ export function LocationsSection() {
                 {t("Show map", "Voir la carte")}
               </summary>
               <iframe
-                title={t("Map to PPP NDG", "Carte vers PPP NDG")}
+                title={t(
+                  `Map to ${store.neighborhood}`,
+                  `Carte vers ${store.neighborhood}`,
+                  `Mapa de ${store.neighborhood}`,
+                )}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

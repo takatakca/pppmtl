@@ -1,29 +1,97 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Bike, MapPin, Phone, ShoppingBag, Sparkles, X } from "lucide-react";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { DeliveryAddressSheet } from "@/components/order/delivery-address-sheet";
-import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { usePPP, useSelectedLocation, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { orderChannels } from "@/lib/channels";
 import { useBrand, useOrderingChannels } from "@/context/brand";
 import { brandPhone } from "@/config/brands";
+import { canOrder, type RestaurantLocation } from "@/config/locations";
 import { trackExternalOrder } from "@/lib/analytics";
+import { locationLabel } from "@/lib/location-hours";
 import { startOrder } from "@/lib/order";
+import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
+
+function LocalOptions({ restaurant }: { restaurant: RestaurantLocation }) {
+  const { closeOrderSheet, openLocationSheet, t, lang } = usePPP();
+  const dialog = useRef<HTMLDivElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
+  useDialogKeyboard(true, closeOrderSheet, dialog, close);
+  return (
+    <div className="fixed inset-0 z-[85] flex items-end justify-center bg-background/85 backdrop-blur-sm sm:items-center">
+      <div
+        ref={dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-label={restaurant.neighborhood}
+        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto border border-border bg-card p-5 promo-in"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-display text-2xl uppercase leading-none">
+            {restaurant.neighborhood}
+          </h2>
+          <button
+            type="button"
+            ref={close}
+            onClick={closeOrderSheet}
+            aria-label={t("Close", "Fermer", "Cerrar")}
+            className="border border-border p-3 focus-ppp"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+        <p className="mt-2 text-sm">{locationLabel(restaurant, lang)}</p>
+        <p className="mt-2 text-sm">
+          {t(
+            "This location does not accept direct orders on this site.",
+            "Cette succursale ne prend pas de commandes directes sur ce site.",
+            "Esta sucursal no acepta pedidos directos en este sitio.",
+          )}
+        </p>
+        <Link
+          to="/locations/$slug"
+          params={{ slug: restaurant.slug }}
+          onClick={closeOrderSheet}
+          className="mt-5 block bg-primary px-4 py-3 text-center font-display text-xl uppercase leading-tight text-primary-foreground focus-ppp"
+        >
+          {t("Restaurant details", "Infos du restaurant", "Datos del restaurante")}
+        </Link>
+        <button
+          type="button"
+          onClick={() => {
+            closeOrderSheet();
+            openLocationSheet();
+          }}
+          className="mt-2 w-full border border-border px-4 py-3 focus-ppp"
+        >
+          {t("Choose another location", "Choisir une autre succursale", "Elegir otra sucursal")}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 /**
  * "Order your way" — one place that ranks direct ordering above every
  * marketplace, with phone ordering kept as a first-class fallback.
  */
-export function OrderSheet() {
+export function OrderSheet({ pageLocation }: { pageLocation?: RestaurantLocation }) {
   const { orderSheetOpen, closeOrderSheet, mode, setMode, openLocationSheet, locationId, t, lang } =
     usePPP();
   const brand = useBrand();
   // PPP's own store links on pppmtl.com; the brand's live store pages on a franchise domain.
   const orderingChannels = useOrderingChannels(lang);
   const location = useSelectedLocation();
+  const selectedLocation = useSelectedRestaurantLocation();
+  const restaurant = pageLocation ?? selectedLocation;
   const navigate = useNavigate();
   const [addressOpen, setAddressOpen] = useState(false);
   const [address, setAddress] = useState<string | null>(null);
   if (!orderSheetOpen) return null;
+  // The legacy menu location can still be NDG when the visitor picked a different storefront.
+  if (brand.id === "ppp" && !canOrder(restaurant)) {
+    return <LocalOptions restaurant={restaurant} />;
+  }
 
   const channels = orderChannels(location, mode);
   const direct = channels.find((c) => c.id === "direct");

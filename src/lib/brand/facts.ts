@@ -1,3 +1,4 @@
+import { directoryBrand } from "./directory";
 /**
  * Plain facts about a brand, written the same way everywhere (page "À propos", llms.txt, schema.org), so search
  * engines and AI assistants read the same name, address, phone (NAP), hours and dishes on every surface.
@@ -321,12 +322,14 @@ export function llmsTxt(brand: Brand): string {
 export function hubLlmsTxt(): string {
   const ppp = BRANDS.find((b) => b.id === "ppp")!;
   const lines = [
-    llmsTxt(ppp).trimEnd(),
+    llmsTxt(directoryBrand(ppp, ppp)).trimEnd(),
     "",
     "## Les restaurants de nos cuisines (NDG et Saint-Léonard)",
   ];
   for (const b of BRANDS.filter((x) => x.id !== "ppp")) {
-    const where = b.kitchens.map((k) => KITCHENS[k.kitchen].labelFr).join(" et ");
+    const where = directoryBrand(ppp, b)
+      .kitchens.map((k) => KITCHENS[k.kitchen].labelFr)
+      .join(" et ");
     lines.push(
       `- ${b.name} (${b.cuisine.fr.join(", ")}) · ${where} : ${brandPageUrl(b)}${b.publicListingUrl ? "" : ` · ${brandOrigin(b)}/llms.txt`}`,
     );
