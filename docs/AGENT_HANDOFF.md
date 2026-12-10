@@ -1,3 +1,11 @@
+## 2026-12-10 18:43 EST — Po Poulet continuation — BLOCKED, no live edits
+
+PR [#45](https://github.com/takatakca/pppmtl/pull/45) remains OPEN / DRAFT / UNMERGED. The current documentation head has no CI status checks attached. Read-only public recheck: the ON2GO Po Poulet detail page shows 5839 Rue Jean-Talon E, H1S 1M4, 09:00–21:00 and states it is not yet on delivery apps (counter only). ON2GO homepage snapshot from five days ago also displays 09:00–21:00 and counter-only pickup. Older indexed ON2GO pages show 09:00–23:00; structured business listing for the same address and the 26 October FindOpen snapshot show 11:00–23:00. Thus current ON2GO page value is 09:00–21:00, but actual hours remain unconfirmed by Matt; do not edit hours.
+
+Reopened `popoulet.ca`: “Notre nouveau site arrive bientôt”, CTA to ON2GO. No native online checkout. DoorDash stays untouched. The earlier PR audit's store-ID and kitchen-scope inconsistencies remain unresolved. Drive Library search repeated with Po Poulet + 5839/master notes queries returned zero results; Google Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`, so no canonical Drive read/write occurred. Gmail is now found/connected (gmail.modify granted), but no closeout email sent because this is not 100% LIVE-verified. No orders, payments, refunds, listing edits, code changes or deployments.
+
+Next: Matt confirms hours, kitchen scope and DoorDash merchant ID; admin enables Drive; then an owner-authorized sandbox/merchant end-to-end checkout/payment/refund test can be arranged. Status **BLOCKED — NOT FINALIZED**.
+
 ## 2026-12-10 02:45 EST — Po Poulet Saint-Léonard live-ordering audit — BLOCKED
 
 Read-only audit filed at [docs/agent-notes/2026-12-10-po-poulet-live-ordering-audit.md](docs/agent-notes/2026-12-10-po-poulet-live-ordering-audit.md) on branch `docs/po-poulet-live-audit-20261210`. GitHub access is restored; `takatakca/pppmtl` confirmed with admin/push permissions. PR #36 is PPP Express (OPEN/DRAFT/UNMERGED), not a Po Poulet implementation PR; PR #38 is a separate ON2GO domain audit. No open Po Poulet PR exists.

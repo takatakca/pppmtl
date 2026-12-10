@@ -11,3 +11,17 @@ This addendum supersedes any shorthand that treated the current ON2GO Po Poulet 
 - The detail page's explicit counter-only statement is the strongest current evidence about ON2GO ordering availability: it does not offer Po Poulet online delivery-app ordering. No online order, pickup checkout, card payment, Clover checkout, or refund was attempted or verified.
 
 This is a source addendum only. No code or live listing changes.
+
+
+## Re-verification — 2026-12-10 18:43 EST
+
+Fresh read-only retrieval of the ON2GO detail page `https://on2go.ca/restaurants/po-poulet/` (opened page, not just search snippet) displays address **5839 Rue Jean-Talon E, Montréal QC H1S 1M4**, hours **09:00–21:00 daily**, and the explicit message **“Pas encore sur les applis de livraison : passez au comptoir.”** The displayed menu prices are counter prices, taxes extra; delivery-app prices differ. The ON2GO homepage crawl from five days ago also shows the Saint-Léonard kitchen as **09:00–21:00** and Po Poulet as **counter only / pickup**.
+
+Conflicting snapshots remain:
+- The same detail page in older search indexes and an older Saint-Léonard area page show **09:00–23:00**.
+- Current structured business result for the exact 5839 address shows **11:00–23:00** daily; FindOpen's 26 Oct 2026 snapshot also showed 11:00–23:00.
+- ON2GO explicitly cautions that its data is a published snapshot and hours/menus/orders must be confirmed with the restaurant.
+
+Therefore current live page evidence leans **09:00–21:00**, but actual operating hours remain **owner-unconfirmed**. No listing or source value changed. No ordering, payment, refund, or delivery checkout was attempted.
+
+Sources: [ON2GO Po Poulet detail](https://on2go.ca/restaurants/po-poulet/); [ON2GO home snapshot](https://on2go.ca/); [older ON2GO detail snapshot](https://on2go.ca/restaurants/po-poulet/); [structured 5839 business listing](https://www.google.com/maps/search/?api=1&query=Po+Poulet%2C+5839+rue+Jean-Talon+E%2C+Montr%C3%A9al).

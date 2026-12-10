@@ -65,3 +65,15 @@ The 2026-11-14 Yelp report recorded the Saint-Léonard listing as claimed, with 
 **No code changes, no DoorDash activation, no listing edits, no order, no payment, no refund, no deployment, and no external email were performed.**
 
 **Next exact action:** Matt must confirm hours, location scope, and DoorDash merchant ID; administrator must restore Drive; owner must connect Gmail for a future closeout. Only then resume live merchant verification. Do not mark TERMINÉ until all gates are independently passed.
+
+
+## 2026-12-10 18:43 EST — continuation verification
+
+- PR #45 rechecked: OPEN / DRAFT / UNMERGED; head remains `7fb6d05bca540c3f5f4294da8c9c6a894c72ee99`; no combined status checks are attached to this documentation-only head. Existing open PR list confirms #45 remains alongside unrelated PPP work. Do not merge.
+- ON2GO detail page was reopened and now visibly displays 09:00–21:00 daily, 5839 Rue Jean-Talon E, and “not yet on delivery apps; come to the counter.” The ON2GO home snapshot from five days ago also reports 09:00–21:00 and counter-only pickup. Older indexed detail/area pages still report 09:00–23:00. The structured local business result for the exact address reports 11:00–23:00; FindOpen's 26 Oct snapshot also reports 11:00–23:00. Treat 09:00–21:00 as the current published ON2GO display, not as owner-confirmed hours.
+- popoulet.ca was reopened today: heading Po Poulet, “Notre nouveau site arrive bientôt”, with CTA to ON2GO; no native ordering path.
+- Drive Library search repeated for “Po Poulet Saint-Léonard 5839 Jean-Talon master notes hours ordering DoorDash” and “Po Poulet Saint-Léonard fiche maîtresse Drive”; zero results. Plugin directory still reports Google Drive DISABLED_BY_ADMIN / installation NOT_AVAILABLE. No Drive note read or written.
+- Gmail connection is FOUND/installed with granted gmail.modify + profile scopes; no message sent because the project is not 100% LIVE-verified.
+- No DoorDash activation or merchant portal mutation; no orders, payments or refunds. Current public ON2GO page says counter-only and not on delivery apps.
+- Next non-owner work: preserve this source evidence and keep the draft PR current. Owner/admin gates: Matt confirms real daily hours, brand kitchen scope and DoorDash merchant ID; administrator enables Drive. Sandbox/merchant E2E order/payment/refund testing requires explicit owner authorization.
+- Status remains BLOCKED — NOT FINALIZED.
