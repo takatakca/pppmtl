@@ -288,6 +288,31 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     expect(retry.submitted).toMatchObject({ ok: true, data: { paymentUrl: paymentHref } });
   });
 
+  it("rejects a stale cancellation after another worker links a checkout", async () => {
+    const { created, submitted } = await checkout();
+    expect(submitted.ok).toBe(true);
+    const db = await import("../durable-orders.server");
+    const { cancelOrder } = await import("../order-service");
+    // Only the initial read is stale. The conditional write runs on real PostgreSQL.
+    const stale = vi.spyOn(db, "loadDurableOrder").mockResolvedValueOnce(created);
+    try {
+      const result = await cancelOrder(created.id, "changed my mind");
+      expect(result).toMatchObject({ ok: false, error: { code: "not_cancellable" } });
+    } finally {
+      stale.mockRestore();
+    }
+    restart();
+    expect(await loadDurableOrder(created.id)).toMatchObject({
+      status: "SUBMITTED",
+      providerOrderId: session,
+      paymentUrl: paymentHref,
+    });
+    expect(await (await webhook()).json()).toMatchObject({ applied: true, duplicate: false });
+    restart();
+    expect(await (await webhook()).json()).toMatchObject({ applied: true, duplicate: true });
+    expect(printed).toBe(1);
+  });
+
   it("refuses before asking Clover when the database cannot be reached", async () => {
     await closePppDatabaseForTests();
     vi.stubEnv("DATABASE_URL", "postgres://ppp_app:wrong@127.0.0.1:1/pppmtl");
