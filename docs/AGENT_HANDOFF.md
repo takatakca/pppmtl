@@ -1,3 +1,7 @@
+## 2026-12-10 16:47 HNE — PR #43 CI / mergeability follow-up
+
+The first PR CI attempt [48654986404](https://github.com/takatakca/pppmtl/actions/runs/48654986404) failed only at ESLint/Prettier: the new DoorDash mapping object was formatted on one line. Nitro build and TypeScript typecheck had passed before the lint step; PostgreSQL schema/tenant isolation job passed. The formatting issue was corrected in commit `61cb034b90d85f3b42f0d54b7c2773f8e723de9a`. Do not treat the failed run as a clean verification. A subsequent run [48655050577](https://github.com/takatakca/pppmtl/actions/runs/48655050577) was still in progress at last observation and targets an earlier intermediate PR head (`618f38e21300a9ea2c4237c7428676a70c0df9bf)), not the current tip `61cb034b90d85f3b42f0d54b7c2773f8e723de9a`; exact-head CI remains unverified. GitHub reports PR #43 `mergeable=false`, `mergeable_state=dirty`; compare API reports base `361439c` behind by 2 commits and head ahead by 7. Do not merge or deploy until conflicts are reconciled, current-head CI passes, and review is complete.
+
 ## 2026-12-10 16:45 HNE — OOEUF NDG live-ordering audit — NOT FINALIZED (PR #43)
 
 **Scope:** OOEUF / O'OEUFS EXPRESS (NDG), source brand `ooeuf`, official Uber Eats NDG slug and DoorDash store `34525477`, Clover URL `https://www.clover.com/online-ordering/6280`.
