@@ -16,6 +16,13 @@ describe("PPP Deals and Rewards public navigation", () => {
     expect(header).not.toContain('href: "#deals"');
   });
 
+  it("links to Franchise, Careers and Contact from every page", () => {
+    expect(header.match(/navigation\.franchise", href: "\/franchise"/g)).toHaveLength(2);
+    expect(header).toContain('key: "navigation.careers", href: "/careers"');
+    expect(header).toContain('key: "navigation.contact", href: "/contact"');
+    expect(header).not.toContain('href: "#');
+  });
+
   it("routes both Rewards links and the footer to the public rewards page", () => {
     expect(header.match(/navigation\.rewards", href: "\/rewards"/g)).toHaveLength(2);
     expect(footer).toContain('{ key: "navigation.rewards", to: "/rewards" }');

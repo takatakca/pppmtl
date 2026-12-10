@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, ChefHat, Truck, Users, Wrench } from "lucide-react";
+import { ChefHat, Truck, Users, Wrench } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -73,13 +72,6 @@ const roles = [
 
 function CareersPage() {
   const { t, lang } = usePPP();
-  const [submitted, setSubmitted] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState(roles[0]!.en.t);
-
-  const applyHref = pppBusiness.legacyExternalMenuUrl ? null : null;
-
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <PPPHeader />
@@ -157,71 +149,18 @@ function CareersPage() {
         <section className="mx-auto max-w-[40rem] px-3 py-12 sm:px-6 lg:py-16">
           <Reveal>
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              {t("Apply", "Postuler")}
+              {t("Careers", "Carrières", "Empleo")}
             </p>
             <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-5xl">
-              {t("Send us your application", "Envoyez-nous votre candidature")}
+              {t("Ask how to apply", "Comment postuler", "Cómo postularte")}
             </h2>
           </Reveal>
-          {submitted ? (
-            <Reveal delay={80} className="mt-6 border border-border bg-card p-6">
-              <p className="font-display text-2xl uppercase">
-                {t("Thanks — we'll be in touch.", "Merci — nous vous contacterons.")}
-              </p>
-            </Reveal>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSubmitted(true);
-              }}
-              className="mt-6 grid gap-3"
-            >
-              <input
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={t("Full name", "Nom complet")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <input
-                required
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t("Email", "Courriel")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              >
-                {roles.map((r) => (
-                  <option key={r.en.t} value={r.en.t}>
-                    {lang === "fr" ? r.fr.t : r.en.t}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="submit"
-                className="press-tap mt-1 bg-primary py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-              >
-                {t("Submit application", "Envoyer la candidature")}
-              </button>
-              {applyHref && (
-                <a
-                  href={applyHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-1 flex items-center justify-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
-                >
-                  {t("Or apply externally", "Ou postuler ailleurs")}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </form>
-          )}
+          <a
+            href={pppBusiness.phone.href}
+            className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 font-display text-xl uppercase text-primary-foreground focus-ppp"
+          >
+            {t("Call PPP", "Appeler PPP", "Llama a PPP")} · {pppBusiness.phone.display}
+          </a>
         </section>
       </main>
       <PPPFooter />
