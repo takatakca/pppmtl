@@ -1,3 +1,17 @@
+## 10 décembre 2026, 18 h 46 HNE — PPP NDG : preuve post-fusion obtenue, version LIVE en retard
+
+Le [journal de continuité A–E post-PR66](agent-notes/2026-12-10-ppp-ndg-post66-continuation.md) a été complété avec le job GET-only et le smoke Playwright de PR #68. Relecture initiale GitHub faite avant action. PR #40 reste fermée sans fusion/supersédée. PR #66 fusionnée à main 3be6e3b1 ; CI post-merge main [48674563037](https://github.com/takatakca/pppmtl/actions/runs/48674563037) SUCCESS 2/2. Workflow déploiement Coolify [48674801793](https://github.com/takatakca/pppmtl/actions/runs/48674801793) SKIPPED.
+
+**Preuve runtime post-merge :** run GET-only [48674815436](https://github.com/takatakca/pppmtl/actions/runs/48674815436) SUCCESS contre base main 3be. Les deux hôtes ont répondu HTTP 200, mais /healthz rapporte encore SHA c091af6 au début et à la fin. Main 3be n'est donc pas prouvé sur les serveurs. Le contrôle GET a aussi validé 173 items uniques / 17 catégories, descriptions trilingues 173/173 et 17/17, Clover IDs/prices/orderable/FR 173/173, 169 paires images et 4 WebP ciblés avec SHA Git identique ; smoke Playwright desktop FR + mobiles EN/ES : changements de langue, modificateurs, ajout puis nettoyage du panier local, /support et /orders sans erreur/débordement. Aucun checkout/pay, webhook ou envoi cuisine.
+
+**Crawl/static discrepancy :** le crawler statique /orders montre encore l'ancien message, mais la vérification Playwright hydratée du job 48674815436 signale que ce texte n'est pas présent. Les deux hôtes /healthz restent cependant c091. Considérer cela comme cache/hydratation ou artefacts mixtes jusqu'à mesure native ; ne pas affirmer que PR66 est 100 % LIVE.
+
+**PR67 :** head courant 958610c20ef32fa6b615ab500ab49f4672fe954b ; CI exacte [48675482424](https://github.com/takatakca/pppmtl/actions/runs/48675482424) QUEUED/IN_PROGRESS au dernier contrôle. Sur head précédent 2940b842, 21/21 tests PostgreSQL passaient, build/typecheck passaient mais ESLint avait deux erreurs Prettier dans durable-orders.pg.test.ts ; nouvelle tête contient le reformatage. Ancienne tête 73ca574 avait des assertions concurrentes échouées. Attendre le résultat exact du head 958610 avant de proposer merge. PR #68 diagnostique fermée sans fusion ; PR #69 fermée sans fusion.
+
+A–E toujours partielles/bloquées ; E runtime alignement non certifié et preuves production 0/6 : DB/migrations/backup/restore, commande/paiement persisté, webhook signé idempotent, refund, print one-shot, SMTP. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE sur compte Free ; GitHub only. Aucun paiement, commande, refund, merchant edit, DNS ou déploiement. Courriel TERMINÉ non envoyé.
+
+---
+
 ## 10 décembre 2026, 18 h 42 HNE — PPP NDG, vérification post-fusion PR66 (NON FINALISÉ)
 
 Le [journal A–E post-PR66](agent-notes/2026-12-10-ppp-ndg-post66-continuation.md) contient les résultats détaillés et les liens de preuve. PR #40 a été fermée sans fusion et supersédée. PR #66 a ensuite été fusionnée à main au SHA 3be6e3b1c4a2fefe51d6f93dfe481d2b768d9688 ; CI exacte PR #66 48673851994 SUCCESS 2/2. Main post-fusion CI 48674563037 : PostgreSQL job SUCCESS, typecheck/lint/tests/build encore IN_PROGRESS au dernier relevé. Coolify Actions deploy 48674801793 SKIPPED.
