@@ -11,9 +11,9 @@ Règle de dépôt appliquée : branche documentaire séparée, aucun historique 
 ## 2. État GitHub
 
 - Dépôt : https://github.com/takatakca/pppmtl ; branche de release `main`.
-- HEAD main observé : `2784fba1d97b3f414d4cfaf4caff8c7e78ca9a98`.
-- CI main [48447438328](https://github.com/takatakca/pppmtl/actions/runs/48447438328) : SUCCESS, 2 tâches sur 2 (typecheck/lint/tests/Nitro build + PostgreSQL schema/tenant isolation).
-- Déploiement Coolify lié au HEAD main [48447660311](https://github.com/takatakca/pppmtl/actions/runs/48447660311) : SKIPPED. Une CI verte ne signifie pas que le commit est en production.
+- HEAD main observé : `361439ca2fed9c950b1017e60bd3d77376c0675e`.
+- CI main [48588635933](https://github.com/takatakca/pppmtl/actions/runs/48588635933) : SUCCESS, 2 tâches sur 2 (typecheck/lint/tests/Nitro build + PostgreSQL schema/tenant isolation).
+- Déploiement Coolify lié au HEAD main [48588813037](https://github.com/takatakca/pppmtl/actions/runs/48588813037) : SKIPPED. Une CI verte ne signifie pas que le commit est en production.
 - Le dernier SHA runtime directement rapporté dans le journal GitHub est `67914b0db2dca657aa38a17a419cb24396b231be`, mesuré le 9 décembre à 16:46:46 HNE. Le journal du 10 décembre 01:51 rapporte que les quatre commits entre ce SHA et main `2784fba` étaient uniquement documentaires ; le code applicatif est donc identique à la dernière version LIVE mesurée, mais le SHA exact du processus en cours n'a pas été re-mesuré. `/healthz` est inaccessible au lecteur web dans cette reprise.
 - PR [#36](https://github.com/takatakca/pppmtl/pull/36), « PPP Express — favorites and repeat orders » : OPEN, DRAFT, UNMERGED, mergeable=false / dirty. Head `31862cfecce7826e3205d14517d93f5964e6f54b`; la comparaison précédente le donne divergent du main (184 ahead, 20 behind). Ne pas fusionner automatiquement.
 - PR [#38](https://github.com/takatakca/pppmtl/pull/38), audit de domaine/ON2GO : OPEN, DRAFT, UNMERGED, documentation seulement. Son commit de journal `3969c4490d45b84eaed8be104084ab12a2e07fb9` a une CI exacte [48493336498](https://github.com/takatakca/pppmtl/actions/runs/48493336498) SUCCESS 2/2 ; déploiement [48493441395](https://github.com/takatakca/pppmtl/actions/runs/48493441395) SKIPPED.
@@ -67,7 +67,7 @@ Règle de dépôt appliquée : branche documentaire séparée, aucun historique 
 
 ### E — Production, intégrité et opérations
 
-- CI main 48447438328 : SUCCESS 2/2 ; Coolify deploy 48447660311 : SKIPPED.
+- CI main 48588635933 : SUCCESS 2/2 ; Coolify deploy 48588813037 : SKIPPED.
 - Dernier SHA runtime rapporté : `67914b0d...` (9 déc. 16:46:46 HNE), pas de mesure plus récente ; le endpoint `/healthz` ne s'ouvre pas via le lecteur web.
 - Le code source contient les adapters PostgreSQL et les tables de commandes durables/outbox, mais les en-têtes SQL de `0001_ppp_orders.sql`, `0002_ppp_atomic_payments.sql` et `0003_ppp_fulfillment_leases.sql` portent encore la mention **NOT YET APPLIED / NOT APPLIED**. Un ancien worklog rapporte une application des migrations 0001–0003 le 29 octobre ; sans accès à l'historique de migration de la base de production, cette contradiction documentaire ne peut pas être tranchée. Migration 0004 reste également à vérifier.
 - Les tests CI utilisent une base PostgreSQL éphémère et ne prouvent pas la base de production, les secrets Clover, le webhook marchand signé, les sauvegardes/restauration, les workers, l'impression physique, l'envoi SMTP, les remboursements ou le SHA réellement servi.
