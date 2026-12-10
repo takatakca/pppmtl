@@ -1,3 +1,18 @@
+## 2026-12-10 18:46 HNE — PPP NDG : CI main verte, runtime public reste à l'ancien SHA
+
+Référence : [journal post-PR66](docs/agent-notes/2026-12-10-ppp-ndg-post66-continuation.md).
+
+- Main 3be6e3b1 (PR #66 reçus fusionnée), CI 48674563037 SUCCESS 2/2. Deploy 48674801793 SKIPPED.
+- Observation GET-only PR #68 [48674815436](https://github.com/takatakca/pppmtl/actions/runs/48674815436) SUCCESS. Les deux domaines servent encore /healthz commit c091af6 à 18:43 HNE (HTTP 200, identique avant/après). Ce n'est pas le main 3be6. Catalogue public 173/17, trilingue complet, Clover 173/173, 169 paires d'images et 4 WebP SHA Git identiques. Playwright desktop FR et mobile EN/ES, modificateur + panier local puis vide, aucune erreur.
+- /order et /menu publics visibles. /orders crawler statique vieux texte, mais smoke Playwright hydraté ne retrouve pas ce texte ; runtime/caches non alignés à investiguer.
+- PR #67 head 958610c20ef32fa6b615ab500ab49f4672fe954b, CI 48675482424 encore pending/in progress. Ancienne tête 2940b842 : 21 tests PostgreSQL verts, lint échoué sur 2 erreurs Prettier ; nouvelle tête a reformatté le fichier. Plus ancien 73ca574 avait 2 assertions PostgreSQL échouées. Ne pas fusionner sans CI exacte verte.
+- PR #68 fermée sans fusion après preuve. PR #40 supersédée/fermée sans fusion. Documentation actuelle via PR #71 draft/non fusionnée.
+- A/B/D partielles ; C Rewards non actif ; E SHA post-merge non LIVE (runtime c091), preuves opérationnelles 0/6. Drive indisponible sur compte Free, aucune sync Drive revendiquée. Aucun paiement ou déploiement.
+
+NON FINALISÉ — aucune clôture ni email TERMINÉ.
+
+---
+
 ## 2026-12-10 18:42 HNE — PPP NDG post-PR66 : SHA LIVE post-fusion en attente
 
 Référence de preuve : [journal PPP NDG post-PR66](agent-notes/2026-12-10-ppp-ndg-post66-continuation.md).
