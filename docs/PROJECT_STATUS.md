@@ -1,3 +1,16 @@
+## 2026-12-10 16:47 HNE — PR #36 and downstream readiness (NOT FINALIZED)
+
+- PR #36 remains OPEN / DRAFT / UNMERGED; head `31862cfecce7826e3205d14517d93f5964e6f54b`, base recorded as `1d368f1499d6cfc79580dfa879ba2acb037a6e18`; GitHub says `mergeable=false`.
+- Main at audit start: `2784fba1d97b3f414d4cfaf4caff8c7e78ca9a98`. Main is 20 commits ahead of historical PR base; feature and main have diverged, PR is 20 commits behind current main. Do not merge/rebase without explicit history-safe reconciliation.
+- Exact PR-head CI [48170817390](https://github.com/takatakca/pppmtl/actions/runs/48170817390) SUCCESS 2/2. TypeScript, lint, Nitro, 326 tests passed / 14 skipped; PostgreSQL ephemeral tenant isolation/payment/worker/durable-order checks passed. PPP Express tests 4/4; Voice 31/31. CI does not establish live browser/mobile behavior or production runtime.
+- Express favorites are local browser state; TAKATAK customer backend disabled. Voice source has EN/FR/ES parsing and safe review but no certified browser/mic/mobile order E2E.
+- Rewards remains inactive; LOY4LTY issue #5 and merchant/webhook/refund/terms gates open. Schedule has no PPP future-slot contract. Group has no durable tenant-scoped participant/invitation/payer model. R/H/G acceptance grids remain BLOCKED/NOT RUN.
+- Consent/legal, coupons, production runtime SHA, DB backups/restore, webhook replay, print-once and real Clover payment/refund remain unverified.
+- Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`; GitHub-only documentation updated. Audit note: `docs/agent-notes/2026-12-10-pr36-continuation-audit.md`.
+- Status: EN COURS — NON FINALISÉ. No source changes, merge, deployment, payment/refund, merchant write, or completion email.
+
+---
+
 ## 2026-12-09 20:16 HNE — Matt directive (c): ON2GO domain expansion blocked
 
 Owner requests `pppmtl.com` be created in ON2GO and connected at zero cost to the existing PPP site, followed by the other restaurant-name `.on2go.ca` hosts, each with its own logo. The repo already has a multi-brand, brand-by-host architecture and per-host appearance/canonical SEO; this supports reuse of the existing codebase, not proof of the ON2GO configuration.
