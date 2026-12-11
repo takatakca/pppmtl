@@ -30,7 +30,7 @@ jobs:
           echo "Expected main SHA: $main_sha"
 
       - name: Test exact release and apex/www parity rules
-        run: python3 -m unittest scripts.test_ppp_p0_get_proof_20261211 -v
+        run: python3 -m unittest discover -s scripts -p 'test_ppp_p0_get_proof_20261211.py' -v
 
       - name: Verify both public domains, OOEUF page and release SHA without mutations
         run: python3 -u scripts/ppp-p0-get-proof-20261211.py

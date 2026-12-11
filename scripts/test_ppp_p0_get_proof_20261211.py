@@ -1,6 +1,9 @@
+import sys
 import unittest
+from pathlib import Path
 
-from scripts.ppp_p0_get_proof_20261211 import HOSTS, validate_release_shas
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ppp_p0_get_proof_lib import HOSTS, validate_release_shas
 
 
 class ReleaseShaValidationTests(unittest.TestCase):
