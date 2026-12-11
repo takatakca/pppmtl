@@ -1,0 +1,17 @@
+name: PPP P0 anonymous GET-only release proof
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  public-readonly:
+    if: github.head_ref == 'audit/ppp-p0-gets-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify both public SHA and public pages without mutations
+        run: python3 -u scripts/ppp-p0-get-proof-20261211.py
