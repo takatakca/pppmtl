@@ -108,3 +108,33 @@ Aucun achat, commande, paiement, remboursement, email, écriture marchand, chang
 - **Équipe technique** — connecter le parseur vocal à l'interface avec confirmation humaine explicite avant commande, corriger le locale ES et tester micro/mobile/clavier/lecteur d'écran.
 
 Aucun achat, commande, paiement, remboursement, écriture marchand, changement DNS/secret, déploiement/restart, donnée personnelle approuvée/partagée ou email. **État : CI verte et runtime public SHA = main; PR en brouillon et mergeable=false; production 0/6; NON FINALISÉ À 100 %.**
+
+
+# PPP Pizzeria — contrôle public et état GitHub, 11 décembre 2026, 12 h 20 HNE
+
+## Main / PR / CI — revalidation du HEAD
+- `main` est toujours exactement `07a81de39dd5f0c28af99d144a74cd3ee569e131` (compare ref `main` → SHA = identical).
+- CI exacte main [48832971705](https://github.com/takatakca/pppmtl/actions/runs/48832971705) : **SUCCESS 2/2**. Job PostgreSQL schema/tenant isolation/durable-order tests et job Nitro build/TypeScript/lint/full tests tous deux verts.
+- PR #79 : **OPEN / DRAFT / UNMERGED / mergeable=true** à la dernière lecture; base `7e919ef6d848710a50eb8cf2a485af3c6db7151e`, head `0ada14e95010c857ae326f4ba570671ba4f8fe50`; compare current main → head **13 ahead / 7 behind**, exactement deux chemins différents : `src/lib/voice-order.ts`, `src/lib/voice-order.test.ts`. CI exacte du head [48827100657](https://github.com/takatakca/pppmtl/actions/runs/48827100657) **SUCCESS 2/2**. Garder DRAFT : parser toujours autonome, non connecté à `/order`, `ItemSheet` ou panier; UI de confirmation ligne par ligne, locale de reconnaissance ES, essais micro/device/mobile/clavier/focus/lecteur d'écran manquants.
+- Fallback Coolify main [48827583026](https://github.com/takatakca/pppmtl/actions/runs/48827583026) : **SKIPPED**; logs/queue natifs Coolify inaccessibles. Aucun déploiement/redémarrage.
+- Les commits de notes ajoutés dans cette session sont documentaires uniquement; aucun code applicatif touché.
+
+## Preuve publique fraîche — tentative 14 GET-only
+- Run [48720289924, tentative 14](https://github.com/takatakca/pppmtl/actions/runs/48720289924), job `150159437809`, démarré 2026-12-11 17:19:59 UTC et exécuté 17:20:06–17:20:07 UTC (**12:20:06–12:20:07 HNE**).
+- Le workflow a `permissions: contents: read`, checkout `persist-credentials: false`; script audité : GET anonymes uniquement, aucun cookie/auth/header client, POST, panier, checkout, API Clover, commande ou paiement.
+- Apex `pppmtl.com` et `www.pppmtl.com` : les deux `/healthz` = HTTP 200, `status=ok`, SHA servi **exact `07a81de39dd5f0c28af99d144a74cd3ee569e131`**, identique au HEAD main. Les six autres GET (`/orders`, `/support/order`, `/locations/saint-leonard` sur les deux hôtes) = HTTP 200. Total **8/8 HTTP 200**, `PROBE_VALID=True failures=0`.
+- Le script affiche `MAIN_RELEASE_MATCHES_BOTH=False` car `TARGET_MAIN` est codé en dur sur l'ancien SHA `84cb2f461e51fa232c97e0a03db181f88c236e1a`; ce booléen et le NOTICE associé sont périmés. Les valeurs réellement lues `served=` aux deux hôtes sont toutes deux `07a81de39dd5f0c28af99d144a74cd3ee569e131`. Aucun déploiement entrepris.
+- Crawl web public du jour : homepage 173 articles; `/order` 17 catégories et panier vide `$0.00`; `/orders` reste sur « Loading orders… » en SSR/crawler; Saint-Léonard affiche l'adresse 5839 Rue Jean-Talon E, heures publiées chaque jour 11:00–23:00, lien Uber Eats/menu, et « Online ordering unavailable here ». Le lecteur web ne peut pas ouvrir directement `/healthz`; la sonde runner ci-dessus est la preuve santé. Les heures et le statut boutique restent à faire confirmer par le propriétaire.
+- Aucune session cliente authentifiée n'a été ouverte; aucun historique personnel n'a été lu/partagé.
+
+## Drive / production / propriétaires
+- Google Drive vérifié encore **DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false**. Aucun accès/écriture/synchronisation n'est possible ici; ne pas prétendre que le journal Drive est synchronisé. Étape exacte : administrateur Workspace rend le connecteur disponible; ensuite copier le journal PPP existant et relire le document pour valider.
+- Production toujours **0/6 preuves** : (1) PostgreSQL production migrations 0001–0003/RLS/rôle `ppp_app`/privilèges/backup+restore; (2) commande Clover durable/Hosted Checkout/paiement/réconciliation; (3) webhook HMAC signé et rejeu/idempotence durable après restart; (4) refund flow (aucun refund effectué); (5) impression physique exactement une fois et reprise worker/outbox; (6) preuve SMTP de reçu livré (aucun email envoyé).
+- **Opérateur** : rapport strictement lecture seule, expurgé, pour Coolify resource `r13hz1mmbi4eeoc6ssxbvxnv` : révision/image/conteneur/health/logs/events; DB migration history et `ppp_app`/RLS/privilèges; backup le plus récent et résultat de restore; outbox/worker/scheduler; webhook statut/présence seulement; file et preuve d'impression exactly-once/recovery; SMTP et preuves de livraison déjà existantes. Sans secrets, tokens, cookies ou PII; pas de restart/deploy.
+- **Matt / propriétaire** : décisions écrites sur Poutine Steak master **7,56 $ vs Clover 9,00 $**, cheesecake entier **60,00 $ vs Clover 66,58 $**; approbation des photos Pizza Tacos, Combo #5, Combo #7, Cheesecake Fraise; confirmation des heures publiées et canaux/IDs officiels. Aucun changement catalogue/marchand avant accord.
+- **Équipe technique** : intégrer le parseur vocal et confirmer humainement chaque ligne avant tout ajout/commande; locale ES correcte, tests réels micro, mobile, clavier/focus et lecteur d'écran.
+- Le test anonyme Chromium précédent `48806879435` voit un état vide « No orders » après hydratation; l'accès à l'historique d'un client réel exige un navigateur existant déjà autorisé avec son cookie reçu PPP signé. Ne pas créer une commande de test ni contourner via téléphone/email.
+
+**Correction importante au bloc 11 h 48 ci-dessus :** la PR #79 est actuellement `mergeable=true` (toujours DRAFT/UNMERGED), et la nouvelle tentative 14 prouve maintenant le SHA exact de `main` (`07a81de39dd5f0c28af99d144a74cd3ee569e131`) sur apex et www. Les anciens champs d'état ont été remplacés par ceux du présent bloc.
+
+Aucun achat/commande/paiement/refund, aucune écriture marchand, modification DNS/secrets, déploiement/restart, partage de données personnelles ou email. **LIVE SHA = MAIN exact sur les deux domaines; CI main + PR head verte; production 0/6; Drive bloqué admin; NON FINALISÉ À 100 %.**
