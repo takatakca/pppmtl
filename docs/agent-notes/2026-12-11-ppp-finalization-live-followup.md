@@ -138,3 +138,38 @@ Aucun achat, commande, paiement, remboursement, écriture marchand, changement D
 **Correction importante au bloc 11 h 48 ci-dessus :** la PR #79 est actuellement `mergeable=true` (toujours DRAFT/UNMERGED), et la nouvelle tentative 14 prouve maintenant le SHA exact de `main` (`07a81de39dd5f0c28af99d144a74cd3ee569e131`) sur apex et www. Les anciens champs d'état ont été remplacés par ceux du présent bloc.
 
 Aucun achat/commande/paiement/refund, aucune écriture marchand, modification DNS/secrets, déploiement/restart, partage de données personnelles ou email. **LIVE SHA = MAIN exact sur les deux domaines; CI main + PR head verte; production 0/6; Drive bloqué admin; NON FINALISÉ À 100 %.**
+
+
+# PPP Pizzeria — nouvelle revalidation complète, 11 décembre 2026, 12 h 44 HNE
+
+## MAIN / CI / PR
+- HEAD main confirmé : `14808285307fc0b8f71fc474b5dfe7b6c724db9f` (compare `main` vers ce SHA = identical).
+- CI exacte du HEAD main [48837754881](https://github.com/takatakca/pppmtl/actions/runs/48837754881) : **SUCCESS 2/2**. Les jobs PostgreSQL schema/tenant isolation et Nitro build/TypeScript/lint/full tests ont tous les deux réussi.
+- Depuis le SHA applicatif auparavant prouvé `07a81de39dd5f0c28af99d144a74cd3ee569e131`, le compare vers main contient **4 commits / 0 behind, 8 chemins de documentation/WORKLOG uniquement**. Aucun changement de code applicatif; la sonde fraîche ci-dessous confirme maintenant le SHA exact du nouveau HEAD.
+- PR #79 : **OPEN / DRAFT / UNMERGED / mergeable=true** au dernier contrôle. Base/merge-base `7e919ef6d848710a50eb8cf2a485af3c6db7151e`, head `0ada14e95010c857ae326f4ba570671ba4f8fe50`; compare main → head **13 ahead / 11 behind**, exactement deux chemins différents : `src/lib/voice-order.ts`, `src/lib/voice-order.test.ts`. CI exacte PR [48827100657](https://github.com/takatakca/pppmtl/actions/runs/48827100657) **SUCCESS 2/2**. Garder DRAFT : le parser reste autonome/non connecté à `/order`, `ItemSheet` ou au panier; UI de revue/confirmation ligne par ligne, locale de reconnaissance ES, essais micro/appareil, mobile, clavier/focus et lecteur d'écran manquent.
+- Le fallback Coolify associé au HEAD main, [48837907180](https://github.com/takatakca/pppmtl/actions/runs/48837907180), est **SKIPPED**. Ce n'est pas une preuve de succès/échec du Coolify natif; ses logs/events/queue restent inaccessibles. Aucun déploiement ou redémarrage n'a été tenté.
+
+## Preuve publique fraîche — tentative 16, GET-only anonyme
+- Run [48720289924, attempt 16](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/16), job `150175526343`, déclenché à 12:44:14 HNE; requêtes 12:44:22–12:44:23 HNE le 11 décembre 2026.
+- Sur `pppmtl.com` ET `www.pppmtl.com`, `/healthz` répond HTTP **200**, `status=ok`, SHA servi exactement `14808285307fc0b8f71fc474b5dfe7b6c724db9f` sur les deux hôtes, égal au HEAD main courant. Six autres GET (`/orders`, `/support/order`, `/locations/saint-leonard` sur chaque hôte) répondent également HTTP **200** : **8/8**, `PROBE_VALID=True failures=0`.
+- Le workflow conserve `permissions: contents: read` et checkout `persist-credentials: false`; son script effectue uniquement des GET anonymes/no-cache, sans cookies, auth, POST, API Clover, panier, checkout, commande ni paiement.
+- Le script affiche toujours `MAIN_RELEASE_MATCHES_BOTH=False` / NOTICE, car `TARGET_MAIN` est codé en dur à l'ancien SHA `84cb2f461e51fa232c97e0a03db181f88c236e1a`. Les deux champs réellement observés `served=` sont identiques au SHA exact `14808285307fc0b8f71fc474b5dfe7b6c724db9f`. Le comparateur du script est périmé; ce marqueur n'indique pas une divergence runtime. Cette sonde 16 remplace les tentatives précédentes 14/15 et prouve maintenant l'égalité exacte runtime/main.
+- Vérification web du même jour : accueil 173 articles; `/order` 17 catégories et panier vide `$0.00`; `/orders` SSR « Loading orders… »; fiche Saint-Léonard 5839 Rue Jean-Talon E, tous les jours 11 h–23 h, lien menu Uber Eats, « Online ordering unavailable here ». Le lecteur web ne récupère pas `/healthz`; la preuve santé provient du runner.
+- Aucune session cliente authentifiée n'a été ouverte; aucun historique privé consulté/partagé. Le test Chromium anonyme historique `48806879435` voyait « No orders » après hydratation, ce qui ne prouve pas l'historique réel d'un client.
+
+## Portes de production toujours ouvertes — 0/6
+1. **PostgreSQL production** : historique de migrations 0001–0003, RLS, rôle limité `ppp_app`, privilèges, backup et restauration vérifiée.
+2. **Commande/paiement** : commande Clover durable, Hosted Checkout réel et rapprochement non prouvés.
+3. **Webhook** : HMAC signé en production et idempotence/rejeu durable après reprise non prouvés.
+4. **Refund** : parcours non prouvé; aucun remboursement réel exécuté.
+5. **Cuisine** : preuve physique d'impression exactement une fois et récupération worker/outbox non fournie.
+6. **Reçu SMTP** : preuve de livraison réelle non fournie; aucun email envoyé dans ce mandat. N'utiliser que des traces existantes expurgées ou un sink sandbox non délivrant.
+
+### Blocages et prochaines actions exactes
+- **Opérateur hébergement/Coolify** — fournir un instantané strictement lecture seule et expurgé pour la ressource PPP `r13hz1mmbi4eeoc6ssxbvxnv`: révision/image/conteneur/health/logs/events; migrations DB, rôle `ppp_app` et RLS/privilèges; dernier backup et preuve restore; outbox/worker/scheduler; webhook présence/statut uniquement sans secret; file imprimante et preuves exactly-once/reprise; SMTP et preuves existantes de réception. Sans secret/token/cookie/PII, sans redémarrage ni déploiement.
+- **Matt / propriétaire** — décision écrite pour Poutine Steak master **7,56 $ vs Clover 9,00 $**, cheesecake entier **60,00 $ vs Clover 66,58 $**; approbation des photos Pizza Tacos, Combo #5, Combo #7, Cheesecake Fraise; confirmation des heures publiées et canaux officiels/IDs par succursale. Aucun changement catalogue/marchand sans approbation.
+- **Administrateur Workspace** — Google Drive confirmé **DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false**. Action : rendre le connecteur disponible, puis copier ce journal dans le dossier maître PPP et relire le document. Aucune synchronisation n'est revendiquée.
+- **Équipe technique** — raccorder le parseur vocal à l'UI avec confirmation explicite de chaque ligne avant toute commande; corriger locale ES; valider micro réel, mobile, clavier/focus et lecteur d'écran.
+- **Parcours historique client** — vérifier uniquement dans un navigateur existant déjà autorisé portant le cookie reçu PPP signé; aucune commande test, aucun contournement via téléphone/email.
+
+Aucun achat, commande, paiement, refund, écriture marchand, DNS/secret, déploiement/redémarrage, approbation/partage de donnée personnelle ou email. **Main CI 2/2; PR #79 CI 2/2 et DRAFT; runtime SHA exact = main sur apex/www, 8/8 GET 200; Coolify fallback SKIPPED; Drive admin-disabled; production 0/6; NON FINALISÉ À 100 %.**
