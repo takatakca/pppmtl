@@ -541,3 +541,18 @@ Ne pas fermer OOEUF NDG tant que les actions ci-dessus ne sont pas acquises. [Au
 - [ ] Workspace admin: restore Google Drive (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false); then sync existing Po Poulet record and verify read-back.
 - [ ] Exact CI on new PR head and main must be rechecked; preserve PR #45 DRAFT/UNMERGED pending stale API base/diff reconciliation and owner/operator/admin gates.
 - [ ] Merchant E2E only if separately authorized, sandbox/no-charge. No paid/live order.
+
+## 11 December 2026, 13:20 HNE — Po Poulet current disposition
+
+- [x] Synchronize latest main into the Po Poulet branch using non-rewriting two-parent merge; preserve both histories.
+- [x] Main CI [48845685129](https://github.com/takatakca/pppmtl/actions/runs/48845685129) SUCCESS 2/2.
+- [x] Exact PR head CI [48845958242](https://github.com/takatakca/pppmtl/actions/runs/48845958242) SUCCESS 2/2.
+- [x] Direct compare 23 ahead / 0 behind; nine documentation-only paths; no application source/config/test changes.
+- [ ] **Matt:** confirm written actual hours at 5839 Rue Jean-Talon E (11:00–23:00 source/test vs 09:00–21:00 ON2GO public display).
+- [ ] **Matt:** confirm exact approved DoorDash merchant/store ID; keep 34494017 inactive until approved; never substitute 32501399 (Poulet Poulet) or excluded 27982486.
+- [ ] **Coolify operator:** redacted read-only popoulet.ca + www host/app mapping, served SHA, GET health/readiness, native release/log status; no restart/deploy.
+- [ ] **Workspace admin:** restore Google Drive (`DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`), then update existing Po Poulet Drive note and verify read-back.
+- [ ] Reconcile stale PR API base SHA / changed_files count; retain #45 OPEN/DRAFT/UNMERGED until external gates are closed.
+- [ ] Any merchant E2E requires separate authorisation and sandbox/no-charge. No live paid order.
+
+Po Poulet remains **NOT FINALIZED** until all unchecked items above are completed.
