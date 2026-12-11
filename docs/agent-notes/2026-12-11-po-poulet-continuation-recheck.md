@@ -32,3 +32,14 @@ Continues the existing Po Poulet PR #45 work; no reset. All public pages were op
 5. **PR #45:** recheck latest main, exact-head CI, direct compare and API base/diff metadata after sync; retain DRAFT until all external gates clear.
 
 **Status: BLOCKED — NOT FINALIZED.** Previous current-main and PR-head CI are green, but the latest main CI was in progress at this checkpoint; owner hours/store ID, native runtime/deployment evidence, Drive restoration/sync and authorised no-charge merchant proof remain open. No purchase, order, payment, refund, listing/hour edit, DoorDash activation, deployment/restart, DNS/secret change, personal-data approval/sharing or email was performed.
+
+## Final CI recheck — 11 December 2026, 13:16 HNE
+
+- Current main remains `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`; exact main CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) **SUCCESS 2/2**.
+- Synced PR head remains `f412d3bbd98d9320c5796e15f360f24798bf8f8b`; exact CI [48845392825](https://github.com/takatakca/pppmtl/actions/runs/48845392825) has now completed **SUCCESS 2/2**. PostgreSQL schema/tenant isolation and typecheck/lint/tests/server build jobs both completed successfully.
+- Direct compare remains **17 ahead / 0 behind**, merge base exactly current main; eight changed paths all documentation only.
+- PR #45 remains OPEN / DRAFT / UNMERGED; GitHub API still reports stale base SHA `321c910e3dc623aacbae6a8c1e952a6261553c52` and `changed_files=131`, unlike the eight-path direct compare. Keep draft; do not merge while API presentation and external gates remain open.
+- Latest fallback [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) **SKIPPED**; native Coolify state still not proved. Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no sync.
+- Owner blockers unchanged: Matt confirms real hours (source/test 11:00–23:00 vs ON2GO 09:00–21:00) and exact approved DoorDash store ID (`34494017` remains inactive); operator supplies redacted native host/SHA/health/release read-only evidence; Workspace administrator restores Drive before sync/read-back.
+
+**Result: exact main and PR CI green; documentation branch reconciled; Po Poulet not 100% LIVE certified pending external gates.** No merchant writes, paid/live order, purchase, payment, refund, deployment/restart, personal-data approval/sharing or email.
