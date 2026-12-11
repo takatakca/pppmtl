@@ -1213,3 +1213,15 @@ Bloqueurs : owner tranche footer + déjeuner téléphonique; Matt/opérateur val
 5. **PR #45:** recheck latest main, exact-head CI, direct compare and API base/diff metadata after sync; retain DRAFT until all external gates clear.
 
 **Status: BLOCKED — NOT FINALIZED.** Previous current-main and PR-head CI are green, but the latest main CI was in progress at this checkpoint; owner hours/store ID, native runtime/deployment evidence, Drive restoration/sync and authorised no-charge merchant proof remain open. No purchase, order, payment, refund, listing/hour edit, DoorDash activation, deployment/restart, DNS/secret change, personal-data approval/sharing or email was performed.
+
+## Po Poulet — exact-head final recheck, 11 December 2026, 13:16 HNE
+
+- `main` `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`: CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) **SUCCESS 2/2**.
+- PR #45 head `f412d3bbd98d9320c5796e15f360f24798bf8f8b`: exact CI [48845392825](https://github.com/takatakca/pppmtl/actions/runs/48845392825) **SUCCESS 2/2**. PostgreSQL schema/tenant-isolation and Nitro/TypeScript/lint/tests jobs passed.
+- Direct compare current main → branch: **17 ahead / 0 behind**, merge base exactly current main; eight changed paths are docs only. No app source/config/test changes.
+- PR remains **OPEN / DRAFT / UNMERGED**. GitHub API still reports stale base SHA `321c910e3dc623aacbae6a8c1e952a6261553c52` and changed_files 131, inconsistent with direct compare. Do not merge until API presentation reconciles and external gates close.
+- Latest Coolify fallback [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) **SKIPPED**; native deployment/revision/readiness remain unknown. Operator must deliver sanitised read-only host/app mapping, served SHA, GET health/readiness, native release/log state.
+- Drive still `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no note read/written/synced. Workspace admin must restore Drive, then sync existing Po Poulet note and read back.
+- Matt must confirm actual hours for 5839 Jean-Talon E (source/test 11:00–23:00 vs ON2GO 09:00–21:00) and confirm exact approved DoorDash store ID; 34494017 stays live:false, 32501399 is Poulet Poulet, 27982486 excluded.
+
+**CI and documentation sync complete; Po Poulet remains NON FINALISÉ until owner/operator/admin/merchant gates close.** No purchase, order, payment, refund, merchant write, listing/hour change, DoorDash activation, deployment/restart, DNS/secret change, personal-data approval/sharing or email.
