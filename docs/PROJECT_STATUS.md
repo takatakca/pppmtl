@@ -1,3 +1,14 @@
+## 2026-12-11 09:12 HNE — audit public actualisé (NON FINALISÉ)
+
+- Public homepage/menu are reachable; current catalogue shows 173 items / 17 categories. `/order` renders a menu/cart shell with a $0.00 summary, not verified checkout. No order/payment was attempted.
+- `/orders` stayed at “Loading orders…” in the current public read; `/track` presents order-channel choices but no receipt lookup was tested. Two operational branches are listed; Saint-Léonard explicitly says PPP online ordering is unavailable there.
+- Rewards registration/points, online gift-card purchase and live offers remain inactive per their own public pages. Public review snippet is 4.0/21 with last sync 2026-08-09; refresh the data.
+- `/healthz` status/body/served SHA are unknown: web reader inaccessible and audit container DNS failed. Neither is evidence of production outage. No LCP/INP/CLS/Lighthouse or real mobile/browser acceptance was captured.
+- Footer subscription controls conflict with “email offers unavailable” messaging. Validate policy links, consent and forms.
+- Detailed evidence and P0/P1/P2 actions: `docs/agent-notes/2026-12-11-ppp-public-live-audit.md`.
+- Google Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`; no Drive write. No code/PR/deploy/merchant/payment/customer-data changes; no email.
+- Status: **PUBLIC SITE ACCESSIBLE; RELEASE NOT CERTIFIED; NOT FINALIZED**.
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
