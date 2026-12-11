@@ -1,3 +1,13 @@
+## 2026-12-10 — Po Poulet separate-brand audit checkpoint
+
+PR #45 is an active, documentation-only Po Poulet audit branch, separate from PPP public/source PRs. It remains OPEN / DRAFT / UNMERGED. Its prior head `74a420ad0d5cf32ed4b6a335208639b304332b65` had CI run 48682413391 in progress; main advanced after that head. Reconcile without rewriting Lovable history and verify direct diff/new-head CI before any merge.
+
+Current ON2GO detail/home show 09:00–21:00 and counter-only at 5839 Rue Jean-Talon E; older ON2GO snapshots show 09:00–23:00; historical third-party records show 11:00–23:00. Actual hours are not owner-confirmed. Source/docs/tests still conflict on Hochelaga scope and DoorDash IDs. No code/listing changes.
+
+Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`; canonical Drive notes cannot be synced and current main says do not retry. Gmail connected, no completion email. No order/payment/refund/deployment. Status **BLOCKED — NOT FINALIZED**.
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.

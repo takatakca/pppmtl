@@ -1,3 +1,13 @@
+## 2026-12-10 — Po Poulet continuation — BLOCKED, no live writes
+
+PR #45 is the separate Po Poulet documentation audit; keep it separate from PPP source PRs. Current ON2GO detail and homepage display 09:00–21:00 at 5839 Rue Jean-Talon E and counter-only; older ON2GO indexed pages show 09:00–23:00; historical third-party records show 11:00–23:00. Matt must confirm actual hours.
+
+Current main `84cb2f461e51fa232c97e0a03db181f88c236e1a` still conflicts on scope: comment/docs say Saint-Léonard only, while source kitchen array/tests include Hochelaga. Po Poulet DoorDash `34494017` is inactive; `32501399` is separate Poulet Poulet and annotated “Active (closed)”; `27982486` remains prohibited. No source or marketplace change until Matt confirms scope/store mapping.
+
+Previous PR head `74a420ad0d5cf32ed4b6a335208639b304332b65` had CI 48682413391 in progress. Current main advanced; the branch is being reconciled with a non-rewriting two-parent merge. PR API metadata still reports stale base SHA and 117 files; verify direct compare against current main and new-head CI before any merge. Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`; main says do not retry. Gmail connected; no closeout email. No order/payment/refund, DoorDash activation, listing edit or deployment.
+
+Next: complete current-main merge; verify new-head CI and direct PR diff; Matt confirms hours/scope/store ID; admin restores Drive if required; owner authorizes merchant sandbox E2E. No TERMINÉ until all LIVE gates independently pass.
+
 ## 10 décembre 2026, 19 h 30 HNE — PPP Direct, annulations et reprise des reçus
 
 La [PR nº 67](https://github.com/takatakca/pppmtl/pull/67) a été fusionnée à `a7d601ad` après les [deux contrôles réussis](https://github.com/takatakca/pppmtl/actions/runs/48676170672) à `7471719e`. La [nº 74](https://github.com/takatakca/pppmtl/pull/74) à `46ad3008` inclut le complément Drive de 9 382 octets. Les changements suivants se limitent aux écarts constatés depuis ce correctif. L’annulation est conditionnelle à l’état en base. Une demande bancaire en cours bloque l’annulation. La tablette libère la clé du panier après annulation enregistrée. Le reçu de secours masque les liens de paiement. La règle de lien Interac se limite aux demandes ACTC de montant concordant sur interac.ca ou ses sous-domaines, selon les exemples du dépôt. Le comportement du marchand reste à confirmer.
