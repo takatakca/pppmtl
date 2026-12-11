@@ -1204,3 +1204,10 @@ Main exact f15dc59063b9bf12186043fa25616a45ead8238e; CI 48848193724 SUCCESS 2/2;
 ## OOEUF NDG — handoff 11 décembre 2026, 13:45 HNE
 
 Main ba114fe2a96bc693c7dd4dc7c587f814301ee7b9; CI 48849900422 SUCCESS 2/2; Coolify 48850829677 SKIPPED. PR #43 merged. PR #80 fix probe OPEN/DRAFT/UNMERGED head 46f41cc, CI 48850679122 SUCCESS 2/2, strict proof 48850679234 SUCCESS. Public runtime now exact ba114fe on apex+www, 10/10 anonymous GET200 including OOEUF, route markers all true. Prior attempt20 split is no longer present in this proof. PR #80 is not merged; keep draft. Main source/test keep Uber/DD live:false. Owner footer/breakfast decision and merchant confirmations remain. Coolify native snapshot still needed. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, no sync; Workspace admin must enable. GitHub admin must inspect branch protection. No purchase/transaction/email/PII/merchant write/deploy/restart.
+
+
+## OOEUF NDG — handoff 11 décembre 2026, 17:50 HNE
+
+Main 3dd745f3b813800a3e23fa98725b2e976d339e6d, CI 48881065739 SUCCESS 2/2; deploy Coolify 48881201732 / 48892628519 SKIPPED. PR #43 merged. Current strict proof [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200) exact main 3dd745f served on both apex/www, 10/10 GET200 incl /marques/ooeuf; PR #82 exact CI [48892512207] SUCCESS 2/2, remains DRAFT/UNMERGED. PR #80 CLOSED/UNMERGED superseded. PR #79/#45 unrelated drafts.
+
+Owner must decide shared footer / breakfast phone-only. Matt must verify Clover 6280, Uber canonical address/hours/prices/catalogue/pickup-delivery for uuid 6cbb374c-c3a2-5951-b88c-11142bd5121a and exact DoorDash store ID/address/hours (34525477 vs unverified 27870472). Keep Uber/DD live:false. Coolify operator supplies native read-only snapshot. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, no sync; Workspace admin must enable. GitHub admin checks main protection (protected=false; rulesets none). No purchases, orders, payments, refunds, PII, emails, merchant write, deploy or restart.

@@ -457,3 +457,10 @@ Main f15dc59063b9bf12186043fa25616a45ead8238e; exact CI 48848193724 SUCCESS 2/2;
 ## OOEUF NDG — preuve stricte 13:45 HNE / état deployment
 
 Main ba114fe2a96bc693c7dd4dc7c587f814301ee7b9; strict PR #80 read-only GET run 48850679234 SUCCESS; SHA main resolved dynamically; apex and www /healthz both 200 and exact same ba114fe; /orders,/support/order,/locations/saint-leonard,/marques/ooeuf each 200 on both hosts, 10/10 total; OOEUF, Big Matt and Clover CTA markers true. APEX_WWW_SHA_MATCH=True and MAIN_RELEASE_MATCHES_BOTH=True. Deployment workflow main 48850829677 SKIPPED; HTTP proof demonstrates served revision, not native Coolify logs/release event. Operator still must provide read-only snapshot for resource r13hz1mmbi4eeoc6ssxbvxnv; no restart/deploy initiated.
+
+
+## 11 décembre 2026 — OOEUF NDG, 17:49 HNE : current live release proof
+
+Current application main SHA `3dd745f3b813800a3e23fa98725b2e976d339e6d`; CI [48881065739](https://github.com/takatakca/pppmtl/actions/runs/48881065739) SUCCESS 2/2; Coolify workflow [48881201732](https://github.com/takatakca/pppmtl/actions/runs/48881201732) and later [48892628519](https://github.com/takatakca/pppmtl/actions/runs/48892628519) both SKIPPED. Strict anonymous public proof [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200) on current-main PR #82: dynamic expected SHA 3dd745f; apex/www /healthz each 200 and serve exact same SHA; /orders, /support/order, /locations/saint-leonard, /marques/ooeuf on both hosts 200; total 10/10. OOEUF, Big Matt, Clover markers true; APEX_WWW_SHA_MATCH, MAIN_RELEASE_MATCHES_BOTH true; no failures.
+
+PR #82 head 4c34c99 exact-head CI [48892512207](https://github.com/takatakca/pppmtl/actions/runs/48892512207) SUCCESS 2/2, DRAFT/UNMERGED. PR #80 CLOSED/UNMERGED superseded; no deployment is implied. Native Coolify snapshot/events/logs still needed for audit; do not manually deploy/restart.

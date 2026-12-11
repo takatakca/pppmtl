@@ -557,3 +557,17 @@ Ne pas fermer OOEUF NDG tant que les actions ci-dessus ne sont pas acquises. [Au
 - [ ] **PR #80** : maintenir DRAFT; head 46f41cc; CI 48850679122 SUCCESS 2/2 et sonde stricte 48850679234 SUCCESS; patch pas encore mergé.
 
 Garder cette tâche ouverte. Voir [audit OOEUF](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+
+## OOEUF NDG — tâche réactualisée 11 décembre 2026, 17:50 HNE
+
+- [ ] **Owner PPP** : décision écrite footer global (masquer sur OOEUF ou étiqueter canaux PPP Pizzeria); confirmer si les 10 déjeuners restent appel téléphonique seulement.
+- [ ] **Matt / Clover** : vérifier store 6280, menu/options/modificateurs et disponibilité du CTA; fournir confirmation en lecture seule.
+- [ ] **Matt / Uber** : confirmer adresse H3X vs H4B, heures 16:00–03:00 vs 16:30–03:15, Big Matt 10 $ vs 12 $, scope catalogue, pickup/livraison et identité du UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a. Aucun renseignement personnel à fournir; tout code postal test doit être non personnel et approuvé avant usage.
+- [ ] **Matt / DoorDash** : confirmer ID marchand OOEUF NDG entre 34525477 et 27870472, adresse/horaire/statut du bon store via portail officiel.
+- [ ] **Coolify operator** : snapshot read-only horodaté du resource r13hz1mmbi4eeoc6ssxbvxnv (domain mapping, revision/image/container, health/readiness, release events/logs); SHA live exact 3dd745f est prouvé sur apex et www, 10/10 GET200, mais preuve native Coolify manque.
+- [ ] **Workspace admin** : réactiver Drive (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false), copier et relire la note. Aucune sync effectuée.
+- [ ] **GitHub admin** : vérifier/protéger main, API protected=false, rulesets [] et branch-protection detail 403.
+- [ ] **PR #82** : garder DRAFT/UNMERGED; current-main base 3dd745f, CI 48892512207 SUCCESS 2/2, strict probe 48892512200 SUCCESS 10/10; PR #80 fermée UNMERGED superseded.
+
+Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateur. [Note d'audit](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
