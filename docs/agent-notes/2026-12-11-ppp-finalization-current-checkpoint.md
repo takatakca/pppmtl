@@ -47,3 +47,36 @@ Décision : code applicatif LIVE confirmé; opérations de production 0/6; proje
 ## Sécurité / résultat
 Aucun code applicatif, déploiement, redémarrage, DNS, secret, configuration marchand, commande, paiement, remboursement, impression réelle, donnée client ou email modifié/exécuté. Aucun email TERMINÉ envoyé.
 Verdict : PRODUCTION CODE LIVE confirmé par filiation et preuve GET; CI verte; opérations de production 0/6; PPP NON FINALISÉ à 100 %.
+## 2026-12-11 11:28 HNE — PPP NDG current-main LIVE verification — 100% NOT YET CERTIFIED
+
+### Main, PR, CI and deployment
+- Exact current `main` HEAD: `c08378f63fd8b76f48650ed127d0b6c55e7a9c6d` (`docs(ppp): log Dec 11 live verification checkpoint`, 2026-12-11 15:59:18Z).
+- Exact main CI [48819795621](https://github.com/takatakca/pppmtl/actions/runs/48819795621): **SUCCESS 2/2**, application build/typecheck/lint/tests and PostgreSQL/schema/tenant-isolation jobs.
+- Latest GitHub→Coolify fallback [48824945517](https://github.com/takatakca/pppmtl/actions/runs/48824945517): **SKIPPED** on this main SHA. This is not deployment evidence. Native Coolify logs remain inaccessible in this session.
+- PR #67 merged at `a7d601ad`; PR #74 merged at `84cb2f46`, with exact-head CI [48681977732](https://github.com/takatakca/pppmtl/actions/runs/48681977732) SUCCESS 2/2.
+- PR #78 is OPEN / DRAFT / UNMERGED, base current main `c08378f`, head `1267849c4083b24f41c82c7b6b51dcab32401d4b`, exactly 9 commits ahead / 0 behind and only `src/lib/voice-order.ts` + `src/lib/voice-order.test.ts` differ. Exact-head CI [48825025958](https://github.com/takatakca/pppmtl/actions/runs/48825025958): **SUCCESS 2/2**. It remains a standalone parser, not wired into `/order`, ItemSheet or cart; do not merge until integration, human review UX, locale handling, microphone/device, keyboard/focus and screen-reader acceptance are complete.
+- PR #57 was closed without merge and superseded by #78; branch/history retained. Stale documentation PR #71 was closed without merge because its base was 64 commits behind/diverged and its checkpoint is superseded by this current note. Independent Po Poulet PR #45 remains separate and untouched.
+
+### Fresh public LIVE proof — read-only
+- [GET-only run 48720289924, latest attempt 9](https://github.com/takatakca/pppmtl/actions/runs/48720289924), job `150124125037`, completed SUCCESS at 2026-12-11 16:27:22–16:27:23 UTC (11:27:22–11:27:23 HNE).
+- The workflow uses anonymous HTTPS GET only, no cookies/authentication, no POST, merchant API, cart, order, payment or deployment.
+- On BOTH `pppmtl.com` and `www.pppmtl.com`, `/healthz` returned HTTP 200, `status=ok`, `service=pppmtl` and **exact served SHA `c08378f63fd8b76f48650ed127d0b6c55e7a9c6d`**, identical to current `main`.
+- All eight GETs were HTTP 200 across `/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard`. `/orders` has the expected My Orders marker and no old opening notice; `/support/order` marker is present; Saint-Léonard raw SSR has neither inactive ID `33598081` nor NDG ID `28040070`.
+- Script's `MAIN_RELEASE_MATCHES_BOTH=False` is a stale hard-coded comparison to old target `84cb2f46`; actual `served=` values on BOTH servers are exactly current main `c08378f`. `PROBE_VALID=True failures=0`.
+- Fresh Chromium anonymous `/orders` hydration test [48806879435, attempt 2](https://github.com/takatakca/pppmtl/actions/runs/48806879435), job `150124629053`, SUCCESS at 16:28:21–16:28:30Z. Both hosts: page HTTP 200; exactly one allowed read-only `listMyOrders` request HTTP 200; anonymous empty state present; loading absent; no alert; zero JS errors; no unexpected blocked requests. The only allowed POST is that identified read-only list call. This verifies anonymous empty state only, NOT access to a real customer's receipt history (no signed receipt cookie or TAKATAK session was used).
+
+### Production blockers — still 0/6 real proofs
+1. **Production PostgreSQL / migrations / RLS / backup-restore:** no production migration ledger, limited-role/RLS evidence or actual restore proof. CI uses ephemeral PostgreSQL.
+2. **Durable Clover order + payment:** no real/sandbox production-connected persistence evidence or reconciliation; no order/payment performed.
+3. **Signed webhook + durable replay/idempotency:** source/tests exist, but no production configuration-presence proof and no signed event/replay-after-restart evidence.
+4. **Refund:** no production or sandbox refund evidence; no refund performed.
+5. **Kitchen print exactly once:** no production worker/outbox/scheduler and physical print/recovery evidence.
+6. **SMTP receipt:** no actual PPP receipt delivery evidence or safe delivery logs; no email sent.
+
+### Exact owners and next actions
+- **Coolify / hosting operator:** provide a strictly read-only, secrets-redacted evidence pack for resource `r13hz1mmbi4eeoc6ssxbvxnv` or enable the authorized read-only panel. Include current container revision/readiness and Deployment/Events/Logs; DB migration history, limited role and RLS state; last backup and restore-test result; outbox/worker/scheduler state; webhook configured/active presence only; printer queue and delivery status; SMTP configured/delivery status. Do not provide secret values. No redeploy, restart or config mutation requested.
+- **Matt / owner:** written approval/correction for Poutine Steak master $7.56 vs Clover $9.00; whole cheesecake $60.00 vs Clover $66.58; four dedicated official photos (Pizza Tacos, Combo #5, Combo #7, Cheesecake Fraise); canonical weekly hours and actual channel/storefront status. No prices, images or merchant listings changed pending approval.
+- **Existing customer receipt check:** use only an authorized browser already holding an existing PPP signed receipt cookie; do not create an order or use phone/email as an access substitute.
+- **Google Workspace administrator:** connector still `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. Enable/install it; then copy this exact current note into the existing PPP Drive journal and re-read/verify. **No Drive read/write or sync is claimed for this checkpoint.**
+
+No purchase, order, payment, refund, merchant mutation, DNS change, deployment, restart, customer-data access, reset or email occurred. **Code LIVE = exact current main on both hosts; CI = green; production operations = 0/6; PPP NDG = NON FINALISÉ. No TERMINÉ email.**
