@@ -1,3 +1,14 @@
+## PPP Saint-Léonard — revalidation LIVE (11 décembre 2026 — contrôle ~13 h 15 HNE)
+
+**NON FINALISÉ** — dernier main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`, CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2; fallback Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED, natif non attesté. Preuve runner [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17): apex/www 8/8 GET 200, /healthz status ok, SHA servi `69cc43609cc97f019706b49404b9c4889fc614f0`; compare runtime→main 5 commits docs-only / 0 behind, aucun delta applicatif. Le serveur sert le même code applicatif mais SHA Git complet ancien.
+- Fiche publique SL affiche « Online ordering unavailable here »; /order public cible NDG; Uber marketplace banner « Delivery unavailable » pré-adresse mais FAQ générique Montréal favorable; zone pickup/livraison non testée. DD 33598081 indéterminé; rester désactivé.
+- PR #79 OPEN/DRAFT/UNMERGED, 13 ahead/19 behind, parser non raccordé; #45 Po Poulet hors scope, 16 ahead/5 behind docs-only. Main non protégé / required checks off.
+- Production 0/6. Opérateur : pack Coolify/DB/RLS/backup/worker/webhook/printer/SMTP expurgé read-only pour `r13hz1mmbi4eeoc6ssxbvxnv`. Matt : trancher prix Poutine 7,56/9,00 $, cheesecake 60/66,58 $, quatre photos, heures/canaux et ID DD. Workspace admin : Drive encore DISABLED_BY_ADMIN; réactiver puis copie/read-back. Aucun changement ou communication sortante.
+
+Détails : [réaudit PPP Saint-Léonard](agent-notes/2026-12-11-ppp-saint-leonard-recheck-1315.md).
+
+---
+
 ## PPP Saint-Léonard — relève actualisée (11 décembre 2026 — contrôle ~12 h 56 HNE)
 
 **Statut : NON FINALISÉ — runtime applicatif équivalent à main, déploiement dernier HEAD non prouvé, opérations production 0/6, Drive admin-disabled.**

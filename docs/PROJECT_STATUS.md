@@ -1,3 +1,13 @@
+## PPP Saint-Léonard — relevé (11 décembre 2026 — contrôle ~13 h 15 HNE)
+
+**NON FINALISÉ.** Main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`; CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2. Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED. Runner LIVE [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17) = 8/8 GET HTTP 200, SHA runtime `69cc436...`; compare au main = 5 commits docs-only / 0 behind / code applicatif inchangé. Exact SHA complet main non observé en production.
+- PR #79 toujours Draft, parser standalone, 13/19 divergence, CI exacte SUCCESS. PR #45 Po Poulet, 16/5 divergence, docs-only et Draft.
+- Main non protégé (required checks off). Fiche Saint-Léonard dit « Online ordering unavailable here »; PPP /order désigne NDG. Uber Eats page sans adresse montre « Delivery unavailable » mais FAQ générale Montréal positive; disponibilité par zone et pickup non établis. DoorDash 33598081 indéterminé, garder masqué.
+- Production gates 0/6. Opérateur Coolify : snapshot strictement read-only redacted pour DB/RLS/backup/worker/webhook/printer/SMTP. Matt : prix/photo/heures/canaux par écrit. Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchronisation; admin Workspace doit rendre installable puis copier/read-back.
+- Note complète : [réaudit PPP SL](agent-notes/2026-12-11-ppp-saint-leonard-recheck-1315.md).
+
+---
+
 ## PPP Saint-Léonard — état actuel (11 décembre 2026 — contrôle ~12 h 56 HNE)
 
 **NON FINALISÉ.** Main 69cc43609cc97f019706b49404b9c4889fc614f0; CI [48841371876](https://github.com/takatakca/pppmtl/actions/runs/48841371876) SUCCESS 2/2. Coolify fallback [48841752714](https://github.com/takatakca/pppmtl/actions/runs/48841752714) SKIPPED; succès natif non prouvé. LIVE [48720289924 attempt 16](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/16) : 8/8 GET 200 sur pppmtl.com/www, /healthz sain, SHA runtime 14808285307fc0b8f71fc474b5dfe7b6c724db9f. Trois commits docs-only séparent ce SHA du main actuel; aucun delta applicatif, mais SHA Git complet distinct.

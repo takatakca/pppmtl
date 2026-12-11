@@ -1,3 +1,18 @@
+## PPP Saint-Léonard — actions P0 (11 décembre 2026 — contrôle ~13 h 15 HNE)
+
+**Ne pas déclarer 100 %.** Main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601` CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2; Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED; runner [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17) 8/8 GET 200, served SHA 69cc436..., runtime→main cinq commits docs-only.
+- [ ] **Opérateur Coolify**: lecture seule/expurgé ressource `r13hz1mmbi4eeoc6ssxbvxnv`, image/SHA/conteneur/readiness/events/logs, migrations, `ppp_app`/RLS, backup+restore, worker/outbox, webhook sans secret, imprimante exactly-once/recovery, traces SMTP existantes.
+- [ ] **Matt**: décision écrite prix Poutine Steak 7,56 $ / Clover 9,00 $; cheesecake 60,00 $ / Clover 66,58 $; approbation Pizza Tacos, Combo #5, Combo #7, Cheesecake Fraise; heures/canaux; confirmer DD 33598081 et Uber pickup/livraison sur zone non personnelle.
+- [ ] **Workspace admin**: Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; réactiver puis copier/re-lire le journal. Aucune synchro en l'état.
+- [ ] **Repo admin**: main non protégé, checks requis off; examiner rulesets/branch protection et exiger CI selon politique.
+- [ ] **Engineering**: garder #79 en Draft jusqu'au raccordement parseur et aux essais ES/micro/mobile/a11y; #45 Po Poulet hors scope.
+- [ ] **Customer history**: session déjà autorisée avec reçu PPP signé préexistant uniquement; pas de commande test ni de contournement téléphone/email.
+- [ ] **Production gates 0/6**: PostgreSQL/RLS/backup-restore; Clover durable; webhook HMAC/idempotence; refund sandbox; print-once/recovery; SMTP preuve existante/sink non délivrant.
+
+Détails : [audit PPP Saint-Léonard](agent-notes/2026-12-11-ppp-saint-leonard-recheck-1315.md).
+
+---
+
 ## PPP Saint-Léonard — file P0 actuelle (11 décembre 2026 — contrôle ~12 h 56 HNE)
 
 **Ne pas fermer / ne pas déclarer 100 %.** Main 69cc43609cc97f019706b49404b9c4889fc614f0, CI [48841371876](https://github.com/takatakca/pppmtl/actions/runs/48841371876) SUCCESS 2/2; fallback Coolify [48841752714](https://github.com/takatakca/pppmtl/actions/runs/48841752714) SKIPPED; LIVE [48720289924 attempt 16](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/16) 8/8 GET 200, runtime SHA 148082853..., compare au main = 3 commits doc-only / 0 behind / aucun delta app.

@@ -1,3 +1,15 @@
+## PPP Saint-Léonard — publication / health (11 décembre 2026 — contrôle ~13 h 15 HNE)
+
+- Main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`; CI exacte [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2. Workflow Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED. Logs/events Coolify natifs et révision du conteneur non disponibles; aucune publication du dernier HEAD revendiquée.
+- LIVE [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17): deux hôtes, /healthz 200 status ok, servi SHA `69cc43609cc97f019706b49404b9c4889fc614f0`, 8/8 GET 200. Compare au main = 5 commits docs-only, 0 behind, aucun fichier app modifié; code app équivalent, SHA Git complet différent.
+- Sonde anonyme GET seulement, workflow contents:read, checkout persist-credentials=false; aucun POST/cookie/auth/checkout/commande/paiement. Comparator TARGET_MAIN 84cb2f46 obsolète; utiliser `served=`, pas l'ancien booléen.
+- Main non protégé / required checks off; admin à examiner les règles. Aucun deploy/restart/secrets/DNS changé.
+- Saint-Léonard config locale emptyOrdering / not-published; page indique « Online ordering unavailable here ». Marketplace Uber livraison zone-dépendante et contradictoire avant adresse; DD 33598081 non confirmé. Ne pas présenter de canal actif.
+- Production 0/6, pas d'attestation de migrations/RLS/backup, Clover, webhook, refund, printer/worker ou receipt. Aucune email; preuves SMTP seulement préexistantes expurgées ou sink non délivrant.
+- Action opérateur : snapshot read-only expurgé ressource `r13hz1mmbi4eeoc6ssxbvxnv`. Voir [note de réaudit](agent-notes/2026-12-11-ppp-saint-leonard-recheck-1315.md).
+
+---
+
 ## PPP Saint-Léonard — contrôle de publication (11 décembre 2026 — contrôle ~12 h 56 HNE)
 
 - Main contrôlé 69cc43609cc97f019706b49404b9c4889fc614f0; CI exacte [48841371876](https://github.com/takatakca/pppmtl/actions/runs/48841371876) SUCCESS 2/2. Fallback GitHub → Coolify [48841752714](https://github.com/takatakca/pppmtl/actions/runs/48841752714) SKIPPED. Le workflow de fallback est optionnel et soumis à variable/secret; il n'a pas été déclenché. Ne pas conclure au succès ou à l'échec de Coolify natif sans son état/logs/événements.
