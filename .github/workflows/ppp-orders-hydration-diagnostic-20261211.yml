@@ -15,5 +15,5 @@ jobs:
           persist-credentials: false
       - name: Install pinned Chromium test harness
         run: python3 -m pip install --quiet playwright==1.51.0
-      - name: Inspect /orders after hydration; block every POST
+      - name: Load /orders; allow only read-only listMyOrders; block every other POST
         run: python3 -u scripts/ppp-orders-hydration-diagnostic-20261211.py
