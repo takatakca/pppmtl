@@ -1,3 +1,17 @@
+## PPP Saint-Léonard — état actuel (11 décembre 2026 — contrôle ~12 h 56 HNE)
+
+**NON FINALISÉ.** Main 69cc43609cc97f019706b49404b9c4889fc614f0; CI [48841371876](https://github.com/takatakca/pppmtl/actions/runs/48841371876) SUCCESS 2/2. Coolify fallback [48841752714](https://github.com/takatakca/pppmtl/actions/runs/48841752714) SKIPPED; succès natif non prouvé. LIVE [48720289924 attempt 16](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/16) : 8/8 GET 200 sur pppmtl.com/www, /healthz sain, SHA runtime 14808285307fc0b8f71fc474b5dfe7b6c724db9f. Trois commits docs-only séparent ce SHA du main actuel; aucun delta applicatif, mais SHA Git complet distinct.
+
+- Main non protégé; enforcement checks off. Ouvrir action de gouvernance admin pour branch protection + required CI.
+- PR #79 OPEN/DRAFT/UNMERGED, 13 ahead / 14 behind, deux fichiers voice parser seulement, exact CI [48827100657](https://github.com/takatakca/pppmtl/actions/runs/48827100657) SUCCESS; non intégrée au parcours. PR #45 OPEN/DRAFT/UNMERGED, Po Poulet hors scope, 16 ahead / 0 behind doc-only, CI [48841595919](https://github.com/takatakca/pppmtl/actions/runs/48841595919) SUCCESS.
+- Page locale Saint-Léonard indique « Online ordering unavailable here »; config locale désactivée (emptyOrdering/not-published). Uber Eats dépend de l'adresse; DoorDash 33598081 status non résolu. Le parcours /order global pointe NDG; ne pas le présenter comme checkout Saint-Léonard.
+- Six preuves production restent à 0/6 : PostgreSQL/RLS/backup-restore, Clover order/payment, webhook HMAC+idempotence, refund sandbox, worker/outbox/print-once/recovery, SMTP delivery evidence.
+- Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune lecture/écriture/synchronisation faite. Prochaine action Workspace admin : réactiver connecteur, puis déposer note et read-back.
+
+Détails/owners : [note PPP Saint-Léonard](agent-notes/2026-12-11-ppp-saint-leonard-recheck-1256.md).
+
+---
+
 ## 11 décembre 2026, 12 h 33 HNE — PPP Saint-Léonard : main CI verte, canaux réconciliés, 100 % bloqué
 
 **Verdict : NON FINALISÉ.** La CI de main est verte et le code applicatif du runtime public est équivalent au code source main. Les parcours de commande Saint-Léonard et six preuves d’exploitation de production restent ouverts.

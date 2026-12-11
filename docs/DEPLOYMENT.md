@@ -1,3 +1,17 @@
+## PPP Saint-Léonard — contrôle de publication (11 décembre 2026 — contrôle ~12 h 56 HNE)
+
+- Main contrôlé 69cc43609cc97f019706b49404b9c4889fc614f0; CI exacte [48841371876](https://github.com/takatakca/pppmtl/actions/runs/48841371876) SUCCESS 2/2. Fallback GitHub → Coolify [48841752714](https://github.com/takatakca/pppmtl/actions/runs/48841752714) SKIPPED. Le workflow de fallback est optionnel et soumis à variable/secret; il n'a pas été déclenché. Ne pas conclure au succès ou à l'échec de Coolify natif sans son état/logs/événements.
+- Dernier health probe runner [48720289924 attempt 16](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/16): 8/8 GET HTTP 200 sur les domaines apex/www; health status ok; SHA servi 14808285307fc0b8f71fc474b5dfe7b6c724db9f. Compare vers le main contrôlé = 3 commits docs-only, aucun code applicatif différent, SHA complet distinct.
+- Le dernier runner est anonyme, GET-only, contents:read et checkout sans credentials persistants; aucun POST/panier/checkout/paiement/commande. Le marqueur comparateur MAIN_RELEASE_MATCHES_BOTH=False est périmé (constante ancienne 84cb2f46); lire les valeurs réelles served=.
+- Le main n'est pas protégé, required checks off. Décision admin nécessaire avant modifier les règles. Pas de deploy, restart, secret ou DNS modifié.
+- Opérateur doit renvoyer un export Coolify redacted/read-only de la ressource r13hz1mmbi4eeoc6ssxbvxnv, incluant SHA/image/container/readiness/events/logs et preuves PostgreSQL/RLS/backup/worker/webhook/printer/SMTP. Aucun secret, token, cookie ou PII.
+- Saint-Léonard n'a pas de canal local activé (emptyOrdering, menuScope: not-published); page publique affiche « Online ordering unavailable here ». Ne pas présenter une disponibilité marketplace comme confirmée.
+- Production non certifiée : six gates 0/6. Gmail/email strictement interdit par le mandat; SMTP ne peut être prouvé qu'avec une trace déjà existante et expurgée ou un sink non délivrant.
+
+Dossier détaillé : [PPP Saint-Léonard recheck](agent-notes/2026-12-11-ppp-saint-leonard-recheck-1256.md).
+
+---
+
 ## 11 décembre 2026, 12 h 33 HNE — PPP Saint-Léonard : main CI verte, canaux réconciliés, 100 % bloqué
 
 ### Preuve publique / runtime

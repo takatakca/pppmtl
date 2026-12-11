@@ -1,3 +1,18 @@
+## PPP Saint-Léonard — file P0 actuelle (11 décembre 2026 — contrôle ~12 h 56 HNE)
+
+**Ne pas fermer / ne pas déclarer 100 %.** Main 69cc43609cc97f019706b49404b9c4889fc614f0, CI [48841371876](https://github.com/takatakca/pppmtl/actions/runs/48841371876) SUCCESS 2/2; fallback Coolify [48841752714](https://github.com/takatakca/pppmtl/actions/runs/48841752714) SKIPPED; LIVE [48720289924 attempt 16](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/16) 8/8 GET 200, runtime SHA 148082853..., compare au main = 3 commits doc-only / 0 behind / aucun delta app.
+
+- [ ] **Opérateur Coolify** — snapshot expurgé STRICTEMENT read-only pour r13hz1mmbi4eeoc6ssxbvxnv : image/revision/container/readiness/events/logs; migrations PostgreSQL, ppp_app, RLS; backup + restore réel; worker/outbox/scheduler; webhook statut sans secret; queue printer, exactly-once et recovery; traces SMTP existantes. Aucun secret/PII, restart ou deploy.
+- [ ] **Matt/propriétaire** — confirmer par écrit Poutine Steak 7,56 $ master vs 9,00 $ Clover; cheesecake entier 60,00 $ master vs 66,58 $ Clover; approuver photos Pizza Tacos, Combo #5, Combo #7, Cheesecake Fraise; confirmer heures, canaux et ID DoorDash canonique 33598081, statut Uber pickup/delivery par zone non personnelle. Ne rien changer avant écrit.
+- [ ] **Workspace admin** — réactiver Google Drive actuellement DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; ensuite copier le journal PPP et faire read-back. Aucune sync faite.
+- [ ] **Engineering** — ne garder PR #79 qu'en Draft jusqu'à intégration avec confirmation ligne par ligne, locale ES, tests micro/mobile/a11y; PR #45 est Po Poulet et hors périmètre.
+- [ ] **Gouvernance GitHub** — main est non protégé, required checks off; administrateur à activer branche protégée + CI obligatoire selon la politique du dépôt.
+- [ ] **Client orders** — pas d'accès à l'historique client dans ce mandat. Réserver la validation à une session déjà autorisée munie du cookie PPP signé; aucune commande test ou contournement téléphone/email.
+
+Six preuves opérationnelles production : 0/6 (PostgreSQL/RLS/backup-restore; Clover order/payment; webhook HMAC/replay; refund sandbox; worker/printer exactly-once; receipt SMTP existant/sink non délivrant). Page publique indique que l'online ordering est indisponible à Saint-Léonard; canaux locaux restent désactivés jusqu'à validation. Détails : [note de reprise](agent-notes/2026-12-11-ppp-saint-leonard-recheck-1256.md).
+
+---
+
 ## 11 décembre 2026, 12 h 33 HNE — PPP Saint-Léonard : main CI verte, canaux réconciliés, 100 % bloqué
 
 ### P0 — prochaines actions bloquantes

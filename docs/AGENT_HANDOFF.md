@@ -1,3 +1,18 @@
+## PPP Saint-Léonard — relève actualisée (11 décembre 2026 — contrôle ~12 h 56 HNE)
+
+**Statut : NON FINALISÉ — runtime applicatif équivalent à main, déploiement dernier HEAD non prouvé, opérations production 0/6, Drive admin-disabled.**
+
+- Main au contrôle : 69cc43609cc97f019706b49404b9c4889fc614f0; CI [48841371876](https://github.com/takatakca/pppmtl/actions/runs/48841371876) SUCCESS 2/2. Le fallback Coolify [48841752714](https://github.com/takatakca/pppmtl/actions/runs/48841752714) SKIPPED; les journaux/événements natifs et révision de conteneur restent à fournir par opérateur.
+- Dernier LIVE public GET-only : [48720289924 attempt 16](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/16), 8/8 HTTP 200 sur apex/www; /healthz status ok, SHA servi 14808285307fc0b8f71fc474b5dfe7b6c724db9f. Compare runtime→main : 3 commits / 0 behind, sept fichiers doc-only, aucun fichier applicatif différent; SHA complet LIVE différent du HEAD.
+- Saint-Léonard : ordering emptyOrdering, menuScope not-published; page publique affiche « Online ordering unavailable here ». DoorDash 33598081 non confirmé; ne jamais remplacer par l'ID NDG 28040070. PR #79 reste Draft/unmerged (parseur non raccordé); #45 est Po Poulet hors périmètre.
+- Main non protégé (checks requis off). Action admin : examiner la politique de protection et exiger CI avant fusion; aucun changement effectué.
+- Production : preuves 0/6. Opérateur : dossier Coolify/DB/RLS/backup/worker/webhook/printer/SMTP, redacted/read-only, ressource r13hz1mmbi4eeoc6ssxbvxnv. Matt : arbitrer les deux écarts de prix, les quatre photos et heures/canaux/IDs marchands. Workspace admin : rendre Drive installable, puis copie + read-back.
+- Drive re-vérifié : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun sync effectué. Aucun email/achat/commande/paiement/remboursement/PII/deploy/restart.
+
+Note complète : [audit PPP Saint-Léonard](agent-notes/2026-12-11-ppp-saint-leonard-recheck-1256.md).
+
+---
+
 ## 11 décembre 2026, 12 h 33 HNE — PPP Saint-Léonard : main CI verte, canaux réconciliés, 100 % bloqué
 
 **Verdict : NON FINALISÉ.** La CI de main est verte et le code applicatif du runtime public est équivalent au code source main. Les parcours de commande Saint-Léonard et six preuves d’exploitation de production restent ouverts.
