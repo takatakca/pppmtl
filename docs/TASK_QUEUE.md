@@ -571,3 +571,27 @@ Garder cette tâche ouverte. Voir [audit OOEUF](https://github.com/takatakca/ppp
 - [ ] **PR #82** : garder DRAFT/UNMERGED; current-main base 3dd745f, CI 48892512207 SUCCESS 2/2, strict probe 48892512200 SUCCESS 10/10; PR #80 fermée UNMERGED superseded.
 
 Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateur. [Note d'audit](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+
+## Po Poulet — contrôles restants au 11 décembre 2026, 17 h 53 HNE
+
+- [ ] Matt: confirmer par écrit les heures quotidiennes réelles à 5839 Rue Jean-Talon E. Main/test = 11 h–23 h; ON2GO snapshot du 11 décembre = 09 h–21 h.
+- [ ] Matt: confirmer l'ID DoorDash exact autorisé pour Po Poulet / Jean-Talon; ne pas activer 34494017 sans décision. 27982486 reste exclu.
+- [ ] Opérateur Coolify: fournir le mapping redacted/read-only des domaines apex + www vers app/resource, SHA runtime par hôte, GET health/readiness et dernier release/log natif. Aucun secret ou donnée client; pas de deploy/restart.
+- [ ] Administrateur Workspace: rétablir Google Drive (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false), puis synchroniser le document Po Poulet existant et vérifier par relecture.
+- [ ] CI/PR: obtenir une validation exacte du HEAD documentaire après sync; résoudre la métadonnée PR #45 incohérente (base SHA 321c910e, 132 fichiers, mergeable=false). Garder OPEN/DRAFT/UNMERGED.
+- [ ] E2E marchand: seulement preuve préexistante ou sandbox/no-charge après autorisation distincte; aucun panier/commande/paiement dans ce mandat.
+
+**Po Poulet reste NON FINALISÉ.**
+
+
+## Correction post-sync — 11 décembre 2026
+
+- Synchronisation terminée: merge commit cf354d2162c2efcacc6700cb3485ce45b53c4ab9, avec main d937aaeb39fb81eec41836eb3ce7c4aa5e5bb839 en premier parent et ancien head Po Poulet be0ed7f3d937ce2a3f110e6e8a8921f98c6a6c4b en second parent. Historique conservé; aucun code applicatif changé.
+- Direct compare current main → Po Poulet branch: 32 ahead / 0 behind, exactement neuf fichiers documentation/notes.
+- PR #45 base a été rafraîchie en sélectionnant à nouveau main; base SHA d937aaeb..., changed_files=9. La réponse GitHub de mergeability est en recalcul (champ null); PR reste OPEN/DRAFT/UNMERGED. Aucun merge.
+- HEAD cf354d2162c2efcacc6700cb3485ce45b53c4ab9 n'a toujours aucun workflow run ou statut CI exact associé. Main exact CI 48892837989 SUCCESS 2/2; Coolify fallback 48892971489 SKIPPED.
+- Notes relues après écriture sur les neuf chemins. Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation.
+- Blocages inchangés: Matt confirme heures réelles (code 11–23 vs ON2GO 09–21) et identifiant DoorDash approuvé; opérateur fournit preuve native Coolify redacted/read-only; Workspace admin réactive Drive; preuve E2E seulement sur autorisation distincte et sandbox/no-charge.
+
+**Ne pas fermer ni fusionner** avant recalcul PR + preuves externes.

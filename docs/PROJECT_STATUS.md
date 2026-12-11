@@ -481,3 +481,31 @@ Main `3dd745f3b813800a3e23fa98725b2e976d339e6d` (PR #81 produit traiteur hors OO
 Fiche OOEUF : Clover seul CTA principal, Big Matt 10 $, H3X/16–03, 10 déjeuners téléphone. Footer global mène à PPP Pizzeria. Uber store UUID correspond au store public mais H4B/16:30–03:15/Big Matt 12 $/menu large; DoorDash 34525477 inaccessible et 27870472 non identifié NDG. Les deux liens restent live:false. Clover page JS-only.
 
 Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, aucune synchronisation. Blocages : owner tranche footer + déjeuner; Matt confirme Clover/Uber/DD, adresse/heures/prix/menu/modalité; Coolify fournit snapshot read-only; Workspace réactive Drive et lecture-retour; GitHub admin vérifie protection main. [Audit détaillé](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+
+## Po Poulet — revalidation du 11 décembre 2026, 17 h 53 HNE
+
+- main courant: d937aaeb39fb81eec41836eb3ce7c4aa5e5bb839; CI exacte [48892837989](https://github.com/takatakca/pppmtl/actions/runs/48892837989) SUCCESS 2/2. Les deux jobs ont réussi: TypeScript/lint/tests/build Nitro et PostgreSQL schema/tenant isolation.
+- PR #45 / branche Po Poulet avant ce merge: be0ed7f3d937ce2a3f110e6e8a8921f98c6a6c4b. Aucun workflow ni statut CI exact associé à ce SHA. Le workflow CI est configuré pour push sur main, PR ciblant main, et workflow_dispatch; pas de CI push sur toutes les branches. Ne pas réutiliser les anciens runs verts d'autres SHA.
+- Comparaison avant sync: 31 commits d'avance / 9 de retard, merge-base b8641ade1fb31fc400a42c4bf929fc3604d2007b; neuf paths branch-only, tous documentation/notes. Synchronisation documentaire prévue en merge commit à deux parents, main en premier parent, sans écraser les nouvelles notes main, sans changer source applicative.
+- PR #45 reste OPEN/DRAFT/UNMERGED. Métadonnées API toujours incohérentes: base SHA 321c910e3dc623aacbae6a8c1e952a6261553c52, changed_files=132, mergeable=false. À recontrôler après sync; ne pas fusionner.
+- Fallback Coolify [48892971489](https://github.com/takatakca/pppmtl/actions/runs/48892971489) SKIPPED. L'état natif Coolify et le SHA servi par les hôtes Po Poulet ne sont pas établis.
+- Web public, ouvert aujourd'hui: [popoulet.ca](https://popoulet.ca/) affiche « Notre nouveau site arrive bientôt » et son CTA renvoie à [ON2GO Po Poulet](https://on2go.ca/restaurants/po-poulet/). ON2GO affiche 5839 Rue Jean-Talon E, Montréal QC H1S 1M4, comptoir seulement / non disponible sur les applis de livraison, et 09 h–21 h tous les jours. La fiche précise que les données sont un instantané daté du 11 décembre 2026 et que les heures, menus et commandes doivent être confirmés auprès du restaurant. Ce n'est pas une preuve de commande en ligne ou d'activité réelle.
+- Source/test main revérifiés: Po Poulet = Saint-Léonard seulement; horaires source/test 11 h–23 h. DoorDash 34494017 demeure live:false; 27982486 reste exclu. Matt doit confirmer par écrit les heures réelles et l'ID marchand exact autorisé. Aucun changement marchand/code.
+- Drive recontrôlé par découverte des connecteurs: DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Aucun connecteur utilisable; aucune note Drive lue, écrite ou synchronisée. Administrateur Workspace doit restaurer l'intégration avant qu'une synchronisation et un read-back soient possibles.
+- Action opérateur: dossier Coolify expurgé, strictement read-only — mapping de popoulet.ca et www.popoulet.ca vers ressource/app native, SHA servi par domaine, GET health/readiness, dernier statut release/log. Aucun secret, cookie, renseignement client, deployment ou restart.
+- Aucun checkout, achat, commande, paiement, remboursement, activation DoorDash, écriture de fiche, partage de donnée personnelle ou email; aucun déploiement/redémarrage.
+
+**Statut: NON FINALISÉ — preuves externes requises.**
+
+
+## Correction post-sync — 11 décembre 2026
+
+- Synchronisation terminée: merge commit cf354d2162c2efcacc6700cb3485ce45b53c4ab9, avec main d937aaeb39fb81eec41836eb3ce7c4aa5e5bb839 en premier parent et ancien head Po Poulet be0ed7f3d937ce2a3f110e6e8a8921f98c6a6c4b en second parent. Historique conservé; aucun code applicatif changé.
+- Direct compare current main → Po Poulet branch: 32 ahead / 0 behind, exactement neuf fichiers documentation/notes.
+- PR #45 base a été rafraîchie en sélectionnant à nouveau main; base SHA d937aaeb..., changed_files=9. La réponse GitHub de mergeability est en recalcul (champ null); PR reste OPEN/DRAFT/UNMERGED. Aucun merge.
+- HEAD cf354d2162c2efcacc6700cb3485ce45b53c4ab9 n'a toujours aucun workflow run ou statut CI exact associé. Main exact CI 48892837989 SUCCESS 2/2; Coolify fallback 48892971489 SKIPPED.
+- Notes relues après écriture sur les neuf chemins. Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation.
+- Blocages inchangés: Matt confirme heures réelles (code 11–23 vs ON2GO 09–21) et identifiant DoorDash approuvé; opérateur fournit preuve native Coolify redacted/read-only; Workspace admin réactive Drive; preuve E2E seulement sur autorisation distincte et sandbox/no-charge.
+
+**Ne pas fermer ni fusionner** avant recalcul PR + preuves externes.
