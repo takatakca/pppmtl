@@ -173,3 +173,37 @@ Aucun achat/commande/paiement/refund, aucune écriture marchand, modification DN
 - **Parcours historique client** — vérifier uniquement dans un navigateur existant déjà autorisé portant le cookie reçu PPP signé; aucune commande test, aucun contournement via téléphone/email.
 
 Aucun achat, commande, paiement, refund, écriture marchand, DNS/secret, déploiement/redémarrage, approbation/partage de donnée personnelle ou email. **Main CI 2/2; PR #79 CI 2/2 et DRAFT; runtime SHA exact = main sur apex/www, 8/8 GET 200; Coolify fallback SKIPPED; Drive admin-disabled; production 0/6; NON FINALISÉ À 100 %.**
+
+
+# Revalidation continuation — 2026-12-11 13:01 HNE — LIVE attempt 17
+
+## Current source, CI, PR and release evidence
+- Snapshot of `main` before this note commit: `0e0455dbeb0c2434a58ccc6e8c8d95641c78b939`. Its exact main CI [48842438416](https://github.com/takatakca/pppmtl/actions/runs/48842438416) completed **SUCCESS 2/2** (TypeScript/lint/security/order/brand/integration tests/Nitro build + PostgreSQL schema/tenant isolation, limited test role and durable-order/dispatch tests). The preceding main CI [48842379932](https://github.com/takatakca/pppmtl/actions/runs/48842379932) on `a77c9480a68d93992d28ee05e8acf1245fa8de67` is also SUCCESS.
+- PR [#79](https://github.com/takatakca/pppmtl/pull/79) is still **OPEN / DRAFT / UNMERGED**, head `0ada14e95010c857ae326f4ba570671ba4f8fe50`, GitHub `mergeable=true` at this read. Compare current main → PR head: **13 ahead / 16 behind**, merge-base `7e919ef6d848710a50eb8cf2a485af3c6db7151e`, exactly two differing paths: `src/lib/voice-order.ts` and `src/lib/voice-order.test.ts`. Exact PR-head CI [48827100657](https://github.com/takatakca/pppmtl/actions/runs/48827100657) **SUCCESS**. Keep DRAFT and do not merge: parser remains standalone, not connected to `/order`, `ItemSheet` or cart; human line-by-line review/confirmation, proper ES recognition locale, real microphone/device, mobile, keyboard/focus and screen-reader acceptance still required.
+- Latest public release workflow fallback for current main, [48842527648](https://github.com/takatakca/pppmtl/actions/runs/48842527648), is **SKIPPED**. This is not native Coolify health/deployment evidence. No deploy/restart/config change was attempted.
+- Current branch-protection read was attempted via GitHub API `GET /branches/main/protection`, but returned **403 Resource not accessible by integration**. Therefore branch-protection/required-check settings cannot be independently confirmed with this connection. **Repository admin next action:** inspect Settings → Branches for `main`; ensure protection/ruleset and required CI checks align with owner policy. No setting was changed.
+
+## Fresh public LIVE proof — attempt 17, anonymous GET-only
+- Runner [48720289924, attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17), job `150185969390`, on 11 Dec 2026 18:00:28–18:00:30 UTC (13:00:28–13:00:30 HNE), SUCCESS.
+- Both `pppmtl.com` and `www.pppmtl.com`: `/healthz` HTTP 200, `status_ok=True`, served SHA exactly `69cc43609cc97f019706b49404b9c4889fc614f0` on both hosts. `/orders`, `/support/order`, `/locations/saint-leonard` each HTTP 200 on both hosts. **8/8**, `PROBE_VALID=True failures=0`.
+- Compare served runtime SHA `69cc43609cc97f019706b49404b9c4889fc614f0` → source main snapshot `0e0455dbeb0c2434a58ccc6e8c8d95641c78b939`: **2 commits ahead / 0 behind**; the six changed paths are `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, and `docs/agent-notes/2026-12-11-ppp-saint-leonard-recheck-1256.md`. They are documentation/worklog only; no application file differs. Accurate statement: public app code is equivalent to current main at this snapshot, but the full Git SHA served is older than main.
+- The runner uses `contents: read`, checkout `persist-credentials: false`, and its script performs only anonymous GETs. No cookies/authenticated session, POST, cart, checkout, Clover API mutation, order, payment or customer-history access. The script still prints `MAIN_RELEASE_MATCHES_BOTH=False` because its `TARGET_MAIN` is hard-coded to obsolete `84cb2f46...`; the observed `served=` value above is the actual health endpoint SHA. No deployment was initiated by this probe.
+- Web crawl on 11 Dec: `/orders` initial HTML displays “My orders” / “Loading orders…” for an unauthenticated crawl; no private order history was opened. Saint-Léonard page states daily 11:00–23:00 and “Online ordering unavailable here”. Keep these public claims separate from merchant-channel proof.
+
+## Production completion remains blocked — 0/6 independently evidenced
+1. **Production PostgreSQL** — operator must supply redacted read-only migration history 0001–0003, RLS and limited `ppp_app` privileges, plus latest backup and a verified restore result. CI uses an ephemeral test database only.
+2. **Clover order/payment** — owner/operator must provide evidence of durable production order, Hosted Checkout and reconciliation; no test purchase or payment was made.
+3. **Webhook** — operator must provide presence/status and redacted HMAC verification/replay/idempotency-after-restart evidence; never share secrets.
+4. **Refund** — no evidence; only an explicitly authorized sandbox procedure can be considered later. No refund executed.
+5. **Kitchen** — operator must provide printer queue and physical exactly-once + worker/outbox/scheduler recovery evidence. No print was triggered.
+6. **SMTP receipt** — use only existing redacted delivery traces or a non-delivering sandbox sink. **No email was sent or authorized.**
+
+## Exact owner/operator actions and external blockers
+- **Coolify/hosting operator**: give a redacted, strictly read-only snapshot for resource `r13hz1mmbi4eeoc6ssxbvxnv`: active revision/image/container/readiness, deployment events/logs; production migration history, `ppp_app`/RLS/privileges, latest backup + restore result, worker/outbox/scheduler, webhook status (no key), print queue/exactly-once/recovery, SMTP transport and pre-existing delivery proof. No credentials, tokens, cookies or customer data; no restart/deploy.
+- **Matt / PPP owner**: written decision for Poutine Steak master **$7.56 vs Clover $9.00**, whole cheesecake **$60.00 vs Clover $66.58**; approve official assets for Pizza Tacos, Combo #5, Combo #7 and Cheesecake Fraise; confirm location hours and approved channel/merchant IDs per branch. No catalogue, price, asset, hour or channel changes without written approval.
+- **Workspace administrator**: Google Drive still **DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false** on fresh lookup. No Drive read/write/sync occurred. Enable the connector for the workspace; only then copy the PPP master/journal and verify by read-back.
+- **Repository administrator**: check main branch protection/required status checks because the read endpoint was denied (403); enable/adjust only under owner policy.
+- **Technical team**: wire parser into ordering UX with explicit line-item confirmation, correct ES locale, and real mic/mobile/keyboard/focus/screen-reader QA; preserve PR #79 as DRAFT until accepted.
+- **Order-history validation**: only an already-authorized existing browser session with a pre-existing signed PPP receipt cookie. No test order and no phone/email bypass.
+
+**No purchase, order, payment, refund, email, merchant write, secret/DNS change, deployment/restart, approval or personal-data disclosure. Status: NON FINALISÉ; production gates 0/6.**
