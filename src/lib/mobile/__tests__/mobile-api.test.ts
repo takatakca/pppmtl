@@ -17,7 +17,11 @@ describe("MontrealHub app catalog", () => {
   it("lists the real menu with absolute photo links", () => {
     expect(catalog.items.length).toBeGreaterThan(100);
     for (const item of catalog.items) {
-      expect(item.image.startsWith("https://pppmtl.com/")).toBe(true);
+      // Photos réelles seulement : PPP héberge les siennes, le traiteur NOEL garde sa photo Clover.
+      expect(
+        item.image.startsWith("https://pppmtl.com/") ||
+          item.image.startsWith("https://cloverstatic.com/"),
+      ).toBe(true);
       expect(item.name.fr.length).toBeGreaterThan(0);
     }
     expect(catalog.categories.every((c) => c.count > 0)).toBe(true);
