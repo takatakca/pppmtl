@@ -171,8 +171,7 @@ export function voiceOptionLabel(choice: ModifierChoice, lang: Lang): string {
   if (lang === "fr") return choice.labelFr;
   if (lang === "es") {
     return (
-      choice.labelEs ??
-      SPANISH_OPTION_ALIASES[normalize(choice.labelEn)]?.[0] ??
+      choice.labelEs ?? SPANISH_OPTION_ALIASES[normalize(choice.labelEn)]?.[0] ??
       choice.labelEn
     );
   }
@@ -230,7 +229,8 @@ function optionEntries(item: MenuItem) {
           [
             choice.labelEn,
             choice.labelFr,
-            choice.labelEs ?? "",            ...(SPANISH_OPTION_ALIASES[normalize(choice.labelEn)] ?? []),
+            choice.labelEs ?? "",
+            ...(SPANISH_OPTION_ALIASES[normalize(choice.labelEn)] ?? []),
           ]
             .map(normalize)
             .filter((label) => label.length >= 3),

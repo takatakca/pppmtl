@@ -177,7 +177,6 @@ describe("PPP voice order intent", () => {
     });
   });
 
-
   it("keeps a positive option while excluding a separately negated option", () => {
     const result = interpretVoiceOrderCommand("classic poutine without bacon and extra cheese", [
       poutine,
