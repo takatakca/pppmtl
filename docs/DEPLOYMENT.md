@@ -452,3 +452,9 @@ NE PAS déclencher le fallback, déployer manuellement ou redémarrer. Opérateu
 
 - Latest GitHub Coolify fallback [48845771776](https://github.com/takatakca/pppmtl/actions/runs/48845771776) is **SKIPPED**, not native Coolify success/failure evidence.
 - Operator must provide redacted read-only mapping for popoulet.ca + www to native app/resource, served SHA, GET-only health/readiness and latest native release/log state. No deploy/restart.
+
+## Po Poulet — current deployment proof checkpoint, 11 December 2026, 13:20 HNE
+
+- Latest fallback [48845946971](https://github.com/takatakca/pppmtl/actions/runs/48845946971) **SKIPPED**. This conditional GitHub Actions workflow is not proof of native Coolify state.
+- Operator must provide a sanitised read-only host/app mapping for `popoulet.ca` and `www.popoulet.ca`, served commit SHA, GET-only health/readiness response, and latest native release/log state. No secret/credential/customer data; no deployment or restart.
+- Po Poulet remains uncertified until the native runtime proof, owner hours/store ID, Drive restore/sync and permitted no-charge merchant evidence are complete.
