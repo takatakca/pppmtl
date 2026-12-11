@@ -189,6 +189,18 @@ describe("links and facts", () => {
     );
   });
 
+  it("keeps OOEUF NDG Uber Eats and DoorDash links hidden until verified live", () => {
+    const ndg = BRANDS.find((brand) => brand.id === "ooeuf")!.kitchens.find(
+      (kitchen) => kitchen.kitchen === "ndg",
+    )!;
+    const marketplaceLinks = ndg.orderLinks
+      .filter((link) => link.platform === "ubereats" || link.platform === "doordash")
+      .map(({ platform, live }) => ({ platform, live }));
+    expect(marketplaceLinks).toEqual([
+      { platform: "ubereats", live: false },
+      { platform: "doordash", live: false },
+    ]);
+  });
   it("writes hours the Québec way", () => {
     expect(formatTime("16:30", "fr")).toBe("16 h 30");
     expect(formatTime("03:15", "en")).toBe("3:15 AM");

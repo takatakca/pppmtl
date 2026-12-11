@@ -1,3 +1,11 @@
+## 2026-12-11 10:25 HNE — OOEUF NDG deployment proof (BLOCKED)
+
+- Main HEAD 569920ec1801d848e9746f8cebf3b4c1d3ff0599; PPPMTL CI 48800915992 SUCCESS 2/2.
+- Coolify Actions deploy workflows for this HEAD are SKIPPED (latest observed 48807153063). Native Coolify is the documented historical mechanism; no current authenticated read-only Coolify access / deployment logs are available. Do not turn on Actions fallback alongside native auto-deploy.
+- Direct public /healthz cannot be retrieved by the web reader; audit container DNS resolution fails for apex and www. Runtime status / body / SHA are UNKNOWN. Public OOEUF page snapshots still include Clover / Uber / DoorDash CTAs but are crawls 5 days / 1 day old, not direct proof of current deployment.
+- Current main source marks Uber Eats and DoorDash NDG live:false. The stale PR #43 head would re-enable Uber Eats; a history-preserving sync is being checked via a fresh exact-head CI. Do not merge old head or claim LIVE.
+- **Owner / operator gate:** Matt / operator supplies an authorized timestamped GET-only /healthz response and exact Coolify running SHA for pppmtl.com and www.pppmtl.com, plus native deployment status / log reference. After SHA match, verify current OOEUF page hides unverified marketplaces and Clover / merchant flow under an approved read-only path. No deployment command or configuration changed.
+
 ## 2026-12-11 09:12 HNE — latest runtime verification attempt (BLOCKED)
 
 - Public site pages are readable, but current `/healthz` could not be independently retrieved. The web reader refused the endpoint and the audit container failed local DNS resolution for `pppmtl.com`. Treat the runtime HTTP status/body/SHA as **UNKNOWN**, not as an outage.

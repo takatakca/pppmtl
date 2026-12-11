@@ -1,3 +1,14 @@
+## 2026-12-11 10:25 HNE — OOEUF NDG : PR #43 réconciliée, certification LIVE BLOQUÉE
+
+- HEAD main au contrôle : 569920ec1801d848e9746f8cebf3b4c1d3ff0599; CI 48800915992 SUCCESS avec les deux jobs qualité et PostgreSQL.
+- Ancienne tête de PR #43 dc087b2 : 20 commits devant / 36 derrière main; CI exacte 48675947947 échoue à ESLint/Prettier dans src/config/brands.ts:474; le job PostgreSQL est vert. L'ancienne branche réactivait Uber Eats (live:true).
+- Le code actuel sur main masque Uber Eats et DoorDash NDG (live:false pour les deux). La PR est réalignée par fusion historique à deux parents et reçoit un test de non-réactivation; attendre la CI exacte de la nouvelle tête avant intégration.
+- Les pages PPP OOEUF consultées sont des crawls anciens (apex 5 jours, www 1 jour) et affichent encore les trois CTA. /healthz inaccessible via lecteur web et DNS échoue depuis le conteneur. SHA LIVE / statut HTTP : INCONNUS. Ne pas confondre crawl, CI vert et déploiement.
+- Clover 6280 ne fournit qu'une coquille JavaScript au lecteur. Uber Eats est contradictoire (livraison déclarée indisponible vs disponible) et présente H4B 2V5 / 16:30–03:15, contrairement à H3X 2B6 / 16:00–03:00. DoorDash 34525477 était indiqué inactif le 10 décembre. Aucun parcours marchand validé.
+- Workflows Coolify GitHub Actions observés sur main : SKIPPED; mode natif Coolify non consultable. Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE; GitHub seulement.
+- Prochaines actions propriétaire / opérateur : (1) preuve autorisée et horodatée GET /healthz + SHA du runtime Coolify pour apex et www; (2) confirmer dans les portails officiels Clover 6280, Uber Eats NDG (adresse / heures / zone), DoorDash 34525477; (3) attendre CI exacte de la nouvelle PR; (4) administrateur réactive Drive.
+- Aucun achat, commande, paiement, remboursement, modification marchand, DNS, secret, déploiement manuel ni email. **NON FINALISÉ.** Détail : docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md.
+
 ## 2026-12-11 09:12 HNE — audit public actualisé (NON FINALISÉ)
 
 - Public homepage/menu are reachable; current catalogue shows 173 items / 17 categories. `/order` renders a menu/cart shell with a $0.00 summary, not verified checkout. No order/payment was attempted.

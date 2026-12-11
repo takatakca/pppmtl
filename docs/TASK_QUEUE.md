@@ -1,3 +1,13 @@
+## 2026-12-11 10:25 HNE — OOEUF NDG — prochaines actions (P0; NON FINALISÉ)
+
+1. **P0 — CI / PR #43 :** l'ancienne tête dc087b2 a échoué au lint (Prettier dans src/config/brands.ts:474); son job PostgreSQL a réussi. Elle était 20 commits ahead / 36 behind et réactivait Uber Eats (live:true). La branche est réalignée à l'historique sur main 569920e, où Uber Eats + DoorDash sont live:false; vérifier les deux jobs sur la nouvelle tête et le diff avant intégration.
+2. **P0 — preuve production :** obtenir de Matt / opérateur un GET autorisé et horodaté de https://pppmtl.com/healthz et https://www.pppmtl.com/healthz, avec statut / corps / SHA exact, puis l'état / journal natif Coolify. Les workflows Actions de déploiement sont SKIPPED; ne pas activer le fallback ou changer les paramètres Coolify.
+3. **P0 — preuve marchand sans commande :** opérateur vérifie le menu Clover 6280, le store Uber Eats NDG et son éligibilité pickup / livraison pour le code postal exact, ainsi que DoorDash 34525477 dans le panneau officiel. Confirmer adresse et horaires canoniques; aucun panier soumis ni paiement.
+4. **P0 — réconciliation de la fiche publique :** après preuve runtime, vérifier que les CTA Uber / DD masqués dans le code le sont bien sur apex et www; les crawls connus sont anciens et affichent encore Clover / Uber / DD.
+5. **P0 — Google Drive :** administrateur réactive le connecteur (DISABLED_BY_ADMIN / NOT_AVAILABLE); ne pas prétendre que GitHub a été synchronisé vers Drive.
+
+Audit détaillé : docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md. Ne pas marquer LIVE / 100 % ni envoyer de courriel avant toutes les preuves.
+
 ## 2026-12-11 09:12 HNE — public audit follow-up (priority order; NOT FINALIZED)
 
 1. **P0 — Runtime proof:** operator-authorized GET-only evidence for `pppmtl.com/healthz` and `www.pppmtl.com/healthz`, with timestamp, HTTP status, response and exact served SHA; compare with current intended main SHA. Audit tooling could not resolve/read the endpoint; this is not an outage claim.
