@@ -1,3 +1,10 @@
+## 2026-12-11 — OOEUF NDG after PR #43 merge (runtime proof BLOCKED)
+
+- Merge commit `e286613cc65871e35b99a457d80560435e9ace7a`; PR-head CI `48814663760` SUCCESS 2/2; post-merge main CI `48815044660` SUCCESS 2/2.
+- Coolify deploy workflow run `48815203026` for this exact merge commit is SKIPPED. The historical native Coolify auto-deploy path is documented, but no current read-only panel/log access or exact running SHA is available. Do not enable Actions fallback as a workaround.
+- GET `/healthz` on apex and www remains inaccessible via public web reader; audit-container DNS resolution also fails. Runtime HTTP status, body and source SHA remain UNKNOWN. Old crawls of both OOEUF pages still contain Clover/Uber Eats/DoorDash CTAs; do not treat crawls as proof of current content.
+- Source main has Uber Eats and DoorDash NDG `live:false`. The PR merged only docs plus a regression guard; no active merchant channel was enabled.
+- **Owner/operator gate:** provide timestamped read-only GET `/healthz` results and exact native Coolify running SHA for both hosts, then inspect current OOEUF page output and native deployment logs. Merchant portal confirmation is separate. No deploy request or runtime config change performed.
 ## 2026-12-11 10:25 HNE — OOEUF NDG deployment proof (BLOCKED)
 
 - Main HEAD 569920ec1801d848e9746f8cebf3b4c1d3ff0599; PPPMTL CI 48800915992 SUCCESS 2/2.

@@ -1,3 +1,12 @@
+## 11 décembre 2026 — OOEUF NDG après fusion de la PR #43 (NON FINALISÉ)
+
+- PR #43 est fermée/fusionnée au merge commit `e286613cc65871e35b99a457d80560435e9ace7a`. La tête de PR `5f76b4bc41fe2c3e79d54767eb5242c39ac13e1e` a passé la CI `48814663760` SUCCESS 2/2; la CI post-fusion du merge commit `48815044660` est également SUCCESS 2/2.
+- Le diff fusionné se limite aux notes d'audit et au test de garde. Le code main garde Uber Eats et DoorDash NDG à `live:false`; le test vérifie que ces deux liens ne se réactivent pas sans preuve.
+- Le workflow de déploiement Coolify pour le merge commit a été SKIPPED (`48815203026`). Le SHA servi en production ne peut pas être déduit du CI.
+- Les deux pages publiques OOEUF affichent toujours les trois CTA dans des crawls anciens (5 jours / 1 jour). GET `/healthz` sur apex et www inaccessible via le lecteur web et DNS inaccessible dans le conteneur : statut, corps et SHA LIVE INCONNUS.
+- Uber Eats, page ouverte le 11 décembre : « Delivery unavailable » / « Too far to deliver » avant adresse précise; FAQ globale « delivery available ». Fiche donne H4B 2V5 et 16:30–03:15, contre H3X 2B6 / 16:00–03:00 dans PPP. Ne pas activer Uber sans code postal de test approuvé et confirmation du marchand. Clover 6280 reste JS-only au lecteur. DoorDash 34525477 était indiqué inactif au dernier contrôle officiel lisible du 10 décembre; lecture directe inaccessible aujourd'hui.
+- Google Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE`; aucune synchro Drive. Détail + prochaine action propriétaire : `docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md`.
+- Aucun achat, commande, paiement, remboursement, modification marchand, DNS, secret, déploiement manuel ou email. **Statut : NON FINALISÉ; certification LIVE bloquée sur preuve runtime et confirmation marchande.**
 ## 2026-12-11 10:25 HNE — OOEUF NDG : PR #43 réconciliée, certification LIVE BLOQUÉE
 
 - HEAD main au contrôle : 569920ec1801d848e9746f8cebf3b4c1d3ff0599; CI 48800915992 SUCCESS avec les deux jobs qualité et PostgreSQL.

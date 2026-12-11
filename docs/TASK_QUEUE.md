@@ -1,3 +1,12 @@
+## 11 décembre 2026 — OOEUF NDG, priorités après fusion #43 (P0; NON FINALISÉ)
+
+1. **P0 — Runtime LIVE :** Matt/opérateur fournit GET `/healthz` horodaté et strictement read-only sur `https://pppmtl.com/healthz` et `https://www.pppmtl.com/healthz`, avec status, corps et SHA de build exact. Confirmer le SHA du conteneur et l'état du déploiement natif Coolify dans le panneau/journal. Le workflow fallback `48815203026` est SKIPPED; ne pas activer de second mécanisme.
+2. **P0 — Fiche publique :** après preuve du SHA servi, confirmer sur apex et www que les CTAs Uber Eats et DoorDash sont masqués tant que leur état marchand n'est pas confirmé. Les crawls connus sont âgés de 5 jours / 1 jour.
+3. **P0 — Marchands :** opérateur confirme Clover 6280 et la disponibilité de son menu; confirme l'identité Uber Eats NDG, le code postal de test autorisé, les heures officielles et éligibilité pickup/livraison; confirme DoorDash 34525477 dans le portail. Résoudre H3X 2B6 / H4B 2V5 et 16:00–03:00 / 16:30–03:15. Aucune soumission de panier ni commande réelle.
+4. **P0 — CI / code :** PR #43 fusionnée; tête 5f76b4bc CI 48814663760 SUCCESS et merge commit e286613 CI 48815044660 SUCCESS, deux jobs chaque fois. Le test de garde est dans main; aucune autre correction code nécessaire avant preuve marchande.
+5. **P0 — Drive :** administrateur réactive le connecteur Google Drive (`DISABLED_BY_ADMIN / NOT_AVAILABLE`); GitHub seulement en attendant. Ne jamais écrire que Drive est synchronisé.
+
+Audit détaillé : `docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md`. Garder NON FINALISÉ jusqu'à preuve runtime/merchant. Pas de commande, achat ou paiement.
 ## 2026-12-11 10:25 HNE — OOEUF NDG — prochaines actions (P0; NON FINALISÉ)
 
 1. **P0 — CI / PR #43 :** l'ancienne tête dc087b2 a échoué au lint (Prettier dans src/config/brands.ts:474); son job PostgreSQL a réussi. Elle était 20 commits ahead / 36 behind et réactivait Uber Eats (live:true). La branche est réalignée à l'historique sur main 569920e, où Uber Eats + DoorDash sont live:false; vérifier les deux jobs sur la nouvelle tête et le diff avant intégration.
