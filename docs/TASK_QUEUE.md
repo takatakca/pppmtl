@@ -479,3 +479,14 @@ Fiche OOEUF ouverte aujourd'hui : CTA principal Clover seul; footer partagé PPP
 Bloqueurs : (1) owner décide masquer ou annoter les liens de footer PPP; (2) Matt/opérateur marchand vérifie Clover 6280, l'identité/menu/prix/adresse/heures/canaux Uber, et le statut DoorDash 34525477; (3) opérateur Coolify fournit logs/état natifs read-only et GET horodaté /healthz + /marques/ooeuf apex/www; (4) admin Workspace réactive Google Drive puis sync et relecture. Aucun achat/commande/paiement/remboursement/déploiement/email/PII.
 
 - [ ] Owner footer decision, merchant portal confirmations (Clover 6280 / Uber UUID and mismatch / DoorDash 34525477), Coolify read-only snapshot, and Workspace Drive enablement remain prerequisites. Do not close.
+
+## 11 December 2026, 12:47 HNE — Po Poulet blockers
+
+- [ ] **Matt / owner:** confirm actual daily operating hours at 5839 Rue Jean-Talon E (source/test 11:00–23:00 vs ON2GO display 09:00–21:00).
+- [ ] **Matt / owner:** confirm whether DoorDash `34494017` is the exact approved Po Poulet / Jean-Talon store ID or provide the correct ID. Keep inactive; do not activate, and do not use `32501399` (Poulet Poulet) or prohibited `27982486`.
+- [ ] **Coolify operator:** provide sanitized read-only `popoulet.ca` + `www` host/app mapping, served SHA, GET-only health/readiness and native release state/logs. No restart/deploy.
+- [ ] **Workspace administrator:** restore Google Drive (currently `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`); only then update the existing Po Poulet Drive note and verify read-back.
+- [ ] Recheck PR #45 exact-head CI and API base/diff metadata after sync; retain DRAFT until all gates resolved.
+- [ ] Any E2E must be separately authorised, sandbox/no-charge; no live paid order.
+
+Po Poulet remains **NON FINALISÉ**: public page displays counter-only, actual hours/store ID and native deployment remain unconfirmed, Drive is not synced.
