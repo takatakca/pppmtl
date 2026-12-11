@@ -76,3 +76,35 @@ Aucun achat/commande/paiement/remboursement, modification marchand, déploiement
 - Le détail le plus récent a aussi été enregistré à [issue #37 commentaire 7627467628](https://github.com/takatakca/pppmtl/issues/37#issuecomment-7627467628).
 
 Aucun achat, commande, paiement, remboursement, email, écriture marchand, changement DNS, déploiement ou redémarrage effectué. **LIVE code confirmé par GET + filiation; main CI verte; PR #79 CI verte mais Draft; preuves opérationnelles 0/6; NON FINALISÉ à 100 %.**
+
+
+# PPP Pizzeria — revalidation 11 December 2026, 11:48 HNE
+
+## État exact GitHub
+- `main` confirmé à `e19357be5aa6b7ab688fc6dce7558862b6f5b95a` : comparaison du ref `main` vers ce SHA = `identical`.
+- CI exacte main [48828479925](https://github.com/takatakca/pppmtl/actions/runs/48828479925) : **SUCCESS 2/2**. Les jobs PostgreSQL schema/tenant isolation et typecheck/lint/tests/Nitro build sont tous deux verts.
+- PR #79 : OPEN / DRAFT / UNMERGED; tête `0ada14e95010c857ae326f4ba570671ba4f8fe50`; CI exacte [48827100657](https://github.com/takatakca/pppmtl/actions/runs/48827100657) **SUCCESS 2/2**. Compare `main` → tête : **13 ahead / 5 behind** (merge-base `7e919ef`), avec exactement deux chemins différents : `src/lib/voice-order.ts`, `src/lib/voice-order.test.ts`. Les cinq commits main-only sont des docs/worklog/audit. GitHub signale maintenant `mergeable=false`; aucune fusion, mise à jour de branche, rebase ou réécriture n'a été faite.
+- Le parseur voix demeure autonome et n'est pas raccordé à `/order`, `ItemSheet` ni au panier. L'UI de revue ligne par ligne avec confirmation explicite, locale de reconnaissance ES correcte, essais micro/appareils réels, mobile, clavier/focus et lecteur d'écran restent obligatoires avant de le rendre prêt.
+
+## LIVE / pages publiques
+- Preuve runner GET-only [48720289924](https://github.com/takatakca/pppmtl/actions/runs/48720289924), job inspecté `150138349609`, 2026-12-11 11:48:30–11:48:32 HNE : apex et www; `/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard` = **8/8 HTTP 200**. Les deux réponses `/healthz` annoncent `status=ok`, SHA servi `e19357be5aa6b7ab688fc6dce7558862b6f5b95a`, exactement identique au HEAD main confirmé. Journal runner : `PROBE_VALID=True failures=0`.
+- Le booléen historique `MAIN_RELEASE_MATCHES_BOTH=False` résulte du comparateur codé en dur qui pointe vers l'ancien SHA `84cb2f46...`; ce test de comparaison est périmé. Ne pas le traiter comme un SHA runtime différent : le SHA réellement retourné par les deux hôtes correspond au main actuel.
+- Crawl public : homepage affiche 173 articles; `/order` affiche 17 catégories et panier vide à `$0.00`; `/orders` conserve le texte SSR « Loading orders… » pour le crawler; Saint-Léonard affiche « Online ordering unavailable here ». Le runner atteint aussi `/support/order` en 200. Aucun panier soumis ni checkout.
+- Fallback Coolify main [48827583026](https://github.com/takatakca/pppmtl/actions/runs/48827583026) : **SKIPPED**. Logs/queue natifs Coolify non accessibles; aucun redéploiement, redémarrage ni activation du fallback.
+
+## Portes restantes — 0/6
+1. PostgreSQL production : migrations 0001–0003, RLS, rôle limité `ppp_app`, privilèges, backup et restore vérifié.
+2. Commande Clover durable, Hosted Checkout et rapprochement de paiement réels.
+3. Webhook Clover HMAC signé et idempotence/rejeu durable après redémarrage.
+4. Preuve de flux remboursement (aucun remboursement exécuté).
+5. Impression cuisine exactement une fois et récupération worker/outbox physique.
+6. Preuve SMTP de reçu effectivement livré. Aucun email envoyé; recueillir uniquement des preuves existantes expurgées ou utiliser un sink sandbox non délivrant.
+
+### Actions et propriétaires
+- **Opérateur** — fournir le relevé strictement lecture seule et expurgé de la ressource Coolify PPP `r13hz1mmbi4eeoc6ssxbvxnv`: révision/image/conteneur/health/logs/events; historique des migrations, rôle `ppp_app`, RLS/privilèges; dernier backup et restore vérifié; outbox/worker/scheduler; présence/statut webhook seulement; file imprimante et preuve exactly-once/reprise; transport SMTP et reçus déjà livrés. Aucun secret, credential ou PII; aucun restart/deploy.
+- **Matt / propriétaire** — arbitrer Poutine Steak master **7,56 $ vs Clover 9,00 $**; cheesecake entier **60,00 $ vs Clover 66,58 $**; approuver les images officielles Pizza Tacos, Combo #5, Combo #7 et Cheesecake Fraise; confirmer horaires publiés et disponibilité/IDs des canaux. Pas de changement avant approbation écrite.
+- **Client existant** — historique de commande uniquement dans un navigateur déjà autorisé portant son cookie de reçu PPP signé existant; aucun achat/commande de test et aucun contournement via téléphone/email.
+- **Administrateur Workspace** — Google Drive confirmé **DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false**; réactiver et rendre le connecteur disponible, puis copier le journal maître PPP et vérifier le read-back. Aucune synchronisation revendiquée.
+- **Équipe technique** — connecter le parseur vocal à l'interface avec confirmation humaine explicite avant commande, corriger le locale ES et tester micro/mobile/clavier/lecteur d'écran.
+
+Aucun achat, commande, paiement, remboursement, écriture marchand, changement DNS/secret, déploiement/restart, donnée personnelle approuvée/partagée ou email. **État : CI verte et runtime public SHA = main; PR en brouillon et mergeable=false; production 0/6; NON FINALISÉ À 100 %.**
