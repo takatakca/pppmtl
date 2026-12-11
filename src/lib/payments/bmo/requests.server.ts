@@ -188,6 +188,10 @@ export async function applyBmoStatus(status: PaymentStatus): Promise<BmoApplied>
     reason: status.reason ?? i.bmo.reason ?? null,
     ...(status.gatewayUrl ? { gatewayUrl: status.gatewayUrl } : {}),
   };
+  // A late settlement on a cancelled receipt needs reconciliation, not a paid acknowledgement.
+  if (order.status === "CANCELLED" || order.status === "FAILED" || i.status === "cancelled") {
+    return outcome === "paid" ? "held" : "unknown";
+  }
   if (!open(i)) return outcome === "paid" ? "paid" : "unknown";
   if (outcome === "paid") {
     if (status.amountCents !== null && status.amountCents !== i.amount) {

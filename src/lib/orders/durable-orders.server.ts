@@ -135,20 +135,53 @@ export async function recordUnpaidOutcome(
       `UPDATE ppp.orders
           SET order_status = $2,
               idempotency_key = idempotency_key || ':' || lower($2) || ':' || id,
-              order_document = (order_document - 'checkoutAttempt' - 'paymentUrl') || $3::jsonb,
+              order_document = (order_document - 'checkoutAttempt' - 'paymentUrl') || $3::jsonb
+                || CASE WHEN $2::text = 'CANCELLED' AND order_document->>'paymentMethod' = 'INTERAC'
+                     THEN jsonb_build_object(
+                       'providerStatus', 'interac_cancelled',
+                       'interac', (order_document->'interac') || jsonb_build_object(
+                         'status', 'cancelled', 'updatedAt', $3::jsonb->>'updatedAt'
+                       )
+                     )
+                     ELSE '{}'::jsonb END,
               updated_at = now()
         WHERE id = $1
           AND tenant_id = current_setting('ppp.tenant_id', true)
           AND payment_status = 'UNPAID'
-          AND order_status IN ('CREATED', 'SUBMITTED')
-          AND ($2::text = 'CANCELLED' OR (
-            order_status = 'CREATED' AND provider_order_id IS NULL
-            AND (order_document->>'checkoutAttempt') IS NOT DISTINCT FROM $4::text
-          ))`,
+          AND (
+            (
+              $2::text = 'FAILED'
+              AND order_status = 'CREATED'
+              AND provider_order_id IS NULL
+              AND (order_document->>'checkoutAttempt') IS NOT DISTINCT FROM $4::text
+            )
+            OR (
+              $2::text = 'CANCELLED'
+              AND (
+                (
+                  coalesce(order_document->>'paymentMethod', 'CARD') = 'INTERAC'
+                  AND order_status = 'SUBMITTED'
+                  AND order_document #>> '{interac,status}' = 'awaiting_request'
+                  AND (order_document #> '{interac,bmo}' IS NULL
+                       OR order_document #>> '{interac,bmo,status}' IN ('CANC', 'RJCT', 'error'))
+                )
+                OR (
+                  coalesce(order_document->>'paymentMethod', 'CARD') = 'CARD'
+                  AND order_status = 'CREATED'
+                  AND provider_order_id IS NULL
+                  AND order_document->>'checkoutAttempt' IS NULL
+                )
+              )
+            )
+          )`,
       [
         order.id,
         order.status,
-        JSON.stringify({ status: order.status, failureCode: order.failureCode }),
+        JSON.stringify({
+          status: order.status,
+          failureCode: order.failureCode,
+          updatedAt: order.updatedAt,
+        }),
         attempt ?? null,
       ],
     ),
@@ -332,6 +365,10 @@ export async function mutateStoredInterac(
     );
     const order = read.rows[0]?.order_document;
     if (!order) return { ok: false, error: "Order not found.", notFound: true };
+    // Older cancelled receipts may still have a pending nested Interac status.
+    if (order.status === "CANCELLED" || order.status === "FAILED") {
+      return { ok: false, error: "This order is no longer active." };
+    }
     const next = change(order);
     if (!next.ok) return next;
     const patch: Partial<InternalOrder> = {
@@ -345,6 +382,9 @@ export async function mutateStoredInterac(
     await client.query(
       `UPDATE ppp.orders
           SET order_document = order_document || $2::jsonb,
+              idempotency_key = CASE WHEN $3 = 'cancelled'
+                                     THEN idempotency_key || ':cancelled:' || id
+                                     ELSE idempotency_key END,
               payment_status = CASE WHEN $3 = 'paid' THEN 'PAID' ELSE payment_status END,
               order_status = CASE WHEN $3 = 'paid' THEN 'ACCEPTED'
                                   WHEN $3 = 'cancelled' THEN 'CANCELLED'

@@ -20,6 +20,7 @@ import { logIntegrationEvent } from "@/lib/integration/core/logging";
 import { sendSms, smsConfigured } from "@/lib/notifications/sms.server";
 import { durableOrderStoreConfigured } from "@/lib/orders/database.server";
 import type { InteracChange, InteracMutation } from "@/lib/orders/durable-orders.server";
+import { releaseOrderKey } from "@/lib/orders/idempotency";
 import { listRecentOrders } from "@/lib/orders/order-service";
 import { getOrder, updateOrder } from "@/lib/orders/order-store.server";
 import type { InteracPayment, InternalOrder } from "@/lib/orders/types";
@@ -173,7 +174,7 @@ export async function retryInteracKitchen(orderId: string, by: string): Promise<
 }
 
 export async function cancelInterac(orderId: string, by: string): Promise<InteracResult> {
-  return mutate(orderId, (o) => {
+  const result = await mutate(orderId, (o) => {
     const i = interacOf(o);
     if (!i) return { ok: false, error: "Not an Interac order." };
     if (i.status !== "awaiting_request" && i.status !== "requested") {
@@ -182,8 +183,14 @@ export async function cancelInterac(orderId: string, by: string): Promise<Intera
         error: "A paid order is refunded from the bank, then cancelled in Clover.",
       };
     }
+    // Under the same lock as the bank request. A timeout is not a refusal.
+    if (i.bmo && !["RJCT", "CANC", "error"].includes(i.bmo.status)) {
+      return { ok: false, error: "Check the active BMO request before cancelling this order." };
+    }
     return { ok: true, interac: step(i, { status: "cancelled" }, by), outcome: "cancelled" };
   });
+  if (result.ok) releaseOrderKey(result.order.idempotencyKey, result.order.id);
+  return result;
 }
 
 /** Clover order (title, note, ticket lines), then one print. Each finished part is recorded before the next. */

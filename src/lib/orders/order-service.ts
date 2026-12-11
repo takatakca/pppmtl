@@ -27,6 +27,7 @@ import { durableOrderStoreConfigured } from "./database.server";
 import type { ProviderOrderAdapter } from "./provider-order-adapter";
 import { orderError, orderFailure, type OrderErrorCode, type OrderResult } from "./errors";
 import { claimOrderKey, deriveIdempotencyKey, releaseOrderKey } from "./idempotency";
+import { withoutPaymentLinks as cachedSummary } from "./payment-links";
 import { orderToUniversalDraft } from "./order-mapping";
 import { validateOrderDraft, type ValidationReport } from "./validation";
 import {
@@ -350,7 +351,7 @@ async function fail(
 ): Promise<OrderResult<InternalOrder>> {
   const failed = updateOrder(order.id, { status: "FAILED", failureCode: code, paymentUrl: null });
   // Every failure here happens before a payment page reaches the customer, so "Pay" again is a new order.
-  releaseOrderKey(order.idempotencyKey);
+  releaseOrderKey(order.idempotencyKey, order.id);
   if (failed && isDurable(failed)) {
     // Best effort: a stored order that never got a payment page cannot be paid either way.
     await (await durableOrders()).recordUnpaidOutcome(failed).catch(() => undefined);
@@ -391,6 +392,10 @@ async function resumeStoredCheckout(orderId: string): Promise<OrderResult<Intern
   if (stored && (stored.status === "SUBMITTED" || stored.paymentStatus === "PAID")) {
     return { ok: true, data: saveOrder(stored) };
   }
+  if (stored && (stored.status === "CANCELLED" || stored.status === "FAILED")) {
+    saveOrder(stored);
+    releaseOrderKey(stored.idempotencyKey, stored.id);
+  }
   return orderFailure("provider_unavailable");
 }
 
@@ -404,7 +409,7 @@ async function failCardAttempt(
   const changed = await db.recordUnpaidOutcome(failed, attempt).catch(() => false);
   if (!changed) return resumeStoredCheckout(order.id);
   saveOrder(failed);
-  releaseOrderKey(order.idempotencyKey);
+  releaseOrderKey(order.idempotencyKey, order.id);
   logIntegrationEvent({
     provider: order.provider,
     eventType: "order.submit_failed",
@@ -422,7 +427,9 @@ async function submitOnce(
   let order = readOrder(orderId);
   if (!order) return orderFailure("order_not_found");
   // Never answer a retry with an earlier failed attempt as if it had been placed.
-  if (order.status === "FAILED") return orderFailure("provider_unavailable");
+  if (order.status === "FAILED" || order.status === "CANCELLED") {
+    return orderFailure("provider_unavailable");
+  }
   if (order.status === "SUBMITTED" && isDurable(order)) {
     // A provider callback on another process may already have settled this order.
     return resumeStoredCheckout(order.id);
@@ -587,11 +594,41 @@ export async function cancelOrder(
     if (result && !result.ok) return orderFailure(result.error.code);
   }
 
-  const updated = applyStatus(order.id, "CANCELLED");
-  if (updated) releaseOrderKey(updated.idempotencyKey);
-  if (updated && isDurable(updated)) {
-    await (await durableOrders()).recordUnpaidOutcome(updated).catch(() => undefined);
+  if (isDurable(order)) {
+    // Cancel in PostgreSQL before changing this process's cache. The read above may
+    // be stale: another worker can link a Clover session while this request waits.
+    const updatedAt = new Date().toISOString();
+    const cancelled: InternalOrder = {
+      ...order,
+      status: "CANCELLED",
+      paymentUrl: null,
+      updatedAt,
+      ...(order.paymentMethod === "INTERAC" && order.interac
+        ? {
+            providerStatus: "interac_cancelled",
+            interac: { ...order.interac, status: "cancelled" as const, updatedAt },
+          }
+        : {}),
+    };
+    const db = await durableOrders();
+    let changed: boolean;
+    try {
+      changed = await db.recordUnpaidOutcome(cancelled);
+    } catch {
+      return orderFailure("provider_unavailable");
+    }
+    if (!changed) {
+      const latest = await db.loadDurableOrder(order.id).catch(() => null);
+      if (latest) saveOrder(latest);
+      return orderFailure("not_cancellable");
+    }
+    saveOrder(cancelled);
+    releaseOrderKey(order.idempotencyKey, order.id);
+    return { ok: true, data: cancelled };
   }
+
+  const updated = applyStatus(order.id, "CANCELLED");
+  if (updated) releaseOrderKey(updated.idempotencyKey, updated.id);
   return updated ? { ok: true, data: updated } : orderFailure("order_not_found");
 }
 
@@ -620,11 +657,6 @@ export function applyProviderStatusUpdate(
   const order = findOrderByProviderId(provider, providerOrderId);
   if (!order) return null;
   return applyStatus(order.id, status, providerStatus);
-}
-
-// Receipts can fall back to a cached summary, never to an unconfirmed payment link.
-function cachedSummary(order: InternalOrder): InternalOrder {
-  return order.paymentUrl ? { ...order, paymentUrl: null } : order;
 }
 
 /** The stored copy when there is one (it survives restarts), refreshed into this process; else memory. */

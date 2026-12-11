@@ -13,19 +13,9 @@ import {
   isGuestOrderReadInput,
 } from "./guest-request-input";
 import { matchesReceiptPhone } from "./receipt-phone";
-import { safeCloverCheckoutUrl } from "./payment-links";
+import { interacReceiptUrl, safeCloverCheckoutUrl, withoutPaymentLinks } from "./payment-links";
 import type { OrderError } from "./errors";
 import type { InternalOrder, OrderStatus, OrderType } from "./types";
-
-/** Interac's payment page from BMO, only as an https link (never a script or another scheme). */
-function safePayUrl(url: string | null | undefined): string | null {
-  try {
-    const u = new URL(url ?? "");
-    return u.protocol === "https:" ? u.toString() : null;
-  } catch {
-    return null;
-  }
-}
 
 export interface PlaceOrderInput {
   locationId: string;
@@ -118,7 +108,7 @@ export function toView(order: InternalOrder): OrderView {
       ? {
           status: order.interac.status,
           amount: order.interac.amount,
-          payUrl: safePayUrl(order.interac.bmo?.gatewayUrl),
+          payUrl: interacReceiptUrl(order),
           viaBmo: Boolean(order.interac.bmo && order.interac.bmo.status !== "error"),
         }
       : null,
@@ -185,7 +175,7 @@ export const placeOrder = createServerFn({ method: "POST" })
     if (!submitted.ok) {
       return {
         ok: false,
-        order: toView({ ...created.data, paymentUrl: null }),
+        order: toView(withoutPaymentLinks(created.data)),
         error: submitted.error,
       };
     }

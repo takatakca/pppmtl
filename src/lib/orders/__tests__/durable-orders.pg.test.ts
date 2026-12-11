@@ -419,6 +419,85 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     expect(retry.submitted).toMatchObject({ ok: true, data: { paymentUrl: paymentHref } });
   });
 
+  it("rejects a stale cancellation after another worker links a checkout", async () => {
+    const { created, submitted } = await checkout();
+    expect(submitted.ok).toBe(true);
+    const db = await import("../durable-orders.server");
+    const { findClaim } = await import("../idempotency");
+    const { cancelOrder } = await import("../order-service");
+    // Only the initial read is stale. The conditional write runs on real PostgreSQL.
+    const stale = vi.spyOn(db, "loadDurableOrder").mockResolvedValueOnce(created);
+    try {
+      const result = await cancelOrder(created.id, "changed my mind");
+      expect(result).toMatchObject({ ok: false, error: { code: "not_cancellable" } });
+    } finally {
+      stale.mockRestore();
+    }
+    expect(findClaim(created.idempotencyKey)).toBe(created.id);
+    restart();
+    expect(await loadDurableOrder(created.id)).toMatchObject({
+      status: "SUBMITTED",
+      providerOrderId: session,
+      paymentUrl: paymentHref,
+    });
+    expect(await (await webhook()).json()).toMatchObject({ applied: true, duplicate: false });
+    restart();
+    expect(await (await webhook()).json()).toMatchObject({ applied: true, duplicate: true });
+    expect(printed).toBe(1);
+  });
+
+  it("cancels an unlinked order and releases its key only after persistence", async () => {
+    const db = await import("../durable-orders.server");
+    const { cancelOrder } = await import("../order-service");
+    const { findClaim } = await import("../idempotency");
+    const cart = await db.persistNewOrder(newCart());
+    expect(await cancelOrder(cart.id, "changed my mind")).toMatchObject({
+      ok: true,
+      data: { status: "CANCELLED", paymentUrl: null },
+    });
+    expect(findClaim(cart.idempotencyKey)).toBeNull();
+    restart();
+    expect(await loadDurableOrder(cart.id)).toMatchObject({ status: "CANCELLED" });
+    const replacement = await db.persistNewOrder(newCart());
+    expect(replacement.id).not.toBe(cart.id);
+    expect(calls).toHaveLength(0);
+  });
+
+  it("keeps the cart and receipt intact when the cancellation write fails", async () => {
+    const db = await import("../durable-orders.server");
+    const { cancelOrder } = await import("../order-service");
+    const { findClaim } = await import("../idempotency");
+    const { getOrder } = await import("../order-store.server");
+    const cart = await db.persistNewOrder(newCart());
+    const failure = vi.spyOn(db, "recordUnpaidOutcome").mockRejectedValueOnce(new Error("offline"));
+    try {
+      expect(await cancelOrder(cart.id, "changed my mind")).toMatchObject({
+        ok: false,
+        error: { code: "provider_unavailable" },
+      });
+    } finally {
+      failure.mockRestore();
+    }
+    expect(findClaim(cart.idempotencyKey)).toBe(cart.id);
+    expect(getOrder(cart.id)?.status).toBe("CREATED");
+    expect((await loadDurableOrder(cart.id))?.status).toBe("CREATED");
+    expect(calls).toHaveLength(0);
+  });
+
+  it("does not cancel a checkout reserved by another worker", async () => {
+    const { cancelOrder } = await import("../order-service");
+    const cart = await persistNewOrder(newCart());
+    const attempt = randomUUID();
+    expect(await claimCardCheckout(cart.id, attempt)).toBe(true);
+    expect(await cancelOrder(cart.id, "changed my mind")).toMatchObject({
+      ok: false,
+      error: { code: "not_cancellable" },
+    });
+    const candidate = { ...cart, providerOrderId: session, paymentUrl: paymentHref };
+    expect((await linkCheckoutSession(candidate, attempt)).status).toBe("SUBMITTED");
+    expect(calls).toHaveLength(0);
+  });
+
   it("refuses before asking Clover when the database cannot be reached", async () => {
     await closePppDatabaseForTests();
     vi.stubEnv("DATABASE_URL", "postgres://ppp_app:wrong@127.0.0.1:1/pppmtl");

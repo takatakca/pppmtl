@@ -16,7 +16,7 @@ import {
   persistNewOrder,
   recordInteracPending,
 } from "@/lib/orders/durable-orders.server";
-import { markInteracPaid, markInteracRequested } from "../interac.server";
+import { cancelInterac, markInteracPaid, markInteracRequested } from "../interac.server";
 
 const PITA = "pita-wrap-mixte-shish-taouk-shawarma";
 
@@ -127,6 +127,133 @@ describe.skipIf(!databaseUrl)("Interac e-Transfer on PostgreSQL", () => {
       interac: { status: "requested", amount: 1600 },
     });
     expect(calls).toHaveLength(0);
+  });
+
+  it("never sends a cancelled Interac receipt to the kitchen on a late paid tap", async () => {
+    const { cancelOrder } = await import("@/lib/orders/order-service");
+    const made = createOrder(request());
+    if (!made.ok) throw new Error(made.error.code);
+    const cart = await persistNewOrder(made.data);
+    expect(
+      await recordInteracPending({
+        ...cart,
+        status: "SUBMITTED",
+        providerStatus: "awaiting_interac",
+        total: 1600,
+        interac: {
+          status: "awaiting_request",
+          amount: 1600,
+          lines: [],
+          updatedAt: new Date().toISOString(),
+        },
+      }),
+    ).toBe(true);
+    expect(await cancelOrder(cart.id, "changed my mind")).toMatchObject({
+      ok: true,
+      data: { status: "CANCELLED", interac: { status: "cancelled", amount: 1600 } },
+    });
+    resetOrderStoreForTests();
+    expect((await markInteracRequested(cart.id, "Test")).ok).toBe(false);
+    expect((await markInteracPaid(cart.id, "Test")).ok).toBe(false);
+    expect(await loadDurableOrder(cart.id)).toMatchObject({
+      status: "CANCELLED",
+      paymentStatus: "UNPAID",
+      providerStatus: "interac_cancelled",
+      interac: { status: "cancelled", amount: 1600 },
+    });
+    expect(calls).toHaveLength(0);
+  });
+
+  it("releases the tablet-cancelled receipt without letting a retry report success", async () => {
+    const made = createOrder(request());
+    if (!made.ok) throw new Error(made.error.code);
+    const id = made.data.id;
+    expect((await submitOrder(id)).ok).toBe(true);
+    const afterPricing = calls.length;
+    expect((await cancelInterac(id, "Test")).ok).toBe(true);
+    expect((await submitOrder(id)).ok).toBe(false);
+    const retry = createOrder(request());
+    if (!retry.ok) throw new Error(retry.error.code);
+    expect(retry.data.id).not.toBe(id);
+    // Use the original key even if the five-minute clock bucket changed.
+    const replacement = await persistNewOrder({
+      ...retry.data,
+      idempotencyKey: made.data.idempotencyKey,
+    });
+    expect(replacement.id).toBe(retry.data.id);
+    expect((await loadDurableOrder(id))?.status).toBe("CANCELLED");
+    expect(calls).toHaveLength(afterPricing);
+  });
+
+  it.each(["manual", "sending", "ACTC", "PDNG", "ACSP"])(
+    "refuses a stale guest cancellation during a %s request",
+    async (state) => {
+      const db = await import("@/lib/orders/durable-orders.server");
+      const { cancelOrder } = await import("@/lib/orders/order-service");
+      const made = createOrder(request());
+      if (!made.ok) throw new Error(made.error.code);
+      const id = made.data.id;
+      const placed = await submitOrder(id);
+      if (!placed.ok) throw new Error(placed.error.code);
+      const afterPricing = calls.length;
+      if (state === "manual") {
+        expect((await markInteracRequested(id, "Test")).ok).toBe(true);
+      } else {
+        const at = new Date().toISOString();
+        const result = await db.mutateStoredInterac(id, (current) => ({
+          ok: true,
+          interac: {
+            ...current.interac!,
+            status: state === "sending" ? "awaiting_request" : "requested",
+            bmo: { status: state, messageId: "test", endToEndId: id, updatedAt: at, sentAt: at },
+          },
+        }));
+        expect(result.ok).toBe(true);
+        expect((await cancelInterac(id, "Test")).ok).toBe(false);
+      }
+      const stale = vi.spyOn(db, "loadDurableOrder").mockResolvedValueOnce(placed.data);
+      try {
+        expect(await cancelOrder(id, "stale")).toMatchObject({
+          ok: false,
+          error: { code: "not_cancellable" },
+        });
+      } finally {
+        stale.mockRestore();
+      }
+      expect((await loadDurableOrder(id))?.status).toBe("SUBMITTED");
+      expect(calls).toHaveLength(afterPricing);
+    },
+  );
+
+  it("holds a late settlement on a cancelled bank request for review without printing", async () => {
+    const { mutateStoredInterac } = await import("@/lib/orders/durable-orders.server");
+    const { applyBmoStatus } = await import("../bmo/requests.server");
+    const made = createOrder(request());
+    if (!made.ok) throw new Error(made.error.code);
+    const id = made.data.id;
+    expect((await submitOrder(id)).ok).toBe(true);
+    const afterPricing = calls.length;
+    const at = new Date().toISOString();
+    const result = await mutateStoredInterac(id, (current) => ({
+      ok: true,
+      interac: {
+        ...current.interac!,
+        bmo: { status: "CANC", messageId: "test", endToEndId: id, updatedAt: at, sentAt: at },
+      },
+    }));
+    expect(result.ok).toBe(true);
+    expect((await cancelInterac(id, "Test")).ok).toBe(true);
+    expect(
+      await applyBmoStatus({
+        endToEndId: id,
+        status: "ACSC",
+        amountCents: result.ok ? result.order.interac!.amount : null,
+        reason: null,
+        gatewayUrl: null,
+      }),
+    ).toBe("held");
+    expect((await loadDurableOrder(id))?.status).toBe("CANCELLED");
+    expect(calls).toHaveLength(afterPricing);
   });
 
   it("stores the unpaid order, survives a restart, and sends one ticket for two simultaneous Paid taps", async () => {
