@@ -263,3 +263,40 @@ Garder OOEUF NDG **NON FINALISÉ**; marketplace Uber/DoorDash restent `live:fals
 6. **CI du commit de notes suivant** : vérifier la CI exacte sur le nouveau commit documentaire avant de marquer les notes validées.
 
 Garder OOEUF NDG **NON FINALISÉ**. Ne pas réactiver Uber Eats/DoorDash; pas d'email, achat, panier, commande, paiement, remboursement, PII, merchant write, DNS/secret, deploy ou restart.
+
+
+## 11 décembre 2026, 13 h 45 HNE — sonde stricte : SHA main exact sur apex + www
+
+**Statut OOEUF NDG : NON FINALISÉ.** La preuve publique de version est maintenant alignée; les validations owner/marchand, le snapshot natif Coolify, Drive et la protection GitHub restent ouverts.
+
+### Main / PR / CI / déploiement
+- Main exact : `ba114fe2a96bc693c7dd4dc7c587f814301ee7b9`. CI main [48849900422](https://github.com/takatakca/pppmtl/actions/runs/48849900422) **SUCCESS 2/2**. Déploiement Coolify [48850829677](https://github.com/takatakca/pppmtl/actions/runs/48850829677) **SKIPPED**; aucun journal/événement natif Coolify vérifié.
+- PR OOEUF #43 CLOSED/MERGED à `e286613cc65871e35b99a457d80560435e9ace7a`.
+- PR de correction de sonde [#80](https://github.com/takatakca/pppmtl/pull/80) **OPEN / DRAFT / UNMERGED**, head `46f41ccbedcdc2c50eb8a22811b58f38e3fcbeee`, base `ba114fe2...`, mergeable clean. CI exacte [48850679122](https://github.com/takatakca/pppmtl/actions/runs/48850679122) **SUCCESS 2/2**. La PR ne change que les scripts de preuve/tests/workflow; aucun code d'application ni canal marchand modifié. La garder DRAFT et non fusionnée jusqu'à revue.
+- PR #79 (parseur voix PPP) et #45 (Po Poulet) restent brouillons hors périmètre.
+- `main` est encore signalé `protected=false`; l'endpoint de protection retourne 403 `Resource not accessible by integration`. Admin GitHub doit vérifier Settings → Branches/rulesets et required checks.
+
+### Preuve publique stricte — PR #80
+- [Run 48850679234](https://github.com/takatakca/pppmtl/actions/runs/48850679234), job `150214997744`, le 11 décembre à 18:45:03–18:45:06Z (13:45:03–13:45:06 HNE), **SUCCESS**.
+- Le workflow résout le SHA attendu via `git ls-remote` en lecture seule : `ba114fe2a96bc693c7dd4dc7c587f814301ee7b9`. Les deux `/healthz` (apex et www) retournent HTTP 200, `status=ok`, et le même SHA exact `ba114fe2...`.
+- Les routes `/orders`, `/support/order`, `/locations/saint-leonard`, `/marques/ooeuf` sont HTTP 200 sur chaque hôte : **10/10 GET HTTP 200** au total. Sur les deux fiches OOEUF, les marqueurs `ooeuf=true`, `big_matt=true`, `clover_cta=true` sont présents.
+- Résultat console : `APEX_WWW_SHA_MATCH=True`, `MAIN_RELEASE_MATCHES_BOTH=True`, `PROBE_VALID=True failures=0`. Le split de SHA vu à l'ancienne tentative 20 n'est plus observé sur cette preuve.
+- Sonde `contents: read`, checkout `persist-credentials:false`, GET anonymes seulement; aucun cookie/auth, POST, panier, checkout, commande, paiement ou écriture.
+- Les SHA256 des corps HTML OOEUF diffèrent entre hôtes malgré la même taille de réponse (85 469 octets); on ne prétend pas que les corps sont octet pour octet identiques. La preuve vérifie le SHA applicatif de /healthz, le statut HTTP et les marqueurs de route. La sonde corrigée est dans PR #80, toujours DRAFT et non présente dans main.
+
+### Fiche OOEUF et canaux marchands
+- Fiche publique : CTA principal Clover; Big Matt **10,00 $**, H3X 2B6, heures **16:00–03:00**. Les dix plats déjeuner affichent « Not in online ordering yet: call us to order them ».
+- Le footer PPP Direct/Uber/DoorDash/Skip renvoie vers les destinations PPP Pizzeria, pas des canaux OOEUF validés. Owner doit décider par écrit de masquer le bloc sur les pages franchise ou de l'annoter « canaux PPP Pizzeria »; confirmer aussi que les déjeuners restent téléphone seulement.
+- Clover 6280 reste une coquille JavaScript au lecteur; menu, options et disponibilité marchande non certifiés.
+- Le lien Info Uber confirme l'UUID public `6cbb374c-c3a2-5951-b88c-11142bd5121a`, identique au source, mais la fiche affiche H4B 2V5, 16:30–03:15, Big Matt 12,00 $, catalogue multi-catégories et « Delivery unavailable » dans le contexte sans adresse. Cela ne valide pas le menu officiel OOEUF ni ses prix/adresse/horaires/pickup/livraison. Aucune adresse personnelle n'a été saisie.
+- DoorDash `34525477` direct reste inaccessible; la piste `27870472` n'est pas attribuable à NDG avec les preuves publiques disponibles. Ne pas substituer l'ID ni activer les canaux; source et test gardent Uber/DD à `live:false`.
+
+### Actions exactes restant bloquantes
+1. **Owner PPP** : décider footer partagé (masquer sur pages marque ou étiqueter PPP Pizzeria) et confirmer si les 10 déjeuners restent téléphone seulement.
+2. **Matt / opérateur marchand** : confirmer Clover 6280 et son menu/modificateurs; adresse/heures canoniques H3X/16:00–03:00 vs H4B/16:30–03:15; menu/prix Big Matt 10/12 $ et pickup/livraison sur l'Uber UUID ci-dessus; confirmer le bon DoorDash NDG, ID/adresse/heures entre 34525477 et 27870472. Ne pas utiliser de données personnelles ni créer de commande test.
+3. **Opérateur Coolify** : fournir snapshot horodaté read-only du resource `r13hz1mmbi4eeoc6ssxbvxnv` (révision/image/conteneur, mapping apex/www, état, logs et événements). SHA exact maintenant prouvé publiquement, mais état natif non inspecté; aucun restart/deploy par nous.
+4. **Administrateur Workspace** : Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune lecture/écriture/synchro. Réactiver d'abord, puis copier la note dans le journal existant et relire.
+5. **Administrateur GitHub** : vérifier les protections/checks requis de main; metadata `protected=false`, endpoint protection 403.
+6. **Revue PR #80** : maintenir DRAFT / UNMERGED jusqu'à revue; probe et CI passent mais aucun merge automatique.
+
+Aucun achat, commande, paiement, remboursement, email, donnée personnelle approuvée/partagée, merchant write, DNS/secret, redémarrage ou déploiement manuel. Garder **NON FINALISÉ**.

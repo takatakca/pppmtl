@@ -545,3 +545,15 @@ Ne pas fermer OOEUF NDG tant que les actions ci-dessus ne sont pas acquises. [Au
 - [ ] Nouveau probe read-only seulement quand autorisé par la voie existante; confirmer égalité des SHAs avant de déclarer cohérence runtime.
 
 **Ne pas clôturer OOEUF NDG.** [Note de preuves détaillée](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+
+## OOEUF NDG — tâche mise à jour, 11 décembre 2026, 13:45 HNE
+
+- [ ] **Owner PPP** : décision écrite footer commun (masquer sur pages marque ou étiqueter canaux PPP Pizzeria) et confirmer le caractère téléphone seulement des dix déjeuners.
+- [ ] **Matt / opérateur marchand** : confirmer Clover 6280 + modificateurs; H3X/16:00–03:00 vs Uber H4B/16:30–03:15; Big Matt 10 $ vs 12 $; pickup/livraison et catalogue Uber UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a; ID/address/hours DoorDash (34525477 ou 27870472). Aucun PII ou panier/commande test.
+- [ ] **Opérateur Coolify** : snapshot read-only resource r13hz1mmbi4eeoc6ssxbvxnv, mapping domaines/révision/conteneur/health/logs/events. SHA public maintenant exact/égal sur apex+www (strict probe 48850679234), mais journaux natifs restent absents.
+- [ ] **Workspace admin** : Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; réactiver puis sync et read-back. Aucune sync faite.
+- [ ] **GitHub admin** : examiner branch protection main (protected=false; endpoint 403).
+- [ ] **PR #80** : maintenir DRAFT; head 46f41cc; CI 48850679122 SUCCESS 2/2 et sonde stricte 48850679234 SUCCESS; patch pas encore mergé.
+
+Garder cette tâche ouverte. Voir [audit OOEUF](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).

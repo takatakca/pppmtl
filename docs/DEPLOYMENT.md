@@ -452,3 +452,8 @@ NE PAS déclencher le fallback, déployer manuellement ou redémarrer. Opérateu
 ## 11 décembre 2026 — OOEUF NDG, 13:30 HNE : preuve publique et parité de domaine
 
 Main f15dc59063b9bf12186043fa25616a45ead8238e; exact CI 48848193724 SUCCESS 2/2; Coolify 48848458043 SKIPPED. Attempt20 GET-only 48720289924 : 8/8 HTTP200, mais apex SHA b8641ade1fb31fc400a42c4bf929fc3604d2007b et www SHA 08270cf262f9bb388ef451fb50f71cc2cebc920b. Les comparaisons indépendantes vers main indiquent seulement docs/worklog modifiés; aucun source app ne diffère, mais la parité exacte SHA n'est pas atteinte. Le runner reste PROBE_VALID malgré SHA split, et TARGET_MAIN est hard-coded à 84cb2f obsolète. Action Coolify : mapping host/app/release + logs read-only, GET /healthz et /marques/ooeuf sur les deux domaines avec SHA et hash de réponse; aligner les deux domaines via le cycle de release autorisé, sans restart/deploy manuel. Améliorer ensuite le test en exigeant apex == www == SHA attendu. Pas de nouveau déploiement entrepris.
+
+
+## OOEUF NDG — preuve stricte 13:45 HNE / état deployment
+
+Main ba114fe2a96bc693c7dd4dc7c587f814301ee7b9; strict PR #80 read-only GET run 48850679234 SUCCESS; SHA main resolved dynamically; apex and www /healthz both 200 and exact same ba114fe; /orders,/support/order,/locations/saint-leonard,/marques/ooeuf each 200 on both hosts, 10/10 total; OOEUF, Big Matt and Clover CTA markers true. APEX_WWW_SHA_MATCH=True and MAIN_RELEASE_MATCHES_BOTH=True. Deployment workflow main 48850829677 SKIPPED; HTTP proof demonstrates served revision, not native Coolify logs/release event. Operator still must provide read-only snapshot for resource r13hz1mmbi4eeoc6ssxbvxnv; no restart/deploy initiated.
