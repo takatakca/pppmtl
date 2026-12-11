@@ -1,0 +1,19 @@
+name: PPP /orders hydration diagnostic (read-only)
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  anonymous-browser:
+    if: github.head_ref == 'audit/ppp-orders-hydration-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Chromium test harness
+        run: python3 -m pip install --quiet playwright==1.51.0
+      - name: Inspect /orders after hydration; block every POST
+        run: python3 -u scripts/ppp-orders-hydration-diagnostic-20261211.py
