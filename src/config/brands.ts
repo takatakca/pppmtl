@@ -220,9 +220,9 @@ const both = (
   },
 ];
 
-const KITCHENS_FR = "dans nos cuisines de Notre-Dame-de-Grâce (NDG) et de Saint-Léonard, à Montréal";
-const KITCHENS_EN =
-  "in our kitchens in Notre-Dame-de-Grâce (NDG) and Saint-Léonard, Montréal";
+const KITCHENS_FR =
+  "dans nos cuisines de Notre-Dame-de-Grâce (NDG) et de Saint-Léonard, à Montréal";
+const KITCHENS_EN = "in our kitchens in Notre-Dame-de-Grâce (NDG) and Saint-Léonard, Montréal";
 
 /** The app lists active kitchens separately from the brand introduction. */
 export function mobileBrandDescription(brand: Brand): BrandText {
