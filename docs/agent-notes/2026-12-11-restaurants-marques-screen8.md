@@ -38,3 +38,24 @@ Reprise après le quota GitHub 403 du 2026-12-10. Chat mode uniquement. Aucun Wo
 
 ## État
 SOURCE CORRIGÉE SUR MAIN. CI / déploiement / validation LIVE finale encore à certifier. Drive bloqué par reconnexion requise et non contourné par une connexion.
+
+
+## Suite CI — 2026-12-11
+- CI 788 (54099a63) : PostgreSQL, build et TypeScript verts; lint bloqué par format Prettier.
+- CI 789 (7efd507e) : PostgreSQL, build et TypeScript verts; deux règles Prettier restantes détectées.
+- Commit 9dfb82c9 : format Prettier exact.
+- CI 790 (9dfb82c9) : lint vert; 332 tests réussis, 3 tests échoués car attentes encore alignées sur les anciennes vitrines.
+- Commit f46d6dec : retire l'entrée manuelle Hochelaga restante de Pizza Algérie.
+- Commit b8da7b69 : met à jour le test Pi Pita pour ne plus exiger Uber après masquage du lien indisponible.
+- Commit 4d6b4121 : met à jour le test mobile pour ne plus exiger Uber Nutrition Shake indisponible.
+- **CI finale 793 / run 48777490057 sur 4d6b41217e2ff070f0e2a805cc0541c749f710f0 : SUCCESS complet.** PostgreSQL/isolation tenant = success; build = success; TypeScript = success; lint = success; tests sécurité/commandes/marques/intégrations = success.
+- Workflow `Deploy PPPMTL to Coolify` associé au SHA : `skipped`, conformément à sa condition `PPPMTL_DEPLOY_VIA_ACTIONS == 'true'`. Le dépôt précise que Coolify peut déployer nativement via GitHub App quand ce fallback est désactivé.
+- Référence LIVE immédiatement avant preuve de déploiement : les pages publiques Pi Pita / OOEUF / Café Bolon servent encore l'ancienne version (Hochelaga et liens Uber visibles). Donc **aucun déploiement LIVE n'est certifié à ce point**.
+- Accès réseau direct depuis le runtime modèle indisponible (DNS temporairement indisponible); crawler web public disponible mais peut être mis en cache. Ne pas déclarer le SHA LIVE sans changement visible ou preuve Coolify.
+
+## État exact à poursuivre
+1. Code déterministe corrigé sur `main`, CI finale verte.
+2. Déploiement Coolify natif non encore prouvé. Prochaine action sans décision propriétaire : vérifier que Coolify GitHub App a publié `4d6b4121` puis contrôler LIVE.
+3. Après publication : vérifier Pi Pita / OOEUF / Café Bolon + Mythos / Nutrition Shake / Poulet Poulet / Pizza Algérie : Hochelaga absent comme cuisine active, liens indisponibles masqués, footer Aide + Confidentialité + suppression des données, FR/EN/ES visible; vérifier `/locations` garde Hochelaga « temporairement fermé » et `/healthz`.
+4. Drive : écriture toujours impossible sans reconnexion Google; aucune reconnexion autorisée par Matt. Cette note GitHub est la copie de continuité jusqu'à rétablissement d'un Drive déjà authentifié.
+5. Décisions Matt inchangées : inntime.ca, identité/données Délices d'Aden, achats/renouvellements de domaines.
