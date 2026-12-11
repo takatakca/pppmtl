@@ -441,3 +441,14 @@ Statut **NON FINALISÉ**. Main 19db9634640fc46c8e32ca1d9c67794403c487ea; CI exac
 La fiche OOEUF n'a que Clover dans son CTA principal; les liens du footer global conduisent à PPP Pizzeria. Clover reste non vérifiable au lecteur; Uber Eats présente divergences H4B 2V5 / 16:30–03:15 / Big Matt 12 $ vs fiche OOEUF H3X 2B6 / 16:00–03:00 / 10 $; DoorDash direct inaccessible au contrôle du jour. Les deux marketplaces restent masquées dans source + test. Référence complète, preuves et actions owner/marchand/Coolify dans [la note d'audit OOEUF](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
 
 Google Drive : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; **aucune synchro faite**. Bloqueurs : décision owner sur le footer; confirmations Matt/opérateur Clover/Uber/DoorDash; snapshot GET-only + état du resource Coolify; activation Drive par administrateur puis write/read-back.
+
+
+## 11 décembre 2026 — OOEUF NDG, revalidation publique 13:05 HNE
+
+Main `976877943c6b3067be7f893d557c97e97eb97481`; CI exacte [48843409990](https://github.com/takatakca/pppmtl/actions/runs/48843409990) SUCCESS 2/2; Coolify [48843547365](https://github.com/takatakca/pppmtl/actions/runs/48843547365) SKIPPED. PR #43 OOEUF fusionnée; #79 (voice parser PPP) et #45 (Po Poulet) DRAFT, sans PR OOEUF active.
+
+Preuve anonyme GET-only [48720289924 tentative 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17) : 8/8 HTTP 200 sur apex et www; SHA servi exact `69cc43609cc97f019706b49404b9c4889fc614f0`. Compare vers main : 4 commits / 7 fichiers docs-only; aucun diff applicatif, mais SHA complet antérieur au HEAD et déploiement Coolify toujours non prouvé.
+
+Fiche OOEUF : CTA principal Clover seulement; Big Matt 10 $, H3X 2B6, 16:00–03:00. Déjeuners (10 références) téléphone seulement. Footer PPP Direct/UE/DD/Skip dirige vers PPP Pizzeria. Clover non vérifiable au lecteur. Uber OOEUFS EXPRESS affiche H4B 2V5, 16:30–03:15, Big Matt 12 $, catalogue multi-catégories, « Delivery unavailable »; Uber PPP Pizzeria au même numéro civique H4B affiche 16:00–03:00. DoorDash 34525477 inaccessible; une autre fiche 27870472 est trouvée mais adresse absente, heures 11:00–22:40 et catalogue PPP élargi; ne pas substituer l'ID. Source et test maintiennent les marketplaces `live:false`.
+
+Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchronisation. Le détail, les preuves et les prochaines actions exactes sont dans [la note audit OOEUF](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).

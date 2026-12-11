@@ -1172,3 +1172,14 @@ Reprendre la note docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md avant tout
 Runtime prouvé par la sonde anonyme [48720289924 attempt 16](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/16) : SHA 14808285307fc0b8f71fc474b5dfe7b6c724db9f sur apex et www, 8/8 GET HTTP 200. Deux commits docs-only séparent ce runtime de main; aucun delta applicatif, mais SHA complet différent. Le déploiement réel reste à confirmer côté Coolify.
 
 Ne pas activer Uber Eats ou DoorDash : source + test exigent live:false. CTA OOEUF principal = Clover; liens du footer partagé redirigent vers PPP Pizzeria. Owner doit trancher le traitement du footer. Matt/opérateur doit vérifier Clover 6280, identité/adresse/heures/menu/pickup/delivery Uber et DoorDash 34525477. Opérateur Coolify doit fournir le relevé read-only et les GET /healthz + /marques/ooeuf apex/www. Drive est DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; administrateur doit réactiver avant toute synchro/read-back. Ne pas commander, payer, rembourser, changer des données marchand, redémarrer, déployer ou envoyer d'email.
+
+
+## OOEUF NDG — handoff 11 décembre 2026, 13:05 HNE
+
+Consulter `docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md`. Main `976877943c6b3067be7f893d557c97e97eb97481`, CI [48843409990] SUCCESS 2/2, déploiement Coolify [48843547365] SKIPPED. PR #43 merged; #79 et #45 restent DRAFT sans rapport à OOEUF.
+
+Preuve publique GET-only [48720289924 tentative 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17), SHA servi `69cc436...`, 8/8 GET 200 sur apex/www. Compare runtime→main = 4 commits docs-only / aucun code applicatif modifié; SHA complet pas égal, aucun déploiement du main actuel prouvé. Comparateur du script toujours ancien (84cb2f).
+
+Sur le site OOEUF : CTA Clover; Big Matt 10 $, H3X/16:00–03:00; déjeuners téléphoniques. Footer PPP Direct/Uber/DD/Skip amène vers PPP Pizzeria. Uber OOEUFS Express montre H4B/16:30–03:15/Big Matt 12 $, large catalogue et delivery unavailable; adresse et heures diffèrent. DoorDash store 34525477 inaccessible; 27870472 est une autre fiche OOeuf mais sans adresse lisible et horaires 11–22:40; ne pas l'attribuer à NDG. Ne changer aucun live:false.
+
+Bloqueurs : owner tranche footer + déjeuner téléphonique; Matt/opérateur valide Clover, Uber identity/canonical address/hours/prices/modality, DoorDash ID/address/hours (34525477 vs 27870472); Coolify operator livre snapshot read-only + GETs frais apex/www; Workspace admin réactive Drive avant sync/read-back; GitHub admin confirme branch protection. Pas de commandes, emails, PII, merchant writes, restart/deploy.

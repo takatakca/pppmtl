@@ -505,3 +505,15 @@ Bloqueurs : (1) owner décide masquer ou annoter les liens de footer PPP; (2) Ma
 - [ ] Vérifier à nouveau le SHA servi après tout déploiement officiellement autorisé. Main actuel 19db963...; CI [48839963330](https://github.com/takatakca/pppmtl/actions/runs/48839963330) SUCCESS 2/2; Coolify [48840091867](https://github.com/takatakca/pppmtl/actions/runs/48840091867) SKIPPED; runtime attempt 16 148082853..., 8/8 GET HTTP 200, compare docs-only.
 
 **Ne pas fermer cette tâche** tant que les quatre validations ci-dessus ne sont pas acquises. Note détaillée : [audit OOEUF NDG](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+
+## OOEUF NDG — recheck du 11 décembre 2026, 13:05 HNE
+
+- [ ] **Owner PPP** : décision écrite sur le footer Order partagé (masquer sur pages marque ou étiqueter « PPP Pizzeria »); décider si les 10 articles de déjeuner restent téléphoniques ou doivent entrer dans Clover.
+- [ ] **Matt / opérateur marchand** : confirmer Clover 6280 + menu/options; résoudre adresse H3X 2B6 vs H4B 2V5, 16:00–03:00 vs 16:30–03:15 et Big Matt 10 $ vs 12 $; confirmer que le store Uber UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a appartient bien à OOEUF NDG et vérifier le catalogue; confirmer le bon store DoorDash entre 34525477 et la piste 27870472, avec adresse et horaires. Ne saisir aucune adresse personnelle; si un postal de test est nécessaire, obtenir d'abord l'accord owner pour un code non personnel. Garder les liens live:false jusque-là.
+- [ ] **Opérateur Coolify** : snapshot read-only horodaté du resource r13hz1mmbi4eeoc6ssxbvxnv (révision/image/container/health/logs/events), plus GET /healthz et /marques/ooeuf sur apex/www avec code HTTP, SHA et hash de corps; aucun restart/deploy.
+- [ ] **Administrateur Workspace/ChatGPT** : activer Google Drive (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false) puis synchroniser et relire la note. Aucune synchronisation n'est revendiquée.
+- [ ] **Administrateur GitHub** : confirmer Settings → Branches pour main (API metadata protected=false); aucune setting modifiée.
+- [ ] Après un déploiement autorisé et vérifiable, refaire la sonde sur le SHA exact. Current main 976877... CI [48843409990](https://github.com/takatakca/pppmtl/actions/runs/48843409990) SUCCESS 2/2; deploy [48843547365](https://github.com/takatakca/pppmtl/actions/runs/48843547365) SKIPPED; current public proof attempt17 serves 69cc436..., 8/8 GET 200, docs-only compare.
+  
+Ne pas fermer OOEUF NDG tant que les actions ci-dessus ne sont pas acquises. [Audit détaillé](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
