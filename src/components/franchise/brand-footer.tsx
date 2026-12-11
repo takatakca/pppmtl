@@ -75,7 +75,25 @@ export function BrandFooter() {
               href="/#commander"
               className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
             >
-              {t("Addresses", "Adresses")}
+              {t("Addresses", "Adresses", "Direcciones")}
+            </a>
+            <Link
+              to="/help"
+              className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+            >
+              {t("Help", "Aide", "Ayuda")}
+            </Link>
+            <a
+              href="/privacy.html"
+              className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+            >
+              {t("Privacy", "Confidentialité", "Privacidad")}
+            </a>
+            <a
+              href="/data-deletion.html"
+              className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+            >
+              {t("Data deletion", "Suppression des données", "Eliminación de datos")}
             </a>
           </nav>
         </div>
