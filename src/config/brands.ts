@@ -218,14 +218,12 @@ const both = (
     orderLinks: stLeonard,
     ...(google.stLeonard ? { googleCid: google.stLeonard } : {}),
   },
-  // Owner, 2026-10-10: every brand is also served at Hochelaga. No store links recorded there yet.
-  { kitchen: "hochelaga", orderLinks: [] },
 ];
 
 const KITCHENS_FR =
-  "dans nos cuisines de Notre-Dame-de-Grâce (NDG), de Saint-Léonard et d’Hochelaga, à Montréal";
+  "dans nos cuisines de Notre-Dame-de-Grâce (NDG) et de Saint-Léonard, à Montréal";
 const KITCHENS_EN =
-  "in our kitchens in Notre-Dame-de-Grâce (NDG), Saint-Léonard and Hochelaga, Montréal";
+  "in our kitchens in Notre-Dame-de-Grâce (NDG) and Saint-Léonard, Montréal";
 
 /** The app lists active kitchens separately from the brand introduction. */
 export function mobileBrandDescription(brand: Brand): BrandText {
@@ -288,7 +286,6 @@ export const BRANDS: Brand[] = [
           },
         ],
       },
-      { kitchen: "hochelaga", orderLinks: [] },
     ],
     phone: null,
     email: null,
@@ -469,9 +466,15 @@ export const BRANDS: Brand[] = [
           platform: "ubereats",
           uuid: "6cbb374c-c3a2-5951-b88c-11142bd5121a",
           slug: "ooeufs-express-ndg",
-          live: true,
+          live: false,
+          note: "Delivery unavailable in LIVE audit 2026-12-10; keep hidden until reverified.",
         },
-        { platform: "doordash", store: "34525477", live: true },
+        {
+          platform: "doordash",
+          store: "34525477",
+          live: false,
+          note: "DoorDash storefront reported not active in LIVE audit 2026-12-10.",
+        },
       ],
       [
         {
@@ -636,7 +639,8 @@ export const BRANDS: Brand[] = [
           platform: "ubereats",
           uuid: "c8390129-1c18-5c51-800e-d9be32a865a3",
           slug: "pi-pita-ndg",
-          live: true,
+          live: false,
+          note: "Delivery unavailable in LIVE audit 2026-12-10; keep hidden until reverified.",
         },
         { platform: "doordash", store: "27986352", live: false, note: "inactive" },
       ],
@@ -842,7 +846,8 @@ export const BRANDS: Brand[] = [
           platform: "ubereats",
           uuid: "203c8294-81e6-4fde-ad04-e7158a66f4b4",
           slug: "mythos-and-go-montreal",
-          live: true,
+          live: false,
+          note: "Delivery unavailable in LIVE audit 2026-12-10; keep hidden until reverified.",
         },
       ],
     ),
@@ -996,7 +1001,8 @@ export const BRANDS: Brand[] = [
           platform: "ubereats",
           uuid: "58f2a0dd-a9da-5a27-a130-d858a52e18f9",
           slug: "nutri-shake-ndg",
-          live: true,
+          live: false,
+          note: "Delivery unavailable in LIVE audit 2026-12-10; keep hidden until reverified.",
         },
         { platform: "doordash", store: "27510307", live: true },
       ],
@@ -1005,7 +1011,8 @@ export const BRANDS: Brand[] = [
           platform: "ubereats",
           uuid: "8c0a69ee-1667-5aa7-a8e6-7fdb707095da",
           slug: "nutri-shake-hochelaga",
-          live: true,
+          live: false,
+          note: "Delivery unavailable in LIVE audit 2026-12-10; keep hidden until reverified.",
         },
         {
           platform: "doordash",
@@ -1617,7 +1624,6 @@ export const BRANDS: Brand[] = [
           },
         ],
       },
-      { kitchen: "hochelaga", orderLinks: [] },
     ],
     phone: null,
     email: null,
@@ -1696,8 +1702,8 @@ export const BRANDS: Brand[] = [
         {
           platform: "doordash",
           store: "32501399",
-          live: true,
-          note: "Poulet Express, Active (closed)",
+          live: false,
+          note: "Storefront resolves to an inactive Po Poulet/Poulet Express listing in LIVE audit 2026-12-10.",
         },
         {
           platform: "doordash",
@@ -1795,7 +1801,8 @@ export const BRANDS: Brand[] = [
           platform: "ubereats",
           uuid: "8d911a03-247c-53a2-92da-593808f33592",
           slug: "bolon-cafe-ndg",
-          live: true,
+          live: false,
+          note: "Delivery unavailable in LIVE audit 2026-12-10; keep hidden until reverified.",
         },
         { platform: "doordash", store: "30831269", live: false, note: "deactivated" },
       ],
@@ -1989,7 +1996,7 @@ export function uuidToBase64Url(uuid: string): string {
  * NDG is never shown or linked, owner's order).
  */
 export function listKitchens(site: Brand): KitchenId[] {
-  return site.id === "popoulet" ? ["st-leonard", "hochelaga"] : ["ndg", "st-leonard", "hochelaga"];
+  return site.id === "popoulet" ? ["st-leonard"] : ["ndg", "st-leonard"];
 }
 
 /** The kitchen a site shows first: its own brand's first kitchen, if listed. */
