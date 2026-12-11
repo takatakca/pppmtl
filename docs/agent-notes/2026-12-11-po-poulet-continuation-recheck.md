@@ -43,3 +43,15 @@ Continues the existing Po Poulet PR #45 work; no reset. All public pages were op
 - Owner blockers unchanged: Matt confirms real hours (source/test 11:00–23:00 vs ON2GO 09:00–21:00) and exact approved DoorDash store ID (`34494017` remains inactive); operator supplies redacted native host/SHA/health/release read-only evidence; Workspace administrator restores Drive before sync/read-back.
 
 **Result: exact main and PR CI green; documentation branch reconciled; Po Poulet not 100% LIVE certified pending external gates.** No merchant writes, paid/live order, purchase, payment, refund, deployment/restart, personal-data approval/sharing or email.
+
+## Final verification after latest-main sync — 11 December 2026, 13:20 HNE
+
+- `main` `b8641ade1fb31fc400a42c4bf929fc3604d2007b`: exact push CI [48845685129](https://github.com/takatakca/pppmtl/actions/runs/48845685129) **SUCCESS 2/2**.
+- PR #45 head `979f26ff11cf345c0013d0de64497b8e380e6def`: exact-head CI [48845958242](https://github.com/takatakca/pppmtl/actions/runs/48845958242) **SUCCESS 2/2**. PostgreSQL schema/tenant isolation and typecheck/lint/tests/Nitro build jobs both passed.
+- Current direct compare: **23 ahead / 0 behind**, merge-base exactly current main. The nine changed paths are WORKLOG, handoff/status/queue/deployment and four Po Poulet audit notes; no application source, config or test file changed.
+- PR remains OPEN / DRAFT / UNMERGED. API reports `mergeable=true`, but stale base SHA `321c910e3dc623aacbae6a8c1e952a6261553c52` and changed-file count `132` conflict with the nine-path direct compare. Do not merge until this API diff presentation is reconciled; retain draft.
+- Latest Coolify fallback [48845946971](https://github.com/takatakca/pppmtl/actions/runs/48845946971) **SKIPPED**. Native Coolify deployment, served SHA, readiness and release logs remain unverified.
+- Google Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no Drive note was read, written or synced. Workspace administrator must restore/install connector, then update the existing Po Poulet record and verify read-back.
+- Owner/operator gates remain: Matt confirms actual hours (source/tests 11:00–23:00 versus ON2GO 09:00–21:00) and exact DoorDash store ID (`34494017` stays inactive); operator supplies redacted read-only host/app mapping, served SHA, GET health/readiness and native release status; any E2E must be separately authorised and sandbox/no-charge.
+
+**Result: GitHub documentation is synced and exact main + PR CI are green. Po Poulet is not 100% LIVE certified** because owner hours/store ID, native deployment/runtime proof, Drive restoration/sync and authorised no-charge merchant evidence remain outstanding. No purchase/order/payment/refund, listing/hour edit, marketplace activation, deploy/restart, DNS/secret change, personal-data approval/sharing or email.
