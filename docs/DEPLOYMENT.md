@@ -447,3 +447,8 @@ Ne pas lancer le workflow fallback, déployer manuellement ni redémarrer. Deman
 HEAD main `976877943c6b3067be7f893d557c97e97eb97481`; CI [48843409990](https://github.com/takatakca/pppmtl/actions/runs/48843409990) SUCCESS 2/2; workflow Coolify [48843547365](https://github.com/takatakca/pppmtl/actions/runs/48843547365) SKIPPED. Public GET-only [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17) : /healthz 200 sur apex/www, SHA servi 69cc43609cc97f019706b49404b9c4889fc614f0, plus /orders, /support/order et /locations/saint-leonard 200 sur les deux hôtes (8/8). Compare runtime vers main : 4 ahead / 0 behind, sept chemins de documents seulement; code applicatif identique, SHA full ancien. Le log signale le stale TARGET_MAIN 84cb2f et public runtime != source main. Pas de preuve de déploiement Coolify natif.
 
 NE PAS déclencher le fallback, déployer manuellement ou redémarrer. Opérateur : fournir snapshot en lecture seule du resource r13hz1mmbi4eeoc6ssxbvxnv, puis GET horodatés /healthz et /marques/ooeuf apex/www avec status, SHA, hash de réponse. Pas de secrets, cookies, PII.
+
+## Po Poulet deployment verification gate — 13:18 HNE
+
+- Latest GitHub Coolify fallback [48845771776](https://github.com/takatakca/pppmtl/actions/runs/48845771776) is **SKIPPED**, not native Coolify success/failure evidence.
+- Operator must provide redacted read-only mapping for popoulet.ca + www to native app/resource, served SHA, GET-only health/readiness and latest native release/log state. No deploy/restart.

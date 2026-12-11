@@ -532,3 +532,12 @@ Bloqueurs : (1) owner décide masquer ou annoter les liens de footer PPP; (2) Ma
 - [ ] Après un déploiement autorisé et vérifiable, refaire la sonde sur le SHA exact. Current main 976877... CI [48843409990](https://github.com/takatakca/pppmtl/actions/runs/48843409990) SUCCESS 2/2; deploy [48843547365](https://github.com/takatakca/pppmtl/actions/runs/48843547365) SKIPPED; current public proof attempt17 serves 69cc436..., 8/8 GET 200, docs-only compare.
   
 Ne pas fermer OOEUF NDG tant que les actions ci-dessus ne sont pas acquises. [Audit détaillé](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+## 11 December 2026, 13:18 HNE — Po Poulet latest-main blockers
+
+- [ ] Matt: confirm actual daily Jean-Talon hours; source/test 11:00–23:00 vs ON2GO display 09:00–21:00.
+- [ ] Matt: confirm exact approved Po Poulet DoorDash store ID; 34494017 stays inactive, 32501399 is Poulet Poulet, 27982486 excluded.
+- [ ] Coolify operator: redacted read-only popoulet.ca + www host/app mapping, served SHA, GET health/readiness, latest native release/log state. No restart/deploy.
+- [ ] Workspace admin: restore Google Drive (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false); then sync existing Po Poulet record and verify read-back.
+- [ ] Exact CI on new PR head and main must be rechecked; preserve PR #45 DRAFT/UNMERGED pending stale API base/diff reconciliation and owner/operator/admin gates.
+- [ ] Merchant E2E only if separately authorized, sandbox/no-charge. No paid/live order.
