@@ -46,3 +46,32 @@
 4. Administrateur ChatGPT : réactiver Google Drive. Son connecteur est DISABLED_BY_ADMIN / NOT_AVAILABLE; les notes de cette session sont GitHub seulement, pas synchronisées dans Drive.
 
 Aucun email envoyé. Aucun canal marchand n'a été réactivé. Garder le statut NON FINALISÉ jusqu'à preuve SHA LIVE et validation marchand indépendante.
+
+## 11 décembre 2026, 11 h 30 HNE — OOEUF NDG : CI vert, publication vérifiée partiellement, canaux marchands bloqués
+
+**Statut : NON FINALISÉ.** Ce passage est un contrôle en lecture seule; il ne modifie pas la configuration marchand, ne déclenche aucun déploiement, ne crée aucune commande et n'envoie aucun email.
+
+### Dépôt, source et CI
+- PR [#43](https://github.com/takatakca/pppmtl/pull/43) fermée et fusionnée à `e286613cc65871e35b99a457d80560435e9ace7a`.
+- `main` au contrôle : `cf2880100b03c502bc53d6a2dc852ab9ee004941`. CI exact [48825709412](https://github.com/takatakca/pppmtl/actions/runs/48825709412) : SUCCESS, 2/2 (build/typecheck/lint/tests et PostgreSQL schema/tenant isolation).
+- Workflow Deploy PPPMTL to Coolify [48825788960](https://github.com/takatakca/pppmtl/actions/runs/48825788960) : SKIPPED. La voie Actions de secours reste désactivée; ne pas l'activer concurremment au mécanisme natif Coolify et ne pas lancer de déploiement manuel dans ce contrôle.
+- Le compare GitHub de `c08378f63fd8b76f48650ed127d0b6c55e7a9c6d` vers `cf2880100b03c502bc53d6a2dc852ab9ee004941` indique 6 commits d'avance, 0 de retard, six fichiers de documentation uniquement et aucun fichier d'application modifié. Le runtime prouvé sur c083 correspond donc au même code applicatif que le HEAD actuel; le SHA de commit complet n'est toutefois pas identique.
+- `src/config/brands.ts` conserve OOEUF NDG Uber Eats UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` (`live:false`) et DoorDash store `34525477` (`live:false`). Le test `keeps OOEUF NDG Uber Eats and DoorDash links hidden until verified live` impose ces deux valeurs.
+
+### Preuve publique GET-only — portée exacte
+- [Run 48720289924, tentative 9](https://github.com/takatakca/pppmtl/actions/runs/48720289924), job `150124125037`, journal horodaté `2026-12-11T16:27:22Z` (11:27:22 HNE) : les deux domaines `pppmtl.com` et `www.pppmtl.com` ont servi `/healthz` en HTTP 200, `status_ok=True`, SHA servi `c08378f63fd8b76f48650ed127d0b6c55e7a9c6d`. Les routes `/orders`, `/support/order` et `/locations/saint-leonard` sont également HTTP 200 sur chaque domaine (8/8 GET).
+- **Correction de portée :** le journal porte explicitement `equals_target=False`, `MAIN_RELEASE_MATCHES_BOTH=False`, avec `target_main=84cb2f461e51fa232c97e0a03db181f88c236e1a`. Cette exécution prouve un runtime disponible et le SHA effectivement servi `c08378f...`; elle ne doit pas être décrite comme une égalité exacte avec le SHA ciblé par cette exécution. L'équivalence du code applicatif avec le `main` actuel provient séparément du compare c083→cf288, qui n'a que des fichiers de documentation.
+- Cette sonde ne vérifie pas la route OOEUF `/marques/ooeuf`. L'accès web direct aux deux `/healthz` et le DNS du conteneur local échouent depuis cet environnement; ce sont des limites d'accès, pas des preuves de panne.
+- Les instantanés web consultables de `/marques/ooeuf` sont datés de cinq jours (apex) et deux jours (www). Ils montrent encore les CTA Clover, Uber Eats et DoorDash, l'adresse H3X 2B6 et les horaires 16 h–3 h. Comme ils ne sont pas des réponses GET fraîches horodatées, l'état HTML actuellement servi de la fiche OOEUF reste À CONFIRMER.
+
+### Canaux marchands — preuves consultées le 11 décembre
+- [Clover 6280](https://www.clover.com/online-ordering/6280) ne retourne au lecteur public que « You need to enable JavaScript to run this app »; menu interactif, articles/options et flux d'achat non vérifiés.
+- [Uber Eats O'OEUFS EXPRESS (NDG)](https://www.ubereats.com/ca/store/ooeufs-express-ndg/bLs3TMOiWVG4jBEUK9USGg) affiche « Delivery unavailable » et « Too far to deliver » avant adresse. La fiche affiche 6280 Avenue Somerled, H4B 2V5, et 16 h 30–3 h 15; la fiche PPP/source annonce H3X 2B6 et 16 h–3 h. La FAQ générale Uber Eats qui dit que le commerce dessert Montréal ne prouve pas l'éligibilité d'une zone précise ni le pickup.
+- [DoorDash store 34525477](https://www.doordash.com/en-CA/store/34525477/) affiche « OOeuf is not active » et « This restaurant ... is not available on DoorDash right now ». Ne pas substituer le store 27870472 non attribué à NDG. Garder le lien masqué.
+
+### Blocages exacts et prochaine action
+1. **Opérateur infrastructure / Coolify :** fournir un relevé strictement en lecture seule, horodaté, depuis un réseau qui résout les hôtes : GET `/healthz` et GET `/marques/ooeuf` sur apex et www, codes HTTP, SHA exact, empreinte du corps et présence/absence de chaque CTA; joindre le journal/état natif du resource Coolify `r13hz1mmbi4eeoc6ssxbvxnv` (révision/image active, état terminé/healthy). Aucun redémarrage ni déploiement demandé.
+2. **Opérateur marchand / propriétaire :** confirmer depuis les portails en lecture seule que Clover 6280 présente le menu public et les options; confirmer l'adresse/postal canonique et les horaires de la fiche Uber Eats NDG, ainsi que pickup/livraison pour un code postal de test non personnel expressément approuvé; confirmer que DoorDash 34525477 est bien inactif ou le réactiver côté marchand puis fournir une preuve d'activité avant toute modification source. Résoudre explicitement H3X 2B6 vs H4B 2V5 et 16 h–3 h vs 16 h 30–3 h 15. Pas de panier soumis ni de commande.
+3. **Administrateur de l'espace ChatGPT :** réactiver Google Drive. La recherche du connecteur confirme `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucune lecture, écriture ou synchronisation Drive n'a eu lieu. Après réactivation, copier la présente note dans le journal Drive existant et la relire pour vérifier.
+
+Aucun achat, panier soumis, commande, paiement, remboursement, partage de donnée personnelle, changement marchand, DNS/secret, redémarrage/déploiement ou courriel. Garder le statut NON FINALISÉ jusqu'aux preuves fraîches de fiche OOEUF, confirmations marchandes et validation du journal Coolify.

@@ -311,3 +311,16 @@ DONE: CI run 48317964794 on fbb0a7fa43a2701d5bc5981ae3d7193aa021e4c5 = SUCCESS; 
 - [ ] Existing customer order history — perform read-only check only inside an authorized existing browser that already holds a signed PPP receipt cookie; do not create an order or use phone/email as a substitute.
 - [ ] Workspace admin — enable Google Drive connector (currently DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false); then copy current audit note into existing PPP journal and verify by re-reading.
 - [ ] Six production operations remain unproven (0/6): production PostgreSQL/RLS/backup restore; durable Clover order/payment; signed webhook replay/idempotency; refund; kitchen print-once; SMTP receipt delivery. No purchase, order, payment, refund or email undertaken in this task.
+
+
+## 11 décembre 2026, 11 h 30 HNE — OOEUF NDG (ne pas fermer)
+
+- [x] PR #43 fusionnée; main `cf2880100b03c502bc53d6a2dc852ab9ee004941`.
+- [x] CI exact main [48825709412](https://github.com/takatakca/pppmtl/actions/runs/48825709412) SUCCESS 2/2.
+- [x] Vérifier le workflow de déploiement correspondant : [48825788960](https://github.com/takatakca/pppmtl/actions/runs/48825788960) SKIPPED; ne pas activer la voie de secours ni lancer un déploiement manuel.
+- [x] Reconfirmer dans le source OOEUF NDG Uber Eats et DoorDash `live:false`; test de régression vert.
+- [x] Lire la preuve GET-only : deux `/healthz` HTTP 200 et 8/8 GET HTTP 200; runtime SHA `c08378f...`. Le log marque `equals_target=False` face à son `target_main`; comparaison c083→cf288 = 6 commits documentation-only. Ne pas décrire comme un exact SHA parity test.
+- [ ] Opérateur infrastructure : fournir GET horodaté de `/marques/ooeuf` sur apex + www avec statut, SHA, hash du corps et état des liens; joindre l'état/journal natif Coolify en lecture seule pour resource `r13hz1mmbi4eeoc6ssxbvxnv`.
+- [ ] Opérateur marchand : fournir la confirmation read-only du menu/options Clover 6280, résoudre l'adresse et les horaires divergents de Uber Eats et confirmer pickup/livraison avec zone de test non personnelle approuvée; confirmer DoorDash 34525477 (actuellement « OOeuf is not active »). Garder les liens masqués tant que non prouvés.
+- [ ] Administrateur espace ChatGPT : réactiver Drive (`DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`), puis synchroniser et relire les notes; aucune synchro prétendue.
+- [ ] Ne pas fermer OOEUF NDG avant les preuves opérateur ci-dessus. Aucun achat, commande, paiement, remboursement ni email.
