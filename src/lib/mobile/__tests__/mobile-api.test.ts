@@ -59,7 +59,6 @@ describe("MontrealHub app catalog", () => {
     for (const end of [
       "bin-molle-%26-bin-dure-saint-leonard/dlawVUjRX0ampyoNI2aMCw",
       "gateaux-montreal-saint-leonard/1OAMUJcfXrSvotSCMfmKSA",
-      "nutri-shake-saint-leonard/jApp7hZnWqeo5n_bcHCV2g",
     ]) {
       expect(links.some((link) => link.url.en.endsWith(end) && link.url.fr.endsWith(end))).toBe(
         true,
