@@ -1206,3 +1206,15 @@ Bloqueurs : owner tranche footer + déjeuner téléphonique; Matt/opérateur val
 - Drive plugin state remains **DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false**; no Drive action available, no note read/written/synced. Workspace admin must restore the connector, then update the existing Po Poulet Drive record and read it back.
 
 **Exact next steps:** Matt confirms actual daily hours and exact approved DoorDash ID; operator provides sanitised read-only host map/SHA/health/native release status; Workspace admin restores Drive then sync/read-back; recheck main and exact PR-head CI after sync. **Status: BLOCKED — NOT FINALIZED.** No purchase/order/payment/refund/listing changes/deploy/restart/PII approval/sharing/email.
+
+## Po Poulet — exact-head CI complete, 11 December 2026, 13:20 HNE
+
+- Current main `b8641ade1fb31fc400a42c4bf929fc3604d2007b` CI [48845685129](https://github.com/takatakca/pppmtl/actions/runs/48845685129) **SUCCESS 2/2**.
+- Current PR #45 head `979f26ff11cf345c0013d0de64497b8e380e6def` exact CI [48845958242](https://github.com/takatakca/pppmtl/actions/runs/48845958242) **SUCCESS 2/2**.
+- Direct compare main → branch **23 ahead / 0 behind**, merge base exactly main; nine diff paths are documentation only. No app/source/config/test changes.
+- PR remains OPEN / DRAFT / UNMERGED. API base SHA `321c910e` and changed_files=132 are inconsistent with the direct compare; keep draft, do not merge until metadata reconciled.
+- Coolify fallback [48845946971](https://github.com/takatakca/pppmtl/actions/runs/48845946971) **SKIPPED**. Native deployment/runtime SHA/health/release not proved. Operator owes redacted read-only host/app map + SHA + GET readiness + native release status.
+- Matt owes written real hours (source 11:00–23:00; ON2GO display 09:00–21:00) and exact approved DoorDash store ID; 34494017 stays inactive pending confirmation.
+- Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no sync. Admin must restore connector, then sync the existing Po Poulet note and read back.
+
+**CI/documentation gates are complete; Po Poulet is NOT FINALIZED until owner/operator/admin/merchant evidence gates close.** No purchase/order/payment/refund, merchant/listing/hour write, DoorDash activation, deploy/restart, personal-data approval/sharing or email.
