@@ -3764,6 +3764,15 @@
     "78WHGYVS6KC46"
    ],
    "available": false
+  },
+  {
+   "id": "7X4NWSHNHSJTM",
+   "name": "service traiteur NOEL",
+   "price": 43488,
+   "description": "SERVICE TRAITEUR COMPLET 15 PERSONNE",
+   "categoryIds": [],
+   "modifierGroupIds": [],
+   "available": true
   }
  ],
  "modifierGroups": [

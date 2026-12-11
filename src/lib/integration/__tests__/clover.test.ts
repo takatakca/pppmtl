@@ -248,8 +248,8 @@ describe("site slot -> Clover item map", () => {
 describe("Clover inventory rules", () => {
   it("never lets a staff-only, in-store or archived category into the snapshot", () => {
     expect(cloverSnapshot.categories.some((c) => INTERNAL_CATEGORY.test(c.name))).toBe(false);
-    // 176 sold in Clover + 2 mapped items Clover stopped selling, kept unavailable.
-    expect(cloverSnapshot.items).toHaveLength(178);
+    // 177 sold in Clover + 2 mapped items Clover stopped selling, kept unavailable.
+    expect(cloverSnapshot.items).toHaveLength(179);
     expect(cloverSnapshot.categories).toHaveLength(18);
   });
 
