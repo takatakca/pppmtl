@@ -1,3 +1,13 @@
+## 2026-12-10 — Po Poulet continuation — BLOCKED, no live writes
+
+Re-read current GitHub canonical instructions and notes. PR #45 is a separate Po Poulet documentation audit; keep it separate from PPP source PRs. Current ON2GO detail and homepage display 09:00–21:00 at 5839 Rue Jean-Talon E and counter-only; older ON2GO indexed pages show 09:00–23:00; historical third-party records show 11:00–23:00. Matt must confirm actual hours.
+
+Current main `a7d601adf51d77f7c58c6f7aef56e0bc88de1458` still conflicts on brand scope: comment/docs say Saint-Léonard only, but source kitchen array/tests include Hochelaga. Po Poulet DD `34494017` remains inactive; `32501399` belongs to separate Poulet Poulet configuration and is annotated “Active (closed)”; `27982486` remains forbidden. No source or marketplace change until Matt confirms exact scope/store mapping.
+
+PR #45 prior head `bb67eaa10e6b04b135a50346f69ab25213ce459c` has CI 2/2 success (run 48675880249), but current main moved and PR API metadata reports stale base/diff. The branch is reconciled by a non-rewriting two-parent merge; keep draft until direct compare and new-head checks are current. Drive is `DISABLED_BY_ADMIN / NOT_AVAILABLE`; canonical Drive notes are inaccessible and main says do not retry. Gmail connected; no closeout email sent. No orders, payments, refunds, DoorDash activation, listing edits or deployment.
+
+Next: Matt confirms hours, kitchen scope and exact DoorDash merchant ID; administrator restores Drive if required; owner authorizes merchant sandbox E2E. No “TERMINÉ” until all LIVE gates are independently verified.
+
 ## 10 décembre 2026, 18 h 34 HNE — PPP Direct, reçus et historique
 
 La [PR nº 66](https://github.com/takatakca/pppmtl/pull/66) part de la nº 65, `c091af6c`. La [révision fonctionnelle](https://github.com/takatakca/pppmtl/commit/796b843d2a3ed6b5af94edd3203cf7737bf1ed37) harmonise la recherche avec et sans +1 après autorisation, distingue un historique vide d’une erreur, évite d’annoncer la cuisine avant le paiement et affiche les montants enregistrés sans recalcul. Les écrans FR, EN et ES conservent la distinction entre un montant à zéro et un montant inconnu.

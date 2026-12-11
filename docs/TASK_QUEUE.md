@@ -1,3 +1,17 @@
+## 2026-12-10 — Po Poulet Saint-Léonard — BLOCKED / NOT FINALIZED
+
+Current ON2GO Po Poulet detail and homepage were opened again. Both show **09:00–21:00** at **5839 Rue Jean-Talon E, Montréal QC H1S 1M4**; the detail explicitly says **not on delivery apps; counter only**. Older indexed ON2GO detail/area snapshots show **09:00–23:00**; prior third-party sources show **11:00–23:00**. Latest directory display is 09:00–21:00, but actual hours still require Matt's confirmation. Do not change hours.
+
+Current main `a7d601adf51d77f7c58c6f7aef56e0bc88de1458` still has source/docs mismatch: brand comment and `docs/brands.md` say Saint-Léonard only, while `popoulet.kitchens` and tests include Hochelaga. Po Poulet DoorDash `34494017` is inactive; `32501399` is configured under Poulet Poulet with a “Active (closed)” note; `27982486` is explicitly prohibited. Matt must confirm location scope and exact merchant ID. No code or DoorDash change.
+
+PR #45 remains OPEN / DRAFT / UNMERGED. Its prior head `bb67eaa10e6b04b135a50346f69ab25213ce459c` passed CI 2/2 (run [48675880249](https://github.com/takatakca/pppmtl/actions/runs/48675880249)). Current main advanced; branch divergence and stale PR API base/diff must be refreshed/rechecked before merge. This branch is reconciled non-destructively; keep draft.
+
+Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE`; current main explicitly says do not retry. No canonical Drive notes could be read or written. Gmail connected, but no closeout email. No order, payment, refund, deployment or external listing write.
+
+**Next:** Matt confirms actual hours, kitchen scope and DoorDash store ID; administrator restores Drive if needed; owner authorizes a sandbox/merchant E2E test. Status **NOT FINALIZED**.
+
+---
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
