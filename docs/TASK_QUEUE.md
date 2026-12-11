@@ -528,3 +528,17 @@ Ne pas fermer OOEUF NDG tant que les actions ci-dessus ne sont pas acquises. [Au
 - [ ] Any merchant E2E must be separately authorised, sandbox/no-charge; never create a paid/live order.
 
 Po Poulet remains **NON FINALISÉ** until the owner, operator, administrator and merchant-proof gates above are closed.
+
+## 11 December 2026, 13:16 HNE — Po Poulet status after exact-head CI
+
+- [x] Reconcile docs branch with latest main using non-rewriting two-parent merge; preserve both histories.
+- [x] Exact current main CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2.
+- [x] Exact current PR head CI [48845392825](https://github.com/takatakca/pppmtl/actions/runs/48845392825) SUCCESS 2/2; direct compare 17 ahead / 0 behind; eight docs-only paths.
+- [ ] **Matt:** confirm actual daily opening hours at 5839 Rue Jean-Talon E; source/test 11:00–23:00 vs ON2GO display 09:00–21:00.
+- [ ] **Matt:** confirm whether DoorDash 34494017 is the exact approved Po Poulet / Jean-Talon merchant ID or provide exact correct ID; keep inactive until then.
+- [ ] **Coolify operator:** supply sanitised read-only host/app mapping for popoulet.ca + www, served SHA, GET health/readiness and native release/log status; no restart/deploy.
+- [ ] **Workspace administrator:** restore Drive (`DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`), then update existing Po Poulet Drive record and verify read-back.
+- [ ] Reconcile stale PR API base SHA / changed-file count; retain #45 OPEN/DRAFT/UNMERGED until metadata and external gates resolve.
+- [ ] Any merchant E2E requires separate authorisation and sandbox/no-charge; no paid/live order.
+
+Po Poulet is **NOT FINALIZED** despite green CI; public LIVE evidence does not prove native deployment or merchant operations.
