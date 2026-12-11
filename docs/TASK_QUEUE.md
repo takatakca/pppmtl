@@ -479,3 +479,14 @@ Fiche OOEUF ouverte aujourd'hui : CTA principal Clover seul; footer partagé PPP
 Bloqueurs : (1) owner décide masquer ou annoter les liens de footer PPP; (2) Matt/opérateur marchand vérifie Clover 6280, l'identité/menu/prix/adresse/heures/canaux Uber, et le statut DoorDash 34525477; (3) opérateur Coolify fournit logs/état natifs read-only et GET horodaté /healthz + /marques/ooeuf apex/www; (4) admin Workspace réactive Google Drive puis sync et relecture. Aucun achat/commande/paiement/remboursement/déploiement/email/PII.
 
 - [ ] Owner footer decision, merchant portal confirmations (Clover 6280 / Uber UUID and mismatch / DoorDash 34525477), Coolify read-only snapshot, and Workspace Drive enablement remain prerequisites. Do not close.
+
+
+## OOEUF NDG — reprise du 11 décembre 2026, 12:50 HNE
+
+- [ ] **Owner PPP** : décision écrite sur le footer partagé des pages brand : masquer le bloc Order ou étiqueter ses destinations comme PPP Pizzeria. Les liens Uber/DoorDash du footer OOEUF ouvrent PPP Pizzeria.
+- [ ] **Matt / opérateur marchand** : confirmer Clover 6280 + menu/options; confirmer que l'Uber UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a est réellement OOEUF NDG et résoudre H4B 2V5 / 16:30–03:15 / Big Matt 12 $ contre H3X 2B6 / 16:00–03:00 / 10 $; confirmer pickup/livraison seulement avec zone non personnelle préalablement approuvée; confirmer statut actuel DoorDash 34525477. Garder les deux liens live:false.
+- [ ] **Opérateur Coolify** : snapshot read-only horodaté du resource r13hz1mmbi4eeoc6ssxbvxnv, plus GET apex/www /healthz et /marques/ooeuf avec HTTP, SHA et hash du corps; aucun redémarrage/déploiement.
+- [ ] **Administrateur Workspace/ChatGPT** : activer Google Drive (actuellement DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false), puis synchroniser la note d'audit existante et vérifier par relecture. Aucune synchro n'est prétendue avant activation.
+- [ ] Vérifier à nouveau le SHA servi après tout déploiement officiellement autorisé. Main actuel 19db963...; CI [48839963330](https://github.com/takatakca/pppmtl/actions/runs/48839963330) SUCCESS 2/2; Coolify [48840091867](https://github.com/takatakca/pppmtl/actions/runs/48840091867) SKIPPED; runtime attempt 16 148082853..., 8/8 GET HTTP 200, compare docs-only.
+
+**Ne pas fermer cette tâche** tant que les quatre validations ci-dessus ne sont pas acquises. Note détaillée : [audit OOEUF NDG](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).

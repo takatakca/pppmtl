@@ -146,3 +146,41 @@ Statut : **OOEUF NDG NON FINALISÉ**. Aucun achat, panier soumis, commande, paie
 4. **Administrateur Google Workspace / ChatGPT** : Google Drive est toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. L'admin doit réactiver le connecteur; seulement ensuite copier l'audit dans le journal Drive existant et relire pour valider. Aucune lecture/écriture/synchronisation Drive n'a eu lieu.
 
 Statut **OOEUF NDG NON FINALISÉ** : CI verte et code applicatif LIVE par filiation; boutique Clover et canaux Uber/DD non prouvés; déploiement natif et état Coolify non accessibles; décision propriétaire pour footer; Drive indisponible. Aucun achat, panier soumis, commande, paiement, remboursement, PII, changement marchand, DNS/secrets, redémarrage/déploiement ou courriel.
+
+
+## 11 décembre 2026, 12 h 50 HNE — reprise OOEUF NDG : revalidation GitHub + LIVE
+
+**Statut : OOEUF NDG NON FINALISÉ.** Contrôles faits en lecture seule; aucune action marchand, commande, panier, paiement, remboursement, courriel, partage de donnée personnelle, modification DNS/secret, redémarrage ou déploiement.
+
+### GitHub / CI / runtime
+
+- Main HEAD : 19db9634640fc46c8e32ca1d9c67794403c487ea (12:46:23 HNE). CI exact [48839963330](https://github.com/takatakca/pppmtl/actions/runs/48839963330) : **SUCCESS 2/2**; qualité/build/typecheck/lint/tests et PostgreSQL schema/tenant isolation sont verts.
+- Déploiement Coolify exact [48840091867](https://github.com/takatakca/pppmtl/actions/runs/48840091867) : **SKIPPED**; job deploy ignoré. Aucun journal ni snapshot natif Coolify disponible ici; ne pas déclarer le HEAD déployé.
+- PR [#43](https://github.com/takatakca/pppmtl/pull/43) OOEUF : **CLOSED / MERGED**, merge commit e286613cc65871e35b99a457d80560435e9ace7a. PR ouverts : [#79](https://github.com/takatakca/pppmtl/pull/79) (parseur vocal PPP, DRAFT) et [#45](https://github.com/takatakca/pppmtl/pull/45) (Po Poulet, DRAFT); aucun PR OOEUF ouvert.
+- Compare exact du runtime 14808285307fc0b8f71fc474b5dfe7b6c724db9f vers le HEAD actuel : **2 commits ahead / 0 behind**, seulement WORKLOG.md et docs/agent-notes/2026-12-11-ppp-finalization-live-followup.md modifiés. Aucun fichier applicatif ne diffère : le code applicatif runtime correspond donc au code applicatif actuel, mais le SHA complet LIVE n'est pas celui du HEAD 19db963.
+- La branche main est rapportée protected=false par l'API GitHub (pas de protection/required checks signalés); constat à revoir par l'administrateur, sans changement appliqué.
+- Dans src/config/brands.ts, OOEUF NDG garde Uber Eats UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a et DoorDash store 34525477 à live:false; le test keeps OOEUF NDG Uber Eats and DoorDash links hidden until verified live impose exactement ces deux valeurs.
+
+### Preuve publique anonyme GET-only
+
+- [Run 48720289924, tentative 16](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/16), job 150175526343, le 11 décembre à 12:44:22–12:44:23 HNE : apex et www /healthz HTTP 200, status_ok=True, SHA servi exactement 14808285307fc0b8f71fc474b5dfe7b6c724db9f sur les deux hôtes. /orders, /support/order, /locations/saint-leonard : HTTP 200 sur chacun des hôtes; **8/8 GET 200**, PROBE_VALID=True, failures=0.
+- Cette sonde utilise des GET anonymes seulement, sans cookie ni authentification; aucune commande ou écriture.
+- Le journal dit aussi MAIN_RELEASE_MATCHES_BOTH=False et NOTICE: public runtime != source main. Le comparateur de workflow compare toujours à l'ancien SHA codé en dur 84cb2f...; ne pas interpréter ce booléen comme une panne. Le compare GitHub confirme que l'écart du runtime au HEAD ne porte que sur deux fichiers de documentation. Pas d'égalité SHA complète et pas de déploiement nouveau prouvé.
+- Le runner n'a pas appelé /marques/ooeuf. Les deux fiches publiques ont été ouvertes séparément aujourd'hui : [apex](https://pppmtl.com/marques/ooeuf) et [www](https://www.pppmtl.com/marques/ooeuf).
+
+### Fiche publique et portails marchands
+
+- En tête des deux fiches OOEUF, le CTA de commande reste **Clover seulement**; aucun CTA marketplace OOEUF dans le bloc principal. Fiche : Big Matt **10,00 $**, NDG **H3X 2B6**, horaires **16:00–03:00**.
+- Le footer partagé affiche PPP Direct, Uber Eats, DoorDash et Skip. Les liens Uber et DoorDash ont été cliqués : ils ouvrent respectivement [PPP Pizzeria (NDG) sur Uber Eats](https://www.ubereats.com/ca/store/ppp-pizzeria-ndg/3Ek_uhIPUpylCMrvapJt6Q) et [PPP Pizzeria sur DoorDash](https://www.doordash.com/en-CA/store/ppp-pizzeria-montr%C3%A9al-28040070/112031546/), pas OOEUF. **Décision owner toujours requise** : masquer ce bloc sur les pages brand ou l'étiqueter explicitement comme canaux PPP Pizzeria.
+- [Clover 6280](https://www.clover.com/online-ordering/6280) ne livre encore au lecteur web que « You need to enable JavaScript to run this app »; disponibilité réelle, menu, modificateurs et parcours client non certifiés.
+- La fiche directe [O'OEUFS EXPRESS (NDG) sur Uber Eats](https://www.ubereats.com/ca/store/ooeufs-express-ndg/bLs3TMOiWVG4jBEUK9USGg), relue aujourd'hui, affiche « Delivery unavailable », 6280 Avenue Somerled **H4B 2V5**, horaires **16:30–03:15**, onglets Delivery et Pickup, et un bouton demandant une adresse pour connaître l'heure de livraison. Aucune adresse personnelle ni zone de livraison n'a été saisie; la disponibilité du pickup n'a pas été validée. Son menu visible contient de nombreuses familles PPP (pizzas, pitas, combos, etc.) et Big Matt **12,00 $**, alors que la fiche OOEUF indique 10,00 $. L'association de cette fiche au bon compte marchand OOEUF NDG, l'adresse/les heures et le menu doivent être confirmés par l'opérateur.
+- La fiche directe [DoorDash store 34525477](https://www.doordash.com/en-CA/store/34525477/) n'a pas pu être ouverte aujourd'hui. Le dernier état officiel lisible conservé dans le relevé du 10 décembre disait « OOeuf is not active »; ce constat n'est pas une preuve fraîche au 11 décembre. Garder le canal masqué et demander une vérification dans le portail marchand.
+
+### Blocages exacts / prochaine action requise
+
+1. **Owner PPP / produit** — donner une décision écrite : retirer le groupe de footer Order des pages marque ou étiqueter clairement les liens Uber/DoorDash/PPP Direct/Skip comme canaux PPP Pizzeria. Les destinations testées ne sont pas OOEUF.
+2. **Matt / opérateur marchand** — confirmation en lecture seule depuis les portails officiels : Clover 6280 et menu/modificateurs actifs; identité officielle du store Uber UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a, adresse postale canonique, heures, menu/prix et pickup/livraison; statut courant du DoorDash 34525477. Si un test de livraison est nécessaire, l'owner doit approuver d'abord un code postal non personnel. Aucune commande de test.
+3. **Opérateur infrastructure / Coolify** — fournir un snapshot horodaté strictement read-only du resource r13hz1mmbi4eeoc6ssxbvxnv (révision/image/conteneur/health/logs/événements), plus GET /healthz et /marques/ooeuf sur apex et www avec code HTTP, SHA runtime et hash du corps. Aucun redémarrage ni déploiement.
+4. **Administrateur Workspace / ChatGPT** — réactiver Google Drive, actuellement DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Seulement après activation : copier la présente note dans le journal Drive existant, puis relire pour confirmer. À ce contrôle, aucune lecture, écriture ou synchronisation Drive n'a eu lieu.
+
+**Maintenir NON FINALISÉ** jusqu'aux décisions owner, confirmations marchandes et preuves Coolify/route OOEUF. Ne pas passer les marketplaces à live:true sans validation positive vérifiable.
