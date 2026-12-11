@@ -389,3 +389,16 @@ DONE: CI run 48317964794 on fbb0a7fa43a2701d5bc5981ae3d7193aa021e4c5 = SUCCESS; 
 - [ ] Opérateur marchand : fournir la confirmation read-only du menu/options Clover 6280, résoudre l'adresse et les horaires divergents de Uber Eats et confirmer pickup/livraison avec zone de test non personnelle approuvée; confirmer DoorDash 34525477 (actuellement « OOeuf is not active »). Garder les liens masqués tant que non prouvés.
 - [ ] Administrateur espace ChatGPT : réactiver Drive (`DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`), puis synchroniser et relire les notes; aucune synchro prétendue.
 - [ ] Ne pas fermer OOEUF NDG avant les preuves opérateur ci-dessus. Aucun achat, commande, paiement, remboursement ni email.
+
+
+## 11 décembre 2026, 11 h 40 HNE — OOEUF : preuve publique fraîche
+
+Les deux fiches [apex](https://pppmtl.com/marques/ooeuf) et [www](https://www.pppmtl.com/marques/ooeuf) ont été ouvertes aujourd'hui. Le bloc principal OOEUF ne montre qu'un CTA vers Clover 6280; pas de boutons Uber Eats/DoorDash OOEUF. Le footer partagé du site PPP présente toutefois des liens génériques PPP Direct/Uber Eats/DoorDash/Skip : les deux liens marketplace testés pointent vers PPP Pizzeria (NDG), et non OOEUF. Owner doit décider de masquer ou d'étiqueter ce groupe dans les pages `/marques/$brandId`; aucun changement sans décision.
+
+La page Clover 6280 est JS-only au lecteur. Uber Eats OOEUF NDG indique Delivery unavailable, H4B 2V5, 16:30–03:15 (contre H3X 2B6, 16:00–03:00 dans PPP); DoorDash 34525477 affiche OOeuf is not active. Uber/DD restent `live:false`.
+
+Sonde GET-only [48720289924 attempt 11](https://github.com/takatakca/pppmtl/actions/runs/48720289924), job 150130884025 : 8/8 GET HTTP 200 sur apex/www; /healthz sert SHA `78202d4...`. Journal indique `equals_target=False` contre l'ancien `target_main=84cb2f...`; compare 78202d4→main `c3ae16f...` = 5 commits docs-only, aucun changement de code applicatif. Main CI [48827426745](https://github.com/takatakca/pppmtl/actions/runs/48827426745) était encore pending au dernier contrôle; CI précédent [48826997414](https://github.com/takatakca/pppmtl/actions/runs/48826997414) SUCCESS 2/2. Les jobs Coolify du main précédent étaient SKIPPED; preuve de l'état natif et GET direct de /marques/ooeuf hash/SHA restent à fournir.
+
+Blocages : décision owner footer; opérateur Coolify fournit GET horodaté /healthz + /marques/ooeuf sur deux hôtes et état resource read-only; opérateur marchand confirme Clover/Uber/DD; Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, aucune synchro. Statut NON FINALISÉ; aucun achat/commande/paiement/remboursement/déploiement/email.
+
+- [ ] Owner PPP : décider si la liste Order globale du footer (Uber Eats/DoorDash/PPP Direct/Skip vers les magasins PPP) doit être masquée ou clairement marquée « PPP Pizzeria » sur `/marques/ooeuf`; liens testés Uber/DD vont vers PPP, pas OOEUF.
