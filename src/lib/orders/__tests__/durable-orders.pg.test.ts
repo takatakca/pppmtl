@@ -11,7 +11,16 @@ import { resetCloverCachesForTests } from "@/lib/integration/providers/clover/ap
 import { handleCloverHostedCheckoutWebhook } from "@/lib/integration/providers/clover/webhook";
 import { defaultSelections, toggleChoice } from "@/lib/modifiers";
 import { closePppDatabaseForTests, pppDatabasePool, pppTenantId } from "../database.server";
-import { loadDurableOrder, runCloverFulfillment } from "../durable-orders.server";
+import {
+  claimCardCheckout,
+  linkCheckoutSession,
+  loadDurableOrder,
+  persistNewOrder,
+  recordUnpaidOutcome,
+  recordVerifiedPayment,
+  runCloverFulfillment,
+} from "../durable-orders.server";
+import { toView } from "../orders.functions";
 import { resetIdempotencyForTests } from "../idempotency";
 import {
   createOrder,
@@ -124,7 +133,7 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     await closePppDatabaseForTests();
   });
 
-  async function checkout() {
+  function newCart() {
     const created = createOrder({
       locationId: "loc-ndg-somerled",
       orderType: "PICKUP",
@@ -141,8 +150,54 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
       notes: "",
     });
     if (!created.ok) throw new Error(`order not created: ${created.error.code}`);
-    return { created: created.data, submitted: await submitOrder(created.data.id) };
+    return created.data;
   }
+
+  async function checkout() {
+    const created = newCart();
+    return { created, submitted: await submitOrder(created.id) };
+  }
+
+  it("shares a single checkout for simultaneous submissions of one order", async () => {
+    const cart = newCart();
+    const results = await Promise.all([submitOrder(cart.id), submitOrder(cart.id)]);
+    for (const result of results) {
+      expect(result).toMatchObject({
+        ok: true,
+        data: { id: cart.id, providerOrderId: session, paymentUrl: paymentHref },
+      });
+    }
+    expect(calls.filter((u) => u.includes("/checkouts"))).toHaveLength(1);
+  });
+
+  it("preserves the linked session and its verified event after a delayed failure", async () => {
+    const { created, submitted } = await checkout();
+    expect(submitted.ok).toBe(true);
+    await recordUnpaidOutcome({
+      ...created,
+      status: "FAILED",
+      failureCode: "provider_unavailable",
+    });
+    restart();
+    expect(await loadDurableOrder(created.id)).toMatchObject({
+      status: "SUBMITTED",
+      providerOrderId: session,
+      paymentUrl: paymentHref,
+    });
+    expect(await (await webhook()).json()).toMatchObject({ applied: true, duplicate: false });
+    restart();
+    expect(await (await webhook()).json()).toMatchObject({ applied: true, duplicate: true });
+    expect(printed).toBe(1);
+  });
+
+  it("keeps a rejected session out of the receipt even across a restart", async () => {
+    paymentHref = "https://checkout.clover.com.evil.example/pay";
+    const { created, submitted } = await checkout();
+    expect(submitted.ok).toBe(false);
+    expect((await getOrderById(created.id))?.paymentUrl ?? null).toBeNull();
+    restart();
+    expect((await getOrderById(created.id))?.paymentUrl ?? null).toBeNull();
+  });
 
   function webhook(extra: Record<string, unknown> = {}, sessionId = session) {
     const raw = JSON.stringify({
@@ -163,6 +218,82 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
       }),
     );
   }
+
+  it("allows one worker to claim a cart, then fences a stalled worker after recovery", async () => {
+    const cart = await persistNewOrder(newCart());
+    const ids = [randomUUID(), randomUUID()];
+    const claims = await Promise.all(ids.map((id) => claimCardCheckout(cart.id, id)));
+    expect(claims.filter(Boolean)).toHaveLength(1);
+    const first = ids[claims.indexOf(true)]!;
+    const replacement = randomUUID();
+    expect(await loadDurableOrder(cart.id)).not.toHaveProperty("checkoutAttempt");
+    expect(await submitOrder(cart.id)).toMatchObject({ ok: false });
+    expect(calls.filter((url) => url.includes("/checkouts"))).toHaveLength(0);
+
+    // Simulate a process exiting without completing the request. No real timer.
+    await withPppTenantTransaction(await pppDatabasePool(), pppTenantId(), (client) =>
+      client.query(
+        "UPDATE ppp.orders SET updated_at = now() - interval '3 minutes' WHERE id = $1",
+        [cart.id],
+      ),
+    );
+    expect(await claimCardCheckout(cart.id, replacement)).toBe(true);
+    const candidate = { ...cart, providerOrderId: session, paymentUrl: paymentHref };
+    await expect(linkCheckoutSession(candidate, first)).rejects.toThrow("durably linked");
+    expect(await recordUnpaidOutcome({ ...cart, status: "FAILED" }, first)).toBe(false);
+    const linked = await linkCheckoutSession(candidate, replacement);
+    expect(linked.status).toBe("SUBMITTED");
+    expect(linked).not.toHaveProperty("checkoutAttempt");
+    // The local cache still says CREATED, but SQL already owns the session.
+    expect(await submitOrder(cart.id)).toMatchObject({
+      ok: true,
+      data: { paymentUrl: paymentHref },
+    });
+    expect(calls.filter((url) => url.includes("/checkouts"))).toHaveLength(0);
+  });
+
+  it("only exposes the card link for submitted, unpaid card receipts", async () => {
+    const { submitted } = await checkout();
+    if (!submitted.ok) throw new Error(submitted.error.code);
+    const order = submitted.data;
+    expect(toView(order).paymentUrl).toBe(paymentHref);
+    for (const status of ["CREATED", "FAILED", "CANCELLED", "COMPLETED"] as const) {
+      expect(toView({ ...order, status }).paymentUrl).toBeNull();
+    }
+    expect(toView({ ...order, paymentStatus: "PAID" }).paymentUrl).toBeNull();
+    expect(toView({ ...order, paymentMethod: "INTERAC" }).paymentUrl).toBeNull();
+  });
+
+  it("reads a payment recorded by another process before resuming a cached checkout", async () => {
+    const { created, submitted } = await checkout();
+    expect(submitted.ok).toBe(true);
+    await recordVerifiedPayment({
+      checkoutSessionId: session,
+      paymentId: payment,
+      deliveryKey: randomUUID(),
+      payloadDigest: "a".repeat(64),
+      result: "APPROVED",
+    });
+    expect(await submitOrder(created.id)).toMatchObject({
+      ok: true,
+      data: { paymentStatus: "PAID", paymentUrl: null },
+    });
+    expect(calls.filter((url) => url.includes("/checkouts"))).toHaveLength(1);
+  });
+
+  it("withholds cached card links if PostgreSQL goes away during a retry", async () => {
+    const { created, submitted } = await checkout();
+    expect(submitted.ok).toBe(true);
+    await closePppDatabaseForTests();
+    vi.stubEnv("DATABASE_URL", "postgres://ppp_app:wrong@127.0.0.1:1/pppmtl");
+    try {
+      expect(await submitOrder(created.id)).toMatchObject({ ok: false });
+      expect(await getOrderById(created.id)).toMatchObject({ paymentUrl: null });
+      expect(calls.filter((url) => url.includes("/checkouts"))).toHaveLength(1);
+    } finally {
+      await closePppDatabaseForTests();
+    }
+  });
 
   it("stores the order before the redirect and finds it again after a restart", async () => {
     const { created, submitted } = await checkout();

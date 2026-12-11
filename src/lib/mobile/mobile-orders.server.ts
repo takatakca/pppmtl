@@ -69,7 +69,7 @@ export async function mobilePlace(input: unknown, scope: string): Promise<Mobile
   if (!submitted.ok) {
     return {
       ok: false,
-      order: toView(created.data),
+      order: toView({ ...created.data, paymentUrl: null }),
       token: signOrderGrant([created.data.id], key),
       error: submitted.error,
     };

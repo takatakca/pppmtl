@@ -11,7 +11,11 @@ import { resetIdempotencyForTests } from "@/lib/orders/idempotency";
 import { createOrder, submitOrder, validateOrder } from "@/lib/orders/order-service";
 import { resetOrderStoreForTests } from "@/lib/orders/order-store.server";
 import { closePppDatabaseForTests } from "@/lib/orders/database.server";
-import { loadDurableOrder } from "@/lib/orders/durable-orders.server";
+import {
+  loadDurableOrder,
+  persistNewOrder,
+  recordInteracPending,
+} from "@/lib/orders/durable-orders.server";
 import { markInteracPaid, markInteracRequested } from "../interac.server";
 
 const PITA = "pita-wrap-mixte-shish-taouk-shawarma";
@@ -94,6 +98,35 @@ describe.skipIf(!databaseUrl)("Interac e-Transfer on PostgreSQL", () => {
 
   afterAll(async () => {
     await closePppDatabaseForTests();
+  });
+
+  it("lets only one worker announce Interac and never overwrites an existing request", async () => {
+    const made = createOrder(request());
+    if (!made.ok) throw new Error(made.error.code);
+    const cart = await persistNewOrder(made.data);
+    const pending = {
+      ...cart,
+      status: "SUBMITTED" as const,
+      providerStatus: "awaiting_interac",
+      total: 1600,
+      interac: {
+        status: "awaiting_request" as const,
+        amount: 1600,
+        lines: [],
+        updatedAt: new Date().toISOString(),
+      },
+    };
+    const results = await Promise.all([
+      recordInteracPending(pending),
+      recordInteracPending(pending),
+    ]);
+    expect(results.filter(Boolean)).toHaveLength(1);
+    expect(await markInteracRequested(cart.id, "Test")).toMatchObject({ ok: true });
+    expect(await recordInteracPending(pending)).toBe(false);
+    expect(await loadDurableOrder(cart.id)).toMatchObject({
+      interac: { status: "requested", amount: 1600 },
+    });
+    expect(calls).toHaveLength(0);
   });
 
   it("stores the unpaid order, survives a restart, and sends one ticket for two simultaneous Paid taps", async () => {

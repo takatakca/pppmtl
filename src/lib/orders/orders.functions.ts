@@ -107,7 +107,12 @@ export function toView(order: InternalOrder): OrderView {
     deliveryAddress: order.deliveryAddress,
     notes: order.notes,
     paymentStatus: order.paymentStatus,
-    paymentUrl: order.paymentStatus === "UNPAID" ? safeCloverCheckoutUrl(order.paymentUrl) : null,
+    paymentUrl:
+      order.status === "SUBMITTED" &&
+      order.paymentStatus === "UNPAID" &&
+      order.paymentMethod !== "INTERAC"
+        ? safeCloverCheckoutUrl(order.paymentUrl)
+        : null,
     paymentMethod: order.paymentMethod ?? "CARD",
     interac: order.interac
       ? {
@@ -178,7 +183,11 @@ export const placeOrder = createServerFn({ method: "POST" })
     grantOrderAccess(created.data.id);
     const submitted = await submitOrder(created.data.id);
     if (!submitted.ok) {
-      return { ok: false, order: toView(created.data), error: submitted.error };
+      return {
+        ok: false,
+        order: toView({ ...created.data, paymentUrl: null }),
+        error: submitted.error,
+      };
     }
     // The stored order for this same cart may be an earlier one (resubmitted across a restart).
     if (submitted.data.id !== created.data.id) grantOrderAccess(submitted.data.id);
