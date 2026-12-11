@@ -1,3 +1,10 @@
+## 2026-12-11 09:12 HNE — latest runtime verification attempt (BLOCKED)
+
+- Public site pages are readable, but current `/healthz` could not be independently retrieved. The web reader refused the endpoint and the audit container failed local DNS resolution for `pppmtl.com`. Treat the runtime HTTP status/body/SHA as **UNKNOWN**, not as an outage.
+- `/order` serves a public menu/cart shell; no checkout/order/payment was submitted. `/orders` remained at “Loading orders…” and order receipt/track behavior is not certified.
+- Obtain a timestamped read-only probe or authorized Coolify runtime record for both hosts and compare exact served SHA with main. Do not enable the Actions fallback or modify native Coolify settings to work around unavailable visibility.
+- No secrets/values, DB, merchant, webhook, printer, DNS, production configuration or deployment were accessed or changed. See `docs/agent-notes/2026-12-11-ppp-public-live-audit.md`.
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
