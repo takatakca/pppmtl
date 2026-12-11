@@ -532,3 +532,16 @@ Bloqueurs : (1) owner décide masquer ou annoter les liens de footer PPP; (2) Ma
 - [ ] Après un déploiement autorisé et vérifiable, refaire la sonde sur le SHA exact. Current main 976877... CI [48843409990](https://github.com/takatakca/pppmtl/actions/runs/48843409990) SUCCESS 2/2; deploy [48843547365](https://github.com/takatakca/pppmtl/actions/runs/48843547365) SKIPPED; current public proof attempt17 serves 69cc436..., 8/8 GET 200, docs-only compare.
   
 Ne pas fermer OOEUF NDG tant que les actions ci-dessus ne sont pas acquises. [Audit détaillé](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+
+## OOEUF NDG — reprise du 11 décembre 2026, 13:31 HNE
+
+- [ ] **Owner PPP** : décision écrite sur footer Order partagé (masquer sur pages marque ou étiqueter canaux PPP Pizzeria); confirmer si les 10 produits déjeuner restent appel téléphonique / non online ou si une préparation d'ajout Clover est souhaitée après validation marchand.
+- [ ] **Matt / opérateur marchand** : confirmer Clover 6280 + menu/modificateurs; adresse canonique H3X 2B6 vs H4B 2V5; heures 16:00–03:00 vs 16:30–03:15; prix Big Matt 10 $ vs 12 $; confirmer portée du store Uber UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a et pickup/livraison; confirmer DoorDash ID + adresse + horaires, 34525477 vs piste 27870472. Ne pas entrer une adresse personnelle; aucun panier/commande test. Garder Uber/DD live:false.
+- [ ] **Opérateur Coolify / réseau** : résoudre le split de SHA public, apex b8641ade... / www 08270cf..., malgré 8/8 HTTP200 et sans delta applicatif vers main; snapshot read-only du resource r13hz1mmbi4eeoc6ssxbvxnv et GET apex/www /healthz + /marques/ooeuf avec HTTP, SHA, hash corps, mapping révision/domain. Le test GET doit échouer sur SHA différent par hôte; corriger TARGET_MAIN obsolète 84cb2f uniquement par PR contrôlé.
+- [ ] **Administrateur Workspace** : réactiver Drive (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false), puis copier et relire cette note. Aucune synchronisation revendiquée.
+- [ ] **Administrateur GitHub** : vérifier Settings → Branches / rulesets, car API main protected=false et le détail protection retourne 403; aucune setting modifiée.
+- [ ] CI exacte sur le nouveau commit d'audit doit être SUCCESS 2/2; Coolify ne doit pas être déclaré déployé à partir d'un run SKIPPED.
+- [ ] Nouveau probe read-only seulement quand autorisé par la voie existante; confirmer égalité des SHAs avant de déclarer cohérence runtime.
+
+**Ne pas clôturer OOEUF NDG.** [Note de preuves détaillée](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
