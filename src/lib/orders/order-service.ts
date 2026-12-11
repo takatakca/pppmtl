@@ -590,9 +590,26 @@ export async function cancelOrder(
   if (isDurable(order)) {
     // Cancel in PostgreSQL before changing this process's cache. The read above may
     // be stale: another worker can link a Clover session while this request waits.
-    const cancelled: InternalOrder = { ...order, status: "CANCELLED", paymentUrl: null };
+    const updatedAt = new Date().toISOString();
+    const cancelled: InternalOrder = {
+      ...order,
+      status: "CANCELLED",
+      paymentUrl: null,
+      updatedAt,
+      ...(order.paymentMethod === "INTERAC" && order.interac
+        ? {
+            providerStatus: "interac_cancelled",
+            interac: { ...order.interac, status: "cancelled" as const, updatedAt },
+          }
+        : {}),
+    };
     const db = await durableOrders();
-    const changed = await db.recordUnpaidOutcome(cancelled).catch(() => false);
+    let changed: boolean;
+    try {
+      changed = await db.recordUnpaidOutcome(cancelled);
+    } catch {
+      return orderFailure("provider_unavailable");
+    }
     if (!changed) {
       const latest = await db.loadDurableOrder(order.id).catch(() => null);
       if (latest) saveOrder(latest);

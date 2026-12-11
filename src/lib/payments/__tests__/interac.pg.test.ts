@@ -129,6 +129,41 @@ describe.skipIf(!databaseUrl)("Interac e-Transfer on PostgreSQL", () => {
     expect(calls).toHaveLength(0);
   });
 
+  it("never sends a cancelled Interac receipt to the kitchen on a late paid tap", async () => {
+    const { cancelOrder } = await import("@/lib/orders/order-service");
+    const made = createOrder(request());
+    if (!made.ok) throw new Error(made.error.code);
+    const cart = await persistNewOrder(made.data);
+    expect(
+      await recordInteracPending({
+        ...cart,
+        status: "SUBMITTED",
+        providerStatus: "awaiting_interac",
+        total: 1600,
+        interac: {
+          status: "awaiting_request",
+          amount: 1600,
+          lines: [],
+          updatedAt: new Date().toISOString(),
+        },
+      }),
+    ).toBe(true);
+    expect(await cancelOrder(cart.id, "changed my mind")).toMatchObject({
+      ok: true,
+      data: { status: "CANCELLED", interac: { status: "cancelled", amount: 1600 } },
+    });
+    resetOrderStoreForTests();
+    expect((await markInteracRequested(cart.id, "Test")).ok).toBe(false);
+    expect((await markInteracPaid(cart.id, "Test")).ok).toBe(false);
+    expect(await loadDurableOrder(cart.id)).toMatchObject({
+      status: "CANCELLED",
+      paymentStatus: "UNPAID",
+      providerStatus: "interac_cancelled",
+      interac: { status: "cancelled", amount: 1600 },
+    });
+    expect(calls).toHaveLength(0);
+  });
+
   it("stores the unpaid order, survives a restart, and sends one ticket for two simultaneous Paid taps", async () => {
     const made = createOrder(request());
     if (!made.ok) throw new Error(made.error.code);

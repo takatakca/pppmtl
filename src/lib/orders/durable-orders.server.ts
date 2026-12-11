@@ -135,7 +135,15 @@ export async function recordUnpaidOutcome(
       `UPDATE ppp.orders
           SET order_status = $2,
               idempotency_key = idempotency_key || ':' || lower($2) || ':' || id,
-              order_document = (order_document - 'checkoutAttempt' - 'paymentUrl') || $3::jsonb,
+              order_document = (order_document - 'checkoutAttempt' - 'paymentUrl') || $3::jsonb
+                || CASE WHEN $2::text = 'CANCELLED' AND order_document->>'paymentMethod' = 'INTERAC'
+                     THEN jsonb_build_object(
+                       'providerStatus', 'interac_cancelled',
+                       'interac', (order_document->'interac') || jsonb_build_object(
+                         'status', 'cancelled', 'updatedAt', $3::jsonb->>'updatedAt'
+                       )
+                     )
+                     ELSE '{}'::jsonb END,
               updated_at = now()
         WHERE id = $1
           AND tenant_id = current_setting('ppp.tenant_id', true)
@@ -153,6 +161,7 @@ export async function recordUnpaidOutcome(
                 (
                   coalesce(order_document->>'paymentMethod', 'CARD') = 'INTERAC'
                   AND order_status = 'SUBMITTED'
+                  AND order_document #>> '{interac,status}' IN ('awaiting_request', 'requested')
                 )
                 OR (
                   coalesce(order_document->>'paymentMethod', 'CARD') = 'CARD'
@@ -166,7 +175,11 @@ export async function recordUnpaidOutcome(
       [
         order.id,
         order.status,
-        JSON.stringify({ status: order.status, failureCode: order.failureCode }),
+        JSON.stringify({
+          status: order.status,
+          failureCode: order.failureCode,
+          updatedAt: order.updatedAt,
+        }),
         attempt ?? null,
       ],
     ),
@@ -350,6 +363,10 @@ export async function mutateStoredInterac(
     );
     const order = read.rows[0]?.order_document;
     if (!order) return { ok: false, error: "Order not found.", notFound: true };
+    // Older cancelled receipts may still have a pending nested Interac status.
+    if (order.status === "CANCELLED" || order.status === "FAILED") {
+      return { ok: false, error: "This order is no longer active." };
+    }
     const next = change(order);
     if (!next.ok) return next;
     const patch: Partial<InternalOrder> = {
