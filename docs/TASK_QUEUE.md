@@ -1,3 +1,18 @@
+## 2026-12-11 09:12 HNE — public audit follow-up (priority order; NOT FINALIZED)
+
+1. **P0 — Runtime proof:** operator-authorized GET-only evidence for `pppmtl.com/healthz` and `www.pppmtl.com/healthz`, with timestamp, HTTP status, response and exact served SHA; compare with current intended main SHA. Audit tooling could not resolve/read the endpoint; this is not an outage claim.
+2. **P0 — Orders state:** diagnose why public `/orders` remains “Loading orders…”; prove no-orders and authenticated receipt-history states without creating a real order.
+3. **P0 — Safe order E2E:** on an isolated preview/sandbox only, exercise product selection, modifiers, cart repricing, location/channel eligibility, checkout-session creation, webhook/replay, durable order, receipt and track. Never charge a real card for this acceptance pass.
+4. **P0 — Production operations:** close the existing issue #37 evidence for DB migrations/RLS/limited role, backup/restore, Clover configuration and signed webhook/replay, worker/outbox recovery, print-once, and receipt/SMTP delivery. Secrets are never to be exposed.
+5. **P1 — Customer trust:** reconcile newsletter capture controls with the “email offers unavailable” message; refresh stale Google rating snapshot; make Saint-Léonard’s unavailable PPP Direct ordering clear on every CTA; keep Rewards/gift cards/offers inactive until real operating capability is ready.
+6. **P1 — Catalogue and owner decisions:** reconcile the public chicken-combo label/portion/price with approved POS data; Matt to resolve Poutine Steak master-vs-Clover price and missing catalogue rows before changing prices or IDs.
+7. **P1 — Privacy and forms:** prove reachable privacy/terms disclosures and consent behavior for contact, careers, franchise and newsletter data capture.
+8. **P2 — SEO/performance:** verify robots, sitemap, canonical, redirects, hreflang, structured data and Search Console; run Lighthouse/CrUX and record LCP/INP/CLS from current production and exact-head preview.
+9. **P2 — Mobile/accessibility:** perform real desktop/mobile browser and device checks at 360/390/430 px; test keyboard, focus, screen reader, touch targets, cart/dialog and EN/FR/ES.
+10. **Closeout:** keep NOT FINALIZED until runtime SHA, server-side order and production controls are evidenced. Google Drive sync is blocked by `DISABLED_BY_ADMIN / NOT_AVAILABLE`; do not retry or bypass. No completion email was sent or requested in this continuation.
+
+Audit note: `docs/agent-notes/2026-12-11-ppp-public-live-audit.md`.
+
 ## 2026-12-10 17:06 HNE — post-closeout branch refresh
 
 - Main is documentation commit c41f3b257250dc171f62f7825281edb0353fcd23; its CI [48658614364](https://github.com/takatakca/pppmtl/actions/runs/48658614364) completed SUCCESS 2/2. Coolify fallback runs [48658663691](https://github.com/takatakca/pppmtl/actions/runs/48658663691) and [48658757354](https://github.com/takatakca/pppmtl/actions/runs/48658757354) were SKIPPED. No runtime SHA proof after application merge #49.
