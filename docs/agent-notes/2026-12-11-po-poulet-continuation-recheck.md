@@ -68,3 +68,32 @@ Continues the existing Po Poulet PR #45 work; no reset. All public pages were op
 - Coolify operator must provide sanitised read-only host/app mapping for popoulet.ca + www, served SHA, GET-only health/readiness and native release/log proof. Any E2E must be separately authorised and sandbox/no-charge.
 
 **Result: GitHub docs branch aligned and exact current main + PR CI are green. Po Poulet is not 100% LIVE certified** until owner, native operator, Drive administrator and non-paid merchant-proof gates close. No purchase, order, payment, refund, source/listing/hour edit, DoorDash activation, deployment/restart, secrets/DNS change, personal-data approval/sharing or email.
+
+
+## Continuation recheck — 11 December 2026, 13:38 HNE
+
+### GitHub state (read-only recheck)
+- Default branch `main` is at `f15dc59063b9bf12186043fa25616a45ead8238e`. Exact main push CI [48848193724](https://github.com/takatakca/pppmtl/actions/runs/48848193724) completed **SUCCESS 2/2**; both the TypeScript/lint/tests/Nitro build job and PostgreSQL schema/tenant-isolation job succeeded.
+- PR #45 remains **OPEN / DRAFT / UNMERGED**. Its existing head before this note update was `5da7cb947582be6a2d3cde8ff77344af3f7855b2`, whose exact-head CI [48846660048](https://github.com/takatakca/pppmtl/actions/runs/48846660048) completed **SUCCESS 2/2**.
+- Direct current-main → PR-branch compare: **30 ahead / 3 behind**, merge base `b8641ade1fb31fc400a42c4bf929fc3604d2007b`. Exactly nine changed paths, all documentation: `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, and the four Po Poulet audit/recheck notes under `docs/agent-notes/`. No application source, config or test file differs.
+- PR API still reports stale base SHA `321c910e3dc623aacbae6a8c1e952a6261553c52`, `changed_files=132`, and `mergeable=false`, inconsistent with the direct nine-path documentation compare. Do not merge; retain OPEN/DRAFT/UNMERGED pending reconciliation and external approvals. The new documentation head must receive its own exact-head CI verification.
+- Latest optional GitHub Actions → Coolify fallback runs on current main, [48848458043](https://github.com/takatakca/pppmtl/actions/runs/48848458043) and [48848318160](https://github.com/takatakca/pppmtl/actions/runs/48848318160), both completed **SKIPPED**. These conditional fallback runs prove neither native Coolify success nor failure.
+
+### Public Po Poulet LIVE surface (read-only, checked 13:38 HNE)
+- [popoulet.ca](https://popoulet.ca/) says “Notre nouveau site arrive bientôt”; its “Voir le menu et commander” CTA leads to [ON2GO Po Poulet](https://on2go.ca/restaurants/po-poulet/).
+- The current ON2GO detail page identifies 5839 Rue Jean-Talon E, Montréal QC H1S 1M4; displays **09:00–21:00 daily** and “Pas encore sur les applis de livraison : passez au comptoir.” It labels menu prices as counter prices (taxes extra), says delivery apps have their own prices, and dates its data snapshot 11 December 2026 with an instruction to confirm hours/menu/orders with the restaurant.
+- The public page and directory snapshot are not proof of real-time opening, live online checkout/order acceptance, delivery marketplace activation, or the native deployment SHA. The web reader could not retrieve `www.popoulet.ca` or either domain's `/healthz`; this is a reader-access limitation, not evidence of failure. Native runtime evidence remains outstanding.
+
+### Current source / tests and exact owner gate
+- Current `main` source and tests define Po Poulet as **Saint-Léonard only**; `listKitchens(popoulet)` returns only `st-leonard`, and the brand test expects exactly `["st-leonard"]`.
+- The current source and test retain Jean-Talon hours **11:00–23:00**, while the current ON2GO public snapshot displays **09:00–21:00**. **Matt must confirm the actual daily opening/closing hours in writing** before any source or listing edit.
+- DoorDash store `34494017` remains `live:false`; its source note identifies it as an inactive former Hochelaga store intended to become Jean-Talon, not an approval. **Matt must confirm whether `34494017` is the exact approved Po Poulet / Jean-Talon merchant-store ID, or provide the precise correct approved ID.** Store `32501399` belongs to separate Poulet Poulet; `27982486` remains prohibited. Do not activate or edit any listing.
+
+### Native deployment, Drive and remaining actions
+1. **Coolify operator:** provide a sanitised, strictly read-only mapping of `popoulet.ca` and `www.popoulet.ca` to the native Coolify application/resource, the served commit SHA for each host, a public GET-only health/readiness response if available, and latest native release/log status. No credentials, secrets, cookies or customer information; no deploy/restart.
+2. **Matt / owner:** confirm the actual daily hours and exact approved DoorDash store ID in writing. Keep source hours and all marketplace flags unchanged until then.
+3. **Workspace administrator:** Google Drive recheck still returns `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. Restore/install the connector, then update the existing Po Poulet Drive record and verify by read-back. No Drive note was read, written or synced in this pass.
+4. **Merchant proof:** no checkout, cart submission, purchase, order, payment or refund was attempted. Any future verification must be separately authorised and use a genuine sandbox/no-charge path; no live transaction is permitted in this mandate.
+5. **PR #45:** reconcile its stale API base SHA and file counter with the direct compare; keep it draft until this is resolved and owner/operator gates close.
+
+**Status: BLOCKED — NOT FINALIZED / not 100% LIVE certified.** No application source/config/test change, merchant listing/hour write, DoorDash activation, order, payment, refund, deployment/restart, DNS/secret change, personal-data approval/sharing or email was performed.

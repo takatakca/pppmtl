@@ -486,3 +486,12 @@ Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchr
 - Owner/operator gates remain: Matt confirms actual hours (source/tests 11:00–23:00 versus ON2GO 09:00–21:00) and exact DoorDash store ID (`34494017` stays inactive); operator supplies redacted read-only host/app mapping, served SHA, GET health/readiness and native release status; any E2E must be separately authorised and sandbox/no-charge.
 
 **Result: GitHub documentation is synced and exact main + PR CI are green. Po Poulet is not 100% LIVE certified** because owner hours/store ID, native deployment/runtime proof, Drive restoration/sync and authorised no-charge merchant evidence remain outstanding. No purchase/order/payment/refund, listing/hour edit, marketplace activation, deploy/restart, DNS/secret change, personal-data approval/sharing or email.
+
+
+### Po Poulet — continuation recheck, 11 December 2026, 13:38 HNE
+
+**NOT FINALIZED.** Main `f15dc59063b9bf12186043fa25616a45ead8238e` CI [48848193724](https://github.com/takatakca/pppmtl/actions/runs/48848193724) SUCCESS 2/2. PR #45 is OPEN/DRAFT/UNMERGED; current branch compare is 30 ahead / 3 behind with nine docs-only paths, while PR API still shows base SHA `321c910e...`, 132 files and `mergeable=false`. Prior exact PR-head CI 48846660048 was SUCCESS 2/2; the new note commit needs fresh exact-head CI.
+
+Public proof: popoulet.ca says the site is coming soon and routes visitors to ON2GO. ON2GO currently displays 5839 Rue Jean-Talon E, counter-only, 09:00–21:00 (snapshot 11 Dec, confirm with restaurant). Current source/tests retain 11:00–23:00. Matt must confirm real daily hours and the exact approved DoorDash ID; 34494017 remains inactive, 32501399 is Poulet Poulet, and 27982486 is excluded.
+
+Native Coolify operator must provide redacted read-only host/app mapping, served SHA, GET health/readiness and native release/log status. Latest optional fallback runs 48848458043 and 48848318160 are SKIPPED. Google Drive remains DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no sync. Workspace admin must restore Drive then update/read back the existing Po Poulet record. No order, payment, refund, merchant write, deployment, restart or email.

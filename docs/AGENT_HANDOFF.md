@@ -1218,3 +1218,13 @@ Bloqueurs : owner tranche footer + déjeuner téléphonique; Matt/opérateur val
 - Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no sync. Admin must restore connector, then sync the existing Po Poulet note and read back.
 
 **CI/documentation gates are complete; Po Poulet is NOT FINALIZED until owner/operator/admin/merchant evidence gates close.** No purchase/order/payment/refund, merchant/listing/hour write, DoorDash activation, deploy/restart, personal-data approval/sharing or email.
+
+
+## Po Poulet — continuation checkpoint, 11 December 2026, 13:38 HNE
+
+- Current main `f15dc59063b9bf12186043fa25616a45ead8238e`: exact CI [48848193724](https://github.com/takatakca/pppmtl/actions/runs/48848193724) SUCCESS 2/2. Current Po Poulet branch pre-note head `5da7cb947582be6a2d3cde8ff77344af3f7855b2`: prior exact CI [48846660048](https://github.com/takatakca/pppmtl/actions/runs/48846660048) SUCCESS 2/2.
+- PR #45 compare is 30 ahead / 3 behind, nine documentation-only paths. PR metadata remains inconsistent (stale base SHA `321c910e...`, 132 files, `mergeable=false`); keep OPEN/DRAFT/UNMERGED.
+- Live public surface: popoulet.ca says new site coming soon and sends menu/order visitors to ON2GO; ON2GO displays counter-only, 09:00–21:00, snapshot dated 11 Dec. Source/tests remain 11:00–23:00. Matt must confirm actual daily hours and the approved Po Poulet / Jean-Talon DoorDash store ID. `34494017` remains inactive; `32501399` is Poulet Poulet; `27982486` is excluded.
+- Native Coolify proof is operator-only: request redacted read-only mapping of both Po Poulet hosts to the native app/resource, served SHA, GET-only health/readiness, latest release/log state. Latest fallback [48848458043](https://github.com/takatakca/pppmtl/actions/runs/48848458043) and [48848318160](https://github.com/takatakca/pppmtl/actions/runs/48848318160) SKIPPED.
+- Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no read/write/sync. Workspace admin must restore Drive, then sync existing Po Poulet record and verify read-back.
+- No checkout/order/payment/refund, merchant write, DoorDash activation, deploy/restart, secret/DNS change, PII approval/sharing or email. Do not mark final until owner/operator/admin and permitted merchant-proof gates close.

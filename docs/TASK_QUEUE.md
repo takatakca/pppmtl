@@ -571,3 +571,13 @@ Po Poulet remains **NOT FINALIZED** until all unchecked items above are complete
 - [ ] Any merchant E2E separately authorised, sandbox/no-charge only. No paid/live order.
 
 **Po Poulet remains NOT FINALIZED** until each unchecked owner/operator/admin/merchant gate is complete.
+
+
+## Po Poulet — exact outstanding gates (rechecked 11 December 2026, 13:38 HNE)
+
+- [ ] **Matt / owner:** confirm actual daily opening/closing hours in writing (source/tests 11:00–23:00 vs ON2GO public snapshot 09:00–21:00).
+- [ ] **Matt / owner:** confirm whether DoorDash store `34494017` is the exact approved Po Poulet / Jean-Talon store ID or give the exact correct approved ID. Keep it `live:false`; `32501399` is Poulet Poulet and `27982486` is excluded.
+- [ ] **Coolify operator:** provide sanitised read-only mapping of `popoulet.ca` + `www.popoulet.ca` to native app/resource, served SHA per host, GET-only health/readiness and latest native release/log state. No credentials, secrets, customer data, deploy or restart.
+- [ ] **Workspace administrator:** restore Google Drive (`DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`), then sync the existing Po Poulet Drive record and verify read-back. No sync has occurred.
+- [ ] **PR #45 reconciliation:** resolve stale API base SHA `321c910e...` / 132-file counter versus the direct nine-doc-file compare (30 ahead / 3 behind); keep OPEN/DRAFT/UNMERGED.
+- [ ] **Merchant E2E evidence:** only separately authorised sandbox/no-charge proof; this mandate forbids checkout, purchase and live order. Do not submit an order.

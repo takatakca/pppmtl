@@ -458,3 +458,11 @@ NE PAS déclencher le fallback, déployer manuellement ou redémarrer. Opérateu
 - Latest fallback [48845946971](https://github.com/takatakca/pppmtl/actions/runs/48845946971) **SKIPPED**. This conditional GitHub Actions workflow is not proof of native Coolify state.
 - Operator must provide a sanitised read-only host/app mapping for `popoulet.ca` and `www.popoulet.ca`, served commit SHA, GET-only health/readiness response, and latest native release/log state. No secret/credential/customer data; no deployment or restart.
 - Po Poulet remains uncertified until the native runtime proof, owner hours/store ID, Drive restore/sync and permitted no-charge merchant evidence are complete.
+
+
+## Po Poulet — deployment recheck, 11 December 2026, 13:38 HNE
+
+- Main `f15dc59063b9bf12186043fa25616a45ead8238e` CI [48848193724](https://github.com/takatakca/pppmtl/actions/runs/48848193724) SUCCESS 2/2. Optional GitHub Actions → Coolify fallbacks [48848458043](https://github.com/takatakca/pppmtl/actions/runs/48848458043) and [48848318160](https://github.com/takatakca/pppmtl/actions/runs/48848318160) are both SKIPPED; this is not proof of native Coolify success/failure.
+- Public web reader currently sees `popoulet.ca` as “new website coming soon” with the ON2GO CTA. `www.popoulet.ca` and both hosts' `/healthz` were not accessible to the reader; this is not evidence of host failure.
+- **Operator action:** provide a sanitised strictly read-only mapping for apex/www to native Coolify app/resource, served commit SHA for each, GET-only health/readiness response if exposed, and latest native release/log status. No credentials/secrets/cookies/customer data; no deploy/restart.
+- Do not certify the Po Poulet app as deployed/operational until the native runtime evidence is obtained and the public ordering claims are reconciled with the current counter-only ON2GO listing.
