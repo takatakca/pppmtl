@@ -216,7 +216,7 @@ describe("links and facts", () => {
     const popoulet = BRANDS.find((b) => b.id === "popoulet")!;
     const llms = llmsTxt(pipita);
     expect(llms).toContain("https://www.clover.com/online-ordering/6280");
-    expect(llms.indexOf("clover.com")).toBeLessThan(llms.indexOf("ubereats.com"));
+    expect(llms).not.toContain("ubereats.com");
     expect(llmsTxt(popoulet)).not.toContain("clover.com");
     expect(JSON.stringify(brandJsonLd(popoulet))).not.toContain("clover.com");
   });
