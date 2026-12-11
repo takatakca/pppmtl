@@ -1,0 +1,36 @@
+name: PPP P0 anonymous GET-only release proof
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  public-readonly:
+    if: github.head_ref == 'audit/ppp-p0-strict-release-parity-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Resolve current expected main release SHA (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          main_sha="$(git ls-remote https://github.com/takatakca/pppmtl.git refs/heads/main | awk 'NR == 1 { print $1 }')"
+          if [[ ! "$main_sha" =~ ^[a-f0-9]{40}$ ]]; then
+            echo "Could not resolve a valid main SHA from the public repository."
+            exit 1
+          fi
+          echo "EXPECTED_MAIN_SHA=$main_sha" >> "$GITHUB_ENV"
+          echo "Expected main SHA: $main_sha"
+
+      - name: Test exact release and apex/www parity rules
+        run: python3 -m unittest scripts.test_ppp_p0_get_proof_20261211 -v
+
+      - name: Verify both public domains, OOEUF page and release SHA without mutations
+        run: python3 -u scripts/ppp-p0-get-proof-20261211.py
