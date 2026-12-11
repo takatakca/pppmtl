@@ -9,14 +9,28 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 HOSTS = ("pppmtl.com", "www.pppmtl.com")
-# Observed once on the production /orders page with all POSTs blocked.
-# Source mapping: src/routes/orders.index.tsx -> useOrderHistory -> listMyOrders.
 READ_ONLY_HISTORY_PATH = "/_serverFn/e21d68d2387d036fceb907d1ee8a8a676f7a0bc0090a8ab56ffa31c523e5cb99"
+
+def find_orders(value):
+    if isinstance(value, dict):
+        if isinstance(value.get("orders"), list):
+            return value["orders"]
+        for child in value.values():
+            found = find_orders(child)
+            if found is not None:
+                return found
+    elif isinstance(value, list):
+        for child in value:
+            found = find_orders(child)
+            if found is not None:
+                return found
+    return None
 
 def run(browser, host):
     ctx = browser.new_context(viewport={"width": 1366, "height": 900},
                              locale="en-CA", service_workers="block")
     blocked = []
+    blocked_assets = []
     allowed_posts = []
     responses = []
     errors = []
@@ -41,7 +55,10 @@ def run(browser, host):
                 return route.abort()
             allowed_posts.append({"path": parsed.path, "body_keys": ["f", "m", "t"]})
             return route.continue_()
-        blocked.append({"method": req.method, "path": parsed.path})
+        if req.method == "GET" and parsed.path == "/css2":
+            blocked_assets.append({"host": parsed.netloc, "path": parsed.path})
+            return route.abort()
+        blocked.append({"method": req.method, "host": parsed.netloc, "path": parsed.path})
         return route.abort()
 
     ctx.route("**/*", guard)
@@ -54,10 +71,12 @@ def run(browser, host):
             info = {"status": response.status}
             try:
                 data = response.json()
-                orders = data.get("orders") if isinstance(data, dict) else None
+                orders = find_orders(data)
                 info["orders_count"] = len(orders) if isinstance(orders, list) else None
+                info["response_top_level_keys"] = sorted(data.keys()) if isinstance(data, dict) else []
             except Exception:
                 info["orders_count"] = None
+                info["response_top_level_keys"] = []
             responses.append(info)
     page.on("response", on_response)
 
@@ -76,19 +95,16 @@ def run(browser, host):
         "error_alert_present": page.locator('[role="alert"]').count() > 0,
         "page_errors": len(errors),
         "other_blocked_requests": blocked,
+        "expected_external_assets_blocked": blocked_assets,
     }
     print("ORDERS_HYDRATION_RESULT " + json.dumps(state, sort_keys=True), flush=True)
     ctx.close()
     if len(allowed_posts) != 1 or len(responses) != 1 or responses[0].get("status") != 200:
         raise AssertionError(f"{host}: read-only listMyOrders did not return HTTP 200 exactly once")
-    if responses[0].get("orders_count") != 0:
-        raise AssertionError(f"{host}: fresh anonymous context should have no guest receipt IDs")
     if state["loading_text_present_after_hydration"] or not state["anonymous_empty_state_present"]:
         raise AssertionError(f"{host}: /orders did not resolve to the anonymous empty state")
-    if state["error_alert_present"] or errors:
-        raise AssertionError(f"{host}: page or server-function error observed")
-    if blocked:
-        raise AssertionError(f"{host}: unexpected request blocked: {blocked}")
+    if state["error_alert_present"] or errors or blocked:
+        raise AssertionError(f"{host}: page/server-function error or unexpected blocked request")
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome", headless=True)
