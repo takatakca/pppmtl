@@ -161,7 +161,9 @@ export async function recordUnpaidOutcome(
                 (
                   coalesce(order_document->>'paymentMethod', 'CARD') = 'INTERAC'
                   AND order_status = 'SUBMITTED'
-                  AND order_document #>> '{interac,status}' IN ('awaiting_request', 'requested')
+                  AND order_document #>> '{interac,status}' = 'awaiting_request'
+                  AND (order_document #> '{interac,bmo}' IS NULL
+                       OR order_document #>> '{interac,bmo,status}' IN ('CANC', 'RJCT', 'error'))
                 )
                 OR (
                   coalesce(order_document->>'paymentMethod', 'CARD') = 'CARD'
@@ -380,6 +382,9 @@ export async function mutateStoredInterac(
     await client.query(
       `UPDATE ppp.orders
           SET order_document = order_document || $2::jsonb,
+              idempotency_key = CASE WHEN $3 = 'cancelled'
+                                     THEN idempotency_key || ':cancelled:' || id
+                                     ELSE idempotency_key END,
               payment_status = CASE WHEN $3 = 'paid' THEN 'PAID' ELSE payment_status END,
               order_status = CASE WHEN $3 = 'paid' THEN 'ACCEPTED'
                                   WHEN $3 = 'cancelled' THEN 'CANCELLED'
