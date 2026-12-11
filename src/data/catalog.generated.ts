@@ -912,6 +912,21 @@ export const generatedItems: GeneratedItem[] = [
     modifierGroups: [],
   },
   {
+    id: "service-traiteur-noel",
+    categoryId: "cat-family-combos",
+    nameEn: "service traiteur NOEL",
+    nameFr: "service traiteur NOEL",
+    descriptionEn: "SERVICE TRAITEUR COMPLET 15 PERSONNE",
+    descriptionFr: "SERVICE TRAITEUR COMPLET 15 PERSONNE",
+    aliasesEn: ["family", "sharing", "group", "catering", "christmas"],
+    aliasesFr: ["famille", "partage", "groupe", "traiteur", "noel"],
+    price: 434.88,
+    compareAtPrice: null,
+    image:
+      "https://cloverstatic.com/menu-assets/items/7X4NWSHNHSJTM.jpeg?v=1797017209104?1797017213928",
+    modifierGroups: [],
+  },
+  {
     id: "pizza-vegetarienne",
     categoryId: "cat-pizza",
     nameEn: "Pizza Vegetarian",
