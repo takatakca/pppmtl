@@ -583,3 +583,15 @@ Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateu
 - [ ] E2E marchand: seulement preuve préexistante ou sandbox/no-charge après autorisation distincte; aucun panier/commande/paiement dans ce mandat.
 
 **Po Poulet reste NON FINALISÉ.**
+
+
+## Correction post-sync — 11 décembre 2026
+
+- Synchronisation terminée: merge commit cf354d2162c2efcacc6700cb3485ce45b53c4ab9, avec main d937aaeb39fb81eec41836eb3ce7c4aa5e5bb839 en premier parent et ancien head Po Poulet be0ed7f3d937ce2a3f110e6e8a8921f98c6a6c4b en second parent. Historique conservé; aucun code applicatif changé.
+- Direct compare current main → Po Poulet branch: 32 ahead / 0 behind, exactement neuf fichiers documentation/notes.
+- PR #45 base a été rafraîchie en sélectionnant à nouveau main; base SHA d937aaeb..., changed_files=9. La réponse GitHub de mergeability est en recalcul (champ null); PR reste OPEN/DRAFT/UNMERGED. Aucun merge.
+- HEAD cf354d2162c2efcacc6700cb3485ce45b53c4ab9 n'a toujours aucun workflow run ou statut CI exact associé. Main exact CI 48892837989 SUCCESS 2/2; Coolify fallback 48892971489 SKIPPED.
+- Notes relues après écriture sur les neuf chemins. Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation.
+- Blocages inchangés: Matt confirme heures réelles (code 11–23 vs ON2GO 09–21) et identifiant DoorDash approuvé; opérateur fournit preuve native Coolify redacted/read-only; Workspace admin réactive Drive; preuve E2E seulement sur autorisation distincte et sandbox/no-charge.
+
+**Ne pas fermer ni fusionner** avant recalcul PR + preuves externes.
