@@ -36,6 +36,7 @@ const helpLinks: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.support", href: "/support" },
   { key: "navigation.trackOrder", href: "/track" },
   { key: "navigation.myOrders", href: "/orders" },
+  { key: "footer.privacy", href: "/privacy.html" },
 ];
 
 /** PPP's footer on pppmtl.com; the franchise footer (its own kitchens and links) on a brand domain. */
