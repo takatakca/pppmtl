@@ -69,8 +69,11 @@ function run() {
     return;
   }
   console.log(
-    "PPP_READONLY_SCHEMA_REPORT=PASS tables=" + requiredTables.length +
-    " functions=" + requiredFunctions.length + " role_restricted=true"
+    "PPP_READONLY_SCHEMA_REPORT=PASS tables=" +
+      requiredTables.length +
+      " functions=" +
+      requiredFunctions.length +
+      " role_restricted=true",
   );
   console.log("PPP_PRODUCTION_CERTIFICATION=NOT_PROVED external_business_evidence_required=true");
 }
