@@ -1,8 +1,9 @@
 ## PPP / Pizza Montréal — conformité Loi 25 de la politique publique (12 décembre 2026 — ~04 h 40 HNE)
 
-**Branche `claude/ppp-loi25-confidentialite-20261211`, PR en brouillon. Aucune fusion, aucun déploiement, aucun courriel. Signé : Claude (Écran 3 · Chat), pour Taktak.**
+**Branche `claude/ppp-loi25-confidentialite-20261211`, [PR #85](https://github.com/takatakca/pppmtl/pull/85) en brouillon, CI [48957263543](https://github.com/takatakca/pppmtl/actions/runs/48957263543) SUCCESS 2/2. Aucune fusion, aucun déploiement, aucun courriel. Signé : Claude (Écran 3 · Chat), pour Taktak.**
 - Constat sur `main` `d937aae` : `public/privacy.html` ne nommait aucune personne responsable (directive de l'écosystème : Pierre Lévesque, déjà appliquée sur BMBD et takatak.ca), n'avait pas de version espagnole, n'était lié ni depuis le pied de page ni depuis le plan du site, et ne décrivait pas Photon, Nominatim, Google Maps, Google Fonts, les devis DoorDash/Uber ni l'adresse de livraison gardée dans le navigateur.
 - Correctif : `public/privacy.html` (FR/EN/ES, responsable nommé, divulgations vérifiées dans le code actuel, mention des traitements hors Québec et de la CAI), `public/data-deletion.html` (FR/EN/ES, responsable, effacement des données du navigateur), `src/components/layout/ppp-footer.tsx` (lien « Confidentialité / Privacy / Privacidad », clé `footer.privacy` déjà traduite), `src/routes/sitemap[.]xml.ts` (`/privacy.html`).
+- Vérifié en production le 12 déc. vers 04 h 45 HNE (avant fusion) : sélecteur EN/FR/ES visible en haut et au pied de page, bulle « Help » en bas à droite vers /support, aucun lien Confidentialité au pied de page, aucune offre de bienvenue (aucun montant dans les notes).
 - Reste pour Matt : relire et approuver le texte, puis autoriser la fusion. Revue juridique formelle toujours ouverte (TASK_QUEUE P1 Loi 25). Suites recommandées sans décision de Matt : suggestions d'adresse et carte à la demande, enregistrement explicite des adresses avec retrait, polices auto-hébergées (modèle BMBD).
 
 ---
