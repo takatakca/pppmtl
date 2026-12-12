@@ -1,3 +1,12 @@
+## PPP / Pizza Montréal — conformité Loi 25 de la politique publique (12 décembre 2026 — ~04 h 40 HNE)
+
+**Branche `claude/ppp-loi25-confidentialite-20261211`, PR en brouillon. Aucune fusion, aucun déploiement, aucun courriel. Signé : Claude (Écran 3 · Chat), pour Taktak.**
+- Constat sur `main` `d937aae` : `public/privacy.html` ne nommait aucune personne responsable (directive de l'écosystème : Pierre Lévesque, déjà appliquée sur BMBD et takatak.ca), n'avait pas de version espagnole, n'était lié ni depuis le pied de page ni depuis le plan du site, et ne décrivait pas Photon, Nominatim, Google Maps, Google Fonts, les devis DoorDash/Uber ni l'adresse de livraison gardée dans le navigateur.
+- Correctif : `public/privacy.html` (FR/EN/ES, responsable nommé, divulgations vérifiées dans le code actuel, mention des traitements hors Québec et de la CAI), `public/data-deletion.html` (FR/EN/ES, responsable, effacement des données du navigateur), `src/components/layout/ppp-footer.tsx` (lien « Confidentialité / Privacy / Privacidad », clé `footer.privacy` déjà traduite), `src/routes/sitemap[.]xml.ts` (`/privacy.html`).
+- Reste pour Matt : relire et approuver le texte, puis autoriser la fusion. Revue juridique formelle toujours ouverte (TASK_QUEUE P1 Loi 25). Suites recommandées sans décision de Matt : suggestions d'adresse et carte à la demande, enregistrement explicite des adresses avec retrait, polices auto-hébergées (modèle BMBD).
+
+---
+
 ## PPP Saint-Léonard — revalidation LIVE (11 décembre 2026 — contrôle ~13 h 15 HNE)
 
 **NON FINALISÉ** — dernier main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`, CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2; fallback Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED, natif non attesté. Preuve runner [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17): apex/www 8/8 GET 200, /healthz status ok, SHA servi `69cc43609cc97f019706b49404b9c4889fc614f0`; compare runtime→main 5 commits docs-only / 0 behind, aucun delta applicatif. Le serveur sert le même code applicatif mais SHA Git complet ancien.
