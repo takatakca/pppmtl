@@ -1,3 +1,11 @@
+## 12 décembre 2026 — Pi Pita NDG : heures 11 h–23 h (décision de Matt)
+
+- Source : foodhubca `docs/INSTRUCTIONS-MATT.md` §15 « Décisions de la semaine à ne plus redemander », 2026-12-09 17:37 : « Pi Pita NDG 11 h–23 h, 6280 Somerled / 450-999-4999 ».
+- Avant : https://pppmtl.com/marques/pipita affichait NDG 16 h–3 h (heures de la cuisine partagée) ; le changement 11 h–23 h du 10 décembre (4271bf2) visait Pita Libanais, d'après son propre dépôt, pas Pi Pita.
+- Changement : `both()` accepte des heures propres à une marque ; Pi Pita NDG = 11:00–23:00 ; `brandSeo` écrit « ouvert jusqu'à 23 h » (jamais « ouvert tard ») quand les heures NDG d'une marque finissent avant minuit. La cuisine NDG partagée et les autres marques ne changent pas.
+- Preuves locales : `bun test src/lib/brand/` 25/25 (24/24 sans le changement), Prettier OK sur les 3 fichiers, `tsc` sans erreur dans les fichiers touchés (hors module vitest absent en local).
+- À faire après fusion : vérifier `/healthz` = SHA de main, puis titre, JSON-LD et heures NDG de /marques/pipita. L'annuaire Food Hub / on2go.ca montre encore Pi Pita NDG 16 h–3 h (même mécanisme que la PR brouillon foodhubca #348).
+
 ## PPP Saint-Léonard — revalidation LIVE (11 décembre 2026 — contrôle ~13 h 15 HNE)
 
 **NON FINALISÉ** — dernier main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`, CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2; fallback Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED, natif non attesté. Preuve runner [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17): apex/www 8/8 GET 200, /healthz status ok, SHA servi `69cc43609cc97f019706b49404b9c4889fc614f0`; compare runtime→main 5 commits docs-only / 0 behind, aucun delta applicatif. Le serveur sert le même code applicatif mais SHA Git complet ancien.
