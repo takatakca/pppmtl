@@ -18,6 +18,7 @@ function healthyReport() {
     tables: Object.fromEntries(requiredTables.map((name) => [
       name, {
         present: true, rls_enabled: true, rls_forced: true, policy_count: 1,
+        policies_reference_verified_tenant: true,
       },
     ])),
     functions: Object.fromEntries(requiredFunctions.map((name) => [name, true])),
@@ -41,8 +42,10 @@ test("rejects missing forced RLS or tenant policy", () => {
   const bad = healthyReport();
   bad.tables.orders.rls_forced = false;
   bad.tables.fulfillment_outbox.policy_count = 0;
+  bad.tables.integration_tokens.policies_reference_verified_tenant = false;
   assert.ok(validateReadiness(bad).includes("orders_rls_not_forced"));
   assert.ok(validateReadiness(bad).includes("fulfillment_outbox_tenant_policy_missing"));
+  assert.ok(validateReadiness(bad).includes("integration_tokens_tenant_scope_not_verified"));
 });
 
 test("rejects absent functions and incomplete reports", () => {
