@@ -42,6 +42,9 @@ export function validateReadiness(report) {
     if (!Number.isInteger(state.policy_count) || state.policy_count < 1) {
       failures.push(table + "_tenant_policy_missing");
     }
+    if (state.policies_reference_verified_tenant !== true) {
+      failures.push(table + "_tenant_scope_not_verified");
+    }
   }
 
   for (const func of requiredFunctions) {
