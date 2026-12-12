@@ -22,7 +22,19 @@ table_metadata AS (
       SELECT count(*)::integer
       FROM pg_catalog.pg_policies AS p
       WHERE p.schemaname = 'ppp' AND p.tablename = e.name
-    ) AS policy_count
+    ) AS policy_count,
+    coalesce((
+      SELECT bool_and(
+        p.qual ILIKE '%tenant_id%' AND
+        p.qual ILIKE '%ppp.tenant_id%' AND
+        p.qual ILIKE '%current_setting%' AND
+        p.with_check ILIKE '%tenant_id%' AND
+        p.with_check ILIKE '%ppp.tenant_id%' AND
+        p.with_check ILIKE '%current_setting%'
+      )
+      FROM pg_catalog.pg_policies AS p
+      WHERE p.schemaname = 'ppp' AND p.tablename = e.name
+    ), false) AS policies_reference_verified_tenant
   FROM expected_tables AS e
   LEFT JOIN pg_catalog.pg_namespace AS n ON n.nspname = 'ppp'
   LEFT JOIN pg_catalog.pg_class AS c
@@ -63,7 +75,8 @@ SELECT jsonb_build_object(
       'present', present,
       'rls_enabled', rls_enabled,
       'rls_forced', rls_forced,
-      'policy_count', policy_count
+      'policy_count', policy_count,
+      'policies_reference_verified_tenant', policies_reference_verified_tenant
     ))
     FROM table_metadata
   ),
