@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  validateReadiness, requiredTables, requiredFunctions,
+  validateReadiness,
+  requiredTables,
+  requiredFunctions,
 } from "./check-ppp-readonly-readiness.mjs";
 
 function healthyReport() {
@@ -15,12 +17,18 @@ function healthyReport() {
       no_superuser: true,
       no_bypassrls: true,
     },
-    tables: Object.fromEntries(requiredTables.map((name) => [
-      name, {
-        present: true, rls_enabled: true, rls_forced: true, policy_count: 1,
-        policies_reference_verified_tenant: true,
-      },
-    ])),
+    tables: Object.fromEntries(
+      requiredTables.map((name) => [
+        name,
+        {
+          present: true,
+          rls_enabled: true,
+          rls_forced: true,
+          policy_count: 1,
+          policies_reference_verified_tenant: true,
+        },
+      ]),
+    ),
     functions: Object.fromEntries(requiredFunctions.map((name) => [name, true])),
     not_verified: ["backup_and_restore", "signed_webhook_delivery_and_replay"],
   };
