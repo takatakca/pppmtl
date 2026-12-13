@@ -16,7 +16,9 @@ describe("PPP menu in French, English and Spanish", () => {
     expect(translated.size).toBe(ids.length);
     // Keep existing copy for mapped items that temporarily leave the public feed.
     // Every available item still needs copy, and every translation must have a site item.
-    const covered = menuItems.filter((item) => item.cloverItemId && translated.has(item.cloverItemId));
+    const covered = menuItems.filter(
+      (item) => item.cloverItemId && translated.has(item.cloverItemId),
+    );
     expect(new Set(covered.map((item) => item.cloverItemId))).toEqual(translated);
     for (const item of available) expect(translated, item.id).toContain(item.cloverItemId);
     expect(new Set(categories.map((c) => c.id))).toEqual(new Set(Object.keys(copy.categories)));

@@ -319,6 +319,8 @@ describe("Clover inventory rules", () => {
         items: [
           item("OK", [cat("C1", "Pizza")]),
           item("EIGHTY_SIXED", [cat("C1", "Pizza")], { available: false }),
+          item("NO_CATEGORY", []),
+          item("UNKNOWN_CATEGORY", [cat("NOT_LISTED", "Unknown")]),
           item("HIDDEN", [cat("C1", "Pizza")], { hidden: true }),
           item("STAFF", [cat("C1", "Pizza"), cat("C2", "Menu Employés")]),
           item("INSTORE", [cat("C3", "INSTORE PROMOTIONS")]),
