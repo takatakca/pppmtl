@@ -8,10 +8,12 @@ import {
 
 function healthyReport() {
   return {
-    probe: "ppp_catalog_readiness_v1",
+    probe: "ppp_catalog_readiness_v2",
     schema_present: true,
     role: {
-      name: "ppp_ci_role",
+      connected_as_expected: true,
+      schema_usage: true,
+      sequence_usage: true,
       present: true,
       can_login: true,
       no_superuser: true,
@@ -22,6 +24,8 @@ function healthyReport() {
         name,
         {
           present: true,
+          rls_active: true,
+          runtime_grants: true,
           rls_enabled: true,
           rls_forced: true,
           policy_count: 1,
@@ -52,14 +56,46 @@ test("rejects missing forced RLS or tenant policy", () => {
   bad.tables.fulfillment_outbox.policy_count = 0;
   bad.tables.integration_tokens.policies_reference_verified_tenant = false;
   assert.ok(validateReadiness(bad).includes("orders_rls_not_forced"));
-  assert.ok(validateReadiness(bad).includes("fulfillment_outbox_tenant_policy_missing"));
+  assert.ok(validateReadiness(bad).includes("fulfillment_outbox_tenant_policy_count_invalid"));
   assert.ok(validateReadiness(bad).includes("integration_tokens_tenant_scope_not_verified"));
 });
 
 test("rejects absent functions and incomplete reports", () => {
   const bad = healthyReport();
   bad.functions.record_verified_clover_payment = false;
-  assert.ok(validateReadiness(bad).includes("record_verified_clover_payment_missing"));
+  assert.ok(
+    validateReadiness(bad).includes(
+      "record_verified_clover_payment_missing_or_not_callable_as_invoker",
+    ),
+  );
   assert.deepEqual(validateReadiness({}), ["invalid_probe"]);
   assert.deepEqual(validateReadiness(null), ["invalid_probe"]);
+});
+
+test("rejects a different connected role or missing effective usage", () => {
+  for (const field of ["connected_as_expected", "schema_usage", "sequence_usage"]) {
+    const bad = healthyReport();
+    bad.role[field] = false;
+    assert.equal(validateReadiness(bad).length, 1);
+    delete bad.role[field];
+    assert.equal(validateReadiness(bad).length, 1);
+  }
+});
+
+test("requires active RLS, one matching policy and the transaction grants", () => {
+  const bad = healthyReport();
+  bad.tables.orders.policy_count = 2;
+  bad.tables.inbound_webhooks.rls_active = false;
+  bad.tables.integration_tokens.runtime_grants = false;
+  assert.deepEqual(validateReadiness(bad), [
+    "orders_tenant_policy_count_invalid",
+    "inbound_webhooks_rls_inactive",
+    "integration_tokens_runtime_grants_mismatch",
+  ]);
+});
+
+test("older catalog reports cannot establish current session checks", () => {
+  assert.deepEqual(validateReadiness({ ...healthyReport(), probe: "ppp_catalog_readiness_v1" }), [
+    "invalid_probe",
+  ]);
 });
