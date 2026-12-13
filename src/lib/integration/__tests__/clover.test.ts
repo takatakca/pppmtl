@@ -246,6 +246,38 @@ describe("site slot -> Clover item map", () => {
 });
 
 describe("Clover inventory rules", () => {
+  it("only offers mapped items that pass Clover's public category rules", () => {
+    // A manually added entry can match the site, mobile app and stored prices while
+    // never reaching checkout. Check the recorded categories through the same filter.
+    // This offline check cannot establish the current state of the merchant account.
+    const { categories, items } = cloverSnapshot;
+    const byCategory = new Map(categories.map((c) => [c.id, c]));
+    const byId = new Map(items.map((item) => [item.id, item]));
+    const offered = cloverItemMap.filter((slot) => byId.get(slot.clover)?.available);
+    expect(offered.length).toBeGreaterThan(0);
+
+    const normalized = normalizeCloverInventory(
+      {
+        categories,
+        modifierGroups: [],
+        items: offered.map(({ clover }) => {
+          const item = byId.get(clover)!;
+          return {
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            priceType: "FIXED",
+            categories: item.categoryIds.map((id) => byCategory.get(id) ?? { id }),
+          };
+        }),
+      },
+      { source: "offline-category-check" },
+    );
+    const accepted = new Set(normalized.items.map((item) => item.id));
+    const rejected = offered.filter((slot) => !accepted.has(slot.clover)).map((slot) => slot.site);
+    expect(rejected).toEqual([]);
+  });
+
   it("never lets a staff-only, in-store or archived category into the snapshot", () => {
     expect(cloverSnapshot.categories.some((c) => INTERNAL_CATEGORY.test(c.name))).toBe(false);
     // 177 sold in Clover + 2 mapped items Clover stopped selling, kept unavailable.
