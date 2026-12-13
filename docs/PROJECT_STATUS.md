@@ -1,3 +1,14 @@
+## OOEUF NDG — relevé LIVE 12 décembre 2026 — 23 h 42 HNE (13 décembre 2026, 04:42 UTC)
+
+**CODE LIVE vérifié; commercial NON FINALISÉ.** `main` = `ae555f102112fd0a69e0fa07660c889e158552e5`. [CI exacte 49054987224](https://github.com/takatakca/pppmtl/actions/runs/49054987224) **SUCCESS 2/2**. [Preuve publique GET-only 48892512200 / attempt 25 / job 150924885930](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150924885930) : SHA attendu résolu dynamiquement, SHA identique servi sur apex et www; `/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard` et `/marques/ooeuf` HTTP 200 sur les deux domaines (**10/10**). Marqueurs OOEUF, Big Matt et CTA Clover présents; zéro échec.
+
+Uber Eats UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash `34525477` restent `live:false`, avec test de garde. La page publique met Clover en CTA principal; dix déjeuners téléphone; footer global PPP Direct/Uber/DD/Skip ambigu. Décision owner (footer + déjeuners), validations Matt (Clover/Uber/DoorDash) et snapshot read-only Coolify encore requis.
+
+Drive : état courant du connecteur `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; commentaire #37 du 12 décembre 23:06 rapporte une synchronisation/read-back antérieure, non re-vérifiable depuis cette session. Main non protégée (`protected=false`, rulesets `[]`). Exploitation PPP : **0/6** preuves de production manquantes (DB/restore, Clover, webhook, refund, impression/recovery, SMTP).
+
+Détails : [audit OOEUF NDG](agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+---
 ## PPP Saint-Léonard — relevé (11 décembre 2026 — contrôle ~13 h 15 HNE)
 
 **NON FINALISÉ.** Main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`; CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2. Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED. Runner LIVE [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17) = 8/8 GET HTTP 200, SHA runtime `69cc436...`; compare au main = 5 commits docs-only / 0 behind / code applicatif inchangé. Exact SHA complet main non observé en production.

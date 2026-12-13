@@ -1,3 +1,21 @@
+## OOEUF NDG — actions ouvertes après preuve LIVE 12 décembre 2026 — 23 h 42 HNE (13 décembre 2026, 04:42 UTC)
+
+- [x] Vérifier le SHA exact de `main` : `ae555f102112fd0a69e0fa07660c889e158552e5`.
+- [x] CI exacte main : [49054987224](https://github.com/takatakca/pppmtl/actions/runs/49054987224), SUCCESS 2/2.
+- [x] Sonde publique anonyme GET-only : [48892512200 attempt 25 / job 150924885930](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150924885930), SHA exact sur apex/www, 10/10 routes HTTP 200.
+- [x] Confirmer que les liens Uber Eats et DoorDash NDG restent `live:false` et couverts par un test de garde.
+- [ ] **Owner PPP/UX** : décider si le footer partagé Order est masqué ou étiqueté PPP Pizzeria; confirmer le statut téléphone des dix déjeuners.
+- [ ] **Matt / Clover** : confirmer en lecture seule le menu et les options publiés du store 6280.
+- [ ] **Matt / Uber Eats** : confirmer UUID, adresse canonique, horaires, prix Big Matt et catalogue; vérifier pickup/livraison seulement avec code postal non personnel autorisé, sans panier.
+- [ ] **Matt / DoorDash** : confirmer le store officiel OOEUF NDG entre 34525477 et 27870472, son adresse, ses horaires et son état.
+- [ ] **Opérateur Coolify** : snapshot horodaté read-only de `r13hz1mmbi4eeoc6ssxbvxnv`; aucun restart/deploy manuel.
+- [ ] **Workspace admin** : Drive actuellement `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; rétablir une voie autorisée, ajouter cet audit au journal existant et faire un read-back. Le commentaire #37 rapporte un read-back antérieur à 23:06; non vérifiable depuis cette session.
+- [ ] **GitHub admin** : vérifier/configurer la protection de main (`protected=false`, rulesets `[]`).
+- [ ] **Production 0/6** : preuve DB réelle et backup/restore; Clover durable; webhook signé/idempotent; refund autorisé; ticket cuisine exactly-once/recovery; preuve SMTP/remise du reçu préexistant.
+
+Garder la tâche ouverte malgré le code LIVE tant que les décisions owner, preuves marchandes et six preuves d'exploitation ne sont pas fermées. [Audit détaillé](agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+---
 ## PPP Saint-Léonard — actions P0 (11 décembre 2026 — contrôle ~13 h 15 HNE)
 
 **Ne pas déclarer 100 %.** Main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601` CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2; Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED; runner [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17) 8/8 GET 200, served SHA 69cc436..., runtime→main cinq commits docs-only.

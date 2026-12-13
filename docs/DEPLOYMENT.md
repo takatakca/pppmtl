@@ -1,3 +1,12 @@
+## OOEUF NDG — vérification de publication 12 décembre 2026 — 23 h 42 HNE (13 décembre 2026, 04:42 UTC)
+
+- Main exact : `ae555f102112fd0a69e0fa07660c889e158552e5`; CI [49054987224](https://github.com/takatakca/pppmtl/actions/runs/49054987224) SUCCESS 2/2.
+- Preuve runtime exacte : [run 48892512200 attempt 25 / job 150924885930](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150924885930). `git ls-remote` a résolu le main attendu; `/healthz` sur apex et www HTTP 200 avec le SHA exact; `/orders`, `/support/order`, `/locations/saint-leonard`, `/marques/ooeuf` HTTP 200 sur les deux domaines, 10/10. Marqueurs OOEUF/Big Matt/Clover présents, zéro échec.
+- Workflows Coolify `49055064479`, `49061335077` et `49061337471` : SKIPPED. La preuve HTTP établit la version publique réellement servie; elle ne fournit pas les événements/logs natifs Coolify ni l'image/conteneur actif de `r13hz1mmbi4eeoc6ssxbvxnv`. Opérateur : fournir le snapshot read-only expurgé; ne pas relancer ni redémarrer.
+- Sonde anonyme, GET-only, contents:read, checkout sans credentials persistants; aucune écriture marchand, cookie, authentification, POST, panier, checkout, commande ou paiement. Les SHA de release apex/www sont identiques; les hashes HTML diffèrent malgré leur taille identique, donc aucune identité octet pour octet du SSR n'est revendiquée.
+- Configuration OOEUF : Uber Eats UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash 34525477 restent masqués `live:false`. La page web publique expose Clover et le footer PPP partagé; décisions owner et preuves marchandes manquent. Production PPP demeure 0/6.
+
+---
 ## PPP Saint-Léonard — publication / health (11 décembre 2026 — contrôle ~13 h 15 HNE)
 
 - Main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`; CI exacte [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2. Workflow Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED. Logs/events Coolify natifs et révision du conteneur non disponibles; aucune publication du dernier HEAD revendiquée.
