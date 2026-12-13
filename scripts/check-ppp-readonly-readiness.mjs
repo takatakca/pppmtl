@@ -53,7 +53,8 @@ export function validateReadiness(report) {
   }
 
   for (const func of requiredFunctions) {
-    if (report.functions?.[func] !== true) failures.push(func + "_missing_or_not_callable_as_invoker");
+    if (report.functions?.[func] !== true)
+      failures.push(func + "_missing_or_not_callable_as_invoker");
   }
   return failures;
 }

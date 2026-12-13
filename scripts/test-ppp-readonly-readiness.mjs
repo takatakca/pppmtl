@@ -64,7 +64,9 @@ test("rejects absent functions and incomplete reports", () => {
   const bad = healthyReport();
   bad.functions.record_verified_clover_payment = false;
   assert.ok(
-    validateReadiness(bad).includes("record_verified_clover_payment_missing_or_not_callable_as_invoker"),
+    validateReadiness(bad).includes(
+      "record_verified_clover_payment_missing_or_not_callable_as_invoker",
+    ),
   );
   assert.deepEqual(validateReadiness({}), ["invalid_probe"]);
   assert.deepEqual(validateReadiness(null), ["invalid_probe"]);
