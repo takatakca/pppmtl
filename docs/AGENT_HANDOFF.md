@@ -1,3 +1,17 @@
+## PPP — 13 décembre 2026 à 8 h 54 min 24 s HNE — [PR nº 88](https://github.com/takatakca/pppmtl/pull/88)
+
+Le [test de régression initial](https://github.com/takatakca/pppmtl/actions/runs/49117496860/job/151091027937) a isolé `service-traiteur-noel`. Le flux public de 8 h 49 min 51 s ne contenait pas cette référence. Les deux menus proposaient encore le service à 434,88 $ à 8 h 50. Les disponibilités, prix et options de 173 des 174 offres mobiles correspondaient sur les deux domaines. Production observée à `ae555f10`, base de la PR à `9fc3c431`.
+
+La branche conserve la fiche, ses traductions, sa photo, son prix et son identifiant. Seul son indicateur de disponibilité change dans la copie du site, selon la règle de conservation de `scripts/clover/snapshot.ts --url`. La branche propose 173 articles. Le test couvre les catégories publiques. Les autres contrôles vérifient les libellés conservés, la cohérence web et mobile et la reprise du panier sans la ligne indisponible.
+
+[CI du correctif](https://github.com/takatakca/pppmtl/actions/runs/49117952951) sur `afe34ba417a2734f082969f80ee4cf3c6c240952` réussie 2/2. Vitest a validé 339 tests généraux et les 34 tests PostgreSQL dans le second travail. Les 12 tests Node ont réussi. Les 21 avertissements ESLint sont identiques à ceux de main. Contrôle local de 7 449 sous-totaux, dont 7 276 choix d’options.
+
+La PR reste en revue, sans fusion ni déploiement. Pour reproposer la fiche, confirmer d’abord sa présence dans le flux public à prix fixe avec une catégorie recevable, puis actualiser la copie et revérifier le calcul. Aucune modification du compte marchand. Les certifications métier ne sont pas incluses dans ce contrôle. Suivi [nº 37](https://github.com/takatakca/pppmtl/issues/37#issuecomment-7673440945).
+
+Signé — ChatGPT pour Taktak.
+
+---
+
 ## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
 
 Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude
