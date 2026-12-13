@@ -1,3 +1,22 @@
+## OOEUF NDG — tâches P0 ouvertes (13 décembre 2026, 16 h 07 HNE)
+
+- [x] Relecture des notes GitHub OOEUF et état `main` `9fc3c431329a32bbfb22d5232d475dbf0188150f`.
+- [x] CI main [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2.
+- [x] Nouvelle sonde publique [48892512200 attempt 31 / job 151239191942](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151239191942) : 10/10 GET 200, parité apex/www, runtime `ae555f10`; deux échecs SHA seulement car main `9fc3c431` est 2 commits docs-only plus loin.
+- [x] Confirmer que l'UUID Uber Eats et DoorDash `34525477` restent `live:false`, gardés par test.
+- [ ] **Owner PPP/UX** : trancher le footer Order partagé et l'état téléphonique des dix déjeuners.
+- [ ] **Matt / Clover** : confirmer le rattachement du store 6280 à OOEUF NDG, menu et modificateurs en lecture seule.
+- [ ] **Matt / Uber Eats** : confirmer le vrai rattachement du UUID OOEUF, adresse canonique, heures, prix Big Matt, catalogue et pickup/delivery; ne pas entrer d'adresse personnelle.
+- [ ] **Matt / DoorDash** : confirmer quel store OOEUF NDG est officiel (`34525477` vs `27870472`) et son statut dans le portail marchand.
+- [ ] **Opérateur Coolify** : snapshot read-only horodaté du resource `r13hz1mmbi4eeoc6ssxbvxnv`, sans secrets/PII; pas de restart/deploy.
+- [ ] **Workspace admin** : Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; réactiver voie autorisée puis ajouter au document existant et faire read-back. Aucun accès ni carte d'autorisation obtenue dans cette passe.
+- [ ] **GitHub admin** : examiner main `protected=false`, rulesets non configurés.
+- [ ] **Reset** : Matt a dit NON le 13 décembre 2026 à 11:07 HNE. Aucun reset autorisé.
+- [ ] **Production PPP 0/6** : DB/restore; Clover durable; webhook signé/idempotent; refund; impression/recovery; SMTP reçu remis/reçu.
+
+Maintenir OOEUF NON FINALISÉ jusqu'à preuve du magasin Clover et des canaux, décision owner et preuves runtime/opérateur. [Audit détaillé](agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+---
 ## OOEUF NDG — actions ouvertes après preuve LIVE 12 décembre 2026 — 23 h 42 HNE (13 décembre 2026, 04:42 UTC)
 
 - [x] Vérifier le SHA exact de `main` : `ae555f102112fd0a69e0fa07660c889e158552e5`.
