@@ -12,10 +12,15 @@ describe("PPP menu in French, English and Spanish", () => {
   const available = menuItems.filter((item) => item.isAvailable);
   it("covers the current inventory once, including the existing poutine translations", () => {
     const ids = [...Object.keys(copy.items), ...poutineTranslations.keys()];
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(new Set(ids)).toEqual(new Set(available.map((item) => item.cloverItemId)));
+    const translated = new Set(ids);
+    expect(translated.size).toBe(ids.length);
+    // Keep existing copy for mapped items that temporarily leave the public feed.
+    // Every available item still needs copy, and every translation must have a site item.
+    const covered = menuItems.filter((item) => item.cloverItemId && translated.has(item.cloverItemId));
+    expect(new Set(covered.map((item) => item.cloverItemId))).toEqual(translated);
+    for (const item of available) expect(translated, item.id).toContain(item.cloverItemId);
     expect(new Set(categories.map((c) => c.id))).toEqual(new Set(Object.keys(copy.categories)));
-    for (const row of [...available, ...categories]) {
+    for (const row of [...covered, ...categories]) {
       expect(row.nameEs?.trim()).toBeTruthy();
       expect(row.descriptionEs?.trim()).toBeTruthy();
       expect(localizedName(row, "es")).toBe(row.nameEs);

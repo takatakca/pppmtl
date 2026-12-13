@@ -162,6 +162,19 @@ describe("saved cart recovery is visible and does not alter valid Clover choices
     expect(result.lines[0]?.unitPrice).toBe(price);
   });
 
+  it("removes only unavailable lines from a saved mixed cart", () => {
+    const unavailable = menuItems.filter((item) => item.cloverItemId && !item.isAvailable);
+    expect(unavailable.length).toBeGreaterThan(0);
+    const selections = pitaCombo();
+    const keep = savedLine(selections, unitPriceFor(pita(), selections));
+    for (const item of unavailable) {
+      expect(canAddCartLine(item, 1, {}), item.id).toBe(false);
+      const stale = { ...savedLine({}, item.price), itemId: item.id, lineId: "stale" };
+      const result = reconcileSavedCart([stale, keep], findItem, null);
+      expect(result, item.id).toMatchObject({ removed: 1, updated: 0, lines: [keep] });
+    }
+  });
+
   it("notices outdated price and obsolete optional group while preserving required choices", () => {
     const selections = { ...pitaCombo(), oldSauce: "no-longer-offered" };
     const result = reconcileSavedCart([savedLine(selections, 0)], findItem, null);
@@ -280,7 +293,7 @@ describe("Clover inventory rules", () => {
 
   it("never lets a staff-only, in-store or archived category into the snapshot", () => {
     expect(cloverSnapshot.categories.some((c) => INTERNAL_CATEGORY.test(c.name))).toBe(false);
-    // 177 sold in Clover + 2 mapped items Clover stopped selling, kept unavailable.
+    // The snapshot retains unavailable items so links and saved carts can be reconciled.
     expect(cloverSnapshot.items).toHaveLength(179);
     expect(cloverSnapshot.categories).toHaveLength(18);
   });
