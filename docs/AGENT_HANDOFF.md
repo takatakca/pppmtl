@@ -1,3 +1,9 @@
+## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
+
+Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude
+
+---
+
 ## PPP — 12 décembre 2026, 21 h 08 HNE — Contrôle des droits de la connexion
 
 Base de travail `b4739b348382f373aa20a86a5b08d054b58cb6c1`. [Contrôle public](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150877268420) réussi sur les deux hôtes. [Mesure complémentaire](https://github.com/takatakca/BMBD.CA/actions/runs/49054470031/job/150891028846) à 21 h 05–06 HNE, catalogue mobile 174 articles, 17 catégories, commande et carte annoncées actives, Interac désactivé. Flux Clover 503 sur le domaine nu et 200 sur www à sept secondes d'intervalle. Cause non déterminée.
