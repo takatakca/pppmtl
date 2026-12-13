@@ -1,3 +1,27 @@
+## PPP — 13 décembre 2026 à 17 h 27 min 09 s HNE — [PR nº 88](https://github.com/takatakca/pppmtl/pull/88)
+
+### Anciens liens de commande
+
+Sur la version publique, [CLEAN WATER](https://pppmtl.com/order?item=clean-water) offrait encore « ADD TO ORDER · $0.42 » et le [cheesecake](https://www.pppmtl.com/order?item=cheesecake-chocolat-chips) proposait « CHOOSE SIZE ». Ces deux fiches sont conservées hors vente. La fiche permettait de tenter un ajout que le panier refusait. Vérification visuelle sans ajout ni commande.
+
+Le correctif poussé `67d2862f1886994a6c6c444c76384a5216adb1a2` applique à la fiche le même contrôle de disponibilité que le panier. Un avis en français, anglais ou espagnol et un bouton de retour au menu remplacent les contrôles de commande. Les articles disponibles et le parcours téléphonique des autres cuisines restent accessibles.
+
+- [Avant correction](https://github.com/takatakca/pppmtl/actions/runs/49171921717/job/151264460886), quatre des six nouveaux tests de rendu ont reproduit le défaut.
+- [Après correction](https://github.com/takatakca/pppmtl/actions/runs/49172047129), les six passent. Les deux travaux CI ont réussi avec 345 tests généraux, 34 tests PostgreSQL isolés et 12 tests Node. Les 21 avertissements ESLint sont identiques à ceux de main.
+- En local, les décisions du panier avant et après concordent sur 2 560 cas. Six reprises de panier mixte conservent l’article valide.
+
+### Production et suite
+
+La [sonde de 17 h 17](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151262897142) a reçu dix réponses HTTP 200. Les seuls échecs concernent le SHA des deux hôtes. À 17 h 26, les deux servent toujours `ae555f102112fd0a69e0fa07660c889e158552e5`. La branche main à `7cc84e276b8323e09517a9ecbb91cae1c931620d` ajoute trois commits documentaires.
+
+Les deux générations du flux Clover de 17 h 19 et 17 h 25 donnent 173 correspondances sur 174 offres mobiles par domaine. Le menu propose encore Noël à 434,88 $ hors flux. La PR conserve les trois fiches indisponibles et propose 173 articles.
+
+PR en brouillon, sans fusion ni déploiement. Après revue et autorisation de Matt, vérifier sur la version servie les deux catalogues, les trois anciens liens, le retour au menu et un article disponible. Attendre une catégorie publique admissible pour réactiver Noël. Les six preuves métier en production restent ouvertes. Voir le [journal du ticket nº 37](https://github.com/takatakca/pppmtl/issues/37#issuecomment-7681487656).
+
+Signé — ChatGPT pour Taktak.
+
+---
+
 ## PPP — 13 décembre 2026 à 8 h 54 min 24 s HNE — [PR nº 88](https://github.com/takatakca/pppmtl/pull/88)
 
 Le [test de régression initial](https://github.com/takatakca/pppmtl/actions/runs/49117496860/job/151091027937) a isolé `service-traiteur-noel`. Le flux public de 8 h 49 min 51 s ne contenait pas cette référence. Les deux menus proposaient encore le service à 434,88 $ à 8 h 50. Les disponibilités, prix et options de 173 des 174 offres mobiles correspondaient sur les deux domaines. Production observée à `ae555f10`, base de la PR à `9fc3c431`.
