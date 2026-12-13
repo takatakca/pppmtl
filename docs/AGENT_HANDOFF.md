@@ -1,3 +1,11 @@
+## PPP — 12 décembre 2026, 21 h 08 HNE — Contrôle des droits de la connexion
+
+Base de travail `b4739b348382f373aa20a86a5b08d054b58cb6c1`. [Contrôle public](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150877268420) réussi sur les deux hôtes. [Mesure complémentaire](https://github.com/takatakca/BMBD.CA/actions/runs/49054470031/job/150891028846) à 21 h 05–06 HNE, catalogue mobile 174 articles, 17 catégories, commande et carte annoncées actives, Interac désactivé. Flux Clover 503 sur le domaine nu et 200 sur www à sept secondes d'intervalle. Cause non déterminée.
+
+La version 2 du contrôle de métadonnées vérifie le rôle de la session et ses droits sur les objets utilisés par PPP. Le rapport exclut les données clients, le nom de connexion et les secrets. Voir [la procédure](DB_ROLLOUT.md). Tests locaux 7/7. CI et résultats suivants dans [le ticket 37](https://github.com/takatakca/pppmtl/issues/37). Les six preuves d'exploitation restent à obtenir de sources réelles autorisées. Aucun test de restauration, paiement, remboursement, envoi ou impression en production.
+
+Signé pour le journal technique — ChatGPT pour Taktak.
+
 ## PPP — 12 décembre 2026 : diagnostic PostgreSQL non-mutant pour l'opérateur
 
 **Ne pas confondre preuve technique et attestation métier.** Les fichiers de ce dépôt fournissent désormais un contrôle **lecture seule de métadonnées** : `db/ops/ppp-readonly-readiness.sql`, `scripts/check-ppp-readonly-readiness.mjs` et ses tests. Le SQL ne lit que `pg_catalog`/`pg_policies` dans une transaction `READ ONLY` ; il vérifie les 4 tables PPP, RLS forcée et clauses des politiques tenant, 5 fonctions et les privilèges non-BYPASSRLS/non-SUPERUSER du rôle. La CI exécute ce contrôle comme `ppp_ci_role` sur PostgreSQL 16 **éphémère**. Voir le mode opérateur sûr dans `docs/DB_ROLLOUT.md`.
