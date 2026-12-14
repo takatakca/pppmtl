@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          expected_main="$(curl -fsSL --retry 2 --connect-timeout 10 --max-time 20             https://api.github.com/repos/takatakca/pppmtl/commits/main | jq -r '.sha')"
+          expected_main="${{ github.event.pull_request.base.sha }}"
 
           if [[ ! "$expected_main" =~ ^[a-f0-9]{40}$ ]]; then
             echo "INVALID_EXPECTED_MAIN=$expected_main"
