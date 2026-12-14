@@ -80,3 +80,13 @@ Cette relève documentaire est publiée en [PR #97](https://github.com/takatakca
 - Le read-back intégral ciblé de la note, AGENT_HANDOFF, PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT et WORKLOG confirme le statut, SHA, preuves, blockers, Google Drive disabled et lien PR #97.
 
 Ce read-back clôt la passe documentaire seulement; il ne certifie pas le runtime, les opérations privées ou le 100 % métier.
+
+
+## Probe P0 final — 14 décembre 2026, 02 h 11 HNE
+
+- [Run 48892512200, tentative 41, job 151461320332](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/41) a résolu exactement le main actuel 97c65d2e821c1a2b92012da0aa7b48d7afa78c63 (lecture de la ref pendant le job).
+- 10/10 requêtes anonymes GET ont répondu HTTP 200 sur apex et www pour /healthz, /orders, /support/order, /locations/saint-leonard et /marques/ooeuf. /healthz annonce status_ok=true, sha_valid=true, mais les deux hôtes servent ae555f102112fd0a69e0fa07660c889e158552e5, pas 97c65d2e821c1a2b92012da0aa7b48d7afa78c63.
+- APEX_WWW_SHA_MATCH=True; MAIN_RELEASE_MATCHES_BOTH=False; PROBE_VALID=False failures=2. Les deux seules erreurs sont pppmtl.com_sha_does_not_match_expected_main et www.pppmtl.com_sha_does_not_match_expected_main. Le workflow indique explicitement qu'aucun déploiement n'a été effectué.
+- Le compare final ae555f→97c65d2 reste 20 commits ahead/0 behind et sept chemins documentation seulement, zéro fichier applicatif différent. La parité de code applicatif est donc observée, mais pas le SHA Git exact de la release. Pas de certificat de version LIVE exacte.
+
+Le test local candidat #96 inclut également catalog-copy.test.ts (4 tests SUCCESS dans job 151455488955). Il vérifie que le snapshot marque service-traiteur-noel available=false, que mobileCatalog() filtre les items non disponibles et que catalog.items n'inclut pas cette offre. Cette preuve unitaire de correction locale ne contredit pas le probe public : l'API LIVE expose encore l'offre jusqu'à publication autorisée et nouvelle mesure.
