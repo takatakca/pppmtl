@@ -1,3 +1,17 @@
+## PPP — file d'actions cycle 11 — 14 décembre 2026, 05:20 HNE
+
+- [x] PR #96 : assertions snapshot non vendable pour Noël et trois deep links historiques; nouveau HEAD bb7269f; CI/QA exact-head en cours.
+- [x] PR #98 : preuve navigateur LIVE hydratée 48 cas, GET/HEAD only, aucune commande; qualité et PostgreSQL CI success, browser run(s) en cours.
+- [x] P0 attempt46 : 10/10 GET200, SHA runtime != main.
+- [x] Catalogue attempt6 : 16/16 GET200, 173/174, Noël mobile-only.
+- [ ] Résultat final exact des jobs live browser PR #98.
+- [ ] Décisions propriétaire (Noël, SEO, faits succursales, SHA/rollback), dossier Coolify read-only, protection main.
+- [ ] Production 0/6.
+
+Aucun merge/deploy, commande/paiement/refund, email, achat, reset, secret, DNS, logout ou écriture marchande.
+
+---
+
 ## PPP — file d'actions cycle 9 — résultat final — 14 décembre 2026, 04:59:40 HNE
 
 - [x] PR #96 SEO metadata structure checks added; exact CI 49259533098 SUCCESS 2/2.

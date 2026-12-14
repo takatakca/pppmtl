@@ -1,3 +1,9 @@
+## PPP — deployment proof cycle 11 — 14 décembre 2026, 05:20 HNE
+
+PR #96 candidate bb7269f adds explicit source snapshot non-sellable assertions for Noël and all three retained stale deep links; exact CI/QA pending. PR #98 adds a separate 48-case anonymous live hydrated browser proof, GET/HEAD-only, with external hosts and mutations blocked; quality and PostgreSQL CI are green, browser run(s) still in progress. P0 attempt46 remains 10/10 GET200 but runtime SHA ae555f differs from main 97c65d2; runtime→main compare 20 commits/seven docs-only paths. Catalogue attempt6 remains 173/174 with Noël mobile-only. Coolify fallback 49262077379 SKIPPED, no deployment POST and no 503 observed by that workflow. Production 0/6.
+
+---
+
 ## PPP — release proof cycle 9 — QA candidate finale — 14 décembre 2026, 04:59:40 HNE
 
 PR #96 exact candidate `40bfd5d2126fcb571a15777477f0c572b0223872`: CI 49259533098 SUCCESS 2/2; browser QA 49259533019 SUCCESS 72/72, 108 hero labels / 0 gaps, six franchise metadata cases across desktop/mobile EN/FR/ES. Local-candidate-only, loopback network, mutation=0. This proves the candidate build and tests only, not publication.
