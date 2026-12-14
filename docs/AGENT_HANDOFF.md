@@ -1270,3 +1270,10 @@ Completed official-public-source benchmark: [competitor analysis](agent-notes/20
 ### PR #91 CI follow-up — 13 Dec 2026 22:47 HNE
 
 Run `49206996440` on code commit `77c1fcb18f0e69a711329eda2e4d862704fcb16e`: Nitro build and TypeScript SUCCESS; PostgreSQL schema/tenant isolation SUCCESS; lint FAILED only on two Prettier line-width issues in `hero.tsx:24` and `locations.ts:298`. Fixed both reported formatting issues on branch: `592818db088b1d22b5e9326604954ffb8c332951` (hero) and `55f88420c05b40de2af59c65b395f5fb79967679` (locations). Workflow lookup for corrected code commit `55f8842` returned no run for pull_request or push; do not claim exact-head CI green. Browser QA still not run. PR #91 OPEN/DRAFT/UNMERGED; main unchanged. Next: obtain CI on latest head, then interactive location/deep-link matrix. No release without owner approval and Coolify rollback snapshot.
+
+
+### PR #91 corrected application-code CI — 13 Dec 2026 22:49 HNE
+
+- Corrected application-code commit `55f88420c05b40de2af59c65b395f5fb79967679` passed [CI 49207200192](https://github.com/takatakca/pppmtl/actions/runs/49207200192) SUCCESS 2/2: Nitro server build, TypeScript, ESLint, security/order/brand/integration tests; PostgreSQL schema/tenant isolation, atomic payment tests, worker lease tests and durable Clover order/courier dispatch tests.
+- P0 anonymous release proof [49207200147](https://github.com/takatakca/pppmtl/actions/runs/49207200147) SKIPPED because PR is not merged. This is not a LIVE release proof. Subsequent branch commits are documentation-only; app code at 55f8842 is the tested source.
+- PR #91 remains OPEN/DRAFT/UNMERGED. Browser QA on #91 and production SHA/catalogue recertification remain outstanding. Owner approval and redacted Coolify active revision/rollback snapshot still block publication. Six production proof gates remain separate.
