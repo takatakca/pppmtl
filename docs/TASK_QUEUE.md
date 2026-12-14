@@ -628,3 +628,17 @@ Garder cette tâche ouverte. Voir [audit OOEUF](https://github.com/takatakca/ppp
 - [ ] **PR #82** : garder DRAFT/UNMERGED; current-main base 3dd745f, CI 48892512207 SUCCESS 2/2, strict probe 48892512200 SUCCESS 10/10; PR #80 fermée UNMERGED superseded.
 
 Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateur. [Note d'audit](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+
+## Po Poulet — P0 exact outstanding queue, 14 December 2026
+
+- [ ] Matt / owner: confirm Po Poulet is Saint-Léonard-only; decide whether the public 6280 Somerled / NDG page is an unauthorized cross-brand listing or an approved second kitchen.
+- [ ] Matt / owner: confirm whether Uber storefront “BIN MOLLE & BIN DURE (Saint-Léonard)” is the approved Po Poulet storefront. If not, provide exact approved Uber store URL/ID. Keep marketplace claims unverified until then.
+- [ ] Matt / owner: confirm daily hours (Po Poulet code/site says 11 h–23 h; ON2GO 11-Dec snapshot says 9 h–21 h).
+- [ ] Matt / owner: confirm exact approved DoorDash ID. Current Po Poulet source holds 34494017 live:false; 27982486 is explicitly forbidden; 32501399 is separate Poulet Poulet.
+- [ ] Coolify operator: redacted, strictly read-only domain-to-native-app/resource map for popoulet.ca + www, image/digest/served SHA per host, release, health/readiness, last relevant logs/events; timestamped GET /healthz if available. No secrets/customer data; no DNS/deploy/restart.
+- [ ] Workspace admin: restore Google Drive; current state DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Only then update existing Po Poulet Drive note and verify read-back.
+- [ ] CI: validate the synchronized Po Poulet documentation branch HEAD with its own exact PR CI before claiming green.
+- [ ] Merchant E2E: separately authorize only a genuine sandbox/no-charge test; no live order/payment in this mandate.
+
+P0 remains open; do not publish Po Poulet direct-order or marketplace claims until the public host/store mapping is reconciled.

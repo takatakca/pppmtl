@@ -1268,3 +1268,30 @@ Main ba114fe2a96bc693c7dd4dc7c587f814301ee7b9; CI 48849900422 SUCCESS 2/2; Cooli
 Main 3dd745f3b813800a3e23fa98725b2e976d339e6d, CI 48881065739 SUCCESS 2/2; deploy Coolify 48881201732 / 48892628519 SKIPPED. PR #43 merged. Current strict proof [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200) exact main 3dd745f served on both apex/www, 10/10 GET200 incl /marques/ooeuf; PR #82 exact CI [48892512207] SUCCESS 2/2, remains DRAFT/UNMERGED. PR #80 CLOSED/UNMERGED superseded. PR #79/#45 unrelated drafts.
 
 Owner must decide shared footer / breakfast phone-only. Matt must verify Clover 6280, Uber canonical address/hours/prices/catalogue/pickup-delivery for uuid 6cbb374c-c3a2-5951-b88c-11142bd5121a and exact DoorDash store ID/address/hours (34525477 vs unverified 27870472). Keep Uber/DD live:false. Coolify operator supplies native read-only snapshot. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, no sync; Workspace admin must enable. GitHub admin checks main protection (protected=false; rulesets none). No purchases, orders, payments, refunds, PII, emails, merchant write, deploy or restart.
+
+
+## Po Poulet — P0 live-domain / ordering mismatch — 14 December 2026, 02 h 08 HNE
+
+**NON FINALISÉ.** Public popoulet.ca now shows a live ordering interface, but its location/order routing conflicts with current main source/tests. Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; exact CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2. Coolify fallback runs [49232644769](https://github.com/takatakca/pppmtl/actions/runs/49232644769), [49232567793](https://github.com/takatakca/pppmtl/actions/runs/49232567793) and [49232518663](https://github.com/takatakca/pppmtl/actions/runs/49232518663) SKIPPED; native Coolify served SHA/app mapping is unknown.
+
+Public read-only evidence:
+- Homepage identifies Po Poulet / Saint-Léonard but also names “Po Poulet NDG”, shows 193 menu items / 17 categories, and offers direct online ordering from 6280 Av. Somerled (NDG).
+- Public /order says “Commander NDG”, with 17 categories and a generic PPP multi-cuisine menu. Its footer displays Po Poulet / Saint-Léonard identity and 5839 Rue Jean-Talon E.
+- /locations lists both NDG / Somerled and Saint-Léonard; /locations/saint-leonard labels the store “Bin Molle & Bin Dure — Saint-Léonard”. Its Uber Eats link opens a storefront named BIN MOLLE & BIN DURE at the same address, not a store page named Po Poulet.
+- ON2GO snapshot dated 11 Dec shows Po Poulet Saint-Léonard as counter-only, 09:00–21:00, while the public Po Poulet site and source/test show 11:00–23:00.
+
+Source/test recheck:
+- brands.ts comment and brand config restrict Po Poulet to Saint-Léonard only. listKitchens(popoulet) returns only st-leonard; tests reject DoorDash 27982486.
+- DoorDash 34494017 remains live:false and is described as an inactive former Hochelaga store intended to become Jean-Talon, not owner approval.
+- canOrderDirectly(popoulet) should return false because the brand has no NDG kitchen; BrandStorePage should not expose the direct order button. Yet the public site offers direct NDG ordering.
+- Shared /order route is hard-coded for PPP Pizzeria NDG in metadata and uses PPP usePPP/selected-location state defaulting to NDG_LOCATION_ID. It is not a Po Poulet Saint-Léonard checkout.
+- Diagnosis is public runtime/host mismatch or stale app/build/mapping; exact cause is not proven. Do not change code, merchant links, store flags, DNS or deployment without owner/operator evidence.
+
+Exact blockers:
+1. Matt: confirm Po Poulet is Saint-Léonard-only or authorize any NDG location; confirm actual daily hours (11–23 site/source vs 09–21 ON2GO); confirm whether BIN MOLLE & BIN DURE Uber storefront is approved for Po Poulet and supply the exact authorized Uber/DD store URLs/IDs. 34494017 remains inactive; 27982486 excluded; 32501399 is another storefront.
+2. Coolify operator: provide sanitized strictly read-only mapping for popoulet.ca and www.popoulet.ca to native app/resource, project/resource identifier, image/digest, served commit SHA/container per host, active release, readiness/health and last routing/start logs. Include timestamped GET /healthz on both hosts with HTTP code and non-sensitive body/SHA if exposed. No credentials, cookies, customer data, deploy/restart/DNS.
+3. Workspace admin: Drive is DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Restore connector before any update/read-back of existing Po Poulet Drive note. No sync is claimed.
+4. Merchant validation: no add-to-cart, checkout, order, payment, refund or personal-data entry. Any E2E requires separate authorization and a real no-charge sandbox.
+
+No app code, tests, listings, store flags, prices, hours, DNS, secret or production changed. No purchase/order/payment/refund/email/deploy/restart. Google Drive not synchronized.
+Full audit: docs/agent-notes/2026-12-14-po-poulet-public-routing-p0.md
