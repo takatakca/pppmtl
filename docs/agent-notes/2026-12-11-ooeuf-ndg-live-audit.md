@@ -1,3 +1,33 @@
+## OOEUF NDG — reprise de continuité 13 décembre 2026 — 23 h 53 HNE
+
+**Verdict : NON FINALISÉ.** Reprise sans reset, exclusivement OOEUF NDG. Aucun achat, commande, paiement, remboursement, action marchande, déploiement, redémarrage, changement DNS/secret, déconnexion ou courriel.
+
+### GitHub — état vérifié
+- PR [#43](https://github.com/takatakca/pppmtl/pull/43) CLOSED/MERGED, merge commit e286613cc65871e35b99a457d80560435e9ace7a.
+- HEAD exact de main, lu via refs/heads/main : 7cc84e276b8323e09517a9ecbb91cae1c931620d. CI exacte [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS, run 910.
+- Comparaison du runtime précédemment prouvé ae555f102112fd0a69e0fa07660c889e158552e5 vers main actuel : 3 commits ahead, 0 behind, exclusivement sept fichiers de documentation; aucun changement applicatif/configuration/menu/migration.
+- Dernière sonde anonyme GET-only [run 48892512200, attempt 31, job 151239191942](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151239191942), 16:07:53–16:07:55 HNE : 10/10 GET HTTP 200 sur apex/www, mais runtime ae555f... alors que main actuel est 7cc84e... . Échec uniquement sur le comparateur SHA (2 hôtes), pas sur les routes HTTP. Aucun probe plus récent obtenu dans cette reprise.
+- Lecture web directe de /healthz sur apex et www inaccessible. La fiche OOEUF publique a été ouverte, mais le résultat est un crawl indiqué yesterday : snapshot indexé, pas preuve HTTP/commit en temps réel.
+
+### Page OOEUF NDG et canaux
+- Snapshot public consulté : NDG 6280 Av Somerled, H3X 2B6; heures 16:00–03:00; Big Matt 10,00 $; CTA principal Clover; dix plats déjeuner indiqués « Not in online ordering yet: call us to order them ».
+- Le footer Order partagé expose PPP Direct, Uber Eats, DoorDash et SkipTheDishes, mais les liens observés conduisent à PPP Pizzeria et ne certifient pas des canaux OOEUF.
+- La fiche Uber Eats indépendante OOEUFS EXPRESS NDG demeure incohérente (H4B 2V5, 16:30–03:15, Big Matt 12,00 $, livraison indisponible sans adresse); aucun lien fiable avec le store Clover 6280 n'est prouvé.
+- Clover 6280 est JS-only pour le lecteur web; menu dynamique et modificateurs non certifiés.
+- Uber Eats UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a et DoorDash 34525477 restent live:false, couverts par le test de garde. DoorDash candidat 27870472 non attribué; ne pas substituer/activer.
+
+### Blocages et prochaines actions
+1. Owner PPP/UX : décision écrite sur le footer Order partagé (masquer ou étiqueter comme canaux PPP Pizzeria) et confirmation que les dix déjeuners restent téléphone seulement.
+2. Matt / Clover : confirmation en lecture seule que store 6280 est bien OOEUF NDG et que menu/articles/modificateurs sont publiés.
+3. Matt / Uber Eats : confirmer UUID, point de vente, adresse canonique, heures, prix/catalogue et pickup/livraison; aucune adresse personnelle ni panier.
+4. Matt / DoorDash : établir dans le portail officiel si 34525477 est le store OOEUF NDG ou si 27870472 est un autre commerce; confirmer adresse/heures/état.
+5. Opérateur Coolify : snapshot horodaté, expurgé et strictement read-only de la ressource r13hz1mmbi4eeoc6ssxbvxnv (mapping, release, image/conteneur, readiness, événements/logs); aucun restart/deploy.
+6. Google Workspace admin : Google Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune connexion ni permission Allow once disponible dans cette session. Réactiver une voie autorisée, puis ajouter ce relevé au document OOEUF existant et faire un read-back — sans créer de doublon.
+7. GitHub admin : examiner la protection de main (protected=false, rulesets [] au dernier relevé); aucune modification de gouvernance effectuée.
+8. Exploitation PPP globale : 0/6 preuves de production (DB/RLS/backup-restore, Clover durable, webhook HMAC/idempotence, refund, impression/recovery, SMTP). Les tests CI temporaires ne prouvent pas la production.
+
+**Reset explicitement refusé par Matt le 13 décembre à 11:07 HNE : interdit.** PR #88 catalogue Noël est distincte, hors périmètre OOEUF et ne doit pas être fusionnée dans cette passe. Maintenir NON FINALISÉ jusqu'aux preuves marchandes, décisions owner et attestations opérateur. Signature technique : ChatGPT GPT-6 pour TAKATAK; pas une signature légale de Matt.
+
 ## OOEUF NDG — CONTINUITÉ / contrôle frais 13 décembre 2026 — 16 h 07 HNE (21:07 UTC)
 
 **Verdict : code public disponible, SHA exact de `main` non servi; commerce OOEUF NON CERTIFIÉ.** Continuité sans reset. Matt a explicitement répondu **« Non » le 13 décembre 2026 à 11 h 07 HNE** au reset OOEUF. Cette interdiction est absolue pour cette reprise : aucun bouton, commande, requête, workflow ou action de reset n'a été tenté. Pas de logout, achat, commande, paiement, courriel, partage externe ou mutation marchand.
