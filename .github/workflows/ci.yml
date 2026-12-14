@@ -40,6 +40,12 @@ jobs:
         run: bun run lint
       - name: Test security, order, brand and integration behavior
         run: bun run test
+      - name: Set up Node for mobile ordering logic tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test mobile ordering logic
+        run: node --experimental-strip-types --test mobile/test/logic.check.mjs
 
   database-isolation:
     name: PostgreSQL schema and tenant isolation
