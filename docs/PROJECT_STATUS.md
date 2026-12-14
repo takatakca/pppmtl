@@ -1,3 +1,9 @@
+## PPP — statut cycle 16 — 14 décembre 2026, 06:16 HNE
+
+**HOLD / NO-GO / NON FINALISÉ à 100 % LIVE.** Runtime /healthz 2/2 shows apex/www serve ae555f102112fd0a69e0fa07660c889e158552e5 != main 97c65d2. Browser live 12/48: 7up 12/12, 36 stale cases expose old ItemSheet (Clean Water Add $0.42; Cheesecake options/Add $8.25; Noël Add $434.88), mutation=0. Main snapshot Clean Water/Cheesecake false but ItemSheet no guard; cart/server reject them; Noël main true and passes. PR #96 candidate 795a871 CI 2/2, 353 tests pass, QA 72/72 local-only. PR #98 d1cc93 CI 2/2, live QA failed. PR #97 docs CI 2/2. Main protected=false; P0/Coolify skipped; production 0/6; Matt decision needed before merge/deploy.
+
+---
+
 ## PPP — statut cycle 15 — 14 décembre 2026, 06:12 HNE
 
 **HOLD / NO-GO / NON FINALISÉ à 100 % LIVE.** Public browser run 49264346536 FAILED 12/48: three stale deep links still show old purchase UI; Clean Water and Cheesecake are unavailable in main snapshot but ItemSheet lacks guard; cart/server reject them; Noël is available in main and passes cart/server. PR #96 candidate 795a871 CI 2/2 with 353 tests pass / 34 skipped; local browser prior head 72/72; current exact-head QA in progress. PR #98 diagnostic HEAD d1cc93 adds fast-fail UI and public /healthz SHA reads; CI and browser runs queued. Main 97c65d2 protected=false; P0/Coolify workflows skipped; production 0/6. Matt decision needed before merge/deploy; operator and GitHub admin gates remain.

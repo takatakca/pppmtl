@@ -1,3 +1,17 @@
+## PPP — file d'actions cycle 16 — 14 décembre 2026, 06:16 HNE
+
+- [x] Runtime /healthz exact : apex/www = ae555f102112fd0a69e0fa07660c889e158552e5; main = 97c65d2e821c1a2b92012da0aa7b48d7afa78c63.
+- [x] Public browser 49272684527 : 12/48; 7up 12/12; 36 stale links expose UI; Clean Water 17 buttons/Add $0.42, Cheesecake 25 buttons/options/Add cross-sells $8.25, Noël 17 buttons/Add $434.88; mutation=0.
+- [x] PR #96 795a871 CI 2/2, 353 pass/34 skipped; QA 72/72; actual data/cart/UI/server tests.
+- [x] PR #98 d1cc93 CI 2/2; public live test 12/48 with health 2/2.
+- [x] PR #97 docs CI 49273026770 SUCCESS 2/2.
+- [ ] Matt decision on controlled merge/release; operator Coolify read-only proof; GitHub main protection.
+- [ ] Production 0/6.
+
+No merge/deploy, order/payment/refund, email, purchase, reset, logout, secret, DNS or merchant write.
+
+---
+
 ## PPP — file d'actions cycle 15 — 14 décembre 2026, 06:12 HNE
 
 - [x] Preuve LIVE navigateur 49264346536 : 12/48; 36 stale items présentent encore l'ancien ItemSheet; Clean Water/Add 0,42 $, Noël/Add 434,88 $, Cheesecake options/Add cross-sells 8,25 $; 7up 12/12; mutation=0.
