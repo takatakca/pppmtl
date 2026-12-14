@@ -1,3 +1,11 @@
+## PPP Pizzeria — état courant 14 décembre 2026, 02 h 05 HNE
+
+**NON FINALISÉ.** Main 6e57d7bc9731f784998944eaf94e1c7755927d3f; CI exacte 49231981981 queued/pending; fallback Coolify 49231987515 SKIPPED. Runtime vu par P0 attempt 39: SHA ae555f102112fd0a69e0fa07660c889e158552e5, 10/10 GET 200 apex/www, mais non égal au main; les neuf commits runtime→main sont documentaires (six chemins). Probe 40 + probe catalogue #90 attempt 4 en file. La page menu publique donne 17 catégories/174 produits et expose encore service traiteur NOEL 434,88 $ avec Add. Saint-Léonard : en opération 11 h–23 h, commande directe indisponible; Rewards non actif.
+
+#96 Draft/unmerged : CI intégrée 2/2 et recette navigateur 72/72 sur candidat local seulement (24 articles, 36 localisation, 6 checkout local synthétique, 6 franchise; 108 labels / 0 gaps). #92/#94/#95 Draft, bases anciennes, divergent; aucun merge/publication. Six preuves production absentes (0/6). Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchro. Voir [détail et propriétaires](agent-notes/2026-12-14-ppp-continuation-0205.md).
+
+---
+
 ## OOEUF NDG — statut 14 décembre 2026 — 01 h 55 HNE
 
 **NON FINALISÉ — la page publique de `ooeuf.ca` n'est pas rapprochée de la source `main`; SHA LIVE du domaine OOEUF non vérifié.**
