@@ -22,3 +22,8 @@ Catalogue proof already 173/174 each host on #90; Noël is the known mismatch. O
 - [Run 49204300714](https://github.com/takatakca/pppmtl/actions/runs/49204300714), job 151368843075, **SUCCESS**; le candidat reste le SHA exact #88 `7c7ddeb67a328b00a54711225452eec24025d3c8`.
 - Les 24 scénarios ont été rejoués et ont tous affiché PASS; `BROWSER_QA_PASS=24/24`, `isolated_network=loopback_only`. Aucune différence observée avec la première exécution. La limite sur le sélecteur de langue et l'absence de preuve LIVE demeurent.
 - CI standard #90 sur la tête `562a919374f0cba741f0971e951fa0c9b1d9c40c` : [49204300740](https://github.com/takatakca/pppmtl/actions/runs/49204300740) SUCCESS 2/2.
+
+
+## Rerun sur le head d'audit 771ecb10 — 22:21 HNE
+- [Run 49204604671](https://github.com/takatakca/pppmtl/actions/runs/49204604671) SUCCESS; job 151369838227 affiche `BROWSER_QA_PASS=24/24`, candidat exact `7c7ddeb67a328b00a54711225452eec24025d3c8`, loopback-only.
+- Les 24 scénarios ont tous repassé; limites inchangées : locale injectée, sélecteur non testé, aucune preuve production.
