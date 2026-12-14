@@ -1,3 +1,20 @@
+## PPP — successor finalization checkpoint — 13 December 2026, 23:25 HNE
+
+**Status: candidate accepted in isolation; production release blocked; NOT 100% LIVE.**
+
+- Current main verified: `7cc84e276b8323e09517a9ecbb91cae1c931620d`.
+- Canonical release candidate: [PR #92](https://github.com/takatakca/pppmtl/pull/92), OPEN/DRAFT/UNMERGED, SHA `5c3206dbd1df72c3c75a0d4749d833c7f88d71be`.
+- Exact candidate CI: [49210343693](https://github.com/takatakca/pppmtl/actions/runs/49210343693) SUCCESS 2/2. Combined isolated acceptance: [job 151389050655](https://github.com/takatakca/pppmtl/actions/runs/49210563619/job/151389050655) SUCCESS; browser 78/78, location labels 108/108, catalogue checks 4/4 and 173/173 parity. Do not repeat the accepted isolated matrix.
+- Production GET-only audit: [job 151389049222](https://github.com/takatakca/pppmtl/actions/runs/49210563517/job/151389049222), 16/16 GET HTTP 200 across apex/www; served SHA `ae555f102112fd0a69e0fa07660c889e158552e5`, not main/candidate; live catalogue 173/174 due mobile-only `service-traiteur-noel`. Probe fails the parity assertion, not HTTP reachability.
+- Pizza Pizza competitor check completed; location-aware routing and catalogue fail-closed are the relevant #92 improvements. Repeat-order/tracking features remain deferred until durable production order/identity evidence exists.
+- P0: public repository tree contains confidential-looking business document paths; contents were not opened and no visibility/history/credential action was taken. Owner/security decision required.
+- Production operations remain 0/6. Matt approval for this exact candidate and the redacted read-only Coolify active revision/rollback snapshot for `r13hz1mmbi4eeoc6ssxbvxnv` remain mandatory before publication.
+- No code change, merge, deploy, restart, order, payment, refund, merchant write, email, external customer send, purchase, secret/DNS change or reset.
+
+Detailed evidence: [successor checkpoint](agent-notes/2026-12-13-ppp-finalization-successor.md).
+
+---
+
 ## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
 
 Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude
