@@ -2,7 +2,7 @@
 
 Notes publiées en [PR #97](https://github.com/takatakca/pppmtl/pull/97), Draft/non fusionnée/non mergeable; branche documentaire seulement.
 
-**NON FINALISÉ.** Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; CI 49232512427 SUCCESS 2/2, fallback 49232518663 SKIPPED; main protected=false. Runtime apex/www = ae555f102112fd0a69e0fa07660c889e158552e5, 10/10 GET 200 et même SHA, mais 20 commits doc-only derrière main et pas égal au SHA main. P0 attempt40 échoue uniquement sur SHA; catalogue public #90 attempt4 échoue uniquement sur service-traiteur-noel mobile (absent Clover, présent mobile), parité 173/174. Menu public : 17 catégories/174 produits, Noël encore 434,88 $ avec Add. Saint-Léonard : 11 h–23 h, commande directe indisponible; Rewards pas actif.
+**NON FINALISÉ.** Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; CI 49232512427 SUCCESS 2/2, fallback 49232518663 SKIPPED; main protected=false. Runtime apex/www = ae555f102112fd0a69e0fa07660c889e158552e5, 10/10 GET 200 et même SHA, mais 20 commits doc-only derrière main et pas égal au SHA main. P0 attempt41 échoue uniquement sur SHA exact; catalogue #90 attempt4 échoue uniquement sur service-traiteur-noel mobile (absent Clover, présent mobile), parité 173/174. Menu public : 17 catégories/174 produits, Noël encore 434,88 $ avec Add. Saint-Léonard : 11 h–23 h, commande directe indisponible; Rewards pas actif.
 
 #96 Draft/unmerged : CI 2/2; navigateur local 72/72, 24 articles + 36 localisation + 6 panier/checkout + 6 franchise, 108 labels/0 gaps; panier synthétique, aucune commande réelle. #92/#94/#95/#96 restent Draft/divergentes. Production 0/6. Drive DISABLED_BY_ADMIN; pas de synchro. [Checkpoint complet](agent-notes/2026-12-14-ppp-continuation-0205.md).
 
