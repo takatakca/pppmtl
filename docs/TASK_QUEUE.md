@@ -662,3 +662,12 @@ No merge/deploy/order/payment/refund/email/external send/purchase/secret/DNS/res
 - [x] Apply exact Prettier corrections: commits 592818db088b1d22b5e9326604954ffb8c332951 and 55f88420c05b40de2af59c65b395f5fb79967679.
 - [ ] Read exact-head CI for corrected code commit 55f8842; no pull_request/push workflow returned yet.
 - [ ] Browser QA remains outstanding; no browser originating context available in this session.
+
+
+### PPP PR #91 — successful corrected code CI — 13 Dec 2026 22:49 HNE
+
+- [x] Exact corrected application-code commit 55f88420c05b40de2af59c65b395f5fb79967679 CI 49207200192 SUCCESS 2/2 (build/typecheck/lint/tests + PostgreSQL schema/tenant isolation).
+- [x] Confirmed P0 anonymous release proof 49207200147 SKIPPED on PR; not a LIVE proof.
+- [ ] Browser QA on PR #91 across locations, deep links, EN/FR/ES and desktop/mobile.
+- [ ] Recheck exact served production SHA, catalogue parity and interactive flows after authorized publication.
+- [ ] Owner approval and redacted Coolify active revision/rollback snapshot before merge/deploy.
