@@ -1,3 +1,11 @@
+## PPP — post-merge release checkpoint, 14 décembre 2026, 07 h 58 HNE
+
+PR #96 has merged by normal merge to main at `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Exact candidate CI [49290239482](https://github.com/takatakca/pppmtl/actions/runs/49290239482) SUCCESS 2/2 and isolated browser QA [49290239504](https://github.com/takatakca/pppmtl/actions/runs/49290239504) SUCCESS 72/72 / 108 labels / 0 gaps, local candidate only. New main CI [49291586664](https://github.com/takatakca/pppmtl/actions/runs/49291586664) and native run [49291586617](https://github.com/takatakca/pppmtl/actions/runs/49291586617) were QUEUED. No production release proof yet. Prior live runtime was `ae555f...`; P0 attempt47 had 10/10 GET200 but SHA mismatch; catalogue attempt7 173/174; hydrated live attempt2 12/48. Fresh post-merge probe required.
+
+Coolify fallback remains SKIPPED; no native Coolify logs/rollback snapshot. Production business proof 0/6. Drive connector currently `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no Drive sync performed in this session. Full state: [audit note](agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md). Next: read exact main CI and transport run #98, verify both hosts serve merge SHA and no stale item Add, then gather six existing/authorized production traces.
+
+---
+
 ## PPP Pizzeria — relève successeur LIVE — 14 décembre 2026, 07 h 52 HNE
 
 **NON 100 % LIVE.** Voir [audit complet](agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md). Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; runtime attesté `ae555f102112fd0a69e0fa07660c889e158552e5` sur apex + www. Probe P0 [48892512200 attempt47](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/47) : 10/10 GET200, santé OK, deux SHA mismatch. Catalogue [49210563517 attempt7](https://github.com/takatakca/pppmtl/actions/runs/49210563517) : 173/174, `service-traiteur-noel` non vendable mais présent/orderable côté mobile. Hydrated browser [49275360928 attempt2](https://github.com/takatakca/pppmtl/actions/runs/49275360928) : 12/48; Add encore visible sur Clean Water, Cheesecake cross-sells et Noël $434.88.
