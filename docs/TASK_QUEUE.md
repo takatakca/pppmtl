@@ -1,59 +1,25 @@
-## OOEUF NDG — actions P0 13 décembre 2026 — 23 h 53 HNE
+## OOEUF NDG — file de travail P0, 14 décembre 2026 — 01 h 55 HNE
 
-- [x] PR #43 fermée/fusionnée : e286613cc65871e35b99a457d80560435e9ace7a.
-- [x] HEAD main vérifié via refs/heads/main : 7cc84e276b8323e09517a9ecbb91cae1c931620d.
-- [x] CI exacte main [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS.
-- [x] Compare runtime prouvé ae555f102112fd0a69e0fa07660c889e158552e5 → main : 3 commits ahead / 0 behind, sept fichiers documentation seulement, aucun changement app/config/menu/migration.
-- [x] Dernière sonde connue 48892512200 attempt 31 / job 151239191942 : 10/10 GET 200 apex/www, SHA servi ae555f sur les deux, SHA exact main non servi; pas de sonde plus récente dans cette reprise.
-- [x] Vérifié source/test : Uber Eats UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a et DoorDash 34525477 restent live:false, test de garde présent.
-- [ ] Owner PPP/UX : décider footer Order partagé et confirmer statut téléphone des dix déjeuners.
-- [ ] Matt / Clover : confirmer store 6280, menu, articles et modificateurs en lecture seule.
-- [ ] Matt / Uber Eats : confirmer UUID, adresse canonique, heures, prix, catalogue, pickup/livraison sans adresse personnelle.
-- [ ] Matt / DoorDash : confirmer store OOEUF officiel entre 34525477 et 27870472, adresse/heures/état.
-- [ ] Opérateur Coolify : snapshot strictement read-only, horodaté, expurgé de la ressource r13hz1mmbi4eeoc6ssxbvxnv; aucun restart/deploy.
-- [ ] Workspace admin : Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; réactiver une voie autorisée, écrire dans le document existant et relire.
-- [ ] GitHub admin : examiner protection main (dernier relevé protected=false, rulesets []).
-- [ ] Production PPP 0/6 : DB/restore, Clover durable, webhook signé/idempotent, refund, impression/recovery, SMTP.
-- [ ] Reset : interdit; Matt l'a refusé le 13 décembre à 11:07 HNE.
+- [x] Relire AGENTS.md, DECISIONS.md et notes canoniques OOEUF avant intervention.
+- [x] Confirmer main `825f71d220dd160d74e530db3515e0976e5a1be1`, PR #43 merged, CI [49215634464](https://github.com/takatakca/pppmtl/actions/runs/49215634464) SUCCESS 2/2.
+- [x] Vérifier dernier déploiement Coolify visible sur main : [49231360848](https://github.com/takatakca/pppmtl/actions/runs/49231360848) / job `151455847491` SKIPPED; pas de déploiement prouvé.
+- [x] Relecture publique du domaine officiel `ooeuf.ca`: 193 articles / 17 catégories / heure 11–23, pages location avec nom « Bin Molle & Bin Dure », Rewards non actifs et aperçu app « contenu démo ».
+- [x] Comparer au code main : root route BrandStorePage OOEUF, deux rails marque + dix extras téléphone; NDG 16–03; liens Uber/DD `live:false`; `/order` source PPP Pizzeria NDG; registry location NDG est PPP Pizzeria. Divergence identifiée, cause runtime/mapping non prouvée.
+- [x] DoorDash 34525477 relu et indique « OOeuf n'est pas actif »; ne pas activer. Uber UUID relié à un listing avec H4B 2V5 / 16:30–03:15 / Big Matt 12 $ / livraison indisponible avant adresse; aucun test d'adresse/pickup/panier.
+- [ ] **Matt / owner** : arbitrer quel site/app doit servir `ooeuf.ca`, nom officiel de fiches, menu public, heures NDG et prix avant toute correction de source.
+- [ ] **Opérateur** : fournir mapping `ooeuf.ca` / `www.ooeuf.ca`, image/digest/SHA actif, readiness et logs Coolify redacted/read-only, ou GET `/healthz` horodaté sur les deux hôtes avec corps/SHA.
+- [ ] **Matt / Clover** : confirmer store 6280, menu publié, options/modificateurs et Big Matt 10 $ vs fiche Uber 12 $.
+- [ ] **Matt / Uber Eats** : confirmer l'UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a, adresse, heures, prix/catalogue, pickup/delivery; ne pas saisir d'adresse privée.
+- [ ] **Matt / DoorDash** : confirmer statut souhaité du store 34525477; actuellement page publique explicitement inactive, garder `live:false`.
+- [ ] **Workspace admin** : rendre Google Drive disponible (`DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`) puis mettre à jour et relire le journal OOEUF existant, sans doublon.
+- [ ] **GitHub admin** : examiner protection main `protected=false`, rulesets `[]`; aucun changement effectué.
+- [ ] **Publication** : aucune correction applicative ni release avant arbitrage propriétaire + preuve opérateur; ne pas déclencher Coolify fallback, POST, panier ou transaction.
+- [ ] **Reset** : interdit; Matt a explicitement refusé le 13 décembre à 11:07 HNE.
 
-Maintenir OOEUF NON FINALISÉ. PR #88 Noël est hors périmètre, ne pas fusionner. Audit détaillé : docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md.
-
----
-## OOEUF NDG — tâches P0 ouvertes (13 décembre 2026, 16 h 07 HNE)
-
-- [x] Relecture des notes GitHub OOEUF et état `main` `9fc3c431329a32bbfb22d5232d475dbf0188150f`.
-- [x] CI main [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2.
-- [x] Nouvelle sonde publique [48892512200 attempt 31 / job 151239191942](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151239191942) : 10/10 GET 200, parité apex/www, runtime `ae555f10`; deux échecs SHA seulement car main `9fc3c431` est 2 commits docs-only plus loin.
-- [x] Confirmer que l'UUID Uber Eats et DoorDash `34525477` restent `live:false`, gardés par test.
-- [ ] **Owner PPP/UX** : trancher le footer Order partagé et l'état téléphonique des dix déjeuners.
-- [ ] **Matt / Clover** : confirmer le rattachement du store 6280 à OOEUF NDG, menu et modificateurs en lecture seule.
-- [ ] **Matt / Uber Eats** : confirmer le vrai rattachement du UUID OOEUF, adresse canonique, heures, prix Big Matt, catalogue et pickup/delivery; ne pas entrer d'adresse personnelle.
-- [ ] **Matt / DoorDash** : confirmer quel store OOEUF NDG est officiel (`34525477` vs `27870472`) et son statut dans le portail marchand.
-- [ ] **Opérateur Coolify** : snapshot read-only horodaté du resource `r13hz1mmbi4eeoc6ssxbvxnv`, sans secrets/PII; pas de restart/deploy.
-- [ ] **Workspace admin** : Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; réactiver voie autorisée puis ajouter au document existant et faire read-back. Aucun accès ni carte d'autorisation obtenue dans cette passe.
-- [ ] **GitHub admin** : examiner main `protected=false`, rulesets non configurés.
-- [ ] **Reset** : Matt a dit NON le 13 décembre 2026 à 11:07 HNE. Aucun reset autorisé.
-- [ ] **Production PPP 0/6** : DB/restore; Clover durable; webhook signé/idempotent; refund; impression/recovery; SMTP reçu remis/reçu.
-
-Maintenir OOEUF NON FINALISÉ jusqu'à preuve du magasin Clover et des canaux, décision owner et preuves runtime/opérateur. [Audit détaillé](agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+Maintenir OOEUF NDG **NON FINALISÉ** jusqu'à preuve du SHA servi et résolution des écarts public/source/marchands. Audit : `docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md`.
 
 ---
-## OOEUF NDG — actions ouvertes après preuve LIVE 12 décembre 2026 — 23 h 42 HNE (13 décembre 2026, 04:42 UTC)
 
-- [x] Vérifier le SHA exact de `main` : `ae555f102112fd0a69e0fa07660c889e158552e5`.
-- [x] CI exacte main : [49054987224](https://github.com/takatakca/pppmtl/actions/runs/49054987224), SUCCESS 2/2.
-- [x] Sonde publique anonyme GET-only : [48892512200 attempt 25 / job 150924885930](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150924885930), SHA exact sur apex/www, 10/10 routes HTTP 200.
-- [x] Confirmer que les liens Uber Eats et DoorDash NDG restent `live:false` et couverts par un test de garde.
-- [ ] **Owner PPP/UX** : décider si le footer partagé Order est masqué ou étiqueté PPP Pizzeria; confirmer le statut téléphone des dix déjeuners.
-- [ ] **Matt / Clover** : confirmer en lecture seule le menu et les options publiés du store 6280.
-- [ ] **Matt / Uber Eats** : confirmer UUID, adresse canonique, horaires, prix Big Matt et catalogue; vérifier pickup/livraison seulement avec code postal non personnel autorisé, sans panier.
-- [ ] **Matt / DoorDash** : confirmer le store officiel OOEUF NDG entre 34525477 et 27870472, son adresse, ses horaires et son état.
-- [ ] **Opérateur Coolify** : snapshot horodaté read-only de `r13hz1mmbi4eeoc6ssxbvxnv`; aucun restart/deploy manuel.
-- [ ] **Workspace admin** : Drive actuellement `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; rétablir une voie autorisée, ajouter cet audit au journal existant et faire un read-back. Le commentaire #37 rapporte un read-back antérieur à 23:06; non vérifiable depuis cette session.
-- [ ] **GitHub admin** : vérifier/configurer la protection de main (`protected=false`, rulesets `[]`).
-- [ ] **Production 0/6** : preuve DB réelle et backup/restore; Clover durable; webhook signé/idempotent; refund autorisé; ticket cuisine exactly-once/recovery; preuve SMTP/remise du reçu préexistant.
-
-Garder la tâche ouverte malgré le code LIVE tant que les décisions owner, preuves marchandes et six preuves d'exploitation ne sont pas fermées. [Audit détaillé](agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
 
 ---
 ## PPP Saint-Léonard — actions P0 (11 décembre 2026 — contrôle ~13 h 15 HNE)
