@@ -129,3 +129,9 @@ La page https://pppmtl.com/ consultée dans cette passe affiche 174 articles et 
 
 ### Recommandation et décision
 PPP possède déjà un menu plus large et multilingue, une commande directe pickup/delivery et un point d'entrée Track order. L'avantage fonctionnel vérifiable de Pizza Pizza se situe surtout dans les commandes futures, les adresses sauvegardées et la répétition; son suivi est annoncé mais les avis montrent que l'exécution peut être imparfaite. La priorité PPP reste la vérité du catalogue et la disponibilité par cuisine (PR #88), puis un suivi fondé sur des événements durables, puis les commandes futures et la répétition avec revalidation du prix/disponibilité. La fidélité et les cartes-cadeaux ne doivent être annoncées comme actives qu'après une vraie validation d'accumulation, de rédemption et d'achat. Aucun nouveau code concurrent n'a été créé dans cette passe.
+
+
+### Contrainte Supabase — vérification de disponibilité et coût
+- Métadonnées d'organisation/projets seulement : une seule organisation Supabase connectée, forfait `pro`; aucun projet distinct nommé PPP n'est listé.
+- Aucun `list_tables`, migration, SQL, lecture de données, création de projet, branche ou modification n'a été effectué. Le projet dashboard en région eu-west-1 n'a pas été inspecté au niveau données.
+- La règle de Matt est « Supabase gratuit seulement ». L'organisation Pro n'est donc pas une cible autorisée. Ne pas la solliciter davantage, ne pas créer de projet et ne pas engager de coût. Le contrôle DB/RLS/backup-restore reste non prouvé; obtenir un environnement gratuit autorisé ou un relevé PostgreSQL/Coolify read-only expurgé de l'opérateur.
