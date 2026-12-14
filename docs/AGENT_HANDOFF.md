@@ -1,3 +1,9 @@
+## PPP — Phase 2 browser finding and narrow #91 correction
+
+Exact prior #91 `2c7fa3c3`: isolated matrix core 36/36, hero label wrong in 30 non-NDG cases. [Runner](https://github.com/takatakca/pppmtl/actions/runs/49209084851/job/151384300143). Corrected only Hero picker label from legacy menu to selectedRestaurant.neighborhood. New head needs exact CI + #90 matrix; no merge/deploy. See [handoff](agent-notes/2026-12-13-ppp-location-aware-order-entry.md). Production still old SHA and 0/6 gates; Matt approval + rollback snapshot required.
+
+---
+
 ## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
 
 Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude

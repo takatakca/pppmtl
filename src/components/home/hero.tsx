@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Bike, MapPin, Mic, Search, ShoppingBag, Star } from "lucide-react";
-import { usePPP, useSelectedLocation, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { canOrder } from "@/config/locations";
 import { menuRepository } from "@/lib/menu-repository";
 import { getDiscountedItems } from "@/lib/promotions";
@@ -23,7 +23,6 @@ const cravings = [
 export function Hero() {
   const { lang, mode, setMode, openSearch, openLocationSheet, openOrderSheet, locationId, t } =
     usePPP();
-  const location = useSelectedLocation();
   const selectedRestaurant = useSelectedRestaurantLocation();
   const directOrderAvailable = canOrder(selectedRestaurant);
   const { containerRef, layer } = usePointerDepth(14);
@@ -179,8 +178,7 @@ export function Hero() {
                 >
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
                   <span className="truncate text-[0.65rem] font-bold uppercase tracking-widest">
-                    {location?.name ??
-                      t("Choose a location", "Choisir un emplacement", "Elige una sucursal")}
+                    {selectedRestaurant.neighborhood}
                   </span>
                 </button>
               </div>
