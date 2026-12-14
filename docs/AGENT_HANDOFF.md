@@ -1,15 +1,3 @@
-## PPP — recette intégrée isolée #96 — réconciliation 14 décembre 2026, 02 h 06 HNE
-
-**NON FINALISÉ / aucune publication.** Avant cette réconciliation documentaire, la PR #96 avait le HEAD `ea70c713590f7f8ca24171998c557a10c9cc560c`. CI intégrée [49231250124](https://github.com/takatakca/pppmtl/actions/runs/49231250124) : SUCCESS 2/2. Recette navigateur [49231250261](https://github.com/takatakca/pppmtl/actions/runs/49231250261), job 151455488911 : SUCCESS, `BROWSER_QA_PASS=72/72` (24 articles, 36 localisations, 6 panier/checkout, 6 franchise), EN/FR/ES desktop+mobile, `mutation=0` pour les scénarios checkout et requêtes externes bloquées. Aucun appel marchand ni transaction.
-
-Depuis le parent de #96 (`825f71d220dd160d74e530db3515e0976e5a1be1`), `main` a avancé jusqu'à `6e57d7bc9731f784998944eaf94e1c7755927d3f` par 9 commits. Le compare GitHub ne montre que `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md` et `docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md`; **aucun fichier applicatif PPP, config, catalogue, migration ou test n'a changé sur main**. Le statut mergeable de #96 était devenu false à cause du chevauchement des journaux. Cette passe réconcilie uniquement les deux fichiers partagés de #96 avec leur version actuelle de main, tout en conservant ce bloc PPP au-dessus. Les sources/test de la recette restent inchangés.
-
-Le rerun anonyme `catalogue-readonly` du workflow 49210563517, relancé depuis le job historique sûr, était encore `queued` au contrôle de 02 h 06 HNE. Ne pas affirmer de nouvelle preuve LIVE avant sa conclusion. Dernière preuve historique reste runtime `ae555f102112fd0a69e0fa07660c889e158552e5`, 16/16 GET 200, parité 173/174 avec `service-traiteur-noel` inattendu. Production reste 0/6 (PostgreSQL/restore, Clover durable, webhook signé/rejeu, remboursement, impression/recovery, SMTP existant).
-
-**Après cette réconciliation :** relire le nouveau HEAD de #96, sa mergeability et sa CI exacte; la modification est documentaire seulement mais toute conclusion de release doit utiliser la tête réelle. Aucune fusion de PR, déploiement, restart, reset, DNS/secret, achat, commande, paiement, remboursement, courriel ou déconnexion.
-
----
-
 ## OOEUF NDG — relève 14 décembre 2026 — 02 h 04 HNE
 
 **NON FINALISÉ — incohérence apex/www et source, SHA LIVE du domaine OOEUF inconnu.** Dépôt `takatakca/pppmtl`, HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI de ce HEAD [49231981981](https://github.com/takatakca/pppmtl/actions/runs/49231981981) était PENDING au contrôle. PR #43 est fusionnée à `e286613cc65871e35b99a457d80560435e9ace7a`. Dernier workflow Coolify sur ce HEAD [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) / job `151457813295` SKIPPED. SHA runtime OOEUF non prouvé.
