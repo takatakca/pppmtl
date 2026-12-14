@@ -23,6 +23,16 @@ describe("PPP mobile catalogue and website parity", () => {
     expect(menuRepository.getItems(null).some((dish) => dish.id === id)).toBe(offered);
     expect(catalog.items.some((dish) => dish.id === id)).toBe(offered);
   });
+  it("keeps retained stale deep links out of the mobile sellable catalogue", () => {
+    for (const id of ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"]) {
+      const row = cloverItemForSite(id)!;
+      const item = menuRepository.getItem(id)!;
+      expect(row.available, id).toBe(false);
+      expect(item.isAvailable, id).toBe(false);
+      expect(menuRepository.getItems(null).some((dish) => dish.id === id), id).toBe(false);
+      expect(catalog.items.some((dish) => dish.id === id), id).toBe(false);
+    }
+  });
   it("preserves the French inventory, price and translated choices on the phone", () => {
     const items = menuRepository.getItems(null);
     expect(catalog.items.map((i) => i.id)).toEqual(items.map((i) => i.id));
