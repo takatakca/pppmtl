@@ -1,3 +1,18 @@
+# PPP — prochaine file décisionnelle angle C (14 décembre 2026)
+
+**NON FINALISÉ.** Priorités sans décision implicite :
+1. Opérateur : snapshot Coolify strictement read-only/expurgé (ressource `r13hz1mmbi4eeoc6ssxbvxnv`, domaine↔app↔branche, SHA/image digest/container, readiness, events/logs, rollback). Ne pas activer le fallback tant que le mode natif n’est pas confirmé.
+2. Matt : approuver explicitement le SHA release et le rollback avant toute publication.
+3. Après une publication autorisée : GET exact SHA sur apex/www, catalogue 173/173 sans offre périmée, QA hydratée 48/48; ne pas dupliquer le rapport historique #37/7700871637 avant mise à jour.
+4. Opérateur données/commerce : réunir les six preuves préexistantes expurgées (PostgreSQL/RLS/backup-restore; Clover durable; webhook HMAC/idempotence; refund autorisé; print-once/recovery; SMTP delivered). Production demeure 0/6.
+5. Réconcilier PR #97 contre main c7b0, préserver historique, obtenir CI exact-head; ne pas merger PR97 actuelle diverged 109/28.
+6. Garder #98 en attente de réussite de l’audit LIVE; #99 Draft/non mergeable malgré CI verte; examiner les autres drafts individuellement, sans merge implicite.
+7. GitHub admin : protéger main/required checks. Workspace admin : rendre Drive disponible avant sync/read-back.
+
+Détails et preuves : [note angle C](agent-notes/2026-12-14-ppp-angle-c-notes-ci-queue.md).
+
+---
+
 ## OOEUF NDG — file P0 14 décembre 2026 — 02 h 04 HNE
 
 - [x] HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI 49231981981 PENDING au contrôle; deploy 49231987515 SKIPPED.
