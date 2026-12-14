@@ -1,3 +1,14 @@
+## Po Poulet — deployment evidence status (14 Dec 2026; NON FINALISÉ)
+
+- Main c7b0e57e CI #49299355648 SUCCESS 2/2; current PR #45 head 157d50ac CI #49245577481 SUCCESS 2/2; historic requested head 592b89af CI #49234678053 SUCCESS 2/2.
+- Coolify config diagnostic #49299355553 SUCCESS with safe output: fallback switch false_or_unset; webhook secret missing; API token secret missing; native GitHub App not exposed to GitHub Actions. Diagnostic performs no request and no deploy.
+- Deploy workflow runs #49299535230, #49302493952, #49302684368 SKIPPED. Public GET-only proof #49245577536 SKIPPED because PR #45 branch is not the one permitted by the workflow guard.
+- No native Coolify map, release event, image digest, served SHA by hostname, readiness, native logs or timestamped origin /healthz results were captured. Do not infer native Coolify failure/success from a skipped GitHub fallback.
+- The application source CI runs tests with CI resources and do not prove production order storage, Clover checkout, webhook, refund, dispatch, printer or SMTP. No real order/payment/refund is allowed in this audit.
+
+Coolify operator's remaining read-only evidence is enumerated in [the Po Poulet angle C audit note](agent-notes/2026-12-14-po-poulet-angle-c-notes-ci-queue.md).
+
+
 ## Po Poulet — cycle 4 : nouvelle preuve publique et cohérence source (14 décembre 2026, 03 h 34 HNE)
 
 **P0 NON FINALISÉ — aucun changement applicatif ou marchand.** La relecture publique du 14 décembre confirme que le rendu apex reste incohérent avec le contrat de marque dans main : la page d'accueil affiche 193 articles, mentionne « Po Poulet NDG » et promet une commande directe depuis Somerled; `/order` affiche « Commander NDG » et 17 catégories, alors que le pied de page identifie Po Poulet Saint-Léonard au 5839 Jean-Talon; les fiches NDG et Saint-Léonard sont nommées « Bin Molle & Bin Dure ». Le lien Uber de Saint-Léonard mène bien à un storefront du même nom, à l'adresse du 5839, 11 h–23 h; le site indique « Livraison non disponible » et demande de saisir une adresse, ce qui n'a pas été fait. Aucun panier, checkout, adresse, commande ou paiement n'a été tenté.
