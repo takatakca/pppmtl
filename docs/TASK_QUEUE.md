@@ -1,3 +1,14 @@
+## PPP P0 — remaining hard gates, 14 December 2026, 08:24 HNE
+
+1. **Deployment gate:** PR96 fixes merged at e368; current main 3f864 is docs-only beyond diagnostic commit. Live run 49294472877 proves both hosts still serve ae555f, Noel remains orderable at $434.88, hydrated browser 12/48.
+2. Safe diagnostic 49294321379: fallback variable false/unset; webhook and API-token secrets missing. No secret values exposed. Native Coolify app not accessible to this session. Obtain authorized native Coolify resource mapping/branch/app/GitHub connection/Deployments/Events/Logs, image digest/commit, readiness and rollback snapshot; or an admin explicitly provisions one fallback method after ruling out native auto-deploy. Do not activate two paths.
+3. Once published, require /healthz exact current main SHA on apex+www, Clover/mobile parity 173/173, stale IDs Clean Water/Cheesecake/Noël absent, browser 48/48 and positive 7UP control. No Add on unavailable deep links.
+4. Complete six prod proofs: PG migrations/RLS/role/backup-restore; durable Clover payment/order; signed webhook/replay; refund; exactly-once printer worker/recovery; already-delivered SMTP trace (no email sent).
+5. Current main CI 49294376425 pending; PR98 CI 49294472933 PostgreSQL green, web job queued. Candidate Android APK/AAB success; candidate iOS pending. No store submission.
+6. Drive admin-disabled; Workspace admin must enable before mirror/read-back. No Drive write claimed.
+
+---
+
 ## PPP P0 — current next actions, 14 December 2026, 08:16 HNE
 
 1. Read Coolify config diagnostic 49294321379 (prints only boolean switch/secret presence, no values). Read current-main CI 49294321370 and post-822 live/transport+hydrated run 49294472877.
