@@ -1265,3 +1265,8 @@ PPP's public Saint-Léonard location page explicitly links to its Uber Eats menu
 ### Direct competitor benchmark — Pizza Pizza — 13 Dec 2026 22:45 HNE
 
 Completed official-public-source benchmark: [competitor analysis](agent-notes/2026-12-13-ppp-competitor-analysis.md). Pizza Pizza's official app listings advertise saved profile/repeat, delivery-time tracking, future orders, saved addresses, store locator/hours, online payment and customization. PPP differentiates on broad multi-concept menu and trilingual web presence; priorities are location-aware channel truth, menu parity, durable order lifecycle, then repeat/future ordering and loyalty after the underlying flows are proven. No normalized price comparison or live transaction was attempted.
+
+
+### PR #91 CI follow-up — 13 Dec 2026 22:47 HNE
+
+Run `49206996440` on code commit `77c1fcb18f0e69a711329eda2e4d862704fcb16e`: Nitro build and TypeScript SUCCESS; PostgreSQL schema/tenant isolation SUCCESS; lint FAILED only on two Prettier line-width issues in `hero.tsx:24` and `locations.ts:298`. Fixed both reported formatting issues on branch: `592818db088b1d22b5e9326604954ffb8c332951` (hero) and `55f88420c05b40de2af59c65b395f5fb79967679` (locations). Workflow lookup for corrected code commit `55f8842` returned no run for pull_request or push; do not claim exact-head CI green. Browser QA still not run. PR #91 OPEN/DRAFT/UNMERGED; main unchanged. Next: obtain CI on latest head, then interactive location/deep-link matrix. No release without owner approval and Coolify rollback snapshot.
