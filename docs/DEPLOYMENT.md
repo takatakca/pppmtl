@@ -2,7 +2,7 @@
 
 Notes de cette reprise publiées en [PR #97](https://github.com/takatakca/pppmtl/pull/97), Draft/non fusionnée/non mergeable; aucun déploiement n'est déclenché par cette PR.
 
-Main au relevé 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; CI 49232512427 SUCCESS 2/2; fallback 49232518663 SKIPPED. P0 attempt40: 10/10 GET 200 apex/www, SHA servi ae555f102112fd0a69e0fa07660c889e158552e5, distinct de main; runtime→main compare 20 commits/7 paths documents only, aucun delta applicatif mais aucune égalité SHA exacte. Le probe catalogue #90 attempt4 échoue sur service-traiteur-noel encore présent dans le catalogue mobile. Aucun log natif Coolify/rollback n'est visible ici. Ne pas activer fallback, déployer ou redémarrer; opérateur fournit snapshot read-only expurgé de r13hz1mmbi4eeoc6ssxbvxnv et preuve rollback. #96 reste candidat local QA 72/72, pas un déploiement.
+Main au relevé 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; CI 49232512427 SUCCESS 2/2; fallback 49232518663 SKIPPED. P0 attempt41: 10/10 GET 200 apex/www, SHA servi ae555f102112fd0a69e0fa07660c889e158552e5, distinct de main; runtime→main compare 20 commits/7 paths documents only, aucun delta applicatif mais aucune égalité SHA exacte. Le probe catalogue #90 attempt4 échoue sur service-traiteur-noel encore présent dans le catalogue mobile. Aucun log natif Coolify/rollback n'est visible ici. Ne pas activer fallback, déployer ou redémarrer; opérateur fournit snapshot read-only expurgé de r13hz1mmbi4eeoc6ssxbvxnv et preuve rollback. #96 reste candidat local QA 72/72, pas un déploiement.
 
 Détail : [note de preuve](agent-notes/2026-12-14-ppp-continuation-0205.md). Aucun changement production, paiement, commande, refund, données client ou email.
 
