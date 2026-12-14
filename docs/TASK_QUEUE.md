@@ -647,3 +647,10 @@ No merge/deploy/order/payment/refund/email/external send/purchase/secret/DNS/res
 - [ ] Re-run exact-head CI on the updated PR #91 head; no new run is yet available.
 - [ ] Browser QA location selection, /order and item deep links, EN/FR/ES, desktop/mobile, and actual Uber Eats outbound destination (do not submit an order).
 - [ ] Keep delivery availability address-dependent; do not claim delivery is available to all addresses. No merge/deploy until Matt approval and redacted Coolify rollback snapshot.
+
+
+### PPP — direct competitor analysis — 13 Dec 2026 22:45 HNE
+
+- [x] Benchmark direct competitor Pizza Pizza from official Google Play and Apple App Store listings.
+- [x] Record PPP strengths, gaps and prioritized recommendations in [competitor analysis](agent-notes/2026-12-13-ppp-competitor-analysis.md).
+- [ ] Execute only after release gates: location-aware ordering, catalogue parity, durable order lifecycle, then saved addresses/repeat/future orders and validated loyalty.
