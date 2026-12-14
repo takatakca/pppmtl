@@ -1,3 +1,14 @@
+## PPP — release verification — 14 décembre 2026, 02:20 HNE
+
+- Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2.
+- Runtime apex/www `/healthz` : status=ok, SHA `ae555f102112fd0a69e0fa07660c889e158552e5`; compare runtime→main +20/−0, sept fichiers docs only, aucun delta applicatif. SHA complet main non servi.
+- PR #95 exact head b76706bd CI 49225774287 SUCCESS 2/2; P0 49225774299 SKIPPED; pas de job navigateur/preview dans ce run. #92 exact head d236f298 CI 49219531555 SUCCESS; #93 exact head 65133668 CI 49210682304 SUCCESS mais PR CLOSED non merged.
+- Canonical apex présent sur apex et www; www ne redirige pas. FR/EN/ES client-side; hreflang absent; ES html lang discrepant à retester.
+- Tenant isolation uniquement synthétique PostgreSQL 16; aucun live DB proof, migrations non live, pas de prod mutation.
+- Avant publication : propriétaire approuve explicitement; opérateur fournit snapshot Coolify actif/rollback strictement read-only; candidat unique réconcilié et QA exact-SHA. Aucun déploiement/restart effectué.
+
+---
+
 ## OOEUF NDG — publication / mapping domaine 14 décembre 2026 — 02 h 04 HNE
 
 - Main de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI `49231981981` PENDING; dernier deploy workflow [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) SKIPPED. Aucun deploy/restart ou accès Coolify natif.

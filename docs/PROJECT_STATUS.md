@@ -1,3 +1,15 @@
+## PPP — statut vérifié — 14 décembre 2026, 02:20 HNE
+
+**NON FINALISÉ / 100 % LIVE non prouvé.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI 49232512427 SUCCESS 2/2. Apex/www health status=ok, runtime SHA ae555f102112fd0a69e0fa07660c889e158552e5; runtime→main +20/−0, sept fichiers documentaires seulement, aucun delta applicatif. SHA exact main non servi.
+
+PR #95 b76706bd CI 49225774287 SUCCESS; quality 44 fichiers / 340 tests passés, 4 fichiers / 34 tests ignorés, guard 4/4; PG 34/34; P0 49225774299 SKIPPED; QA UI navigateur non prouvée. PR #92 d236f298 OPEN/DRAFT; PR #93 651336 CLOSED sans merge, branche historique conservée. Treize blobs source/test identiques #92/#93; quatre chemins #95 distincts, aucun chevauchement applicatif. Les chemins applicatifs n'ont pas changé dans main depuis les bases; docs partagés à réconcilier.
+
+Canonical brut présent sur apex/www et pointe apex; www ne redirige pas; hreflang absent. Sélecteur EN/FR/ES côté client, 12 produits/prix cohérents; html lang ES rapporté en par l'automatisation mais source mappe es — retest nécessaire. /fr /en /es 404.
+
+Tenant CI PostgreSQL 16 : RLS/read cross-tenant, outbox, paiements et workers testés sur données synthétiques avec ROLLBACK; readiness PASS 4 tables/5 fonctions, rôle restreint. Production explicitement NOT_PROVED; migrations/adaptateur PostgreSQL non live. Runbook read-only à exécuter par opérateur. Détail : `docs/agent-notes/2026-12-14-ppp-live-qa-tenant-proof.md`.
+
+---
+
 ## OOEUF NDG — statut 14 décembre 2026 — 02 h 04 HNE
 
 **NON FINALISÉ — apex/www et source `main` ne sont pas réconciliés; SHA LIVE OOEUF non vérifié.**

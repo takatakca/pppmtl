@@ -1,3 +1,16 @@
+## PPP — prochaines actions — 14 décembre 2026, 02:20 HNE
+
+- [ ] **#95 QA UI isolée** : tête b76706bd; CI 49225774287 SUCCESS; P0 49225774299 SKIPPED. Browser preview/route test requis : panier NDG→Saint-Léonard, direct /checkout + reload, panier conservé, aucun CheckoutForm/RPC/placeOrder/merchant call, retour NDG intact, ID inconnu, non-PPP, clavier/mobile, EN/FR/ES.
+- [ ] **#92/#93/#95 réconciliation** : 13 blobs #92/#93 identiques; #93 CLOSED non merged, branche historique conservée; #92 OPEN/DRAFT. #95 quatre chemins distincts, zéro chevauchement applicatif. Construire candidat unique sur main courant seulement avec un flux CI approuvé; préserver branches sources, ne pas merge aveuglément. Réconcilier WORKLOG/AGENT_HANDOFF/notes à la main.
+- [ ] **Canonical / SEO langues** : canonical apex présent sur les deux hosts; www ne redirige pas; hreflang absent; /fr,/en,/es 404; ES html lang discrepancy à retester post-effect. Définir URLs indexables par langue si SEO multilingue requis.
+- [ ] **Tenant isolation production** : obtenir rôle réel, role flags, forced RLS, policies, tenant context serveur et SELECT expurgés sous deux tenants existants. Ne pas faire de DML prod. Écriture cross-tenant seulement CI/staging synthétique approuvé.
+- [ ] **Coolify / publication** : snapshot horodaté expurgé actif SHA/image/conteneur/mapping/rollback read-only + approbation explicite propriétaire avant publication; ne pas restart/deploy.
+- [ ] **6 portes métier** : PostgreSQL backup/restore, Clover durable, webhook signé/idempotent, remboursement, print exactly-once/recovery, SMTP reçu restent non prouvés.
+
+Maintenir NON FINALISÉ. Aucun email, transaction, achat, reset, déconnexion, action marchande ou déploiement.
+
+---
+
 ## OOEUF NDG — file P0 14 décembre 2026 — 02 h 04 HNE
 
 - [x] HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI 49231981981 PENDING au contrôle; deploy 49231987515 SKIPPED.

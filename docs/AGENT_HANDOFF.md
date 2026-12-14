@@ -1,3 +1,17 @@
+## PPP — relève indépendante — 14 décembre 2026, 02:20 HNE
+
+**NON FINALISÉ / 100 % LIVE non certifié.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2. Runtime apex/www /healthz status=ok, SHA `ae555f102112fd0a69e0fa07660c889e158552e5`; compare runtime→main +20/−0, sept fichiers docs seulement, aucun delta applicatif. SHA complet main non servi.
+
+#95 head `b76706bd78175cf2471300dc2b602951c571a2dc`, CI 49225774287 SUCCESS (44 files/340 tests, 4 files/4 tests guard; PG job 34/34), P0 49225774299 SKIPPED; pas de job browser, QA UI intégrée encore à faire. #92 head d236f298 OPEN/DRAFT; #93 head 651336 CLOSED sans merge, branche historique toujours présente. Les 13 blobs source/test #92/#93 sont identiques; 0 chevauchement de code #92/#95; paths app inchangés dans main depuis leurs bases, docs partagés à réconcilier.
+
+Canonical head brut apex/www : les deux pointent vers https://pppmtl.com/; www ne redirige pas, hreflang absent. EN/FR/ES UI fonctionne côté client, mêmes 12 produits/prix/NDG; ES html lang rapporté en anglais par l'automatisation, alors que le code mappe ES→es : retest après stabilisation. /fr /en /es 404.
+
+Tenant CI synthétique : PostgreSQL 16, rôle limité, RLS cross-tenant SELECT/INSERT et outbox/worker bloqués, 34 tests PG; readiness PASS tables=4/functions=5. La sortie certifie explicitement NOT_PROVED pour production; migrations/adaptateur non live. Préparer preuve opérateur read-only; write-side uniquement CI/staging synthétique.
+
+Détail, SHA, runs, matrices UI, vérifications SEO et runbook tenant dans `docs/agent-notes/2026-12-14-ppp-live-qa-tenant-proof.md`. Aucun PR/commentaire/email externe, merge, deploy, achat, reset, disconnect, commande ou paiement.
+ 
+---
+
 ## OOEUF NDG — relève 14 décembre 2026 — 02 h 04 HNE
 
 **NON FINALISÉ — incohérence apex/www et source, SHA LIVE du domaine OOEUF inconnu.** Dépôt `takatakca/pppmtl`, HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI de ce HEAD [49231981981](https://github.com/takatakca/pppmtl/actions/runs/49231981981) était PENDING au contrôle. PR #43 est fusionnée à `e286613cc65871e35b99a457d80560435e9ace7a`. Dernier workflow Coolify sur ce HEAD [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) / job `151457813295` SKIPPED. SHA runtime OOEUF non prouvé.
