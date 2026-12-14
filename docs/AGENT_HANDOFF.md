@@ -1295,3 +1295,18 @@ Exact blockers:
 
 No app code, tests, listings, store flags, prices, hours, DNS, secret or production changed. No purchase/order/payment/refund/email/deploy/restart. Google Drive not synchronized.
 Full audit: docs/agent-notes/2026-12-14-po-poulet-public-routing-p0.md
+
+
+## Po Poulet — preuve finale du HEAD documentaire, 14 décembre 2026, 02 h 08 HNE
+
+- Main contrôlé: 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; exact main CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2.
+- Branche Po Poulet avant cette entrée: 1fc75279ab061ef77c02ac1905d100dfe3970289. Exact PR CI [49233552334](https://github.com/takatakca/pppmtl/actions/runs/49233552334) **SUCCESS 2/2**; TypeScript/lint/tests/Nitro build et PostgreSQL schema/tenant isolation réussis, y compris la vérification catalogue sur transaction READ ONLY.
+- Le merge commit de synchronisation a main comme premier parent et l'ancien historique Po Poulet comme second parent. Compare direct après cette synchronisation: 34 ahead / 0 behind, merge-base current main, dix chemins seulement, tous documentation/notes. Aucun code app, config, test ou migration modifié.
+- PR #45 est OPEN/DRAFT/UNMERGED, base rafraîchie sur main, changed_files=10, mergeable=true au dernier relevé. Ne pas fusionner: la preuve publique révèle un P0 de routage/domaine et des décisions propriétaire/opérateur manquantes.
+- Main CI est verte; les fallbacks Coolify 49232644769, 49232567793 et 49232644769 SKIPPED (run 49232644769 est le fallback sur SHA main actuel; 49232567793 et 49232644769 observés ensemble dans la vérification). Aucun de ces SKIPPED n'atteste le Coolify natif.
+- Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun read/write/sync Drive.
+- P0 public: popoulet.ca expose NDG/Somerled et Commander NDG, tout en affichant Po Poulet Saint-Léonard; la fiche locale s'intitule Bin Molle & Bin Dure et le lien Uber ouvre un storefront sous ce nom. Current main source/test Po Poulet = Saint-Léonard seulement, no NDG direct order; store DoorDash 34494017 live:false, 27982486 excluded. Ne modifier aucun canal ni code avant l'accord écrit Matt et le rapport opérateur.
+- Exact owner/operator actions sont dans docs/agent-notes/2026-12-14-po-poulet-public-routing-p0.md: Matt confirme les magasins autorisés, les heures et l'ID/URL exact Uber/DD; opérateur Coolify fournit mapping apex/www, app/ressource native, image/digest/SHA servi, health/readiness et logs/events en lecture seule; administrateur Workspace rétablit Drive.
+- Aucun achat/commande/paiement/remboursement, panier/checkout, écriture marchand, changement source/heure/listing, DNS/secret, déploiement/redémarrage, partage de données personnelles ou courriel.
+
+**Statut: P0 NON FINALISÉ; CI/documentation validées, runtime/identité marchand non certifiés.**
