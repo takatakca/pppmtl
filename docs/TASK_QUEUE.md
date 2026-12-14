@@ -1,3 +1,24 @@
+## OOEUF NDG — actions P0 13 décembre 2026 — 23 h 53 HNE
+
+- [x] PR #43 fermée/fusionnée : e286613cc65871e35b99a457d80560435e9ace7a.
+- [x] HEAD main vérifié via refs/heads/main : 7cc84e276b8323e09517a9ecbb91cae1c931620d.
+- [x] CI exacte main [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS.
+- [x] Compare runtime prouvé ae555f102112fd0a69e0fa07660c889e158552e5 → main : 3 commits ahead / 0 behind, sept fichiers documentation seulement, aucun changement app/config/menu/migration.
+- [x] Dernière sonde connue 48892512200 attempt 31 / job 151239191942 : 10/10 GET 200 apex/www, SHA servi ae555f sur les deux, SHA exact main non servi; pas de sonde plus récente dans cette reprise.
+- [x] Vérifié source/test : Uber Eats UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a et DoorDash 34525477 restent live:false, test de garde présent.
+- [ ] Owner PPP/UX : décider footer Order partagé et confirmer statut téléphone des dix déjeuners.
+- [ ] Matt / Clover : confirmer store 6280, menu, articles et modificateurs en lecture seule.
+- [ ] Matt / Uber Eats : confirmer UUID, adresse canonique, heures, prix, catalogue, pickup/livraison sans adresse personnelle.
+- [ ] Matt / DoorDash : confirmer store OOEUF officiel entre 34525477 et 27870472, adresse/heures/état.
+- [ ] Opérateur Coolify : snapshot strictement read-only, horodaté, expurgé de la ressource r13hz1mmbi4eeoc6ssxbvxnv; aucun restart/deploy.
+- [ ] Workspace admin : Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; réactiver une voie autorisée, écrire dans le document existant et relire.
+- [ ] GitHub admin : examiner protection main (dernier relevé protected=false, rulesets []).
+- [ ] Production PPP 0/6 : DB/restore, Clover durable, webhook signé/idempotent, refund, impression/recovery, SMTP.
+- [ ] Reset : interdit; Matt l'a refusé le 13 décembre à 11:07 HNE.
+
+Maintenir OOEUF NON FINALISÉ. PR #88 Noël est hors périmètre, ne pas fusionner. Audit détaillé : docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md.
+
+---
 ## OOEUF NDG — tâches P0 ouvertes (13 décembre 2026, 16 h 07 HNE)
 
 - [x] Relecture des notes GitHub OOEUF et état `main` `9fc3c431329a32bbfb22d5232d475dbf0188150f`.
