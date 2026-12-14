@@ -1,3 +1,9 @@
+## PPP — combined #92 browser and catalogue acceptance
+
+Exact #92 candidate 5c3206dbd1df72c3c75a0d4749d833c7f88d71be (13 source blobs, one parent main); #88/#91 untouched. [Runbook](agent-notes/2026-12-13-ppp-combined-browser-qa.md). New 78-case matrix and candidate local catalogue compared with read-only public capture. CI and results pending. No merge/deploy; 0/6 production proofs.
+
+---
+
 ## PPP — #91 independent browser acceptance
 
 Latest #37/Drive successor: #88 QA 24/24 already proved; #91 separate and not transferred. [Runbook location browser](agent-notes/2026-12-13-ppp-location-browser-qa.md): exact #91 head 2c7fa3c3, 36 isolated scenarios, marketplace/route/selection persistence and hero label. Prior exact runner core 36/36, hero label gap 30/30 non-NDG. #91 correction 8bdaabcd; re-pinned browser suite checks 108 labels. New runner result pending. Do not merge/deploy. Matt + Coolify rollback snapshot and 0/6 business evidence still gate release.

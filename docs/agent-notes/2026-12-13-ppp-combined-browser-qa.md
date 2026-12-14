@@ -1,0 +1,9 @@
+# PPP — combined #92 acceptance audit
+
+Exact candidate `5c3206dbd1df72c3c75a0d4749d833c7f88d71be`: single-parent main, 13 exact source blobs from #88/#91, no overlap or other application delta. Existing #88, #91 and main remain intact. Audit #90 reuses the proven isolated runner and both regression suites on the new candidate, not their prior results.
+
+78 scenarios = 24 product + 36 location + 18 cross-condition (Saint-Léonard stale link denied, real selector switch to NDG, unavailable item dialog with no Add/options, close and clear URL, same-session home/menu count 173, empty cart). All run loopback-only with blocked external and non-read browser requests. 108 labels. New API check compares the local mobile endpoint with the exact committed snapshot and both freshly captured anonymous public Clover GET feeds, prices/options/availability; no production writes, no merchant settings. Capture before isolation with bounded response size and no redirects; public product data remains ephemeral in runner, no body logged/uploaded. Fail closed if missing, malformed, or inconsistent. No actual order/checkout. Local health proves candidate, not LIVE production. Existing public #90 probe separately proves public state.
+
+Pizza Pizza official App Store describes restaurant by postal code, remembered profile, repeat order, multiple saved addresses, future orders and tracking: https://apps.apple.com/ca/app/pizza-pizza/id425026119. Its web page https://www.pizzapizza.ca/store/653/delivery only rendered loading; no price comparison. The new cross-condition gate is concrete: switching store cannot bypass unavailable-item guard or silently offer stale items. Do not add repeat order or payment promises until this and durable production gates are proven.
+
+Matt and Coolify redacted rollback evidence still gate any publication. No reset, merge, deploy, paid plan, transaction, email or excluded sites.

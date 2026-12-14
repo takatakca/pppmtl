@@ -1,0 +1,55 @@
+name: PPP isolated combined #88 + #91 acceptance
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  combined-browser:
+    if: github.head_ref == 'audit/ppp-live-catalog-parity-20261213'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE_SHA: 5c3206dbd1df72c3c75a0d4749d833c7f88d71be
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5c3206dbd1df72c3c75a0d4749d833c7f88d71be
+          path: candidate
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Build exact candidate with pinned dependencies
+        working-directory: candidate
+        env:
+          NITRO_PRESET: node-server
+          SOURCE_COMMIT: 5c3206dbd1df72c3c75a0d4749d833c7f88d71be
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          bun install --frozen-lockfile
+          bun run build
+          test -f .output/server/index.mjs
+      - name: Install pinned Chromium test tooling (free public runner)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ppp-browser"
+          "$RUNNER_TEMP/ppp-browser/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/ppp-browser/bin/python" -m playwright install --with-deps chromium
+      - name: Capture current public Clover feeds read-only before isolation
+        run: |
+          "$RUNNER_TEMP/ppp-browser/bin/python" scripts/ppp_combined_browser_qa.py capture "$RUNNER_TEMP/ppp-public-clover.json"
+      - name: Execute on isolated loopback (no external network or credentials)
+        run: |
+          set -euo pipefail
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec runuser -u "$1" -- env -i PATH="$2" HOME="$3" "$4" "$5" "$6" "$7"
+          ' _ "$USER" "$PATH" "$HOME" "$RUNNER_TEMP/ppp-browser/bin/python" "$GITHUB_WORKSPACE/scripts/ppp_combined_browser_qa.py" "$GITHUB_WORKSPACE/candidate" "$RUNNER_TEMP/ppp-public-clover.json"
