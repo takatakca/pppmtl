@@ -21,7 +21,16 @@ const cravings = [
 ];
 
 export function Hero() {
-  const { lang, mode, setMode, openSearch, openLocationSheet, openOrderSheet, locationId, t } = usePPP();
+  const {
+    lang,
+    mode,
+    setMode,
+    openSearch,
+    openLocationSheet,
+    openOrderSheet,
+    locationId,
+    t,
+  } = usePPP();
   const location = useSelectedLocation();
   const selectedRestaurant = useSelectedRestaurantLocation();
   const directOrderAvailable = canOrder(selectedRestaurant);
@@ -232,7 +241,11 @@ export function Hero() {
                   onClick={openOrderSheet}
                   className="cta-glow cta-motion press-tap mt-2 flex w-full items-center justify-center gap-2 bg-primary py-3 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp lg:py-3.5 lg:text-2xl"
                 >
-                  {t("View this location's options", "Voir les options de cette succursale", "Ver las opciones de esta sucursal")}
+                  {t(
+                    "View this location's options",
+                    "Voir les options de cette succursale",
+                    "Ver las opciones de esta sucursal",
+                  )}
                 </button>
               )}
             </div>
