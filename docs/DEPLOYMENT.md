@@ -1,3 +1,15 @@
+## PPP deployment — definitive current-head status, 14 December 2026, 08:27 HNE
+
+Current main SHA 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Main CI 49294376425 web job SUCCESS and PostgreSQL test suite steps all SUCCESS. Candidate native run 49290239492 SUCCESS including Android APK/AAB and iOS simulator artifacts; no store submit. PR98 CI 49294472933 SUCCESS2/2.
+
+Exact current-main public audit 49294472877 resolves expected 3f86496 but serves old ae555f on apex+www; mobile catalogue 174 includes Noël orderable at $434.88; live hydrated browser 12/48. DNS A/CNAME, HTTP redirects, TLS, health, robots and sitemap all valid. This is a stale release, not a public outage.
+
+Exact main diagnostic 49294375984 SUCCESS: fallback switch false/unset, webhook secret missing, API token missing, native Coolify status not available to Actions. Fallback cannot run. Native Coolify GitHub App is preferred by README but no native console/session, logs, resource mapping, image digest, deploy event or rollback is accessible here. Do not enable a duplicate fallback. An authorized hosting operator must supply a redacted native mapping/log/rollback or admin configure exactly one route externally. No secrets changed.
+
+Operational production proofs 0/6; Drive admin-disabled. Full evidence in docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md.
+
+---
+
 ## PPP — deployment state with exact configuration evidence — 14 December 2026, 08:24 HNE
 
 Current main 3f86496...; app fixes are already merged at e3681d5. Fresh exact-main live probe [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) expected 3f86496 but both /healthz responses return old ae555f; mobile catalogue 174 items includes Noël orderable $434.88; live browser 12/48. Basic DNS/TLS/HTTP health/robots/sitemap good; no 503.
