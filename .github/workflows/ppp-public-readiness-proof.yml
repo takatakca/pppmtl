@@ -1,0 +1,31 @@
+name: PPP public readiness proof
+
+on:
+  pull_request:
+    paths:
+      - "scripts/ppp_public_readiness_proof_20261214.py"
+      - ".github/workflows/ppp-public-readiness-proof.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readonly:
+    name: Coolify + PPP anonymous GET-only readiness
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Resolve current public main SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          main_sha="$(git ls-remote https://github.com/takatakca/pppmtl.git refs/heads/main | awk 'NR == 1 { print $1 }')"
+          [[ "$main_sha" =~ ^[a-f0-9]{40}$ ]]
+          echo "EXPECTED_MAIN_SHA=$main_sha" >> "$GITHUB_ENV"
+          echo "Expected main SHA: $main_sha"
+      - name: Verify Coolify public control plane and PPP readiness flags
+        run: python3 -u scripts/ppp_public_readiness_proof_20261214.py
