@@ -1,12 +1,23 @@
+## OOEUF NDG — relève courante 13 décembre 2026 — 23 h 53 HNE
+
+**NON FINALISÉ — aucune action destructive ou commerciale.** PR #43 est fusionnée (e286613cc65871e35b99a457d80560435e9ace7a). HEAD main 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI 49164287741 SUCCESS. Le runtime exact précédemment prouvé est ae555f102112fd0a69e0fa07660c889e158552e5; main a 3 commits docs-only d'avance, donc le SHA complet actuel n'est pas attesté en production. Dernière sonde 16:07 HNE : 10/10 GET 200 sur apex/www, SHA ancien sur les deux; comparaison SHA échoue uniquement. Pas de nouvelle sonde dans cette reprise. Uber Eats et DoorDash OOEUF restent live:false; footer marketplace partagé ambigu, Clover 6280 JS-only, validations propriétaires manquantes. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, aucune lecture/écriture possible. Matt a refusé le reset; ne jamais reset. Prochaines actions : owner PPP/UX tranche footer/déjeuners; Matt confirme Clover/Uber/DoorDash via portails; opérateur fournit snapshot Coolify strictement read-only; Workspace admin réactive Drive puis copie/read-back. Détail : docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md. Aucun email, achat, commande, paiement, merchant write, deploy ou restart.
+
+---
+## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
+
+Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude
+
+---
+
 ## PPP — combined candidate recipe
 
 Draft single-parent candidate combining exact #88/#91 source blobs for acceptance only. [Recipe](agent-notes/2026-12-13-ppp-combined-candidate.md). Exact CI and combined QA pending; no release until Matt approval and redacted rollback snapshot. Production still 0/6.
 
 ---
 
-## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
+## PPP — 14 décembre 2026 — résolution documentaire #92 (candidat seulement)
 
-Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude
+Reconcile the two competing prepends against historical base 7cc84e2 and main 825f71d. Keep both exact historical entries and all 13 app/test blobs from 5c3206d. This is a single-parent documentation-only commit on the existing draft, not a merge, rebase, publication, or deployment. Verify mergeability and new-head CI; prior 78/78 and 173/173 isolated evidence remains historical. Publication requires separate explicit approval, read-only Coolify/rollback snapshot, and live convergence; 0/6 operational proofs. See issue #37 for exact resulting SHA and verification. No email or transaction.
 
 ---
 
