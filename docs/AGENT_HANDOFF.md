@@ -1,6 +1,6 @@
 ## PPP — catalogue acceptance probe (13 décembre 2026)
 
-Audit read-only séparé, priorité #88. Voir [procédure](agent-notes/2026-12-13-ppp-live-catalog-proof.md) et ticket #37. Tests/runner à vérifier; ne pas fusionner, ne pas déployer. La PR #88 reste intacte. 0/6 preuves métier.
+Audit read-only séparé [PR #90](https://github.com/takatakca/pppmtl/pull/90), priorité #88. Source testée 38469570, 10/10 fixtures et 16/16 GET 200; 173/174 exact sur chaque hôte, Noël seul écart par hôte. [Preuve runner](https://github.com/takatakca/pppmtl/actions/runs/49201831827/job/151360952469). Voir [procédure et limites](agent-notes/2026-12-13-ppp-live-catalog-proof.md) et #37. CI complète encore à lire. Prochaine priorité : QA hydratée FR/EN/ES des liens après autorisation/publication #88 et nouvelle concordance catalogue. Aucun merge/deploy. PR #88 intacte, 0/6 preuves métier.
 
 ---
 
