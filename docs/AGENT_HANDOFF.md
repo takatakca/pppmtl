@@ -1,3 +1,43 @@
+## PPP — cycle 8 — 14 décembre 2026, 04:35–04:42 HNE
+
+**Verdict : HOLD / NO-GO / NON FINALISÉ à 100 % LIVE.** Cette passe a relu le dépôt, les PR ouvertes, le journal PPP Drive et le journal global, puis exécuté deux nouvelles sondes strictement anonymes GET-only. Les résultats confirment les blocages; aucun correctif métier ne peut être publié sans décision propriétaire/opérateur.
+
+### Main, PR et CI — preuves exactes
+- Main : `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; CI push [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2.
+- Branche `main` : API `protected=false`; dépôt rulesets `[]`; détail de branch protection inaccessible (403). Aucun changement de protection tenté.
+- PR #96 : OPEN / DRAFT / UNMERGED / mergeable=true; HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`. Compare du main courant vers le HEAD : 6 ahead / 0 behind, 23 chemins candidats. CI exacte [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2; navigateur [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239), job 151463624005 SUCCESS, 72/72 en environnement local/loopback uniquement; P0 candidat [49233774184](https://github.com/takatakca/pppmtl/actions/runs/49233774184) SKIPPED. Aucune review formelle ni thread de review retourné. Ces résultats ne prouvent pas la production.
+- PR #97 : branche documentaire existante OPEN / DRAFT / UNMERGED / mergeable=true; HEAD au début de ce cycle `a90fd70086f60e5256f6f0c9216d08ff11255a48`; 7 fichiers documentaires seulement, compare main→head 47 ahead / 0 behind. CI exacte [49253201391](https://github.com/takatakca/pppmtl/actions/runs/49253201391) SUCCESS 2/2; P0 docs [49253201390](https://github.com/takatakca/pppmtl/actions/runs/49253201390) SKIPPED, attendu et non preuve LIVE.
+- Note de cohérence #96 : le champ REST `base.sha` expose encore l'ancien `825f71d...`; le compare explicite depuis le main actuel donne néanmoins merge-base `97c65d2...`, 6 ahead / 0 behind. Ne pas utiliser le nombre de fichiers REST (29) comme delta courant; le compare exact liste 23 chemins.
+
+### P0 public — tentative 45
+- [Run 48892512200 / attempt45](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/45), job `151539575426`, mesure 09:39:52Z / 04:39:52 HNE.
+- 10/10 requêtes anonymes HTTP 200 sur apex + www : `/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard`, `/marques/ooeuf`. Les marqueurs HTML testés sont présents; les deux health checks sont valides et les hôtes ont le même SHA.
+- SHA servi sur les deux hôtes : `ae555f102112fd0a69e0fa07660c889e158552e5`; SHA main attendu : `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`. `APEX_WWW_SHA_MATCH=True`, `MAIN_RELEASE_MATCHES_BOTH=False`, `PROBE_VALID=False`, exactement deux échecs SHA. Le log confirme qu'aucun déploiement n'a été fait.
+- Compare runtime→main : 20 commits ahead / 0 behind, sept chemins documentaires uniquement, aucun delta source applicatif. Le code applicatif semble identique par chemins/blob, mais le SHA Git complet en service n'est pas le SHA main exact exigé.
+
+### Catalogue public — tentative 5
+- [Run 49210563517 / attempt5](https://github.com/takatakca/pppmtl/actions/runs/49210563517/attempts/5), job `151540155316`, mesure 09:40:58Z / 04:40:58 HNE.
+- 16/16 GET anonymes HTTP 200 sur apex + www : health, API Clover, API catalogue mobile, quatre deep links HTML par hôte, health après contrôle. SHA avant/après stable sur chaque domaine : `ae555f102112fd0a69e0fa07660c889e158552e5`.
+- Les deux domaines : Clover 195 items / 18 catégories / 226 groupes; 173 offres vendables attendues; catalogue mobile 174 items / 17 catégories; exact 173/174, parité false.
+- `service-traiteur-noel` : `live_offer=False`, `mobile_offer=True` sur apex et www. Les tests offline du comparateur passent; l'audit échoue avec deux erreurs exactes `unexpected_offer:service-traiteur-noel`. Deep links contrôlés = HTML seulement; dialogues hydratés/locales restent du ressort de la QA navigateur.
+- Aucun changement catalogue ou Clover effectué. Décision Matt/propriétaire requise : masquer l'offre mobile jusqu'à un mapping Clover vendable, ou approuver l'item/catégorie/prix/modificateurs exacts.
+
+### Portes de production — toujours 0/6
+1. PostgreSQL production : migrations, rôle limité, RLS/tenant isolation, backup et restauration déjà éprouvée.
+2. Commande/paiement Clover durables et réconciliation sur enregistrements existants.
+3. Webhook signé, identité marchand, idempotence et anti-rejeu prouvés sur événements historiques.
+4. Remboursement autorisé déjà exécuté et réconcilié (aucun nouveau remboursement).
+5. Impression cuisine exactly-once, ACK et recovery sur preuves historiques (aucune impression/requeue).
+6. SMTP accepted→delivered sur trace préexistante (aucun nouvel email).
+
+### Blocages / prochaines actions sûres
+- Matt/propriétaire : décision Noël; approuver/rejeter les formulations SEO franchise « loyal customer base » et « digital-first ordering ecosystem »; confirmer H3X 2B6 (site NDG) vs H4B 2V5 (Uber), prix Big Matt 10 $ vs 12 $, heures/canaux/IDs par lieu et identité DoorDash Saint-Léonard 33598081; autoriser séparément le SHA de release et le plan rollback.
+- Opérateur Coolify : fournir un snapshot horodaté, expurgé et strictement read-only de `r13hz1mmbi4eeoc6ssxbvxnv` (revision/image digest/container/readiness/events/rollback) et les preuves historiques DB/RLS/backup-restore/outbox/webhook/print/SMTP. Aucun secret/token/cookie/PII.
+- Admin GitHub : établir la protection de main et les checks requis; état actuel protected=false / rulesets [].
+- Aucun autre correctif indépendant sûr ne ferme ces portes. Garder #96 et #97 Draft/non fusionnées jusqu'aux autorisations et preuves; ne pas déclencher le fallback Coolify.
+
+Aucun merge, déploiement, restart, reset, changement secret/DNS, achat, commande, paiement, refund, print, email/envoi externe, login/logout ou écriture marchande. `inntime.ca` reste hors périmètre.
+
 ## PPP — cycle 7 handoff — 14 décembre 2026, 04:10–04:16 HNE
 
 **HOLD / NOT FINALIZED / NO-GO.** Re-read current main and canonical Drive notes. Main SHA 97c65d2e821c1a2b92012da0aa7b48d7afa78c63, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2. Runtime→main compare: 20 ahead / 0 behind, exactly seven documentation paths and no application-source delta; exact runtime SHA nevertheless differs.

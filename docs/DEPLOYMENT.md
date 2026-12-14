@@ -1,3 +1,11 @@
+## PPP — preuve de release / cycle 8 — 14 décembre 2026, 04:35–04:42 HNE
+
+- P0 [attempt45](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/45), job 151539575426, 09:39:52Z : 10/10 anonymous GET200 sur apex/www pour /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Les deux health responses servent `ae555f102112fd0a69e0fa07660c889e158552e5`; main attendu `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`. Host parity true, exact-main false, deux SHA failures, no deploy.
+- Compare runtime→main : 20 ahead/0 behind, sept chemins documentation seulement, aucun delta source applicatif; cela ne remplace pas l'égalité SHA exigée.
+- Catalogue [attempt5](https://github.com/takatakca/pppmtl/actions/runs/49210563517/attempts/5), job 151540155316, 09:40:58Z : 16/16 GET200; Clover 195/18/226, 173 offres vendables attendues; mobile 174/17; exact 173/174 sur apex et www. `service-traiteur-noel` absent Clover vendable mais offert mobile; deux erreurs unexpected_offer. Runtime SHA ae555f stable avant/après.
+- Main CI 49232512427 SUCCESS 2/2. PR #96 exact-head CI 49233774173 SUCCESS 2/2; browser QA 49233774239 72/72 local-only; candidate P0 49233774184 SKIPPED. PR #97 docs head au début du cycle a90fd CI 49253201391 SUCCESS 2/2; docs P0 49253201390 SKIPPED.
+- Ne pas exécuter fallback, déployer manuellement ou redémarrer. Attendre l'autorisation propriétaire sur SHA/rollback et le snapshot Coolify read-only de r13hz1mmbi4eeoc6ssxbvxnv. Production 0/6. Aucun merge/deploy/production write/merchant action/order/payment/refund/print/email/purchase/reset/logout.
+
 ## PPP — preuve de release / cycle 7 — 14 décembre 2026, 04:10–04:16 HNE
 
 - [P0 attempt44](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/44), job 151524202474, 09:14:23Z: 10/10 anonymous GET200 on apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Both health responses report healthy and serve ae555f102112fd0a69e0fa07660c889e158552e5; expected current main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63. Host parity true; exact-main match false; two SHA-only failures. No deployment.

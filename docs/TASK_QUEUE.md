@@ -1,3 +1,17 @@
+## PPP — actions après cycle 8 — 14 décembre 2026
+
+- [ ] **Matt / owner — Noël catalogue:** décider de masquer service-traiteur-noel du mobile jusqu'à un mapping Clover vendable, ou approuver item/catégorie/prix/modificateurs exacts. Sonde attempt5 confirme live_offer=false et mobile_offer=true sur apex/www; parité 173/174.
+- [ ] **Matt / owner — franchise SEO:** approuver/rejeter « loyal customer base » et « digital-first ordering ecosystem » avant toute modification ou assertion SSR/meta/OG.
+- [ ] **Matt / owner — identité des succursales:** confirmer NDG H3X 2B6 vs Uber H4B 2V5, Big Matt 10 $ site vs 12 $ Uber, heures/canaux/store IDs et l'ID DoorDash 33598081 de Saint-Léonard. Aucun test de commande ou adresse client.
+- [ ] **Matt / owner — release:** autoriser explicitement le SHA de publication et le plan de rollback séparément de la revue du code.
+- [ ] **Coolify operator:** snapshot expurgé strictement read-only pour r13hz1mmbi4eeoc6ssxbvxnv (revision/image digest/container/readiness/events/rollback), plus preuves historiques DB migration/RLS/ppp_app, backup/restore, outbox/worker, webhook, printer ACK/recovery et SMTP.
+- [ ] **Production 0/6:** PostgreSQL/RLS/backup-restore; Clover order/payment durable; webhook signé/idempotent/anti-rejeu; refund autorisé historique; print exactly-once/recovery; SMTP accepted→delivered.
+- [ ] **GitHub admin:** protéger main et required checks; branch API protected=false, rulesets [], détails branch-protection 403.
+- [ ] **Candidate #96:** revue formelle exacte du HEAD 9b93a2a; CI 2/2 + navigateur 72/72 local-only ne valent pas preuve production; P0 candidat SKIPPED.
+- [ ] **Docs PR #97:** conserver DRAFT/UNMERGED; cycle 8 ajouté sur la branche existante seulement; vérifier la CI exacte du nouveau HEAD et garder le P0 docs SKIPPED comme attendu.
+- [ ] **Drive:** append-only dans le journal PPP et le journal global; ne pas modifier la fiche maître historique ni Catalogue v3 historique.
+
+
 ## PPP — actions après cycle 7 — 14 décembre 2026
 
 - [ ] **Matt / owner — Noël catalogue:** decide hide service-traiteur-noel from mobile until sellable Clover mapping exists, or approve exact item/category/price/modifiers. Public page still shows $434.88 Add; structured parity last measured 173/174.

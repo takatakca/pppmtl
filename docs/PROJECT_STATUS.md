@@ -1,3 +1,13 @@
+## PPP — statut courant / cycle 8 — 14 décembre 2026, 04:35–04:42 HNE
+
+**HOLD / NO-GO / production 0/6.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI 49232512427 SUCCESS 2/2; `main` protected=false, rulesets `[]`, protection detail 403. PR #96 reste OPEN/DRAFT/UNMERGED au HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`, compare main→head 6/0 et 23 chemins; CI 49233774173 SUCCESS 2/2, QA navigateur 49233774239 72/72 local-only, P0 candidat SKIPPED. PR #97 documentaire reste OPEN/DRAFT/UNMERGED au HEAD de départ `a90fd70086f60e5256f6f0c9216d08ff11255a48`, 7 fichiers docs seulement, CI 49253201391 SUCCESS 2/2, P0 docs SKIPPED.
+
+P0 frais [48892512200 attempt45](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/45), job 151539575426 : 10/10 GET200, mais apex/www servent `ae555f102112fd0a69e0fa07660c889e158552e5`, pas main; host parity true, exact-main false, deux échecs SHA, aucun déploiement. Compare runtime→main : 20 ahead/0 behind, sept chemins docs seulement, aucun delta app.
+
+Catalogue frais [49210563517 attempt5](https://github.com/takatakca/pppmtl/actions/runs/49210563517/attempts/5), job 151540155316 : 16/16 GET200, Clover 195 items/18 catégories/226 groupes, 173 vendables attendus, mobile 174/17 catégories, parité 173/174 sur apex et www; `service-traiteur-noel` absent Clover vendable mais offert mobile. SHA runtime stable avant/après. Tests offline du validateur verts; probe LIVE échoue sur les deux offres inattendues.
+
+Propriétaire : décisions Noël/SEO/adresses/heures/prix/canaux/IDs + approbation SHA/rollback. Opérateur : snapshot Coolify read-only et preuves historiques DB/RLS/backup/restore/Clover/webhook/refund/print/SMTP. Admin GitHub : protéger main/required checks. Aucun merge/deploy/restart/transaction/email/achat/reset/logout.
+
 ## PPP — statut courant / cycle 7 — 14 décembre 2026, 04:10–04:16 HNE
 
 **HOLD / NON FINALISÉ / production 0/6.** Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63, CI 49232512427 SUCCESS 2/2. Fresh P0 attempt44 job 151524202474: 10/10 anonymous GET200 on apex/www, but both serve ae555f102112fd0a69e0fa07660c889e158552e5 instead of expected main; exactly two SHA failures; no deploy. Runtime→main +20/0, seven docs-only paths, no app source delta, exact SHA gate still fails.
