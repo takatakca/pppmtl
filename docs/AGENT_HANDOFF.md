@@ -1,3 +1,15 @@
+## PPP — cycle 6 handoff — 14 décembre 2026, 03:32–03:42 HNE
+
+**HOLD / NOT FINALIZED.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2. Fresh P0 [attempt43](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/43), job 151499699185: 10/10 anonymous GET200 across apex/www for health, orders, support, Saint-Léonard and OOEUF; both hosts serve `ae555f102112fd0a69e0fa07660c889e158552e5`, not main; apex/www parity true; exact main release false; two SHA-only failures; no deploy. Fresh public menu still shows 17 categories/174 products and service-traiteur-NOEL 434.88$ Add; Saint-Léonard says online ordering unavailable here.
+
+PR #96 remains OPEN/DRAFT/UNMERGED with exact CI 49233774173 SUCCESS 2/2 and browser 49233774239 SUCCESS 72/72 local-only; P0 candidate SKIPPED; owner SEO metadata review remains unresolved. PR #97 remains OPEN/DRAFT/UNMERGED, docs-only branch; previous HEAD 32088696273971bca28150bf491e927b2bbc9221 CI 49244988605 SUCCESS 2/2 and P0 docs 49244988645 SKIPPED. This update is docs-only; main untouched.
+
+Production remains **0/6**. Exact owner/operator gates: Matt decides mobile-only Noël offer or approved Clover mapping; Matt approves/rejects franchise SEO claims; Matt confirms prices/photos/hours/channels/store IDs and authorizes exact release + rollback; Coolify operator supplies redacted read-only active-release/rollback and DB/RLS/backup/outbox/webhook/print/SMTP evidence; GitHub admin protects main and required checks. No evidence supplied for any of the six operational production gates. Drive PPP journal and master document were successfully read in this session; this is scoped to these documents only, not a general Workspace status.
+
+No merge, deployment, restart, order, payment, refund, print, email, purchase, reset, secret, DNS, merchant write or PII.
+
+---
+
 ## PPP — cycle 2 / relève mise à jour — 14 décembre 2026, 03:25 HNE
 
 **HOLD / NOT FINALIZED.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2. P0 attempt42 reste 10/10 GET200 mais les deux domaines servent runtime `ae555f102112fd0a69e0fa07660c889e158552e5`, pas main; seulement deux mismatches SHA. Fallback deploy [49234797226](https://github.com/takatakca/pppmtl/actions/runs/49234797226) SKIPPED; aucun snapshot natif Coolify.

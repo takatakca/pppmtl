@@ -1,3 +1,13 @@
+## PPP — release proof / cycle 6 — 14 décembre 2026, 03:32–03:42 HNE
+
+- [P0 attempt43](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/43), job 151499699185: 10/10 anonymous GET200 across apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Both hosts serve `ae555f102112fd0a69e0fa07660c889e158552e5`; expected main is `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`. Host parity true; main release match false; exactly two SHA failures. No deployment.
+- Main CI 49232512427 SUCCESS 2/2. Fallback 49243649093 SKIPPED. PR #96 candidate CI 49233774173 SUCCESS 2/2 and browser 49233774239 SUCCESS 72/72 local-only; candidate P0 49233774184 SKIPPED. PR #97 docs CI on previous head 49244988605 SUCCESS 2/2; docs P0 49244988645 SKIPPED.
+- Public menu remains 17 categories / 174 products and still exposes `service traiteur NOEL` 434.88$ Add. Saint-Léonard public page says direct online ordering unavailable. The structured catalogue discrepancy remains last proven at 173/174 (run 49210563517 attempt4); fresh HTML confirms the visible Noël offer, not a new Clover count.
+- Do not run fallback, deploy manually or restart. Release remains blocked on Matt's explicit SHA/release/rollback authorization and a redacted Coolify operator snapshot. Do not send candidate SHA to production. Candidate preview P0 requires an owner-approved non-production preview and a distinct GET-only probe.
+- Production evidence remains 0/6; no read-only operator package supplied. No merge/deploy/restart/production mutation.
+
+---
+
 ## PPP — release evidence fleet pass — 14 décembre 2026, 02:45 EST
 
 - Strict P0 attempt42 [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/42): 10/10 anonymous GET200 on apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf; apex/www SHA equal; expected main 97c65d2, served ae555f102112fd0a69e0fa07660c889e158552e5; 2 SHA failures; no deployment.

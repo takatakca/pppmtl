@@ -1,3 +1,13 @@
+## PPP — statut courant / cycle 6 — 14 décembre 2026, 03:32–03:42 HNE
+
+**HOLD / NON FINALISÉ / production 0/6.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI 49232512427 SUCCESS 2/2. Fresh P0 attempt43 job 151499699185: 10/10 GET200 on apex/www, both hosts serve `ae555f102112fd0a69e0fa07660c889e158552e5`, not expected main; exactly two SHA mismatch failures. No deploy. Menu still 17 categories / 174 products with `service traiteur NOEL` 434.88$ Add; Saint-Léonard online direct ordering unavailable.
+
+PR #96 OPEN/DRAFT/UNMERGED, candidate 9b93a2a, CI 49233774173 2/2, browser QA 49233774239 72/72 local-only, P0 skipped; franchise meta SEO awaits owner decision. PR #97 OPEN/DRAFT/UNMERGED docs-only; previous head CI 49244988605 SUCCESS 2/2, P0 docs skipped. No merge/deployment.
+
+Owner gates: catalogue decision, SEO approval, branch facts + exact release/rollback authorization. Operator gate: redacted read-only Coolify active release/rollback and pre-existing DB/RLS/backup/restore/outbox/webhook/print/SMTP evidence. GitHub admin gate: main protection + required checks. Six production evidence gates remain 0/6. Target PPP Drive journal and master doc were readable in this session; do not repeat the older DISABLED_BY_ADMIN status for these two documents.
+
+---
+
 ## PPP — statut fleet pass — 14 décembre 2026, 02:25–02:45 EST
 
 **NOT FINALIZED / HOLD.** Main 97c65d2 CI 49232512427 SUCCESS 2/2. PR #96 head 9b93a2a, CI 49233774173 SUCCESS 2/2, browser 49233774239 72/72 local-only, P0 49233774184 SKIPPED. Strict public P0 attempt42 48892512200: 10/10 GET200 apex/www, route markers pass, but runtime SHA ae555f != expected main 97c65d2; PROBE_VALID=false. Catalogue 49210563517 attempt4 173/174 due mobile-only service-traiteur-noel. PR #97 docs-only CI 49237642446 SUCCESS 2/2, P0 skipped. Production gates 0/6. Owner approvals, preview candidate proof, Coolify snapshot, catalog decision, and production evidence remain open. No merge/deploy/production change/email/external message; inntime.ca untouched.

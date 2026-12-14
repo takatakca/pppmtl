@@ -1,3 +1,21 @@
+## PPP — file d'actions / cycle 6 — 14 décembre 2026, 03:32–03:42 HNE
+
+- [x] Sonde P0 anonyme tentative 43 [run 48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/43), job 151499699185 : 10/10 GET200 sur apex/www; les deux servent `ae555f102112fd0a69e0fa07660c889e158552e5` au lieu de main `97c65d2...`; deux échecs SHA seulement, aucun déploiement.
+- [x] Relecture publique [menu](https://pppmtl.com/menu) : 17 catégories / 174 produits; `service traiteur NOEL` 434,88 $ encore visible avec CTA Add.
+- [x] Relecture publique [Saint-Léonard](https://pppmtl.com/locations/saint-leonard) : ouvert 11 h–23 h, Uber Eats lié, commande directe en ligne indisponible.
+- [x] Vérifier PR #96 et PR #97 : les deux restent Draft / unmerged; PR #96 CI + QA locale 72/72, PR #97 docs CI 49244988605 SUCCESS 2/2 et P0 docs 49244988645 SKIPPED.
+- [ ] **Matt / owner — catalogue :** décider de masquer `service-traiteur-noel` du mobile ou approuver mapping Clover vendable exact; aucun changement avant décision.
+- [ ] **Matt / owner — SEO :** approuver/rejeter « loyal customer base » et « digital-first ordering ecosystem »; test SSR/meta/OG après décision.
+- [ ] **Matt / owner — release :** confirmer prix/photos/heures/canaux/store IDs et autoriser explicitement SHA + rollback.
+- [ ] **Opérateur Coolify :** snapshot read-only expurgé resource `r13hz1mmbi4eeoc6ssxbvxnv`, image/digest/container/readiness/events/rollback et preuves DB/RLS/backup/restore/outbox/webhook/print/SMTP préexistantes.
+- [ ] **Production 0/6 :** DB/RLS/backup-restore; Clover durable; webhook HMAC/idempotence; refund historique autorisé; impression exactly-once/recovery; SMTP accepted→delivered existant.
+- [ ] **GitHub admin :** protéger `main` et required checks; aucun changement effectué.
+- [x] **Drive journal :** document PPP et fiche maître lus avec succès dans cette session; journal à compléter en append-only puis read-back.
+
+Garder **HOLD / NON FINALISÉ**. Aucun merge, deploy, order, payment, refund, email, purchase, reset, secret, DNS ou merchant write.
+
+---
+
 ## PPP — file d'actions, état cycle 2 — 14 décembre 2026, 03:25 HNE
 
 - [x] Vérifier main exact `97c65d2e821c1a2b92012da0aa7b48d7afa78c63` + CI 49232512427: SUCCESS 2/2.
