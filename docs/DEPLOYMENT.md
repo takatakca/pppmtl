@@ -1,3 +1,13 @@
+## PPP release status — current main 14 December 2026, 08:29 HNE
+
+Current main 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Exact main CI [49294376425](https://github.com/takatakca/pppmtl/actions/runs/49294376425) SUCCESS2/2, including ephemeral PostgreSQL schema/tenant tests. Application candidate native build [49290239492](https://github.com/takatakca/pppmtl/actions/runs/49290239492) SUCCESS3/3, Android APK/AAB and iOS simulator artifacts uploaded. PR96 app fix merged at e3681d5; local candidate browser 72/72.
+
+Production exact check [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877): expected 3f86496, both /healthz endpoints serve ae555f, catalogues 174 include Noël orderable $434.88, hydrated live browser 12/48. DNS/TLS/HTTP/robots/sitemap healthy, no outage.
+
+Safe exact-main config diagnostic [49294375984](https://github.com/takatakca/pppmtl/actions/runs/49294375984): fallback switch false/unset, webhook secret missing, API token missing. Native Coolify GitHub App connection not exposed; no console, resource mapping, deployment events/logs, image digest or rollback snapshot. Do not activate fallback while native path unknown. Need authorized hosting operator to configure one approved route and provide redacted release evidence. Production proof 0/6; Drive admin-disabled.
+
+---
+
 ## PPP deployment — definitive current-head status, 14 December 2026, 08:27 HNE
 
 Current main SHA 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Main CI 49294376425 web job SUCCESS and PostgreSQL test suite steps all SUCCESS. Candidate native run 49290239492 SUCCESS including Android APK/AAB and iOS simulator artifacts; no store submit. PR98 CI 49294472933 SUCCESS2/2.
