@@ -143,7 +143,7 @@ def franchise_case(browser, mode, lang):
     ctx, page, blocked, errors = context_for(browser, mode, lang)
     try:
         location.visit(page, "/franchise", lang)
-        # Assert SEO metadata wiring without endorsing the owner-pending marketing copy.
+        # Check both SEO wiring and factual, location-qualified franchise copy.
         description = page.locator('meta[name="description"]')
         og_description = page.locator('meta[property="og:description"]')
         canonical = page.locator('link[rel="canonical"]')
@@ -153,8 +153,28 @@ def franchise_case(browser, mode, lang):
         expect(canonical).to_have_count(1)
         expect(og_url).to_have_count(1)
         assert page.title().strip(), "missing franchise document title"
-        assert (description.get_attribute("content") or "").strip(), "empty SEO description"
-        assert (og_description.get_attribute("content") or "").strip(), "empty Open Graph description"
+        seo_description = (description.get_attribute("content") or "").strip()
+        og_description_text = (og_description.get_attribute("content") or "").strip()
+        assert seo_description == (
+            "Explore PPP Pizzeria franchise opportunities. Review the restaurant concept, "
+            "current locations and ordering options available at each location."
+        ), "franchise SEO description is not the approved factual wording"
+        assert og_description_text == (
+            "Discover the PPP Pizzeria restaurant concept, current locations and "
+            "location-specific ordering options."
+        ), "franchise Open Graph description is not the approved factual wording"
+        main = page.locator("main")
+        visible_copy = (main.inner_text() or "").lower()
+        unsubstantiated = (
+            "loyal customer base",
+            "digital-first ordering ecosystem",
+            "already growing beyond a single neighbourhood",
+            "a proven kitchen model",
+            "people already crave",
+        )
+        assert not any(term in visible_copy for term in unsubstantiated), (
+            "unsubstantiated franchise claim found in visible copy"
+        )
         canonical_href = canonical.get_attribute("href") or ""
         assert urlsplit(canonical_href).path == "/franchise", "wrong franchise canonical path"
         assert og_url.get_attribute("content") == canonical_href, "Open Graph URL differs from canonical"
