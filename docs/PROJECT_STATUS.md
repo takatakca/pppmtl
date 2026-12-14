@@ -1,3 +1,8 @@
+## Po Poulet — read-back post-écriture (14 décembre 2026)
+
+PR #45 après les notes : dernier HEAD observé e91df28f9325785ef7f6729a565f486c5eb77566, OPEN/DRAFT/UNMERGED, mergeable=false, base 97c65d2e. Compare avec main c7b0e57e : 55 ahead / 28 behind, onze chemins documentaires seulement. Aucun résultat CI exact-head n’était présent au dernier contrôle; les anciens succès ne doivent pas être réutilisés. Statut NON FINALISÉ. Détails : docs/agent-notes/2026-12-14-po-poulet-angle-c-notes-ci-queue.md.
+
+
 ## Po Poulet — angle C status, 14 December 2026
 
 **NON FINALISÉ / P0.** GitHub CI green on main c7b0e57e (#49299355648) and current PR #45 head 157d50ac (#49245577481); requested historic SHA 592b89af also green (#49234678053). PR #45 is OPEN/DRAFT/UNMERGED and no longer aligned to main: 44 ahead / 28 behind, stale base 97c65d2, mergeable=false. Coolify diagnostic #49299355553 is SUCCESS but reports fallback=false_or_unset and missing GitHub webhook/API-token secrets; main deploy workflows #49299535230, #49302493952 and #49302684368 SKIPPED. Public GET-only proof #49245577536 SKIPPED.
