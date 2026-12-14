@@ -1,3 +1,11 @@
+## PPP Pizzeria — reprise 14 décembre 2026, 02 h 05 HNE
+
+**NON FINALISÉ à 100 %.** Le checkpoint complet est dans [la note du 14 décembre](agent-notes/2026-12-14-ppp-continuation-0205.md). Main au relevé 6e57d7bc9731f784998944eaf94e1c7755927d3f, branch API protected=false; CI exacte 49231981981 encore queued/pending, dernier fallback 49231987515 SKIPPED. Runtime public du dernier probe connu ae555f102112fd0a69e0fa07660c889e158552e5 sur apex/www; compare vers main = neuf commits, six fichiers documentation uniquement, pas de delta app, mais pas de SHA Git complet exact. Probe P0 attempt 39: 10/10 GET 200, SHA mismatch; attempts 40 + probe catalogue #90 attempt 4 queued. #96 est Draft/unmerged, CI 49231250124 SUCCESS, navigateur 49231250261 SUCCESS 72/72; candidate only, pas LIVE. #92/#94/#95 Draft et anciennes bases, ne pas sync/rebase/merge sans autorisation.
+
+Blocages : production 0/6 (DB/RLS/backup-restore, Clover durable, HMAC/replay, refund, impression exactly-once/recovery, SMTP); opérateur Coolify doit fournir le dossier read-only expurgé pour r13hz1mmbi4eeoc6ssxbvxnv; Matt confirme prix/photos/heures/canaux et autorise explicitement le SHA de publication; Workspace admin réactive Drive; GitHub admin active rulesets/required checks. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation revendiquée. Aucun courriel, achat, ordre, paiement, PII, reset, DNS, secret, deploy ou restart.
+
+---
+
 ## OOEUF NDG — relève 14 décembre 2026 — 01 h 55 HNE
 
 **NON FINALISÉ — divergence entre domaine officiel et source, SHA LIVE OOEUF inconnu.** Dépôt `takatakca/pppmtl`, main `825f71d220dd160d74e530db3515e0976e5a1be1`; CI exacte [49215634464](https://github.com/takatakca/pppmtl/actions/runs/49215634464) SUCCESS 2/2. PR #43 merged à `e286613cc65871e35b99a457d80560435e9ace7a`. Dernier workflow Coolify observé [49231360848](https://github.com/takatakca/pppmtl/actions/runs/49231360848) SKIPPED; aucun SHA runtime OOEUF fourni. Le runtime `ae555f...` reste le dernier SHA public prouvé sur `pppmtl.com`/`www.pppmtl.com` seulement, pas sur `ooeuf.ca`.
