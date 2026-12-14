@@ -1,0 +1,40 @@
+name: PPPMTL Coolify configuration diagnostic
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  configuration:
+    name: Report deployment switch and credential presence only
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Report non-secret fallback configuration without printing values
+        env:
+          DEPLOY_VIA_ACTIONS: ${{ vars.PPPMTL_DEPLOY_VIA_ACTIONS }}
+          DEPLOY_WEBHOOK: ${{ secrets.PPPMTL_COOLIFY_DEPLOY_WEBHOOK }}
+          API_TOKEN: ${{ secrets.PPPMTL_COOLIFY_API_TOKEN }}
+        shell: bash
+        run: |
+          set +x
+          if [[ "${DEPLOY_VIA_ACTIONS}" == "true" ]]; then
+            echo "COOLIFY_FALLBACK_SWITCH=true"
+          else
+            echo "COOLIFY_FALLBACK_SWITCH=false_or_unset"
+          fi
+          if [[ -n "${DEPLOY_WEBHOOK}" ]]; then
+            echo "COOLIFY_DEPLOY_WEBHOOK_SECRET=present"
+          else
+            echo "COOLIFY_DEPLOY_WEBHOOK_SECRET=missing"
+          fi
+          if [[ -n "${API_TOKEN}" ]]; then
+            echo "COOLIFY_API_TOKEN_SECRET=present"
+          else
+            echo "COOLIFY_API_TOKEN_SECRET=missing"
+          fi
+          echo "COOLIFY_NATIVE_GITHUB_APP=not_exposed_to_github_actions"
+          echo "No secret contents are printed; no HTTP request or deployment is performed."
