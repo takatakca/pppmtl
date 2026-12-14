@@ -70,4 +70,13 @@ Le dossier opérationnel reste 0/6. Les actions attendues restent inchangées : 
 
 ## Publication des notes — PR #97
 
-Cette relève documentaire est publiée en [PR #97](https://github.com/takatakca/pppmtl/pull/97), OPEN / DRAFT / UNMERGED, head 19b3ef3b304dac31e782f2a76bb1cf4874cfa2f1, base 97c65d2e821c1a2b92012da0aa7b48d7afa78c63. GitHub indique mergeable=false; ne pas fusionner. La PR contient uniquement les notes/handoff/status/queue/deployment/worklog, pas de source applicative. La base main a deux commits documentaires de plus que la branche de départ.
+Cette relève documentaire est publiée en [PR #97](https://github.com/takatakca/pppmtl/pull/97), OPEN / DRAFT / UNMERGED, base 97c65d2e821c1a2b92012da0aa7b48d7afa78c63. GitHub indique mergeable=false; le compare base→head est 12 ahead / 2 behind et les six fichiers du diff sont uniquement documentaires; ne pas fusionner. La PR contient uniquement les notes/handoff/status/queue/deployment/worklog, pas de source applicative. La base main a deux commits documentaires de plus que la branche de départ.
+
+## Dernier read-back — 14 décembre 2026, 02 h 08 HNE
+
+- Main demeure 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) terminée **SUCCESS 2/2**. Les deux jobs typecheck/lint/tests/build et PostgreSQL schema/tenant isolation ont réussi. Fallback Coolify [49232518663](https://github.com/takatakca/pppmtl/actions/runs/49232518663) **SKIPPED**.
+- Comparaisons de PR contre main 97c65d2 : #92 2 ahead / 17 behind; #94 3 ahead / 11 behind; #95 2 ahead / 11 behind; #96 1 ahead / 11 behind. Toutes sont diverged; aucune n'a été fusionnée/rebasée.
+- La PR de notes #97 reste OPEN / DRAFT / UNMERGED / mergeable=false; compare 12 ahead / 2 behind, six fichiers uniquement documentaires; checks PR spécifiques non encore publiés dans l'API de checks. Ne pas fusionner automatiquement.
+- Le read-back intégral ciblé de la note, AGENT_HANDOFF, PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT et WORKLOG confirme le statut, SHA, preuves, blockers, Google Drive disabled et lien PR #97.
+
+Ce read-back clôt la passe documentaire seulement; il ne certifie pas le runtime, les opérations privées ou le 100 % métier.
