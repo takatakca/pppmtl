@@ -2,7 +2,7 @@
 
 [PR #97](https://github.com/takatakca/pppmtl/pull/97) contient les notes de cette reprise; Draft, non fusionnée, non mergeable. Ne pas fusionner sans mise à niveau/revue de base.
 
-- [x] Vérifier main 97c65d2 et comparer runtime ae555f : 20 commits / 7 chemins docs seulement, zéro différence applicative; SHA exact non égal.
+- [x] Vérifier main 97c65d et CI 49232512427 SUCCESS 2/2; runtime ae555f: 20 commits / 7 chemins docs seulement, zéro différence applicative; SHA exact non égal.
 - [x] P0 attempt40 : 10/10 GET 200, deux hôtes même SHA ae555f, contrôle exact SHA échoue.
 - [x] Catalogue #90 attempt4 : validateur 10/10 tests; Clover 195 items/18 catégories/226 groupes vs attendu 173; mobile 174/17; seul écart Noël inattendu (absent Clover, présent mobile sur apex/www).
 - [x] #96 CI 2/2 et QA navigateur 72/72 sur candidat local only; 108 hero labels / 0 gap; mutation=0; aucun checkout/achat soumis.
