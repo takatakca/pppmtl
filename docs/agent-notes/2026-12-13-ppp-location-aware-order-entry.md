@@ -64,3 +64,14 @@ Spanish:
 ## Safety and release boundary
 
 No order, cart submission, payment, refund, merchant write, email, external send, purchase, secret, DNS, deploy, restart or production data access was performed. No branch was merged. The six production proof gates remain separate and open; this UI change does not certify checkout or production operations.
+
+## Defense-in-depth route guard (added after CTA audit)
+
+A repository-wide search for `to="/order"` found additional deep links outside the homepage hero. Rather than attempting to rewrite every secondary link, the order route itself now fails closed based on the selected restaurant. `src/routes/order.tsx` checks `canOrder(useSelectedRestaurantLocation())` before rendering the menu/cart ordering interface. A location that is not eligible sees a translated unavailable page with links to its own details and the location selector. This protects all legacy/secondary links to `/order`, including links from offers, account/help and other pages. Unit coverage now asserts `canOrder(NDG) === true` and `canOrder(Saint-Léonard) === false` as well as location-scoped marketplace links.
+
+Additional acceptance tests:
+- [ ] Direct navigation to `/order` with Saint-Léonard selected renders the unavailable page, not the NDG menu or cart.
+- [ ] A legacy deep link `/order?item=...` cannot bypass the route guard for non-direct locations.
+- [ ] NDG still renders the ordering interface.
+- [ ] Switching locations then navigating to `/order` respects the new selected location after state persistence.
+- [ ] Closed, temporarily closed and coming-soon locations all fail closed.
