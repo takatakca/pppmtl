@@ -1,3 +1,17 @@
+## PPP — statut vérifié — 14 décembre 2026
+
+**NON FINALISÉ / 100 % LIVE non prouvé.** Main `825f71d220dd160d74e530db3515e0976e5a1be1` CI 49215634464 SUCCESS 2/2. GET health apex/www retourne `status=ok` mais SHA servi `ae555f102112fd0a69e0fa07660c889e158552e5`; compare runtime→main +9 commits, sept fichiers documentaires seulement. Le code applicatif correspond, mais le SHA exact main ne sert pas. Coolify 49225890347 SKIPPED; pas de snapshot natif/rollback.
+
+Catalogue public : 17 catégories / 174 produits; `service traiteur NOEL` à 434,88 $ encore commandable visuellement. Offers 0; rewards non actifs; gift cards aperçu seulement; `/orders` reste à « Loading orders… »; Saint-Léonard est affiché 11–23 avec lien Uber Eats, sans commande directe annoncée. Privacy/data deletion accessibles mais datées du 21 novembre; suppression sans espagnol; `/terms.html` 404.
+
+PR actives non fusionnées : #88 catalogue, #90 audit GET/catalogue, #91 CTA/location, #92 candidat combiné (+2/−6 vs main), #94 traduction FR/EN/ES, #95 garde panier/checkout (CI exacte 2/2 mais P0 SKIPPED et QA interactive en attente), #85 juridique (6 ahead/30 behind). Ne pas dupliquer ni synchroniser les branches sans réconciliation et approbation.
+
+Benchmark direct : Pizza Expresso annonce 2 pour 1 permanent, 5 $ dès 30 $, livraison gratuite dans sa zone, familiaux 27,99–44,99 $, Mega 35,99–50,99 $, trios 13,99–19,99 $, ETA 30–45 min. PPP offers 0; aucune modification de prix sans marge approuvée.
+
+Production métier **0/6** : PostgreSQL/backup-restore; Clover durable; webhook signé/idempotent; remboursement; impression exactly-once/recovery; SMTP reçu. Détails, sources et prochaines actions dans `docs/agent-notes/2026-12-14-ppp-independent-fleet-pass.md`.
+
+---
+
 ## OOEUF NDG — contrôle de continuité 13 décembre 2026 — 23 h 53 HNE
 
 **NON FINALISÉ.** Main exact 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI exacte [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS. PR #43 merged à e286613cc65871e35b99a457d80560435e9ace7a. Depuis le runtime prouvé ae555f102112fd0a69e0fa07660c889e158552e5, compare = 3 commits ahead / 0 behind, sept documents seulement; aucun delta applicatif. Dernière sonde publique 16:07 HNE : 10/10 GET 200 apex/www mais SHA servi ae555f... et non le main actuel; aucun nouveau probe depuis. Le lecteur web ne peut pas ouvrir /healthz; fiche OOEUF consultée = crawl indiqué yesterday, pas preuve live.

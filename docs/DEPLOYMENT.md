@@ -1,3 +1,14 @@
+## PPP — preuve de release — 14 décembre 2026
+
+- Runtime direct GET apex et www `/healthz` : corps `status=ok`, commit `ae555f102112fd0a69e0fa07660c889e158552e5` sur les deux.
+- Main exact `825f71d220dd160d74e530db3515e0976e5a1be1`; CI [49215634464](https://github.com/takatakca/pppmtl/actions/runs/49215634464) SUCCESS 2/2.
+- Compare runtime→main : +9 commits / 0 behind; sept fichiers documentaires seulement, aucun fichier applicatif. SHA exact main non servi; code applicatif équivalent ne vaut pas preuve de release SHA exact.
+- Coolify workflow [49225890347](https://github.com/takatakca/pppmtl/actions/runs/49225890347) SKIPPED. Aucun accès natif aux événements/logs/image/conteneur actif; aucun snapshot de rollback. Ne pas relancer, redémarrer ou déployer pour contourner le SKIPPED.
+- #95 CI exacte 49225774287 SUCCESS 2/2, P0 49225774299 SKIPPED; #92 CI 49219531555 SUCCESS 2/2, P0 49219531570 SKIPPED; #94 CI 49223740597 SUCCESS 2/2, P0 49223740633 SKIPPED. Toutes ces PR restent drafts non fusionnées.
+- Avant publication : autorisation explicite de Matt sur le SHA candidat synchronisé + snapshot Coolify read-only expurgé et rollback; réconcilier #92/#95; après publication, GET strict exact SHA sur apex et www, puis QA publique des routes/catalogues. Aucun événement commercial ou paiement pour prouver les portes métier.
+
+---
+
 ## OOEUF NDG — vérification de publication 13 décembre 2026 — 23 h 53 HNE
 
 - Main exact 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS.

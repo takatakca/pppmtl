@@ -1,3 +1,20 @@
+## PPP — handoff indépendant — 14 décembre 2026
+
+**NON FINALISÉ — aucune certification 100 % LIVE.** Passe indépendante GET-only, sans duplication de la branche active #95 ni de l'audit #90.
+
+- Repo `takatakca/pppmtl`; main `825f71d220dd160d74e530db3515e0976e5a1be1`; CI [49215634464](https://github.com/takatakca/pppmtl/actions/runs/49215634464) SUCCESS 2/2.
+- Apex et www `/healthz` retournent `status=ok`, mais annoncent tous deux le SHA runtime `ae555f102112fd0a69e0fa07660c889e158552e5`. Compare runtime→main : +9/−0, sept fichiers docs seulement, aucun delta applicatif. Le code applicatif correspond, mais le SHA complet main n'est pas publié. Coolify [49225890347](https://github.com/takatakca/pppmtl/actions/runs/49225890347) SKIPPED; snapshot natif/rollback non obtenu.
+- #95 head `b76706bd78175cf2471300dc2b602951c571a2dc`, CI [49225774287](https://github.com/takatakca/pppmtl/actions/runs/49225774287) SUCCESS 2/2; P0 [49225774299](https://github.com/takatakca/pppmtl/actions/runs/49225774299) SKIPPED; QA interactive en attente. Continuer cette branche, ne pas la dupliquer.
+- #92 `d236f298f691ce986f8f2bf4c040c4fe3758ec3f` : CI 49219531555 SUCCESS 2/2, P0 49219531570 SKIPPED, base historique 7cc84e; +2/−6 face à main. Pas de rebase/merge sans autorisation.
+- Public : 17 catégories/174 produits; `service traiteur NOEL` à 434,88 $ avec Add; `/orders` « Loading orders… »; offers 0; rewards et gift cards inactifs; Saint-Léonard ne propose qu'un lien Uber Eats; privacy/data-deletion publics mais vieux, `/terms.html` 404.
+- Benchmark Pizza Expresso : 2 pour 1 permanent, 5 $ dès 30 $, livraison gratuite dans la zone, combos famille 27,99–44,99 $, Mega 35,99–50,99 $, trios 13,99–19,99 $, délai annoncé 30–45 min. Ne pas copier les rabais sans marge approuvée.
+- Production métier **0/6** : PostgreSQL + backup/restore; commande/paiement Clover durables; webhook signé/idempotent; remboursement; impression exactly-once/recovery; SMTP livré/reçu.
+- Portes humaines : autorisation explicite de Matt pour le SHA candidat synchronisé et snapshot Coolify/rollback expurgé; preuves opérateur read-only; admin GitHub pour protéger main. Aucune action marchande, transaction, email, achat, reset, déconnexion, restart ou déploiement.
+
+Détail et sources dans `docs/agent-notes/2026-12-14-ppp-independent-fleet-pass.md`.
+
+---
+
 ## OOEUF NDG — relève courante 13 décembre 2026 — 23 h 53 HNE
 
 **NON FINALISÉ — aucune action destructive ou commerciale.** PR #43 est fusionnée (e286613cc65871e35b99a457d80560435e9ace7a). HEAD main 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI 49164287741 SUCCESS. Le runtime exact précédemment prouvé est ae555f102112fd0a69e0fa07660c889e158552e5; main a 3 commits docs-only d'avance, donc le SHA complet actuel n'est pas attesté en production. Dernière sonde 16:07 HNE : 10/10 GET 200 sur apex/www, SHA ancien sur les deux; comparaison SHA échoue uniquement. Pas de nouvelle sonde dans cette reprise. Uber Eats et DoorDash OOEUF restent live:false; footer marketplace partagé ambigu, Clover 6280 JS-only, validations propriétaires manquantes. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, aucune lecture/écriture possible. Matt a refusé le reset; ne jamais reset. Prochaines actions : owner PPP/UX tranche footer/déjeuners; Matt confirme Clover/Uber/DoorDash via portails; opérateur fournit snapshot Coolify strictement read-only; Workspace admin réactive Drive puis copie/read-back. Détail : docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md. Aucun email, achat, commande, paiement, merchant write, deploy ou restart.

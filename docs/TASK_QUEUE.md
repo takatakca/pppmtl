@@ -1,3 +1,21 @@
+## PPP — prochaine file d'actions — 14 décembre 2026
+
+- [ ] **PR #95 — QA intégrée sans transaction** : tête `b76706bd78175cf2471300dc2b602951c571a2dc`; CI 49225774287 SUCCESS 2/2; P0 49225774299 SKIPPED. Vérifier panier NDG → Saint-Léonard bloqué, deep-link /checkout bloqué, panier préservé, aucun placeOrder/RPC. Continuer la branche active, ne pas dupliquer.
+- [ ] **PR #92 — réconciliation obligatoire** : tête d236f298; base historique 7cc84e; +2/−6 vs main; CI 49219531555 SUCCESS 2/2; P0 49219531570 SKIPPED. Ne pas rebase/sync/merge sans autorisation explicite et résolution des fichiers partagés avec #95.
+- [ ] **Catalogue #88** : retirer Noël du flux vendable via chemin approuvé; vérifier 173/173 exact sur apex et www et anciens liens indisponibles. Ne pas toucher prix/catégorie Clover.
+- [ ] **Location #91** : QA interactive des CTAs, panier, canaux marketplace et sélection de succursale; aucune preuve de production encore.
+- [ ] **FR/EN/ES #94** : QA mobile et langues sur la tête exacte 94112163; CI 49223740597 SUCCESS 2/2, P0 SKIPPED.
+- [ ] **Loi 25 #85** : réconcilier la branche 6 ahead/30 behind sur main courant; vérifier privacy.html, data-deletion.html, lien footer et sitemap; ajouter les conditions d'utilisation manquantes; trois langues et revue propriétaire.
+- [ ] **Opérateur Coolify** : snapshot horodaté, expurgé, read-only (SHA/image/conteneur actif, mapping apex/www, health, events et rollback). Pas de restart/deploy.
+- [ ] **Opérateur / merchant** : preuves réelles préexistantes pour les 6 portes (PostgreSQL + restore, Clover durable, webhook signé/idempotent, refund, print-once/recovery, SMTP remis/reçu). Aucun événement simulé.
+- [ ] **GitHub admin** : protéger main et rendre les checks requis; API retourne protected=false.
+- [ ] **Offres / conversion** : examiner une offre à marge validée et une promesse de livraison transparente face à Pizza Expresso; ne pas copier 2-pour-1 ni réduire les prix sans approbation.
+- [ ] **Ratings** : réconcilier la note publique 4,0/21 synchronisée le 9 août avec l'index local 3,8/21.
+
+Aucun déploiement, transaction, email, reset ou action marchande n'a été réalisé. Maintenir NON FINALISÉ.
+
+---
+
 ## OOEUF NDG — actions P0 13 décembre 2026 — 23 h 53 HNE
 
 - [x] PR #43 fermée/fusionnée : e286613cc65871e35b99a457d80560435e9ace7a.
