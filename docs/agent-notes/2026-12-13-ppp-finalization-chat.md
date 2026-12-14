@@ -67,3 +67,33 @@ Non effectué : fusion/rebase/force-push, déploiement/restart, changement Cooli
 **Verdict : site public répond sur les dix routes testées; SHA exact main non servi; PR #88 prête côté CI mais encore Draft/non publiée; catalogue Noël et anciens liens à corriger en production; preuves métier 0/6. PPP NON FINALISÉE à 100 %.**
 
 — ChatGPT pour Taktak; note technique, aucune signature au nom de Matt.
+
+
+## Addendum — 13 décembre 2026, 21 h 05 HNE — vérification de reprise
+
+### CI et état GitHub
+- Main confirmé `7cc84e276b8323e09517a9ecbb91cae1c931620d`; CI exacte [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2. API GitHub rapporte `protected=false`, contrôles requis désactivés.
+- PR [#88](https://github.com/takatakca/pppmtl/pull/88) OPEN/DRAFT/UNMERGED, head `7c7ddeb67a328b00a54711225452eec24025d3c8`, CI exacte [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2. Compare main→head : 7 ahead / 1 behind. La comparaison inverse montre un seul commit main-only qui touche quatre documents : `docs/DEPLOYMENT.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md`; aucun code applicatif dans ce delta. PR #88 contient le correctif ItemSheet/cart et le snapshot Noël `available=false`, mais rien n'est publié.
+- Workflow Coolify [49172594068](https://github.com/takatakca/pppmtl/actions/runs/49172594068) SKIPPED. Main non protégé; aucun réglage modifié.
+
+### Preuve publique fraîche
+- Rejeu de la sonde anonyme GET-only [run 48892512200, attempt 36, job 151342048174](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151342048174), collecte 2026-12-14 02:05:39–02:05:41 UTC (13 décembre 21:05:39–21:05:41 HNE). Workflow `contents:read`, checkout sans credentials persistants, GET seulement.
+- Deux hôtes × cinq routes : 10/10 HTTP 200. `/healthz` : `status_ok=True`, même SHA servi `ae555f102112fd0a69e0fa07660c889e158552e5`; SHA main attendu `7cc84e276b8323e09517a9ecbb91cae1c931620d`. `APEX_WWW_SHA_MATCH=True`, `MAIN_RELEASE_MATCHES_BOTH=False`, `PROBE_VALID=False failures=2`. Les deux échecs sont uniquement les comparaisons SHA. Marqueurs /orders, support, Saint-Léonard et OOEUF conformes.
+- Le site répond sur les routes vérifiées, mais le SHA Git complet de main n'est pas servi. Pas de déploiement natif Coolify prouvé.
+
+### API / catalogue — limite
+- Aucune nouvelle lecture API directe n'a abouti dans cette passe : le lecteur Web n'ouvre pas les endpoints JSON et le conteneur n'a pas résolu les hôtes. Ce n'est pas une preuve de panne.
+- Dernier relevé API direct connu à 18:38 HNE, non renouvelé : Clover 195 articles/18 catégories/226 groupes; mobile 174 offres, 173/174 concordantes; service-traiteur-noel 434,88 $ absent du flux mais encore commandable; anciens liens clean-water et cheesecake-chocolat-chips problématiques. À traiter comme historique, non comme état API actuel.
+- Les captures Web de /menu n'étaient pas simultanées : pppmtl.com 173 produits (crawl de deux jours) et www.pppmtl.com 174 (crawl du jour); ne pas en déduire une différence LIVE.
+
+### Concurrent et implémentation utile
+- Pizza Pizza documente un menu/prix par adresse/succursale, livraison/ramassage; son application propose répétition de commande, suivi, commandes futures, adresses multiples sauvegardées et carte/heures. Sources officielles : https://www.pizzapizza.ca/store/653/delivery et https://play.google.com/store/apps/details?id=com.pizzapizza.production (mise à jour app 4 décembre 2026).
+- Opportunités PPP : clarté de la succursale/adresse, disponibilité par cuisine, offres groupées contrôlées par le catalogue, suivi et répétition. Fidélité à traiter avec prudence, Pizza Pizza annonçant la transition hors Club 11-11.
+- Implémentation utile déjà disponible dans PR #88 : garde de disponibilité par article/succursale et lien profond, suppression des contrôles Add/Choose Size pour les fiches indisponibles, conservation du panier mixte. CI verte, mais non publiée. Aucun deuxième correctif créé.
+
+### Portes restantes / décision
+- Production 0/6 : PostgreSQL/RLS/migrations/backup-restore; commande et paiement Clover durables; webhook HMAC/idempotence; remboursement rapproché; impression cuisine exactly-once/outbox/recovery; SMTP remis et reçu.
+- Snapshot opérateur Coolify expurgé toujours absent pour `r13hz1mmbi4eeoc6ssxbvxnv`. Matt doit approuver explicitement PR #88 et la séquence de publication/retour arrière. Protection main à examiner par l'admin.
+- Drive : journal technique natif mis à jour et relu à la révision `AIABs59adzcnr0IHhFTFAbWq8vo8rt71LYbGEg0TP9eVSxXzgNgR3oFVY_E9AZWLBbPJAdBwvtZgfWKj88ffgDgDAXfBmdaXyMQS4QHPgLE`. Fiche maître Markdown lue, non modifiée.
+
+**Aucun merge, déploiement, restart, commande, paiement, remboursement, mutation Clover/marketplace, email, achat, reset, déconnexion, secret/DNS. inntime.ca non touché. PPP NON FINALISÉE À 100 %.**
