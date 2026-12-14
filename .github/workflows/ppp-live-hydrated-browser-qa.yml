@@ -26,3 +26,14 @@ jobs:
       - name: Verify real public deep links with anonymous GET/HEAD only
         run: |
           "$RUNNER_TEMP/ppp-live-browser/bin/python" scripts/ppp_live_hydrated_browser_qa.py
+
+  transport-readonly:
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.head_ref == 'audit/ppp-live-hydrated-browser-20261214') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify public DNS, redirects, TLS, robots and sitemap (anonymous only)
+        run: python3 scripts/ppp_live_transport_probe.py
