@@ -184,6 +184,21 @@ describe("pre-launch checkout catalog isolation and bounded input", () => {
     notes: "",
   });
 
+  it("rejects the three retained Clover deep links before creating any order", () => {
+    for (const id of ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"]) {
+      const product = menuRepository.getItem(id);
+      if (!product || product.locationIds.length === 0) {
+        throw new Error(`Expected retained Clover product and location for ${id}`);
+      }
+      expect(product.isAvailable, id).toBe(false);
+      const request = requestFor(product);
+      expect(validateOrder(request).errors.map((error) => error.code), id).toContain(
+        "item_unavailable",
+      );
+      expect(createOrder(request).ok, id).toBe(false);
+    }
+  });
+
   it("rejects products that the merchant marked sold out before creating an order", () => {
     const product = availableProduct();
     const spy = vi
