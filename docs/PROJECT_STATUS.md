@@ -1,3 +1,11 @@
+## PPP Pizzeria — statut après fusion, 14 décembre 2026, 08 h 03 HNE
+
+**NON 100 % LIVE.** PR #96 merged to main `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Candidate CI 49290239482 SUCCESS 2/2, candidate local browser QA 49290239504 SUCCESS 72/72. Post-merge production runner 49291261675 still returns old health SHA `ae555f102112fd0a69e0fa07660c889e158552e5` on apex/www; mobile catalog still includes `service-traiteur-noel`; live hydrated result 12/48 (Clean Water, Cheesecake and Noël dialogs still include Add). DNS/TLS baseline valid: A 209.145.49.63 both, www CNAME apex, HTTP 307→HTTPS, HTTPS/health/robots/sitemap 200, Let's Encrypt certs SAN-valid to Jan 24 2027. No HSTS or CAA/DS record observed.
+
+Main CI 49291586664: DB test green; quality job queued. Native 49291586617 in progress. Enhanced transport compare `main` SHA and mobile stale IDs run 49291803262 queued. Coolify fallback prior-main 49291452327 skipped; no Coolify connector/session/logs/rollback. Drive admin-disabled. Production operational proofs still 0/6. Full detail in `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+
+---
+
 ## PPP production status — post-merge 14 décembre 2026, 07 h 58 HNE
 
 PR #96 merged to main at `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Exact candidate CI 49290239482 SUCCESS 2/2; isolated acceptance 49290239504 SUCCESS 72/72 local-candidate-only. Main CI 49291586664 and native build 49291586617 queued at this checkpoint. **This is not a live deployment certificate.** Last known live SHA ae555f...; previous exact probe 10/10 GET200 but both hosts served old SHA; catalogue 173/174; hydrated browser 12/48. Post-merge transport probe/health/catalogue/browser still outstanding. Coolify deployment route not confirmed, fallback skipped; production gates 0/6; Google Drive admin-disabled this session. See `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
