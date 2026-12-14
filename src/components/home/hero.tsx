@@ -84,36 +84,66 @@ export function Hero() {
             </p>
 
             {/* Mobile campaign strip — real product, real price, no wasted height */}
-            {topDeal && (
-              <Link
-                to="/order"
-                search={orderSearch({ item: topDeal.item.id })}
-                className="press-tap food-motion zoom-reveal mt-3 flex items-stretch gap-3 border border-primary/60 bg-card lg:hidden"
-              >
-                <MenuItemImage
-                  src={topDeal.item.image}
-                  alt={localizedName(topDeal.item, lang)}
-                  size="compact"
-                  priority
-                />
-                <span className="min-w-0 flex-1 py-2 pr-3">
-                  <span className="sale-pop inline-block origin-left bg-primary px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest text-primary-foreground">
-                    −{topDeal.percent}% {t("off", "de rabais", "de descuento")}
-                  </span>
-                  <span className="mt-1 line-clamp-1 block font-display text-lg uppercase leading-tight">
-                    {localizedName(topDeal.item, lang)}
-                  </span>
-                  <span className="mt-0.5 flex items-baseline gap-2">
-                    <span className="price-in font-display text-2xl leading-none text-flame">
-                      ${(topDeal.item.price as number).toFixed(2)}
+            {topDeal &&
+              (directOrderAvailable ? (
+                <Link
+                  to="/order"
+                  search={orderSearch({ item: topDeal.item.id })}
+                  className="press-tap food-motion zoom-reveal mt-3 flex items-stretch gap-3 border border-primary/60 bg-card lg:hidden"
+                >
+                  <MenuItemImage
+                    src={topDeal.item.image}
+                    alt={localizedName(topDeal.item, lang)}
+                    size="compact"
+                    priority
+                  />
+                  <span className="min-w-0 flex-1 py-2 pr-3">
+                    <span className="sale-pop inline-block origin-left bg-primary px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest text-primary-foreground">
+                      −{topDeal.percent}% {t("off", "de rabais", "de descuento")}
                     </span>
-                    <span className="text-xs text-muted-foreground line-through">
-                      ${(topDeal.item.compareAtPrice as number).toFixed(2)}
+                    <span className="mt-1 line-clamp-1 block font-display text-lg uppercase leading-tight">
+                      {localizedName(topDeal.item, lang)}
+                    </span>
+                    <span className="mt-0.5 flex items-baseline gap-2">
+                      <span className="price-in font-display text-2xl leading-none text-flame">
+                        ${(topDeal.item.price as number).toFixed(2)}
+                      </span>
+                      <span className="text-xs text-muted-foreground line-through">
+                        ${(topDeal.item.compareAtPrice as number).toFixed(2)}
+                      </span>
                     </span>
                   </span>
-                </span>
-              </Link>
-            )}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={openOrderSheet}
+                  className="press-tap food-motion zoom-reveal mt-3 flex w-full items-stretch gap-3 border border-primary/60 bg-card text-left lg:hidden"
+                >
+                  <MenuItemImage
+                    src={topDeal.item.image}
+                    alt={localizedName(topDeal.item, lang)}
+                    size="compact"
+                    priority
+                  />
+                  <span className="min-w-0 flex-1 py-2 pr-3">
+                    <span className="sale-pop inline-block origin-left bg-primary px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest text-primary-foreground">
+                      −{topDeal.percent}% {t("off", "de rabais", "de descuento")}
+                    </span>
+                    <span className="mt-1 line-clamp-1 block font-display text-lg uppercase leading-tight">
+                      {localizedName(topDeal.item, lang)}
+                    </span>
+                    <span className="mt-0.5 flex items-baseline gap-2">
+                      <span className="price-in font-display text-2xl leading-none text-flame">
+                        ${(topDeal.item.price as number).toFixed(2)}
+                      </span>
+                      <span className="text-xs text-muted-foreground line-through">
+                        ${(topDeal.item.compareAtPrice as number).toFixed(2)}
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              ))}
 
             {/* Order terminal — search, voice, mode and location on first screen */}
             <div
