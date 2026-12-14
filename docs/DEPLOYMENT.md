@@ -1,3 +1,9 @@
+# PPP — checkpoint déploiement angle C, 14 décembre 2026
+
+**NO-GO publication depuis cette passe.** Main `c7b0e57e6900cb9d60186d2e18b7bbec87a8164e`; CI exacte [49299355648](https://github.com/takatakca/pppmtl/actions/runs/49299355648) SUCCESS 2/2. Diagnostic [49299355553](https://github.com/takatakca/pppmtl/actions/runs/49299355553) SUCCESS; le workflow fallback est opt-in `PPPMTL_DEPLOY_VIA_ACTIONS == 'true'` avec deux secrets requis et impose la vérification du SHA; documentation interdit de l’exécuter en parallèle du Coolify GitHub App natif. L’état Coolify natif n’a pas été lu; aucun déploiement/restart/503 observé ici. Ne pas activer fallback tant que l’opérateur n’a pas fourni le snapshot natif/rollback. Décision Matt sur SHA + rollback obligatoire. Les résultats LIVE du commentaire [#37/7700871637](https://github.com/takatakca/pppmtl/issues/37#issuecomment-7700871637) sont historiques à 08:41 HNE et ne certifient pas le SHA main courant. Preuves opérationnelles : 0/6.
+
+---
+
 ## OOEUF NDG — publication / mapping domaine 14 décembre 2026 — 02 h 04 HNE
 
 - Main de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI `49231981981` PENDING; dernier deploy workflow [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) SKIPPED. Aucun deploy/restart ou accès Coolify natif.
