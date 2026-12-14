@@ -1,10 +1,12 @@
-## PPP Pizzeria — relève actualisée 14 décembre 2026, 02 h 07 HNE
+## PPP Pizzeria — mise à jour 14 décembre 2026, 02 h 24 HNE
 
-Notes publiées en [PR #97](https://github.com/takatakca/pppmtl/pull/97), Draft/non fusionnée/non mergeable; branche documentaire seulement.
+**NON FINALISÉ.** La PR [#96](https://github.com/takatakca/pppmtl/pull/96) a été synchronisée sur main `97c65d2` par merge commit à deux parents; nouveau HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`, 6 ahead / 0 behind, OPEN/DRAFT/UNMERGED/mergeable=true. CI exacte [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2; navigateur exact [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239) SUCCESS 72/72 (108 libellés, 0 gaps, loopback-only, mutation=0). P0 public candidat [49233774184](https://github.com/takatakca/pppmtl/actions/runs/49233774184) SKIPPED : aucun nouveau certificat LIVE.
 
-**NON FINALISÉ à 100 %.** Note de preuve : [PPP continuation, addendum 02 h 07](agent-notes/2026-12-14-ppp-continuation-0205.md). Main relevé 97c65d2e821c1a2b92012da0aa7b48d7afa78c63, protected=false; CI exacte 49232512427 SUCCESS 2/2; fallback 49232518663 SKIPPED. Runtime apex/www = ae555f102112fd0a69e0fa07660c889e158552e5 (10/10 GET 200, même SHA), et main est 20 commits documentaires en avance, aucun delta applicatif, mais le SHA exact ne correspond pas. P0 attempt41, attendu exact 97c65d2, échoue uniquement sur SHA (les deux hôtes servent ae555f); catalogue #90 attempt4 prouve l'offre mobile inattendue service-traiteur-noel sur les deux domaines (parité 173/174). #96 Draft/unmerged; CI 2/2, navigateur candidat local 72/72, pas LIVE. #92/#94/#95 Draft et divergentes; pas de merge/rebase/publication sans Matt.
+LIVE main inchangé : P0 attempt41 attendait 97c65d2 mais apex/www servent ae555f, 10/10 GET200; 2 SHA mismatch seulement. Catalogue [49210563517 attempt4](https://github.com/takatakca/pppmtl/actions/runs/49210563517/attempts/4) Clover 195 vs attendu 173, mobile 174; Noël inattendu reste mobile-only sur apex/www. Correction candidate validée par test, pas prouvée LIVE. Revue #96 [7691295056](https://github.com/takatakca/pppmtl/pull/96#issuecomment-7691295056): meta SEO « loyal customer base »/« digital-first ordering ecosystem » non couverte par QA, validation propriétaire et test SSR requis.
 
-Production 0/6. Opérateur Coolify : dossier read-only expurgé pour r13hz1mmbi4eeoc6ssxbvxnv. Matt : prix/photo/heures/canaux et autorisation explicite du SHA de release. Workspace admin : Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, aucune synchro. GitHub admin : activer protection de main et checks requis. Aucun email, achat, commande, paiement, refund, PII, reset, DNS, secret, deploy ou restart.
+Production 0/6; pas de snapshot opérateur Coolify; Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; main protected=false. Opérateur: preuves redacted read-only ressource r13hz1mmbi4eeoc6ssxbvxnv. Matt: décisions de prix/photos/heures/canaux et approbation release. Workspace admin: autoriser Drive. GitHub admin: protections et required checks. Aucun merge, deploy, restart, achat, ordre, paiement, email ou PII.
+
+Détail : [note de reprise PPP](agent-notes/2026-12-14-ppp-continuation-0205.md).
 
 ---
 
