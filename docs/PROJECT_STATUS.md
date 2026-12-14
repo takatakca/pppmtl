@@ -1,3 +1,11 @@
+## PPP Pizzeria — source complete / live blocked — 14 December 2026, 08:29 HNE
+
+Current main 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Main CI 49294376425 SUCCESS2/2; candidate native 49290239492 SUCCESS3/3 (Android APK/AAB, iOS simulator build artifacts); app release PR96 merged at e3681d5; candidate integrated browser QA72/72 local-only. Fresh live audit 49294472877 remains red: production serves old ae555f on both hosts; mobile catalog 174 includes Noel orderable $434.88; hydrated browser 12/48.
+
+Fallback diagnostic 49294375984 confirms switch false/unset, webhook missing and API-token secret missing; native Coolify path is not exposed. DNS/TLS/HTTP/robots/sitemap healthy. Deployment hard blocker; do not enable fallback blindly. Drive admin-disabled, operational production proof 0/6. Full evidence in successor audit note.
+
+---
+
 ## PPP Pizzeria — latest verified disposition, 14 December 2026, 08:27 HNE
 
 **NOT 100% LIVE.** Current main 3f86496e5b45fa9e58a41ec31c0eed409b904ea8; app changes merged e3681d5, later main commits are docs/workflow only. Exact current main CI 49294376425 web job SUCCESS and PostgreSQL test steps SUCCESS; PR98 audit CI 49294472933 SUCCESS2/2. Candidate native build 49290239492 SUCCESS including Android APK/AAB + iOS simulator build artifacts.
