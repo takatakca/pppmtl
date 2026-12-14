@@ -1,3 +1,11 @@
+## Po Poulet — angle C status, 14 December 2026
+
+**NON FINALISÉ / P0.** GitHub CI green on main c7b0e57e (#49299355648) and current PR #45 head 157d50ac (#49245577481); requested historic SHA 592b89af also green (#49234678053). PR #45 is OPEN/DRAFT/UNMERGED and no longer aligned to main: 44 ahead / 28 behind, stale base 97c65d2, mergeable=false. Coolify diagnostic #49299355553 is SUCCESS but reports fallback=false_or_unset and missing GitHub webhook/API-token secrets; main deploy workflows #49299535230, #49302493952 and #49302684368 SKIPPED. Public GET-only proof #49245577536 SKIPPED.
+
+Public /order says Commander NDG with 17 categories while footer identifies Po Poulet Saint-Léonard at 5839 Rue Jean-Talon E; public home still mentions Po Poulet NDG and direct ordering from Somerled. Both location pages use Bin Molle & Bin Dure titles. Source/tests remain Saint-Léonard-only; 34494017 stays live:false and 27982486 is prohibited. Uber storefront identity is unapproved; no real order or payment tested. Coolify native release/SHA and merchant conformity remain unverified. Drive unavailable admin-side; no sync.
+
+Details and 18 read-only cycles: [angle C audit note](agent-notes/2026-12-14-po-poulet-angle-c-notes-ci-queue.md).
+
 ## Po Poulet — cycle 4 : nouvelle preuve publique et cohérence source (14 décembre 2026, 03 h 34 HNE)
 
 **P0 NON FINALISÉ — aucun changement applicatif ou marchand.** La relecture publique du 14 décembre confirme que le rendu apex reste incohérent avec le contrat de marque dans main : la page d'accueil affiche 193 articles, mentionne « Po Poulet NDG » et promet une commande directe depuis Somerled; `/order` affiche « Commander NDG » et 17 catégories, alors que le pied de page identifie Po Poulet Saint-Léonard au 5839 Jean-Talon; les fiches NDG et Saint-Léonard sont nommées « Bin Molle & Bin Dure ». Le lien Uber de Saint-Léonard mène bien à un storefront du même nom, à l'adresse du 5839, 11 h–23 h; le site indique « Livraison non disponible » et demande de saisir une adresse, ce qui n'a pas été fait. Aucun panier, checkout, adresse, commande ou paiement n'a été tenté.
