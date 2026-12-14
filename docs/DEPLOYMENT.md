@@ -1,3 +1,9 @@
+## PPP deployment post-merge reality — 14 December 2026, 08:07 HNE
+
+Main SHA e3681d5881a2e3fa691f45988eda38ff341c79b9; main CI 49291586664 SUCCESS 2/2. Production is still on ae555f: enhanced probe 49291803262 expected e368 but both hosts served ae555f; catalog 174 items includes Noël orderable $434.88; release exact/catalog checks 0/4; live browser 12/48. DNS A 209.145.49.63 both; www CNAME apex; HTTP 307 to HTTPS; HTTPS/health/robots/sitemap 200; Let's Encrypt YR2 TLS1.3 SAN-valid to Jan 24 2027. Eight fallback Coolify runs skipped. Workflow requires repository variable PPPMTL_DEPLOY_VIA_ACTIONS=true plus deploy webhook/API token secrets. No native Coolify connector/session, resource mapping, deploy event/logs or rollback snapshot available in this chat; do not trigger fallback blindly. No evidence of a successful production release. Operational proofs 0/6; Drive admin-disabled.
+
+---
+
 ## PPP post-merge deployment reality — 14 décembre 2026, 08 h 03 HNE
 
 - Main merge SHA `e3681d5881a2e3fa691f45988eda38ff341c79b9`; candidate exact CI 49290239482 SUCCESS 2/2; isolated browser 49290239504 SUCCESS 72/72 local-only.
