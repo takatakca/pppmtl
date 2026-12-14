@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import socket
 import ssl
+import subprocess
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError, URLError
@@ -140,9 +141,100 @@ def http_probe(url: str, method: str, read_body: bool = False) -> None:
         emit("http_error", url=url, method=method, error=f"{type(exc).__name__}: {exc}")
 
 
+
+def current_main_sha() -> str | None:
+    try:
+        result = subprocess.run(
+            ["git", "ls-remote", "https://github.com/takatakca/pppmtl.git", "refs/heads/main"],
+            check=True, capture_output=True, text=True, timeout=20,
+        )
+        sha = result.stdout.split()[0].lower()
+        if len(sha) != 40 or any(char not in "0123456789abcdef" for char in sha):
+            raise ValueError(f"unexpected ls-remote output: {result.stdout[:200]}")
+        emit("expected_main", sha=sha)
+        return sha
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError) as exc:
+        emit("expected_main_error", error=f"{type(exc).__name__}: {exc}")
+        return None
+
+
+def health_commit_probe(host: str, expected_sha: str | None) -> bool:
+    request = Request(
+        f"https://{host}/healthz",
+        headers={"Accept": "application/json", "User-Agent": UA},
+        method="GET",
+    )
+    try:
+        with OPENER.open(request, timeout=20) as response:
+            payload = json.loads(response.read(100_000))
+            actual = str(payload.get("commit", "")).lower()
+            ok = (
+                response.status == 200
+                and payload.get("status") == "ok"
+                and payload.get("service") == "pppmtl"
+                and bool(expected_sha)
+                and actual == expected_sha
+            )
+            emit(
+                "health_commit",
+                host=host,
+                http_status=response.status,
+                service=payload.get("service"),
+                status=payload.get("status"),
+                expected_sha=expected_sha,
+                served_sha=actual,
+                exact_sha_match=bool(expected_sha and actual == expected_sha),
+            )
+            return bool(ok)
+    except (HTTPError, URLError, OSError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        emit("health_commit_error", host=host, error=f"{type(exc).__name__}: {exc}")
+        return False
+
+
+def mobile_catalog_probe(host: str) -> bool:
+    request = Request(
+        f"https://{host}/api/mobile/v1/catalog",
+        headers={"Accept": "application/json", "User-Agent": UA},
+        method="GET",
+    )
+    try:
+        with OPENER.open(request, timeout=20) as response:
+            payload = json.loads(response.read(2_000_000))
+        items = payload.get("items")
+        if not isinstance(items, list):
+            raise ValueError("missing items array")
+        by_id = {item.get("id"): item for item in items if isinstance(item, dict)}
+        stale = ("clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel")
+        stale_present = {
+            item_id: {
+                "orderable": by_id[item_id].get("orderable"),
+                "price": by_id[item_id].get("price"),
+            }
+            for item_id in stale if item_id in by_id
+        }
+        positive = "7up" in by_id
+        ok = not stale_present and positive
+        emit(
+            "mobile_catalog",
+            host=host,
+            http_status=response.status,
+            item_count=len(items),
+            stale_items=stale_present,
+            positive_control_7up=positive,
+            stale_items_absent=not stale_present,
+        )
+        return bool(ok)
+    except (HTTPError, URLError, OSError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        emit("mobile_catalog_error", host=host, error=f"{type(exc).__name__}: {exc}")
+        return False
+
 def main() -> None:
     emit("start", utc=datetime.now(timezone.utc).isoformat(), scope="anonymous_public_only")
+    expected_sha = current_main_sha()
+    release_checks = []
     for host in HOSTS:
+        release_checks.append(health_commit_probe(host, expected_sha))
+        release_checks.append(mobile_catalog_probe(host))
         local_dns(host)
         for record in ("A", "AAAA", "CNAME"):
             dns_query(host, record)
@@ -154,7 +246,16 @@ def main() -> None:
         http_probe(f"https://{host}/sitemap.xml", "GET", read_body=True)
     for record in ("NS", "SOA", "MX", "CAA", "DS", "DNSKEY"):
         dns_query("pppmtl.com", record)
+    emit(
+        "release_probe_summary",
+        expected_main_sha=expected_sha,
+        passed=sum(release_checks),
+        total=len(release_checks),
+        release_exact_and_catalog_ok=bool(expected_sha and all(release_checks)),
+    )
     emit("complete", utc=datetime.now(timezone.utc).isoformat())
+    if not expected_sha or not all(release_checks):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
