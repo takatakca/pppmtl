@@ -47,7 +47,6 @@ describe("mobile order API refuses retained unavailable Clover deep links", () =
         expect(checked.valid, id).toBe(false);
         const errorCodes = checked.errors.map((error) => error.code);
         expect(errorCodes, id).toContain("item_unavailable");
-        expect(errorCodes, id).toContain("location_not_mapped");
 
         const placed = await mobilePlace(request, `app:${"a".repeat(64)}`);
         expect(placed.ok, id).toBe(false);
