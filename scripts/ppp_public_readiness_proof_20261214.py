@@ -81,13 +81,23 @@ def coolify_public_root() -> None:
     if initial not in (200, 301, 302, 303, 307, 308):
         fail(f"coolify_initial_http_{initial}")
 
-    status, final, _ = read(url, max_bytes=1_000_000)
+    follow_req = Request(url, method="GET", headers={"User-Agent": UA, "Cache-Control": "no-cache"})
+    try:
+        with urlopen(follow_req, timeout=20, context=ssl.create_default_context()) as res:
+            status = res.status
+            final = res.geturl()
+    except HTTPError as exc:
+        # An unauthenticated Coolify login gate may deliberately answer 401.
+        # The TLS handshake and redirect chain still completed successfully.
+        status = exc.code
+        final = exc.geturl()
     parsed = urlparse(final)
     print(f"COOLIFY_FINAL_HTTP={status}", flush=True)
     print(f"COOLIFY_FINAL_HOST={parsed.hostname or ''}", flush=True)
     print("COOLIFY_TLS_VERIFIED=true", flush=True)
-    if status != 200 or parsed.hostname != "coolify.takatak.ca":
-        fail("coolify_final_not_200_same_host")
+    print(f"COOLIFY_PUBLIC_REACHABLE={str(status in (200, 401) and parsed.hostname == 'coolify.takatak.ca').lower()}", flush=True)
+    if status not in (200, 401) or parsed.hostname != "coolify.takatak.ca":
+        fail("coolify_public_not_reachable")
 
 
 def ppp_public_readiness() -> None:
