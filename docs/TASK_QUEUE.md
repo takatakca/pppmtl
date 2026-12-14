@@ -1,3 +1,19 @@
+## PPP — file d'actions cycle 9 — 14 décembre 2026, 04:56–04:57 HNE
+
+- [x] PR #96 : meta description / OG / canonical / og:url structure added to the six franchise browser cases; commit 40bfd5d; CI 49259533098 SUCCESS 2/2; browser QA 49259533019 pending at checkpoint.
+- [x] P0 attempt46 : 10/10 GET200 apex/www; both serve ae555f, not main 97c65d2; two SHA-only errors; no deploy.
+- [x] Catalogue attempt6 : 16/16 GET200; 10 offline fixture tests pass; 173/174; service-traiteur-noel absent Clover vendable but present mobile on both hosts.
+- [x] Compare runtime→main : 20 commits, 7 doc-only files, no app/source diff; strict exact SHA gate still fails.
+- [ ] Await exact-head browser QA #96 49259533019, record result.
+- [ ] Matt: Noël mapping, franchise SEO claims, branch facts, release SHA + rollback authorization.
+- [ ] Coolify operator: redacted read-only active release/rollback and existing DB/RLS/backup/restore/outbox/webhook/print/SMTP evidence.
+- [ ] GitHub admin: protect main and required checks.
+- [ ] Production evidence remains 0/6.
+
+No merge, deploy, restart, email, purchase, order, payment, refund, print, reset, secret, DNS, logout or merchant write.
+
+---
+
 ## PPP — actions après cycle 8 — 14 décembre 2026
 
 - [ ] **Matt / owner — Noël catalogue:** décider de masquer service-traiteur-noel du mobile jusqu'à un mapping Clover vendable, ou approuver item/catégorie/prix/modificateurs exacts. Sonde attempt5 confirme live_offer=false et mobile_offer=true sur apex/www; parité 173/174.

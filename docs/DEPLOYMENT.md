@@ -1,3 +1,15 @@
+## PPP — release proof cycle 9 — 14 décembre 2026, 04:56–04:57 HNE
+
+P0 attempt46: 10/10 anonymous GET200 apex/www, both serve ae555f102112fd0a69e0fa07660c889e158552e5 instead of expected main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; parity true, exact main false, two SHA-only failures, no deployment. Runtime→main compare: 20 commits, seven documentation-only paths, no application source diff. This explains the SHA difference at the Git source level but does not satisfy the strict exact-main release check.
+
+Catalogue attempt6: 16/16 GET200, Clover 195/18/226, expected 173 sellable, mobile174, exact173/174; service-traiteur-noel live false/mobile true on apex/www. Offline fixture tests 10/10 PASS. Deep links are HTML GET only, not hydrated browser proof.
+
+Candidate #96 new commit 40bfd5d2126fcb571a15777477f0c572b0223872: SEO meta/canonical structural browser assertions added; CI 49259533098 SUCCESS 2/2; integrated QA 49259533019 pending at checkpoint. P0 candidate 49259533026 SKIPPED. Candidate remains draft and not published.
+
+Deploy fallback 49258045817 SKIPPED by its workflow gate; no webhook POST was sent and no Coolify 503 was observed by this workflow. Do not manually deploy/restart. Production 0/6.
+
+---
+
 ## PPP — preuve de release / cycle 8 — 14 décembre 2026, 04:35–04:42 HNE
 
 - P0 [attempt45](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/45), job 151539575426, 09:39:52Z : 10/10 anonymous GET200 sur apex/www pour /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Les deux health responses servent `ae555f102112fd0a69e0fa07660c889e158552e5`; main attendu `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`. Host parity true, exact-main false, deux SHA failures, no deploy.

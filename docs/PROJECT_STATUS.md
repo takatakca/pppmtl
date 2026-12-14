@@ -1,3 +1,9 @@
+## PPP — statut cycle 9 — 14 décembre 2026, 04:56–04:57 HNE
+
+**HOLD / NO-GO / NON FINALISÉ à 100 % LIVE.** Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63, protected=false. P0 attempt46 10/10 GET200 but runtime ae555f on both hosts, exact-main false (two SHA mismatches). Runtime→main Git compare 20 commits / 7 docs-only paths, no application source diff; strict exact SHA remains unproven. Catalogue attempt6 16/16 GET200, 173/174, Noël mobile-only. PR #96 candidate commit 40bfd5d added structural franchise SEO meta assertions; CI 49259533098 SUCCESS 2/2; browser QA 49259533019 pending. PR #97 remains docs-only, draft and unmerged. Coolify fallback 49258045817 skipped by workflow gate; no deploy call and no observed 503 in that workflow. Production 0/6. Owner and operator decisions/evidence remain required.
+
+---
+
 ## PPP — statut courant / cycle 8 — 14 décembre 2026, 04:35–04:42 HNE
 
 **HOLD / NO-GO / production 0/6.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI 49232512427 SUCCESS 2/2; `main` protected=false, rulesets `[]`, protection detail 403. PR #96 reste OPEN/DRAFT/UNMERGED au HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`, compare main→head 6/0 et 23 chemins; CI 49233774173 SUCCESS 2/2, QA navigateur 49233774239 72/72 local-only, P0 candidat SKIPPED. PR #97 documentaire reste OPEN/DRAFT/UNMERGED au HEAD de départ `a90fd70086f60e5256f6f0c9216d08ff11255a48`, 7 fichiers docs seulement, CI 49253201391 SUCCESS 2/2, P0 docs SKIPPED.
