@@ -1,3 +1,9 @@
+## PPP P0 — post-merge deployment gate — 14 December 2026, 08:07 HNE
+
+1. Main merge e3681d5881a2e3fa691f45988eda38ff341c79b9 and main CI 49291586664 SUCCESS 2/2. 2. Production still serves ae555f on apex/www; mobile 174 rows includes Noël orderable $434.88; exact probe 49291803262 release checks 0/4; browser 12/48. 3. Eight Coolify fallback runs on e368 are skipped; the workflow requires PPPMTL_DEPLOY_VIA_ACTIONS=true and deploy webhook/API token secrets. Obtain the authorized native Coolify resource mapping, events/logs, image SHA/digest and rollback snapshot. Do not enable duplicate deployment. 4. After one deployment, rerun exact health SHA, 173/173 catalog, and hydrated browser 48/48. 5. Production proofs remain 0/6: PostgreSQL/RLS/backup-restore, durable Clover, signed webhook/replay, refund, exactly-once print/recovery, existing delivered SMTP trace. 6. Google Drive remains admin-disabled.
+
+---
+
 ## PPP — P0 post-merge LIVE recovery — 14 décembre 2026, 08 h 03 HNE
 
 1. Read exact post-merge main CI [49291586664] and native build [49291586617]. DB job main has succeeded; quality/native steps continue.
