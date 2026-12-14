@@ -1,3 +1,9 @@
+## PPP — recette intégrée isolée #92/#95/#94 — 14 décembre 2026
+
+CI #95 exacte verte. Candidat de recette à parent unique main, 18 blobs vérifiés, scripts navigateur isolés. Voir `docs/agent-notes/2026-12-14-ppp-integrated-92-95-94.md` ; CI et preuve navigateur à vérifier sur tête exacte; production 0/6. Aucun merge/déploiement/achat/paiement/reset/email. Relais #37 et Drive.
+
+---
+
 ## OOEUF NDG — relève courante 13 décembre 2026 — 23 h 53 HNE
 
 **NON FINALISÉ — aucune action destructive ou commerciale.** PR #43 est fusionnée (e286613cc65871e35b99a457d80560435e9ace7a). HEAD main 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI 49164287741 SUCCESS. Le runtime exact précédemment prouvé est ae555f102112fd0a69e0fa07660c889e158552e5; main a 3 commits docs-only d'avance, donc le SHA complet actuel n'est pas attesté en production. Dernière sonde 16:07 HNE : 10/10 GET 200 sur apex/www, SHA ancien sur les deux; comparaison SHA échoue uniquement. Pas de nouvelle sonde dans cette reprise. Uber Eats et DoorDash OOEUF restent live:false; footer marketplace partagé ambigu, Clover 6280 JS-only, validations propriétaires manquantes. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, aucune lecture/écriture possible. Matt a refusé le reset; ne jamais reset. Prochaines actions : owner PPP/UX tranche footer/déjeuners; Matt confirme Clover/Uber/DoorDash via portails; opérateur fournit snapshot Coolify strictement read-only; Workspace admin réactive Drive puis copie/read-back. Détail : docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md. Aucun email, achat, commande, paiement, merchant write, deploy ou restart.

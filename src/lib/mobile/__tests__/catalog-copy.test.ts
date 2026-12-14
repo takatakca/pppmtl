@@ -5,6 +5,19 @@ import { cloverItemForSite } from "@/data/clover/overlay";
 
 describe("PPP mobile catalogue and website parity", () => {
   const catalog = mobileCatalog("https://pppmtl.com", { onlineOrdering: false, interac: false });
+  it("keeps the catering listing and its copy without selling it outside the public menu", () => {
+    const id = "service-traiteur-noel";
+    const row = cloverItemForSite(id)!;
+    const item = menuRepository.getItem(id)!;
+    expect(item.cloverItemId).toBe(row.id);
+    expect(item.price).toBe(row.price / 100);
+    expect(item.nameEs?.trim()).toBeTruthy();
+    expect(item.descriptionEs?.trim()).toBeTruthy();
+    const offered = row.available && row.categoryIds.length > 0;
+    expect(item.isAvailable).toBe(offered);
+    expect(menuRepository.getItems(null).some((dish) => dish.id === id)).toBe(offered);
+    expect(catalog.items.some((dish) => dish.id === id)).toBe(offered);
+  });
   it("preserves the French inventory, price and translated choices on the phone", () => {
     const items = menuRepository.getItems(null);
     expect(catalog.items.map((i) => i.id)).toEqual(items.map((i) => i.id));

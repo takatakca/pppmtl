@@ -42,6 +42,7 @@ const pillars = [
       d: "A distinct, red-forward identity people already recognize and crave.",
     },
     fr: { t: "La marque", d: "Une identité rouge et distincte que les gens reconnaissent déjà." },
+    es: { t: "La marca", d: "Una identidad roja y distintiva que la gente ya reconoce." },
   },
   {
     en: {
@@ -52,25 +53,37 @@ const pillars = [
       t: "La nourriture",
       d: "Poulet rôti, pizza et poutine avec un système de recettes éprouvé.",
     },
+    es: {
+      t: "La comida",
+      d: "Pollo asado, pizza y poutine con un sistema de recetas probado.",
+    },
   },
   {
     en: {
       t: "The customer experience",
-      d: "Fast pickup, reliable delivery and a store people come back to.",
+      d: "Pickup and delivery options depend on the location.",
     },
     fr: {
       t: "L'expérience client",
-      d: "Cueillette rapide, livraison fiable et un commerce où l'on revient.",
+      d: "Les options de cueillette et de livraison varient selon la succursale.",
+    },
+    es: {
+      t: "La experiencia del cliente",
+      d: "Las opciones de recogida y entrega dependen de la sucursal.",
     },
   },
   {
     en: {
       t: "The digital system",
-      d: "Direct ordering, search, loyalty and account tools built in-house.",
+      d: "Menu search and ordering by location. Loyalty and account services are not yet fully available.",
     },
     fr: {
       t: "Le système numérique",
-      d: "Commande directe, recherche, fidélité et compte bâtis à l'interne.",
+      d: "Recherche du menu et commande par succursale. Les services de fidélité et de compte ne sont pas encore pleinement disponibles.",
+    },
+    es: {
+      t: "El sistema digital",
+      d: "Búsqueda del menú y pedidos por sucursal. Los servicios de fidelización y cuenta aún no están plenamente disponibles.",
     },
   },
   {
@@ -82,6 +95,10 @@ const pillars = [
       t: "Soutien",
       d: "Guides opérationnels et un système de menu pensé pour plusieurs emplacements.",
     },
+    es: {
+      t: "Asistencia",
+      d: "Guías operativas y un sistema de menú diseñado para varias sucursales.",
+    },
   },
   {
     en: {
@@ -91,6 +108,10 @@ const pillars = [
     fr: {
       t: "Expansion",
       d: "Déjà en croissance au-delà d'un seul quartier, avec plus de cuisines à venir.",
+    },
+    es: {
+      t: "Expansión",
+      d: "En crecimiento más allá de un solo barrio, con más cocinas previstas.",
     },
   },
 ];
@@ -111,17 +132,18 @@ function FranchisePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/90 to-background/60" />
           <Reveal className="relative mx-auto max-w-[70rem] px-3 py-14 sm:px-6 sm:py-20">
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              {t("Franchise", "Franchise")}
+              {t("Franchise", "Franchise", "Franquicia")}
             </p>
             <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] sm:text-8xl">
-              {t("Bring PPP to", "Amenez PPP dans")}
+              {t("Bring PPP to", "Amenez PPP dans", "Lleva PPP a")}
               <br />
-              <span className="text-flame">{t("your city", "votre ville")}</span>
+              <span className="text-flame">{t("your city", "votre ville", "tu ciudad")}</span>
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
               {t(
                 "A proven kitchen model, a brand people already crave, and an ordering ecosystem built for growth.",
                 "Un modèle de cuisine éprouvé, une marque déjà désirée et un écosystème de commande bâti pour la croissance.",
+                "Un modelo de cocina probado, una marca reconocida y un sistema de pedidos diseñado para crecer.",
               )}
             </p>
           </Reveal>
@@ -130,7 +152,7 @@ function FranchisePage() {
         <section className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6 lg:py-16">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {pillars.map((p, i) => {
-              const c = lang === "fr" ? p.fr : p.en;
+              const c = p[lang];
               return (
                 <Reveal key={c.t} delay={i * 60} className="border border-border bg-card p-5">
                   <Check className="h-4 w-4 text-primary" />
@@ -147,25 +169,30 @@ function FranchisePage() {
           <div className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6 lg:py-16">
             <Reveal>
               <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-                {t("Territory", "Territoire")}
+                {t("Territory", "Territoire", "Territorio")}
               </p>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
                 {t(
                   "Open, coming soon, and where we started",
                   "Ouvert, bientôt, et là où tout a commencé",
+                  "Abierto, próximamente y donde empezó todo",
                 )}
               </h2>
             </Reveal>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {[
-                { label: t("Open", "Ouvert"), rows: openLocations, dot: "bg-primary" },
                 {
-                  label: t("Coming soon", "Bientôt"),
+                  label: t("Open", "Ouvert", "Abierto"),
+                  rows: openLocations,
+                  dot: "bg-primary",
+                },
+                {
+                  label: t("Coming soon", "Bientôt", "Próximamente"),
                   rows: comingSoonLocations,
                   dot: "border border-primary bg-transparent",
                 },
                 {
-                  label: t("History", "Historique"),
+                  label: t("History", "Historique", "Historia"),
                   rows: pastLocations,
                   dot: "bg-muted-foreground/50",
                 },
