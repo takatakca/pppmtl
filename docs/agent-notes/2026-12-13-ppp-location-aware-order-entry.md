@@ -97,3 +97,8 @@ Completed a public-source direct competitor benchmark of Pizza Pizza. Detailed f
 ## Second CI correction checkpoint — 13 Dec 2026, 22:47 HNE
 
 Run 49206996440 on candidate code commit 77c1fcb18f0e69a711329eda2e4d862704fcb16e completed with Nitro build and TypeScript SUCCESS and PostgreSQL schema/tenant-isolation SUCCESS. Lint failed only on Prettier line width at hero.tsx line 24 and locations.ts line 298. Applied exact wrapping corrections: hero commit 592818db088b1d22b5e9326604954ffb8c332951; location registry commit 55f88420c05b40de2af59c65b395f5fb79967679. The GitHub workflow lookup for corrected code commit 55f8842 returned no run for pull_request or push; exact-head CI remains unverified. Browser QA not run. Do not release or merge.
+
+
+## Corrected application-code CI success — 13 Dec 2026, 22:49 HNE
+
+Application-code commit `55f88420c05b40de2af59c65b395f5fb79967679` passed [PPP CI 49207200192](https://github.com/takatakca/pppmtl/actions/runs/49207200192) SUCCESS 2/2. Verified Nitro build, TypeScript, ESLint, security/order/brand/integration tests; PostgreSQL schema, tenant isolation, atomic payments, worker leases and durable Clover order/courier dispatch tests. P0 anonymous release proof `49207200147` is SKIPPED on the unmerged PR and is not production proof. Later branch commits are documentation-only. PR #91 remains OPEN/DRAFT/UNMERGED; browser QA and LIVE release proof remain outstanding. No merge/deploy.
