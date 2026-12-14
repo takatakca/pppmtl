@@ -2,7 +2,7 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { canOrder } from "@/config/locations";
-import { orderingChannels } from "@/config/external-presence";
+import { orderingChannelsForLocation } from "@/lib/location-ordering";
 import { trackExternalOrder } from "@/lib/analytics";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -14,17 +14,7 @@ export function OrderYourWay() {
   const { t, openOrderSheet, openLocationSheet } = usePPP();
   const restaurant = useSelectedRestaurantLocation();
   const directOrderAvailable = canOrder(restaurant);
-  const locationMarketplaces = orderingChannels
-    .map((channel) => ({
-      ...channel,
-      orderingUrl:
-        channel.id === "uber_eats"
-          ? restaurant.ordering.uberEats
-          : channel.id === "doordash"
-            ? restaurant.ordering.doorDash
-            : restaurant.ordering.skip,
-    }))
-    .filter((channel) => channel.orderingUrl !== null);
+  const locationMarketplaces = orderingChannelsForLocation(restaurant);
 
   return (
     <section id="order-your-way" className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
