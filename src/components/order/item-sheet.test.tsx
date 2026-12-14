@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Lang } from "@/data/menu";
 import { menuRepository } from "@/lib/menu-repository";
+import { canAddCartLine } from "@/lib/cart";
 import { ItemSheet } from "./item-sheet";
 
 let lang: Lang = "en";
@@ -32,15 +33,19 @@ describe("Order links to retained menu items", () => {
     lang = locale;
     for (const id of ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"]) {
       const item = menuRepository.getItem(id)!;
-      // A saved link may outlive the current offer, even if the item later returns.
-      const stale = { ...item, isAvailable: false };
-      const html = renderToStaticMarkup(<ItemSheet item={stale} onClose={vi.fn()} />);
-      expect(html, id).toContain(notice);
-      expect(html).toContain(back);
-      expect(html).toContain('role="dialog"');
-      expect(html).toContain('aria-describedby="');
-      expect(html.match(/<button\b/g)).toHaveLength(1);
-      expect(html).not.toMatch(/<textarea|<input|\$\d/);
+      // Exercise the real retained deep-link item, not a test-only forced unavailable copy.
+      expect(item.isAvailable, id).toBe(false);
+      for (const selectedLocation of [null, "loc-ndg-somerled"]) {
+        locationId = selectedLocation;
+        expect(canAddCartLine(item, 1, {}, selectedLocation), id).toBe(false);
+        const html = renderToStaticMarkup(<ItemSheet item={item} onClose={vi.fn()} />);
+        expect(html, id).toContain(notice);
+        expect(html).toContain(back);
+        expect(html).toContain('role="dialog"');
+        expect(html).toContain('aria-describedby="');
+        expect(html.match(/<button\b/g)).toHaveLength(1);
+        expect(html).not.toMatch(/<textarea|<input|\$\d/);
+      }
     }
   });
 
