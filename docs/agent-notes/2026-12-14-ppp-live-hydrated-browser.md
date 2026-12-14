@@ -42,3 +42,10 @@ Le nouveau workflow dédié ne peut pas déclencher son premier événement pull
 - Un second run sur le même code a donné le même échec (run 49261927233). Les deux runs sont des GET/HEAD uniquement, sans authentification, achat, commande, paiement ou écriture.
 - La recette est améliorée pour le prochain run : imprimer le texte exact du dialogue, les labels de boutons, le nombre de CTA Add et de champs; bloquer explicitement Cookie/Authorization/Proxy-Authorization et compter toute tentative credentialed. Le job duplicatif de ci.yml est retiré; le workflow dédié reste le seul runner live, tandis que CI standard continue séparément.
 - La prochaine preuve devra déterminer si le texte diffère ou si un CTA Add est réellement exposé. Ne pas conclure à la présence d'un bouton Add sans ce relevé.
+
+
+## Cycle 13 — résultat DOM public et assertion explicite de contrôle de commande — 14 décembre 2026, 06:02 HNE
+
+- Le job [49264346536](https://github.com/takatakca/pppmtl/actions/runs/49264346536) a fini FAILED 12/48. Les 36 deep links historiques exposent encore l'ancien ItemSheet sur LIVE. Dans les logs DOM : Clean Water = 17 boutons visibles, un bouton principal Add to order, prix 0,42 $; Noël = 17 boutons visibles, un bouton principal Add to order, prix 434,88 $; Cheesecake = 26 boutons visibles, plusieurs choix et boutons Add sur les cross-sells, prix 8,25 $ et options. Les mêmes cas s'étendent aux deux domaines, desktop/mobile, EN/FR/ES. 7up = 12/12 positifs; mutation=0, credentials=0.
+- Le script de PR #98 est renforcé : il mesure button_count et les prix; les deep links stale doivent présenter exactement un bouton (sortie), zéro champs/liens/groupes d'options, zéro prix, et le message indisponible localisé. La vérification du nombre de boutons est placée avant le message afin que l'échec donne immédiatement le nombre de commandes/choix exposés.
+- Ce workflow reste GET/HEAD only, contexte anonyme, aucune action Add cliquée. Le run actuel est un échec LIVE, non un incident Coolify.

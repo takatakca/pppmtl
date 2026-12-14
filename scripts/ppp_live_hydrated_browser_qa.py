@@ -99,13 +99,16 @@ def run_case(browser, host, mode, lang, target):
         assert parse_qs(urlsplit(page.url).query).get("item") == [target]
         dialog_text = dialog.inner_text()
         button_texts = dialog.get_by_role("button").all_text_contents()
+        button_count = dialog.get_by_role("button").count()
         add_count = dialog.get_by_role("button", name=add, exact=False).count()
         field_count = dialog.locator("input,textarea,select").count()
+        price_tokens = re.findall(r"\\$\\s?\\d+(?:\\.\\d{2})?", dialog_text)
         print(
             f"OBSERVE host={host} mode={mode} locale={lang} item={target} "
             f"dialog_text={json.dumps(dialog_text[:500], ensure_ascii=False)} "
             f"buttons={json.dumps(button_texts, ensure_ascii=False)} "
-            f"add_count={add_count} fields={field_count}",
+            f"button_count={button_count} add_count={add_count} "
+            f"fields={field_count} prices={json.dumps(price_tokens)}",
             flush=True,
         )
         box = dialog.bounding_box()
@@ -114,9 +117,12 @@ def run_case(browser, host, mode, lang, target):
         assert box["y"] >= -1 and box["y"] + box["height"] <= viewport["height"] + 1
 
         if target != "7up":
-            expect(dialog.get_by_text(notice, exact=True)).to_be_visible()
+            # A stale deep link must be an exit-only notice: exactly one button,
+            # no price, modifier, related-item CTA, form field, or outgoing link.
             expect(dialog.get_by_role("button")).to_have_count(1)
             expect(dialog.locator("input,textarea,select,[data-sheet-group],a[href]")).to_have_count(0)
+            assert not price_tokens, f"stale item still exposes prices: {price_tokens}"
+            expect(dialog.get_by_text(notice, exact=True)).to_be_visible()
             expect(dialog.get_by_role("button", name=add, exact=False)).to_have_count(0)
             described = dialog.get_attribute("aria-describedby")
             assert described and dialog.locator("[id=" + json.dumps(described) + "]").inner_text() == notice
