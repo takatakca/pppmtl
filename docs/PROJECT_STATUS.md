@@ -1,3 +1,9 @@
+# PPP — état courant angle C, 14 décembre 2026
+
+**NON FINALISÉ — pas certifié 100 % LIVE.** Main exact `c7b0e57e6900cb9d60186d2e18b7bbec87a8164e`; CI [49299355648](https://github.com/takatakca/pppmtl/actions/runs/49299355648) SUCCESS 2/2; diagnostic fallback [49299355553](https://github.com/takatakca/pppmtl/actions/runs/49299355553) SUCCESS. Main est `protected=false`, rulesets `[]`; protection endpoint 403 `Resource not accessible by integration`. #97 diverged 109 ahead / 28 behind et exact-head CI non retrouvée; #98 CI 2/2 mais navigateur LIVE [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) FAILURE; #99 CI 2/2 mais Draft/non mergeable. Rapport parallèle [#37/7700871637](https://github.com/takatakca/pppmtl/issues/37#issuecomment-7700871637) donne la dernière preuve LIVE historique (runtime `ae555f102112fd0a69e0fa07660c889e158552e5`, catalogue 173 attendu / 174 mobile, QA 12/48); non re-sondé dans angle C. Six preuves d’exploitation production : 0/6. Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false` dans cette session; aucune sync.
+
+---
+
 ## OOEUF NDG — statut 14 décembre 2026 — 02 h 04 HNE
 
 **NON FINALISÉ — apex/www et source `main` ne sont pas réconciliés; SHA LIVE OOEUF non vérifié.**
