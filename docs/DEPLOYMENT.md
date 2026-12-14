@@ -1,3 +1,8 @@
+## Po Poulet — statut exact-head après mise à jour documentaire
+
+Au dernier read-back avant ce rafraîchissement, main = c7b0e57e, PR #45 head = e91df28f9325785ef7f6729a565f486c5eb77566. Main CI #49299355648 SUCCESS 2/2; le run CI #49245577481 SUCCESS concerne l’ancien head PR 157d50ac et #49234678053 concerne 592b89af. Aucun workflow run exact n’a été retourné pour e91df28f au moment du contrôle. Les commits documentaires ultérieurs doivent rester « CI exacte en attente » jusqu’à leur preuve SHA.
+
+
 ## Po Poulet — deployment evidence status (14 Dec 2026; NON FINALISÉ)
 
 - Main c7b0e57e CI #49299355648 SUCCESS 2/2; current PR #45 head 157d50ac CI #49245577481 SUCCESS 2/2; historic requested head 592b89af CI #49234678053 SUCCESS 2/2.
