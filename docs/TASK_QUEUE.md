@@ -1,3 +1,14 @@
+## PPP P0 — after code validation — 14 December 2026, 08:29 HNE
+
+1. Code release candidate complete: main CI 49294376425 SUCCESS2/2, candidate native build 49290239492 SUCCESS3/3, candidate browser QA 49290239504 72/72 local-only.
+2. Production still old ae555f on apex/www; mobile catalog contains Noel as orderable $434.88; public hydrated browser 12/48. Run 49294472877 failed expected SHA/catalog/browser checks.
+3. Diagnostic 49294375984 proves fallback switch false/unset and two secrets missing. No native Coolify read-only console/log/resource/digest/rollback available. Obtain authorized operator to configure one path and supply redacted release evidence; do not enable fallback until native auto-deploy ruled out.
+4. After release require exact main SHA on apex+www, mobile catalog 173/173 with stale IDs absent and browser 48/48.
+5. Six production proofs remain 0/6: prod PG/RLS/backup+restore; durable Clover order/payment; signed webhook/replay; refund; exactly-once print/recovery; pre-existing delivered SMTP trace.
+6. Drive DISABLED_BY_ADMIN; sync/read-back impossible until Workspace admin re-enables it.
+
+---
+
 ## PPP P0 — remaining exact release gates, 14 December 2026, 08:27 HNE
 
 1. Current main 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Main CI 49294376425: web job SUCCESS and PostgreSQL test steps SUCCESS; PR98 CI 49294472933 SUCCESS2/2. App candidate native 49290239492 fully built Android APK/AAB + iOS simulator artifacts. These do not establish live release.
