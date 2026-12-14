@@ -1,3 +1,11 @@
+## PPP Pizzeria — latest verified disposition, 14 December 2026, 08:27 HNE
+
+**NOT 100% LIVE.** Current main 3f86496e5b45fa9e58a41ec31c0eed409b904ea8; app changes merged e3681d5, later main commits are docs/workflow only. Exact current main CI 49294376425 web job SUCCESS and PostgreSQL test steps SUCCESS; PR98 audit CI 49294472933 SUCCESS2/2. Candidate native build 49290239492 SUCCESS including Android APK/AAB + iOS simulator build artifacts.
+
+Exact live proof 49294472877 fails: both hosts still serve ae555f, mobile catalogue still has Noël orderable at $434.88, hydrated browser 12/48 (7UP positive 12/12; stale items fail). DNS/TLS/HTTP/robots/sitemap are healthy. Diagnostic exact main 49294375984 proves fallback switch false/unset and two deploy secrets missing; native Coolify status not exposed in this session. No deployment path proven; do not enable fallback blindly. Drive admin-disabled. Production ops proof 0/6. Full evidence in dated successor audit note.
+
+---
+
 ## PPP Pizzeria — disposition at 08:24 HNE, 14 December 2026
 
 **NOT 100% LIVE.** Main is 3f86496...; the only new commit beyond diagnostic 82214f is documentation-only. PR #96 app fixes are merged at e3681d5 and candidate CI/browser QA passed (2/2, 72/72 local-only). Fresh exact-main public audit [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877): expected main 3f86496, both hosts serve old runtime ae555f, mobile catalog contains Noël orderable 434.88, browser score 12/48. No DNS/TLS outage; network endpoints healthy.
