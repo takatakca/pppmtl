@@ -1,3 +1,18 @@
+## PPP — 13 décembre 2026, 21 h 05 HNE — revalidation publique et relève
+
+**VERDICT : NON FINALISÉE.** Notes canoniques relues; journal technique Drive mis à jour et relu à la révision `AIABs59adzcnr0IHhFTFAbWq8vo8rt71LYbGEg0TP9eVSxXzgNgR3oFVY_E9AZWLBbPJAdBwvtZgfWKj88ffgDgDAXfBmdaXyMQS4QHPgLE`.
+
+- Main `7cc84e276b8323e09517a9ecbb91cae1c931620d`; CI exacte [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2. API branch main `protected=false`, checks requis désactivés.
+- [PR #88](https://github.com/takatakca/pppmtl/pull/88) OPEN/DRAFT/UNMERGED, head `7c7ddeb67a328b00a54711225452eec24025d3c8`, CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2. Compare main→head 7 ahead/1 behind; le seul commit main-only touche quatre documents, aucun code app. Le correctif ItemSheet/cart et le snapshot Noël `available=false` sont prêts côté source, pas LIVE.
+- [Sonde anonyme GET-only](https://github.com/takatakca/pppmtl/actions/runs/48892512200), tentative 36 / job `151342048174`, 21:05:39–21:05:41 HNE : 10/10 GET HTTP 200 sur apex/www pour `/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard`, `/marques/ooeuf`. Les deux health servent `ae555f102112fd0a69e0fa07660c889e158552e5`, différent de main. Deux échecs SHA seulement; routes et marqueurs attendus OK.
+- Coolify run [49172594068](https://github.com/takatakca/pppmtl/actions/runs/49172594068) SKIPPED. Pas de snapshot natif ressource `r13hz1mmbi4eeoc6ssxbvxnv`.
+- API Clover/mobile non revalidée à 21:05 : Web reader inaccessible sur les endpoints JSON et DNS du conteneur en échec. Dernier relevé API direct 18:38 HNE seulement, à ne pas présenter comme actuel.
+- Preuves métier 0/6. Matt doit approuver explicitement la séquence #88; opérateur doit fournir le snapshot Coolify expurgé; six preuves production restent requises. Aucun merge/deploy/restart/email/transaction/écriture marchande.
+
+Voir `docs/agent-notes/2026-12-13-ppp-finalization-chat.md` pour le détail et l'analyse Pizza Pizza.
+
+---
+
 ## PPP — reprise finalisation Chat — 2026-12-13 20:17 HNE
 
 **VERDICT : NON FINALISÉE à 100 %.** Reprise du dernier point Drive/GitHub du 13 décembre à 18 h 39 HNE; pas de travail dupliqué.
