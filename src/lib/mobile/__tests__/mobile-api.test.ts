@@ -27,6 +27,14 @@ describe("MontrealHub app catalog", () => {
     expect(catalog.categories.every((c) => c.count > 0)).toBe(true);
   });
 
+  it("excludes retained unavailable deep links from the mobile catalog", () => {
+    const ids = new Set(catalog.items.map((item) => item.id));
+    for (const id of ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"]) {
+      expect(ids.has(id), id).toBe(false);
+    }
+    expect(ids.has("7up")).toBe(true);
+  });
+
   it("shows every brand, PPP first, with rails pointing to menu items", () => {
     expect(catalog.brands[0]?.id).toBe("ppp");
     expect(catalog.brands.length).toBe(17);

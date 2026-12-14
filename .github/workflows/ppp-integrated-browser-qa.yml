@@ -1,0 +1,46 @@
+name: PPP isolated combined 92 95 94 acceptance
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  integrated-browser:
+    if: github.head_ref == 'audit/ppp-integrated-92-95-94-20261214'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Prepare exact candidate and public test dependencies
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          bun install --frozen-lockfile
+          python3 -m venv "$RUNNER_TEMP/ppp-browser"
+          "$RUNNER_TEMP/ppp-browser/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/ppp-browser/bin/python" -m playwright install --with-deps chromium
+      - name: Build and test with isolated loopback only
+        run: |
+          set -euo pipefail
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec runuser -u "$1" -- env -i PATH="$2" HOME="$3" CANDIDATE_SHA="$4" SOURCE_COMMIT="$4" NITRO_PRESET=node-server bash -c "
+              set -euo pipefail
+              test \"\$(git rev-parse HEAD)\" = \"\$CANDIDATE_SHA\"
+              bun run build
+              test -f .output/server/index.mjs
+              exec \"\$1\" scripts/ppp_integrated_browser_qa.py \"\$PWD\"
+            " _ "$5"
+          ' _ "$USER" "$PATH" "$HOME" "$CANDIDATE_SHA" "$RUNNER_TEMP/ppp-browser/bin/python"

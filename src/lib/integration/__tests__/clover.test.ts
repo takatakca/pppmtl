@@ -162,6 +162,19 @@ describe("saved cart recovery is visible and does not alter valid Clover choices
     expect(result.lines[0]?.unitPrice).toBe(price);
   });
 
+  it("removes only unavailable lines from a saved mixed cart", () => {
+    const unavailable = menuItems.filter((item) => item.cloverItemId && !item.isAvailable);
+    expect(unavailable.length).toBeGreaterThan(0);
+    const selections = pitaCombo();
+    const keep = savedLine(selections, unitPriceFor(pita(), selections));
+    for (const item of unavailable) {
+      expect(canAddCartLine(item, 1, {}), item.id).toBe(false);
+      const stale = { ...savedLine({}, item.price), itemId: item.id, lineId: "stale" };
+      const result = reconcileSavedCart([stale, keep], findItem, null);
+      expect(result, item.id).toMatchObject({ removed: 1, updated: 0, lines: [keep] });
+    }
+  });
+
   it("notices outdated price and obsolete optional group while preserving required choices", () => {
     const selections = { ...pitaCombo(), oldSauce: "no-longer-offered" };
     const result = reconcileSavedCart([savedLine(selections, 0)], findItem, null);
@@ -246,9 +259,41 @@ describe("site slot -> Clover item map", () => {
 });
 
 describe("Clover inventory rules", () => {
+  it("only offers mapped items that pass Clover's public category rules", () => {
+    // A manually added entry can match the site, mobile app and stored prices while
+    // never reaching checkout. Check the recorded categories through the same filter.
+    // This offline check cannot establish the current state of the merchant account.
+    const { categories, items } = cloverSnapshot;
+    const byCategory = new Map(categories.map((c) => [c.id, c]));
+    const byId = new Map(items.map((item) => [item.id, item]));
+    const offered = cloverItemMap.filter((slot) => byId.get(slot.clover)?.available);
+    expect(offered.length).toBeGreaterThan(0);
+
+    const normalized = normalizeCloverInventory(
+      {
+        categories,
+        modifierGroups: [],
+        items: offered.map(({ clover }) => {
+          const item = byId.get(clover)!;
+          return {
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            priceType: "FIXED",
+            categories: item.categoryIds.map((id) => byCategory.get(id) ?? { id }),
+          };
+        }),
+      },
+      { source: "offline-category-check" },
+    );
+    const accepted = new Set(normalized.items.map((item) => item.id));
+    const rejected = offered.filter((slot) => !accepted.has(slot.clover)).map((slot) => slot.site);
+    expect(rejected).toEqual([]);
+  });
+
   it("never lets a staff-only, in-store or archived category into the snapshot", () => {
     expect(cloverSnapshot.categories.some((c) => INTERNAL_CATEGORY.test(c.name))).toBe(false);
-    // 177 sold in Clover + 2 mapped items Clover stopped selling, kept unavailable.
+    // The snapshot retains unavailable items so links and saved carts can be reconciled.
     expect(cloverSnapshot.items).toHaveLength(179);
     expect(cloverSnapshot.categories).toHaveLength(18);
   });
@@ -274,6 +319,8 @@ describe("Clover inventory rules", () => {
         items: [
           item("OK", [cat("C1", "Pizza")]),
           item("EIGHTY_SIXED", [cat("C1", "Pizza")], { available: false }),
+          item("NO_CATEGORY", []),
+          item("UNKNOWN_CATEGORY", [cat("NOT_LISTED", "Unknown")]),
           item("HIDDEN", [cat("C1", "Pizza")], { hidden: true }),
           item("STAFF", [cat("C1", "Pizza"), cat("C2", "Menu Employés")]),
           item("INSTORE", [cat("C3", "INSTORE PROMOTIONS")]),

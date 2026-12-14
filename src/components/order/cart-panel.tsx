@@ -3,6 +3,8 @@ import { useNavigate } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Minus, Phone, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { useIsPPP } from "@/context/brand";
+import { canContinuePPPDirect } from "@/lib/ppp-checkout-location";
 import { menuRepository } from "@/lib/menu-repository";
 import { cartTotals, selectionLabels } from "@/lib/cart";
 import { marketplaceChannels } from "@/lib/channels";
@@ -15,8 +17,21 @@ import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
  * not wired, so the final action is truthful about what happens next.
  */
 export function CartPanel() {
-  const { cart, cartOpen, closeCart, setLineQuantity, removeLine, clearCart, mode, lang, t } =
-    usePPP();
+  const {
+    cart,
+    cartOpen,
+    closeCart,
+    setLineQuantity,
+    removeLine,
+    clearCart,
+    mode,
+    lang,
+    t,
+    locationId,
+    selectedLocationId,
+    openLocationSheet,
+  } = usePPP();
+  const isPPP = useIsPPP();
   const navigate = useNavigate();
   const location = useSelectedLocation();
   const totals = cartTotals(cart);
@@ -26,6 +41,50 @@ export function CartPanel() {
   useDialogKeyboard(cartOpen, closeCart, dialogRef, closeButtonRef);
 
   if (!cartOpen) return null;
+
+  if (!canContinuePPPDirect(isPPP, selectedLocationId, locationId)) {
+    return (
+      <div className="dim-in fixed inset-0 z-[88] flex justify-end bg-background/80 backdrop-blur-sm">
+        <aside
+          ref={dialogRef}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("Your order", "Votre commande", "Tu pedido")}
+          className="flex h-full w-full max-w-md flex-col gap-4 bg-card p-5"
+        >
+          <button
+            ref={closeButtonRef}
+            onClick={closeCart}
+            aria-label={t("Close", "Fermer", "Cerrar")}
+            className="self-end border border-border p-2 focus-ppp"
+          >
+            <X className="h-4 w-4" />
+          </button>
+          <h2 className="font-display text-2xl uppercase">
+            {t("Choose your kitchen", "Choisissez votre cuisine", "Elige tu cocina")}
+          </h2>
+          <p role="status">
+            {t(
+              "PPP Direct is not available for this selection. Your basket has not been transferred to another restaurant.",
+              "PPP Direct n’est pas disponible pour cette sélection. Votre panier n’a pas été transféré à une autre succursale.",
+              "PPP Direct no está disponible para esta selección. Tu carrito no se ha transferido a otro restaurante.",
+            )}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              closeCart();
+              openLocationSheet();
+            }}
+            className="bg-primary px-5 py-3 font-display text-lg uppercase text-primary-foreground focus-ppp"
+          >
+            {t("Choose another location", "Choisir une autre succursale", "Elegir otra sucursal")}
+          </button>
+        </aside>
+      </div>
+    );
+  }
 
   return (
     <div className="dim-in fixed inset-0 z-[88] flex justify-end bg-background/80 backdrop-blur-sm">
