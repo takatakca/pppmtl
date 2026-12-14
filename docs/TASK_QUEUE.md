@@ -1,3 +1,16 @@
+## PPP — file d'actions cycle 18 — 14 décembre 2026, 06:26 HNE
+
+- [x] PR #96 exact HEAD f23251a CI 2/2, 355 pass/34 skipped, browser QA 72/72, 108 labels/0 gaps; mobile catalogue and mobile check/place tests pass.
+- [x] Runtime /healthz 2/2: apex/www ae555f102112fd0a69e0fa07660c889e158552e5 != main 97c65d2; public browser 12/48, stale links still expose controls.
+- [x] PR #98 GET-only mobile catalogue endpoint check added; runs 49275361214 + 49275360928 queued.
+- [ ] Read exact public mobile catalog results for apex/www and new 48-case browser run.
+- [ ] Matt approval for controlled merge/deploy; Clover Checkout NDG config; operator Coolify read-only; GitHub main protection.
+- [ ] Production 0/6.
+
+No merge/deploy, order/payment/refund, email, purchase, reset, logout, secret, DNS or merchant write.
+
+---
+
 ## PPP — file d'actions cycle 17 — 14 décembre 2026, 06:23 HNE
 
 - [x] Runtime /healthz 2/2 : apex/www = ae555f102112fd0a69e0fa07660c889e158552e5; main = 97c65d2.

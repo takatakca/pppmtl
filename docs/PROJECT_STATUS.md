@@ -1,3 +1,9 @@
+## PPP — statut cycle 18 — 14 décembre 2026, 06:26 HNE
+
+**HOLD / NO-GO / NON FINALISÉ À 100 % LIVE.** PR #96 exact HEAD f23251a CI 2/2, 355 tests pass/34 skipped, browser QA 72/72, 108 labels/0 gaps; mobile catalog + mobile order fail-closed tests pass. Public runtime still ae555f != main 97c65d2; browser 12/48 with 36 stale links exposing old UI. PR #98 adds GET-only public mobile catalog check; runs 49275361214/49275360928 queued. Clover Checkout NDG unconfigured; Matt approval absent; no merge/deploy. Main protected=false; P0/Coolify skipped; production 0/6.
+
+---
+
 ## PPP — statut cycle 17 — 14 décembre 2026, 06:23 HNE
 
 **HOLD / NO-GO / NON FINALISÉ à 100 % LIVE.** Runtime /healthz 2/2 shows apex/www serve ae555f102112fd0a69e0fa07660c889e158552e5 != main 97c65d2. Public browser 12/48: 7up 12/12; 36 stale links still expose old ItemSheet and prices. Main snapshot Clean Water/Cheesecake false but ItemSheet lacks guard; cart/server reject them; Noël main true and passes. PR #96 candidate 795a871 CI 2/2, QA 72/72 local-only; new HEAD f23251a adds mobile API fail-closed tests and mobile catalog exclusion, CI pending. Clover Checkout NDG unconfigured (mobilePlace may return location_not_mapped first). Matt decision needed before merge/deploy. PR #98 CI 2/2 but public browser failed. Main protected=false; P0/Coolify skipped; production 0/6.
