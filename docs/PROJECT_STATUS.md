@@ -1,3 +1,9 @@
+## PPP — statut mis à jour — 14 décembre 2026, 02:42 HNE
+
+**NON FINALISÉ / production 100 % LIVE non prouvée.** PR #96 integrated candidate `9b93a2a91e051cff6f44335ff7c929648665abeb` OPEN/DRAFT/UNMERGED; main→candidate 6 ahead/0 behind. 13/13 blobs #92/#93, 4/4 #95, 1/1 #94 préservés. CI exacte 49233774173 SUCCESS 2/2; browser QA 49233774239 SUCCESS 72/72 local-only (EN/FR/ES desktop/mobile); P0 public 49233774184 SKIPPED. DB CI PostgreSQL 34/34 et readiness 7/7; production explicitement NOT_PROVED. Runtime apex/www reste ae555f status=ok; pas de déploiement candidat. 0/6 portes métier production.
+
+---
+
 ## PPP — statut vérifié — 14 décembre 2026, 02:20 HNE
 
 **NON FINALISÉ / 100 % LIVE non prouvé.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI 49232512427 SUCCESS 2/2. Apex/www health status=ok, runtime SHA ae555f102112fd0a69e0fa07660c889e158552e5; runtime→main +20/−0, sept fichiers documentaires seulement, aucun delta applicatif. SHA exact main non servi.

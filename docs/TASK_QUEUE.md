@@ -1,3 +1,18 @@
+## PPP — prochaines actions — 14 décembre 2026, 02:42 HNE
+
+- [x] **Réconciliation #92/#93/#95/#94 au niveau source** : #96 head 9b93a2a, 13 blobs #92/#93 + 4 blobs #95 + 1 blob #94 vérifiés identiques; 0 behind main.
+- [x] **QA isolée combinée #96** : CI 49233774173 SUCCESS 2/2; browser 49233774239 72/72, loopback-only, mutation=0, EN/FR/ES desktop/mobile.
+- [ ] **Revue propriétaire / merge #96** : PR reste DRAFT/UNMERGED; ne pas merger sans approbation.
+- [ ] **P0 public** : 49233774184 SKIPPED; obtenir preuve GET-only exact-SHA apex/www après publication autorisée.
+- [ ] **Tenant isolation production** : obtenir role flags, forced RLS, policies et SELECT expurgés sous deux tenants réels; pas de DML prod.
+- [ ] **6 portes métier** : PostgreSQL backup/restore, Clover durable, webhook signé/idempotent, remboursement, print exactly-once/recovery, SMTP livré restent 0/6.
+- [ ] **SEO langues** : hreflang et routes locales absents; public ES html lang discrepancy à retester, candidat local passe es.
+- [ ] **Release** : snapshot Coolify actif/rollback strictement read-only et approbation propriétaire avant tout deploy.
+
+Aucun email, commentaire externe, achat, reset, déconnexion, transaction ou déploiement.
+
+---
+
 ## PPP — prochaines actions — 14 décembre 2026, 02:20 HNE
 
 - [ ] **#95 QA UI isolée** : tête b76706bd; CI 49225774287 SUCCESS; P0 49225774299 SKIPPED. Browser preview/route test requis : panier NDG→Saint-Léonard, direct /checkout + reload, panier conservé, aucun CheckoutForm/RPC/placeOrder/merchant call, retour NDG intact, ID inconnu, non-PPP, clavier/mobile, EN/FR/ES.

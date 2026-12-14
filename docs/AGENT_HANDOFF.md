@@ -1,3 +1,16 @@
+## PPP — update integrated candidate #96 — 14 décembre 2026, 02:42 HNE
+
+**Candidate QA 72/72 PASS; PPP production NON FINALISÉ.** PR [#96](https://github.com/takatakca/pppmtl/pull/96) head `9b93a2a91e051cff6f44335ff7c929648665abeb`, OPEN/DRAFT/UNMERGED, mergeable. Two-parent commit preserves main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63` and prior candidate. Compare main→#96: 6 ahead / 0 behind, 23 paths. Exact tree check: all 13 #92/#93 app/test blobs, 4 #95 blobs, and #94 `src/routes/franchise.tsx` preserved.
+- CI [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2; quality 46 files/351 tests PASS, 4 files/34 tests SKIPPED; PostgreSQL 16.16 job 34/34, readiness 7/7; production certification explicitly NOT_PROVED.
+- Browser [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239) SUCCESS; exact SHA twice, local loopback-only; 72/72, 108/108 hero labels, EN/FR/ES desktop/mobile, 24 products/36 locations/6 checkout/6 franchise. Checkout preserved valid cart, removed stale line, blocked invalid location and direct checkout, mutation=0, external requests blocked. No order/payment/refund/email.
+- Public P0 [49233774184](https://github.com/takatakca/pppmtl/actions/runs/49233774184) SKIPPED. Candidate QA is not LIVE proof. Runtime remains ae555f status=ok; 20 commits docs-only behind main's code; no deployment #96. Production business gates 0/6.
+- Canonical raw head points apex; www does not redirect; hreflang and locale URLs absent. Candidate tests verify html lang en-CA/fr-CA/es; public ES snapshot discrepancy not confirmed.
+- #93 closed/unmerged historical branch retained; #92/#95 original PRs remain open/draft. No PR/comment/email sent in this update.
+
+Full evidence and tenant proof plan in `docs/agent-notes/2026-12-14-ppp-live-qa-tenant-proof.md`.
+
+---
+
 ## PPP — relève indépendante — 14 décembre 2026, 02:20 HNE
 
 **NON FINALISÉ / 100 % LIVE non certifié.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2. Runtime apex/www /healthz status=ok, SHA `ae555f102112fd0a69e0fa07660c889e158552e5`; compare runtime→main +20/−0, sept fichiers docs seulement, aucun delta applicatif. SHA complet main non servi.

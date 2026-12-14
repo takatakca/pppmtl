@@ -1,3 +1,13 @@
+## PPP — release status — 14 décembre 2026, 02:42 HNE
+
+- Integrated candidate #96 `9b93a2a91e051cff6f44335ff7c929648665abeb` : CI 49233774173 SUCCESS 2/2; isolated browser QA 49233774239 SUCCESS 72/72 loopback-only; PR DRAFT/UNMERGED.
+- Public P0 anonymous GET proof 49233774184 SKIPPED. No release proof for #96.
+- Runtime apex/www /healthz still status=ok at `ae555f102112fd0a69e0fa07660c889e158552e5`; current main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; compare +20/0, documentation-only. Application source equal, exact main SHA not served.
+- No Coolify deployment/restart, no transaction or merchant action. Production 0/6.
+- Next: owner review, authorized release + redacted rollback snapshot, then exact public SHA probes and existing production evidence. Do not infer LIVE from local browser QA.
+
+---
+
 ## PPP — release verification — 14 décembre 2026, 02:20 HNE
 
 - Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2.

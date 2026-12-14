@@ -59,3 +59,31 @@ Préparation production strictement read-only à demander à l'opérateur : rôl
 5. Avant publication : autorisation explicite du propriétaire et snapshot Coolify actif/rollback expurgé; ensuite seulement exact-SHA GET apex/www et six preuves métier.
 
 **Conclusion :** CI exacte #95 et CI main sont vertes; les 13 sources #92/#93 sont identiques et les quatre sources #95 n'ont aucun chevauchement. La QA UI combinée, la preuve tenant isolation production, l'identité exacte de release, le SEO multilingue et les preuves métier restent ouverts. Aucune publication ou action commerciale n'a eu lieu.
+
+
+## UPDATE — PR #96 integrated candidate — 14 décembre 2026, 02:42 HNE
+
+**QA candidate terminée; production toujours NON FINALISÉE.**
+
+PR #96 `audit/ppp-integrated-92-95-94-20261214` est OPEN/DRAFT/UNMERGED, head exact `9b93a2a91e051cff6f44335ff7c929648665abeb`, mergeable=true. Le commit est à deux parents : current main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63` puis ancien candidat `611092b18346bc56453416451cecf5ee57df760e`; compare current main→#96 : **6 ahead / 0 behind**, 23 chemins candidats.
+
+Vérification indépendante des blobs :
+- Les **13/13** chemins applicatifs/tests de #92 et #93 sont identiques aux blobs de #96.
+- Les **4/4** chemins applicatifs/tests de #95 sont identiques aux blobs de #96.
+- L'unique chemin applicatif de #94, `src/routes/franchise.tsx`, est identique au blob de #96.
+- #93 reste CLOSED sans merge; sa branche historique est conservée. #92 et #95 restent ouverts/brouillons; aucun des PR originaux n'a été modifié.
+
+CI exacte de #96 :
+- [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2.
+- Job qualité 151463624351 : Nitro build, TypeScript, lint; 46 fichiers PASS / 4 SKIPPED; 351 tests PASS / 34 SKIPPED; ESLint 0 erreur / 21 avertissements.
+- Job DB 151463624100 : PostgreSQL 16.16 jetable; migrations 0001–0004; readiness 7/7; RLS/tenant/payment/worker tests; Vitest PG 34/34 PASS. Le log dit encore `PPP_PRODUCTION_CERTIFICATION=NOT_PROVED`.
+- [Browser QA 49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239), job 151463624005 SUCCESS : checkout exact du SHA confirmé deux fois; `LOCAL_CANDIDATE_SHA=9b93...`, `isolated_network=loopback_only`; `BROWSER_QA_PASS=72/72 scope=local_candidate_only`; `HERO_LABEL_CHECKS=108 HERO_LABEL_GAPS=0`.
+- Couverture : 24 produits, 36 combinaisons location, 6 checkout/cart, 6 franchise; EN/FR/ES desktop/mobile. Les cas checkout ajoutent un item synthétique local, changent vers Saint-Léonard, vérifient retrait de l'article périmé et conservation de l'article valide, bloquent /checkout et reload sans formulaire, puis reviennent NDG et retrouvent le panier. `mutation=0`; requêtes externes bloquées; aucune commande/checkout/payment/refund/email.
+- Les scripts exacts `ppp_integrated_browser_qa.py` / `ppp_location_browser_qa.py` vérifient aussi `html lang` EN/FR/ES (en-CA/fr-CA/es) dans le candidat local.
+- Workflow P0 public anonyme [49233774184](https://github.com/takatakca/pppmtl/actions/runs/49233774184) SKIPPED. La QA 72/72 est **local-candidate-only**, pas une preuve publique/production.
+
+Public/live SEO : le head brut apex et www a bien `rel=canonical` vers `https://pppmtl.com/`; www ne redirige pas; aucun hreflang; pas de routes /fr,/en,/es. Le test interactif public a vu les copies EN/FR/ES et mêmes 12 produits/prix; le snapshot ES html lang=en était incohérent avec la source et avec le candidat local qui passe es. Ne pas déclarer un défaut live confirmé sans un nouveau contrôle post-effect. Runtime public reste ae555f, status=ok, 20 commits docs-only devant main; aucun déploiement #96.
+
+**État :** #92/#93/#95/#94 sont réconciliés au niveau des blobs dans #96 et QA candidate 72/72 réussie. PR #96 reste draft/unmerged; public P0 SKIPPED; six portes métier production 0/6; aucun accès read-only production ni snapshot Coolify/rollback. Ne pas merger ou déployer sans approbation et preuves opérateur.
+
+Prochaines actions : revue propriétaire du PR #96; preuve GET-only public exacte et release SHA après approbation; résoudre canonical/hreflang et URLs multilingues si SEO ciblé; fournir les six preuves métier historiques read-only; conserver les branches sources #92/#93/#95/#94. Aucun email, commentaire, achat, reset, déconnexion, transaction ou déploiement dans cette mise à jour.
