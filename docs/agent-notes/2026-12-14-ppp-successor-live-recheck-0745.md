@@ -159,3 +159,19 @@ Preuve : run [49291261675](https://github.com/takatakca/pppmtl/actions/runs/4929
 - GitHub docs branch PR #97 has updated audit/handoff/worklog/status/task queue/deployment entries; its CI [49293777314](https://github.com/takatakca/pppmtl/actions/runs/49293777314) queued. Drive remains disabled by admin; no Drive mirror write is possible in this chat.
 
 Next: read diagnostic run 49294321379, exact-main live/transport run 49294472877, main CI 49294321370 and native package outcomes. If transport is still old SHA, Coolify remains the external blocker: the fallback is not enabled, and native Coolify connection/logs/resources are unavailable here; do not enable a duplicate fallback. 100% LIVE remains NO-GO; production operational evidence is 0/6.
+
+## 12. Fresh exact-current-main public probe — 14 December 2026, 08:20 HNE
+
+Main advanced once more after the diagnostic-only workflow to 3f86496e5b45fa9e58a41ec31c0eed409b904ea8, via external commit docs(googleads): note du 14 décembre — campagne importée en pause, écart d'heures NDG. Compare 82214f34a0491590fec4139082927f15d5aa9605 → 3f86496e5b45fa9e58a41ec31c0eed409b904ea8: exactly one commit, three documentation paths only (WORKLOG.md, docs/AGENT_HANDOFF.md, new docs/agent-notes/2026-12-14-googleads-saint-leonard.md); zero app code/config/catalogue changes.
+
+Fresh PR98 run [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877), transport job 151670109841, 13:18:46–13:18:50 UTC, dynamically resolved current main as 3f86496:
+- Apex /healthz: HTTP 200, service pppmtl, status ok, served ae555f102112fd0a69e0fa07660c889e158552e5, exact SHA mismatch.
+- WWW /healthz: identical old runtime ae555f, exact SHA mismatch.
+- Mobile catalog: 174 items on both; service-traiteur-noel remains orderable=true, price 434.88; positive-control 7UP present; stale items absent=false.
+- Release comparison summary: expected main 3f86496, passed 0/4, total 4, release_exact_and_catalog_ok=false; intentional nonzero exit.
+- DNS/TLS/redirect/robots/sitemap remained healthy: A 209.145.49.63, www CNAME apex, HTTP 307→HTTPS, HTTPS 200, health 200, robots 200, sitemap 200 (4,240 bytes), Let's Encrypt YR2 SAN-valid TLS1.3 certs to 24 January 2027. Runner reached both hosts successfully.
+- Hydrated browser job 151670110407 was still in progress when this note was prepared; GitHub logs returned BlobNotFound while executing, so no final live-browser score is claimed yet. Earlier after-app-merge browser was 12/48.
+- Current-main diagnostic workflow run 49294375984 remains queued; it should report fallback switch + secret presence only without values. Current-main CI 49294376425 pending. Current-main diagnostic on prior head 822 (49294321379) also queued.
+
+Conclusion unchanged: this is a verified stale deployment, not a transport/DNS/TLS failure. The release commit e368 is in source and CI-green; latest main 3f864 contains only docs. Public production is still on ae555f; mobile catalogue still sells the unlisted Noël item. Fallback deployment is gated and skipped repeatedly; native Coolify app/dashboard/logs/resource/rollback remain unavailable. Do not enable the fallback while native path cannot be ruled out.
+
