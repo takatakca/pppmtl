@@ -97,3 +97,13 @@ Non effectué : fusion/rebase/force-push, déploiement/restart, changement Cooli
 - Drive : journal technique natif mis à jour et relu à la révision `AIABs59adzcnr0IHhFTFAbWq8vo8rt71LYbGEg0TP9eVSxXzgNgR3oFVY_E9AZWLBbPJAdBwvtZgfWKj88ffgDgDAXfBmdaXyMQS4QHPgLE`. Fiche maître Markdown lue, non modifiée.
 
 **Aucun merge, déploiement, restart, commande, paiement, remboursement, mutation Clover/marketplace, email, achat, reset, déconnexion, secret/DNS. inntime.ca non touché. PPP NON FINALISÉE À 100 %.**
+
+
+## Addendum — 13 décembre 2026, 21 h 10 HNE — CI de la PR documentaire
+
+- Tête documentaire PR #89 : `7a922a95ffe2796d6ff023e547ae912fcfe2d732`, six fichiers documentaires; PR toujours OPEN/DRAFT/UNMERGED.
+- CI exacte [49196495740](https://github.com/takatakca/pppmtl/actions/runs/49196495740) : SUCCESS 2/2. Jobs Typecheck/lint/tests/server build et PostgreSQL schema/tenant isolation tous deux SUCCESS. Le workflow de preuve GET-only associé à cette PR est SKIPPED.
+- Aucun changement de code applicatif, aucune fusion ni mise en ligne. Le dernier état public reste celui du job 151342048174 : 10/10 GET 200, SHA ae555f10 sur les deux hôtes et main 7cc84e27 attendu; deux échecs SHA seulement. API catalogue non revalidée, Coolify snapshot absent, production 0/6.
+- Journal technique Drive mis à jour et relu à la révision `AHj4eMSXzyEuTXsHyZwfJCCFC-XTjUzbSiCk7Z-oUAwTpLK9WisAO9EHUCl4JHiU9Q7ZhRkm8pkC7wK9Rxm2O9fPylsjNnt-IFQa-r3fBPY`.
+
+**PR #89 documentaire reste en brouillon; PPP NON FINALISÉE à 100 %.**
