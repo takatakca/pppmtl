@@ -1,3 +1,13 @@
+## PPP production checkpoint — 14 décembre 2026, 07 h 52 HNE
+
+Latest main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; both production hosts still serve `ae555f102112fd0a69e0fa07660c889e158552e5` per P0 runner attempt47. Both health endpoints return 200/status ok; 10/10 GET checks succeed, but exact SHA check fails twice. Catalogue probe attempt7 is 173/174 with `service-traiteur-noel` as unexpected mobile offer; live hydrated check attempt2 is 12/48 and still exposes stale Add controls. No HTTP 503 observed.
+
+Candidate #96 latest HEAD `a0e4e3f741692fb39efe1d66f2605ed359e37159`; exact CI 49290239482 pending, integrated QA 49290239504 queued. Coolify fallback 49277148669 SKIPPED. Do not claim queued or skipped as deployment success. Native Coolify session/logs/active resource/digest/rollback are unavailable; resource ID in prior notes is `r13hz1mmbi4eeoc6ssxbvxnv`. Never send bearer token to chat or docs; do not enable fallback/duplicate trigger. No production change was attempted.
+
+Production business gates remain 0/6 (DB/RLS/restore, durable Clover checkout/payment, signed webhook replay, refund proof, exactly-once print/recovery, delivered SMTP trace). CI PostgreSQL is ephemeral and not production proof. DNS/TLS exact certificate chain, authoritative records, robots and sitemap remain unverified: this session's resolver could not resolve the host, while GitHub-hosted runner resolved the public routes successfully. See `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+
+---
+
 ## PPP — deployment proof cycle 20 — 14 décembre 2026, 06:34 HNE
 
 PR #96 exact HEAD a823751 CI 2/2 (47 files, 355 tests pass/34 skipped), mobile Node logic guard tests pass; native store.addLine rejects absent/unorderable item. Native app workflow 49276668543 typecheck/unit tests success, Android/iOS bundle in progress; integrated browser 49276668599 in progress. Public mobile catalog on apex/www returns Noël orderable=true at $434.88 and checkout.onlineOrdering=true; health 2/2 runtime ae555f != main 97c65d2; browser 12/48 with stale UI, mutation=0. PR #98 CI 2/2, public catalog 0/2, browser 12/48. CI Clover Checkout NDG unconfigured only in test environment; live checkout enabled. Matt approval required; no merge/deploy; production 0/6.
