@@ -85,3 +85,43 @@ Prochaine action : terminer et relire CI + recette intégrée exactes du HEAD `a
 - Audit indépendant DNS/TLS/SEO transport ajouté au PR #98; nouvelle tête `02642f8dc238e2696fd8d870f647af2e17672b11`, workflow `49291803262` QUEUED au relevé. Il compare maintenant le SHA /healthz au SHA main résolu à l'exécution, examine les catalogues mobiles, DNS A/AAAA/CNAME/NS/SOA/MX/CAA/DS/DNSKEY, certificat TLS, redirects, robots et sitemap. Aucune conclusion de ce nouveau probe n'est encore disponible.
 - PR #97 contient l'audit et les mises à jour documentaires; son nouveau CI 49290806288 est encore pending/queued au relevé. Les commentaires issue #37 ont la synchronisation de preuve. Google Drive reste DISABLED_BY_ADMIN dans cette session; pas d'écriture Drive revendiquée.
 - Production reste NON CERTIFIÉE et 0/6 preuves opérationnelles; le live SHA, la parité catalogue et le rendu hydrated doivent être relus après merge/deploy, puis les six preuves DB/Clover/webhook/refund/printer/SMTP existantes expurgées doivent être réunies.
+
+
+## 9. Post-merge production probe and public transport details — 14 décembre 2026, 08 h 03 HNE
+
+### Le merge n'est PAS encore en production
+
+- PR #96 merge commit `e3681d5881a2e3fa691f45988eda38ff341c79b9` a été créé à 12:58:03 UTC.
+- Runner live/transport [run 49291261675](https://github.com/takatakca/pppmtl/actions/runs/49291261675), branch de test audit #98, a fini son contrôle transport à 13:00:45–13:00:48 UTC (après la fusion). Il n'incluait pas encore le nouveau comparateur SHA dynamique, mais ses requêtes GET indépendantes `/healthz` renvoient clairement l'ancien `ae555f102112fd0a69e0fa07660c889e158552e5` sur apex et www. La page `/api/mobile/v1/catalog` contient toujours `service-traiteur-noel`; le rendu hydraté sur les deux domaines expose encore les anciens dialogues / boutons Add.
+- Live-browser job `151659006541` : `LIVE_HEALTH_PASS=2/2`, `LIVE_CATALOG_PASS=0/2`, `LIVE_BROWSER_QA_PASS=12/48`; seule 7UP (contrôle positif) passe sur 12/12 scénarios; tous les 36 scénarios pour Clean Water, Cheesecake et Noël échouent. Les détails DOM montrent toujours Add, 0,42 $, extras/variantes et Noël 434,88 $. Aucune mutation, commande ni paiement; seules requêtes GET/HEAD anonymes.
+- Le nouveau transport run [49291803262](https://github.com/takatakca/pppmtl/actions/runs/49291803262) utilise le script amélioré qui résout `main` à l'exécution, compare la valeur `commit` de health sur les deux hôtes et vérifie les anciens IDs du catalogue. Ses deux jobs étaient encore QUEUED à ce relevé.
+
+### DNS, TLS, HTTP, robots et sitemap — probe anonyme
+
+Preuve : run [49291261675](https://github.com/takatakca/pppmtl/actions/runs/49291261675), job transport `151659007163`, horodatages 13:00:45–13:00:48 UTC. Cette portion du probe a interrogé les services publics; elle n'a modifié aucun enregistrement DNS.
+
+| Contrôle | `pppmtl.com` | `www.pppmtl.com` |
+|---|---|---|
+| Résolution A | `209.145.49.63` | `209.145.49.63` |
+| CNAME | aucun | `www.pppmtl.com → pppmtl.com` |
+| AAAA | aucune réponse | aucune réponse |
+| HTTP HEAD / | 307 → HTTPS apex | 307 → HTTPS www |
+| HTTPS HEAD / | 200 | 200 |
+| GET /healthz | 200 JSON status=ok, service=pppmtl, ancien SHA `ae555f...` | 200 JSON status=ok, service=pppmtl, ancien SHA `ae555f...` |
+| GET /robots.txt | 200 text/plain | 200 text/plain |
+| GET /sitemap.xml | 200 application/xml, 4 240 octets | 200 application/xml, 4 240 octets |
+| TLS | validé par la chaîne système | validé par la chaîne système |
+
+- Les deux certificats exposent SAN exact pour leur nom, TLS 1.3, émetteur Let's Encrypt `YR2`; apex `notAfter Jan 24 09:20:33 2027 GMT`, www `notAfter Jan 24 09:34:30 2027 GMT`; environ 40,85 jours restants au probe.
+- Aucun en-tête HSTS n'a été retourné dans ces réponses HEAD/GET. Le robots.txt permet la racine, interdit `/dev/`, `/account`, `/admin` et annonce `https://pppmtl.com/sitemap.xml`.
+- DNS public DoH : NS `ns1`–`ns4.mysecurecloudhost.com`; SOA primaire `ns1.mysecurecloudhost.com`; MX `0 mail.pppmtl.com`. Pas d'enregistrement CAA, pas de réponse DS ou DNSKEY et drapeau AD=false dans la résolution utilisée : aucune preuve DNSSEC positive recueillie par cette sonde. Ne pas interpréter l'absence de DS/DNSKEY comme une panne DNS.
+- Le réseau GitHub-hosted a résolu les deux domaines. Le `curl` local du conteneur ChatGPT avait échoué (résolution locale), ce qui n'est pas un diagnostic de panne publique.
+
+### CI / publication / services externes
+
+- Main merge SHA `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Main CI [49291586664](https://github.com/takatakca/pppmtl/actions/runs/49291586664): job PostgreSQL `151660143153` SUCCESS; qualité/build `151660143769` encore QUEUED. Native workflow [49291586617](https://github.com/takatakca/pppmtl/actions/runs/49291586617): TypeScript/unit/bundle en progression; packaging Android/iOS pas encore conclu.
+- Coolify fallback [49291452327](https://github.com/takatakca/pppmtl/actions/runs/49291452327) SKIPPED pour l'ancien main `97c65d2...`; aucun job de déploiement réussi pour merge SHA e368 observé ici. Plugin search n'a exposé aucun connecteur Coolify; seuls des hébergeurs alternatifs (Railway/Render/etc.) ont été remontés, mais aucune migration d'hébergement n'est autorisée ni pertinente. Aucune session/log/resource/rollback Coolify disponible dans ce chat.
+- Status officiel GitHub consulté le 14 décembre : All Systems Operational, composants Actions/PR/API opérationnels, aucun incident signalé ce jour. Source : https://www.githubstatus.com/ (consultation 14 décembre 2026). Le délai observé est donc un run queue / mécanisme de déploiement non démontré, pas un incident GitHub déclaré.
+- Google Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune écriture Drive possible dans la session. PR #97 garde l'audit et les notes du projet; issue #37 commentaire post-merge `7699774411` puis prochain addendum à venir.
+
+**Disposition :** application candidate corrigée, CI candidat + QA locale vertes, merge effectué, mais production demeure NON CERTIFIÉE et 0/6 preuves d'exploitation. Le blocage dur est l'absence de canal Coolify accessible / de preuve que la livraison native a publié le nouveau commit, malgré une réponse publique saine et DNS/TLS valides. Ne pas déclencher le fallback à l'aveugle, ne pas manipuler secrets, ni déclarer terminé avant le nouveau probe exact SHA + catalogue + hydrated browser après publication.
