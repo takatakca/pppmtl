@@ -290,11 +290,14 @@ export const restaurantLocations: RestaurantLocation[] = [
       lastSyncedAt: null,
     },
     social: emptySocial,
-    // DoorDash lists this store as inactive in both languages (2026-12-10).
-    // Keep the historical storefront only in project records: runtime location
-    // data is serialized into SSR HTML, so stale inactive URLs must stay out.
-    // Restore a local link only after a fresh storefront check, never substitute NDG.
-    ordering: emptyOrdering,
+    // PPP's own Saint-Léonard location page links to this exact Uber Eats storefront.
+    // The storefront is address-gated for delivery and also exposes pickup; availability
+    // is controlled by Uber Eats. Do not inherit NDG's DoorDash or Skip destinations.
+    ordering: {
+      ...emptyOrdering,
+      uberEats:
+        "https://www.ubereats.com/ca/store/ppp-pizzeria-saint-leonard/Yn0J8I-0V_KOwWpxmErSZw",
+    },
     discovery: { birdeye: null, restoEnLigne: null },
     legacy: {},
     support: {

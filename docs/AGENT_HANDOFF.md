@@ -1,3 +1,9 @@
+## PPP — combined candidate recipe
+
+Draft single-parent candidate combining exact #88/#91 source blobs for acceptance only. [Recipe](agent-notes/2026-12-13-ppp-combined-candidate.md). Exact CI and combined QA pending; no release until Matt approval and redacted rollback snapshot. Production still 0/6.
+
+---
+
 ## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
 
 Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude

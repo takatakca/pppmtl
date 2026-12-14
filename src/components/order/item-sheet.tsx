@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Heart, Minus, Plus, X } from "lucide-react";
 import type { MenuItem } from "@/data/menu";
 import { usePPP } from "@/context/ppp-store";
 import { localizedDescription, localizedName } from "@/lib/search";
 import { MenuImage } from "@/components/menu/menu-item-image";
-import type { LineSelections } from "@/lib/cart";
+import { isItemAvailableAt, type LineSelections } from "@/lib/cart";
 import { menuRepository } from "@/lib/menu-repository";
 import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import {
@@ -44,6 +44,7 @@ export function ItemSheet({
   const optionScroller = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const noticeId = useId();
   useDialogKeyboard(Boolean(item), onClose, dialogRef, closeButton);
   const favourited = isFavourite(item?.id ?? "");
 
@@ -68,6 +69,41 @@ export function ItemSheet({
 
   if (!item) return null;
   const name = localizedName(item, lang);
+  // Deep links and favourites use getItem(), which also returns retained, unavailable rows.
+  // A phone-only kitchen has its own ordering path outside the selected online kitchen.
+  if (!isItemAvailableAt(item, orderAlternative ? null : locationId)) {
+    return (
+      <div className="fixed inset-0 z-[90] flex items-end justify-center bg-background/85 backdrop-blur-sm sm:items-center">
+        <div
+          ref={dialogRef}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          aria-label={name}
+          aria-describedby={noticeId}
+          className="max-h-[92dvh] w-full max-w-md overflow-y-auto border border-border bg-card p-6 promo-in"
+        >
+          <h2 className="font-display text-3xl uppercase leading-none">{name}</h2>
+          <p id={noticeId} className="mt-3 text-sm text-muted-foreground">
+            {t(
+              "This item is currently unavailable online.",
+              "Cet article est indisponible en ligne pour le moment.",
+              "Este artículo no está disponible en línea por el momento.",
+            )}
+          </p>
+          <button
+            ref={closeButton}
+            type="button"
+            onClick={onClose}
+            className="mt-5 w-full bg-primary px-5 py-3 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
+          >
+            {t("Back to menu", "Retour au menu", "Volver al menú")}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   const description = localizedDescription(item, lang);
 
   return (
