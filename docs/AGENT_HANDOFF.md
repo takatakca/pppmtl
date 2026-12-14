@@ -1,3 +1,13 @@
+## PPP — code validation closed, production still blocked — 14 December 2026, 08:29 HNE
+
+Current main `3f86496e5b45fa9e58a41ec31c0eed409b904ea8` exact CI [49294376425](https://github.com/takatakca/pppmtl/actions/runs/49294376425) SUCCESS 2/2: Nitro, TS, lint, application tests, mobile ordering and PostgreSQL 16 tenant-isolation suite all green (test DB ephemeral). Candidate native [49290239492](https://github.com/takatakca/pppmtl/actions/runs/49290239492) SUCCESS3/3, Android APK/AAB and iOS simulator artifacts uploaded; no store release.
+
+Current main safe diagnostic [49294375984](https://github.com/takatakca/pppmtl/actions/runs/49294375984) proves fallback switch false/unset, webhook secret missing, API token missing; native Coolify status not exposed. Fresh current-main live audit [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) still expected 3f86496 but both hosts serve old ae555f; 174-item mobile catalogue still contains Noël orderable 434.88; hydrated browser 12/48. DNS/TLS/robots/sitemap healthy. App merge e368 and all code CI are green; production remains NOT LIVE-certified.
+
+No native Coolify connection/dashboard/logs/resource/digest/rollback accessible; no fallback configuration present; do not enable duplicate deploy path. Need authorized hosting operator to establish exactly one Coolify deployment mechanism and provide redacted proof. Six production operational proofs remain 0/6. Google Drive DISABLED_BY_ADMIN. Full evidence: dated successor audit note in docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md.
+
+---
+
 ## PPP — definitive current-head evidence, 14 December 2026, 08:27 HNE
 
 Current main `3f86496e5b45fa9e58a41ec31c0eed409b904ea8` (app code unchanged from release merge e368). Main CI [49294376425](https://github.com/takatakca/pppmtl/actions/runs/49294376425): web quality/build SUCCESS; PostgreSQL tests successful, teardown finishing. PR98 audit CI [49294472933](https://github.com/takatakca/pppmtl/actions/runs/49294472933) SUCCESS2/2. Candidate native run [49290239492](https://github.com/takatakca/pppmtl/actions/runs/49290239492) SUCCESS all jobs, including Android APK/AAB and iOS simulator artifacts; no store submissions.
