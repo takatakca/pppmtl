@@ -1,12 +1,23 @@
+## PPP — résultat final QA candidat #88 (13 décembre 2026, 22 h 13 HNE)
+
+- PR #90 OPEN/DRAFT/UNMERGED, head `33066825b43d5419df0d9b7f73059ea5fb15529d`. CI exacte [49203632114](https://github.com/takatakca/pppmtl/actions/runs/49203632114) SUCCESS 2/2.
+- [QA navigateur isolée](https://github.com/takatakca/pppmtl/actions/runs/49203632071), job 151366684692 : **24/24 PASS** sur le candidat #88 exact `7c7ddeb67a328b00a54711225452eec24025d3c8`; 4 articles × FR/EN/ES × desktop/mobile. Chromium local, loopback-only, réseau externe bloqué. Le sélecteur de langue n'est pas testé; candidat seulement, pas LIVE.
+- [Probe public le plus récent](https://github.com/takatakca/pppmtl/actions/runs/49203367808), job 151365850280 : 10/10 fixtures, 16/16 GET200, 173/174 offres exactes sur apex/www; Noël seul écart (mobile présent, Clover absent). SHA servi stable `ae555f10`, différent du main `7cc84e27`.
+- #88 reste OPEN/DRAFT/UNMERGED et non publié. Approbation explicite Matt + snapshot Coolify/rollback nécessaires. 0/6 preuves métier. Ne pas fusionner/déployer.
+- Supabase gratuit seulement : l'organisation connectée est Pro; aucun projet PPP distinct. Aucune requête DB ou modification; ne pas utiliser l'organisation payante.
+- Suite : après autorisation et snapshot seulement, publication contrôlée, re-test navigateur public + catalogue au SHA exact, puis preuves PostgreSQL/RLS/restore, Clover, webhook, remboursement, impression et SMTP.
+
+---
+
 ## PPP — candidate #88 browser acceptance (13 décembre 2026)
 
-PR #90 étendue sans changer #88/main. [Runbook browser](agent-notes/2026-12-13-ppp-candidate-browser-qa.md) : exact #88, 24 scénarios locaux, isolation réseau stricte. Résultat runner à lire. Ne pas confondre candidat et LIVE; 0/6 preuves métier.
+PR #90 étendue sans changer #88/main. [Runbook browser](agent-notes/2026-12-13-ppp-candidate-browser-qa.md) : exact #88, 24 scénarios locaux, isolation réseau stricte. Résultat exact [49203632071](https://github.com/takatakca/pppmtl/actions/runs/49203632071), job 151366684692 : **24/24 PASS** sur le SHA exact #88, 4 produits × EN/FR/ES × desktop/mobile, Chromium local loopback-only; le sélecteur de langue n'est pas testé. Candidat seulement, pas LIVE. Ne pas confondre candidat et LIVE; 0/6 preuves métier.
 
 ---
 
 ## PPP — catalogue acceptance probe (13 décembre 2026)
 
-Audit read-only séparé [PR #90](https://github.com/takatakca/pppmtl/pull/90), priorité #88. Source testée 38469570, 10/10 fixtures et 16/16 GET 200; 173/174 exact sur chaque hôte, Noël seul écart par hôte. [Preuve runner](https://github.com/takatakca/pppmtl/actions/runs/49201831827/job/151360952469). Voir [procédure et limites](agent-notes/2026-12-13-ppp-live-catalog-proof.md) et #37. CI complète encore à lire. Prochaine priorité : QA hydratée FR/EN/ES des liens après autorisation/publication #88 et nouvelle concordance catalogue. Aucun merge/deploy. PR #88 intacte, 0/6 preuves métier.
+Audit read-only séparé [PR #90](https://github.com/takatakca/pppmtl/pull/90), priorité #88. Source testée 38469570, 10/10 fixtures et 16/16 GET 200; 173/174 exact sur chaque hôte, Noël seul écart par hôte. [Preuve runner](https://github.com/takatakca/pppmtl/actions/runs/49201831827/job/151360952469). Voir [procédure et limites](agent-notes/2026-12-13-ppp-live-catalog-proof.md) et #37. CI exacte [49203632114](https://github.com/takatakca/pppmtl/actions/runs/49203632114) SUCCESS 2/2; probe public le plus récent [49203367808](https://github.com/takatakca/pppmtl/actions/runs/49203367808) 16/16 GET200, 173/174 exact, Noël seul écart. Prochaine priorité : obtenir l'approbation explicite de Matt et le snapshot Coolify/rollback; après publication autorisée, refaire QA hydratée sur le SHA réellement servi et exiger parité catalogue exacte. Aucun merge/deploy. PR #88 intacte, 0/6 preuves métier.
 
 ---
 
