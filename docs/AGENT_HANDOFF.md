@@ -1260,3 +1260,8 @@ Owner must decide shared footer / breakfast phone-only. Matt must verify Clover 
 ### Saint-Léonard marketplace source correction — 13 Dec 2026 22:42 HNE
 
 PPP's public Saint-Léonard location page explicitly links to its Uber Eats menu. Following that official link resolves to the exact PPP Pizzeria (Saint-Léonard) storefront, address 5839 Rue Jean-Talon E, matching the PPP location record. The Uber Eats page currently displays delivery unavailable until an address is entered and provides a Pickup option; this verifies the storefront URL, not universal delivery availability. PR #91 now configures only that Uber Eats URL for Saint-Léonard; DoorDash and Skip remain unset, and NDG destinations are never inherited. Unit test asserts the exact URL. Commits `6fad80b9ca484162df2cdaa144c00d87a5fe56fe` and `77c1fcb18f0e69a711329eda2e4d862704fcb16e`. Fresh CI and browser QA still required; no merge/deploy.
+
+
+### Direct competitor benchmark — Pizza Pizza — 13 Dec 2026 22:45 HNE
+
+Completed official-public-source benchmark: [competitor analysis](agent-notes/2026-12-13-ppp-competitor-analysis.md). Pizza Pizza's official app listings advertise saved profile/repeat, delivery-time tracking, future orders, saved addresses, store locator/hours, online payment and customization. PPP differentiates on broad multi-concept menu and trilingual web presence; priorities are location-aware channel truth, menu parity, durable order lifecycle, then repeat/future ordering and loyalty after the underlying flows are proven. No normalized price comparison or live transaction was attempted.
