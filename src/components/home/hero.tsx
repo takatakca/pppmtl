@@ -21,16 +21,7 @@ const cravings = [
 ];
 
 export function Hero() {
-  const {
-    lang,
-    mode,
-    setMode,
-    openSearch,
-    openLocationSheet,
-    openOrderSheet,
-    locationId,
-    t,
-  } = usePPP();
+  const { lang, mode, setMode, openSearch, openLocationSheet, openOrderSheet, locationId, t } = usePPP();
   const location = useSelectedLocation();
   const selectedRestaurant = useSelectedRestaurantLocation();
   const directOrderAvailable = canOrder(selectedRestaurant);
