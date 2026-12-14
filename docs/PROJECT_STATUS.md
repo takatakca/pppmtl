@@ -1,3 +1,17 @@
+## PPP — 13 décembre 2026, 21 h 05 HNE — NON FINALISÉ
+
+- Main `7cc84e276b8323e09517a9ecbb91cae1c931620d`, CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2; main `protected=false`.
+- Production publique : [probe 48892512200 attempt36/job151342048174](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151342048174), 10/10 GET 200 sur apex/www; deux hôtes servent `ae555f102112fd0a69e0fa07660c889e158552e5`, pas le main 7cc84e27. Échecs limités aux deux comparaisons SHA.
+- PR #88 OPEN/DRAFT/UNMERGED, CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2; fix disponibilité par article/succursale + liens profonds et paniers mixtes, non publié. Coolify [49172594068](https://github.com/takatakca/pppmtl/actions/runs/49172594068) SKIPPED.
+- API catalogues non revalidée dans cette passe; dernier relevé direct 18:38 HNE est historique. Aucun statut API LIVE actuel ne doit être inféré.
+- Production 0/6 : PostgreSQL/RLS/backup-restore; commande/paiement Clover; webhook HMAC/idempotence; remboursement; impression exactly-once/recovery; preuve SMTP remise + réception.
+- Bloqueurs : approbation explicite Matt pour #88/publication/rollback; snapshot opérateur Coolify expurgé; preuves des six gates; protection main par admin.
+- Benchmark Pizza Pizza : menu/prix par adresse/succursale, pickup/delivery, repeat order, tracking, future orders, adresses sauvegardées, carte/heures. Opportunité PPP : disponibilité réelle par cuisine avant affichage; PR #88 apporte le garde utile mais non publié.
+
+**Aucun merge, déploiement, redémarrage, commande, paiement, remboursement, email, écriture marchand, changement DNS/secrets, reset ou déconnexion. inntime.ca non touché.**
+
+---
+
 ## PPP Pizzeria — état vérifié 2026-12-13 20:17 HNE
 
 **NON FINALISÉ.** Main 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2. Runtime public apex/www : [sonde GET-only 151324645200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151324645200), 10/10 HTTP 200, mais SHA servi ae555f102112fd0a69e0fa07660c889e158552e5 ≠ main; échecs du probe limités aux deux comparaisons SHA. Code applicatif runtime/main équivalent (3 commits docs-only), SHA Git exact main non servi.
