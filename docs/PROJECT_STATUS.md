@@ -16,7 +16,28 @@
 Prochaine étape : propriétaire confirme domaine/app, menu, horaires et identité de fiche; opérateur fournit preuve de mapping/SHA Coolify et GET /healthz strictement read-only; Matt confirme les portails Clover/Uber/DD. Pas de correction aveugle ni activation marchande.
 
 ---
+## OOEUF NDG — contrôle courant 13 décembre 2026, 16 h 07 HNE
 
+**NON FINALISÉ.** Main `9fc3c431329a32bbfb22d5232d475dbf0188150f`; CI exacte [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2. Compare à la dernière révision servie `ae555f102112fd0a69e0fa07660c889e158552e5` : 2 commits, 0 behind, 7 documents seulement, aucun fichier app/config/menu/migration.
+
+Le runner anonyme [48892512200 attempt 31 / job 151239191942](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151239191942), collecte 16:07:53–16:07:55 HNE, obtient 10/10 GET HTTP 200 sur apex/www, même runtime SHA `ae555f10` sur les deux, mais attendu `9fc3c431`; échec du contrôle limité à deux comparaisons SHA (`MAIN_RELEASE_MATCHES_BOTH=False`, `failures=2`). Le code applicatif est identique par filiation docs-only; SHA exact du main non attesté. Coolify workflows SKIPPED, logs natifs manquants.
+
+Fiche OOEUF actuelle : Clover CTA, H3X 2B6 / 16–03, Big Matt 10 $, 10 déjeuners téléphone. Footer shared PPP links point to PPP Pizzeria, pas à OOEUF. Uber O'OEUFS EXPRESS NDG existe séparément mais H4B 2V5 / 16:30–03:15 / Big Matt 12 $ / Delivery unavailable sans adresse. Clover 6280 lecteur JS-only; DoorDash 34525477 / 27870472 non vérifiés. Uber et DD restent `live:false` avec test de garde.
+
+Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune lecture/écriture de cette passe. Matt a refusé le reset OOEUF à 11:07 HNE le 13 décembre; reset interdit. Six portes de production PPP encore 0/6. PR #88, problème catalogue Noël distinct, reste DRAFT/UNMERGED, CI 2/2.
+
+Détails : [audit OOEUF](agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+---
+## OOEUF NDG — relevé LIVE 12 décembre 2026 — 23 h 42 HNE (13 décembre 2026, 04:42 UTC)
+
+**CODE LIVE vérifié; commercial NON FINALISÉ.** `main` = `ae555f102112fd0a69e0fa07660c889e158552e5`. [CI exacte 49054987224](https://github.com/takatakca/pppmtl/actions/runs/49054987224) **SUCCESS 2/2**. [Preuve publique GET-only 48892512200 / attempt 25 / job 150924885930](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150924885930) : SHA attendu résolu dynamiquement, SHA identique servi sur apex et www; `/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard` et `/marques/ooeuf` HTTP 200 sur les deux domaines (**10/10**). Marqueurs OOEUF, Big Matt et CTA Clover présents; zéro échec.
+
+Uber Eats UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash `34525477` restent `live:false`, avec test de garde. La page publique met Clover en CTA principal; dix déjeuners téléphone; footer global PPP Direct/Uber/DD/Skip ambigu. Décision owner (footer + déjeuners), validations Matt (Clover/Uber/DoorDash) et snapshot read-only Coolify encore requis.
+
+Drive : état courant du connecteur `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; commentaire #37 du 12 décembre 23:06 rapporte une synchronisation/read-back antérieure, non re-vérifiable depuis cette session. Main non protégée (`protected=false`, rulesets `[]`). Exploitation PPP : **0/6** preuves de production manquantes (DB/restore, Clover, webhook, refund, impression/recovery, SMTP).
+
+Détails : [audit OOEUF NDG](agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
 
 ---
 ## PPP Saint-Léonard — relevé (11 décembre 2026 — contrôle ~13 h 15 HNE)
