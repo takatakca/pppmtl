@@ -1,3 +1,16 @@
+## PPP post-merge deployment reality — 14 décembre 2026, 08 h 03 HNE
+
+- Main merge SHA `e3681d5881a2e3fa691f45988eda38ff341c79b9`; candidate exact CI 49290239482 SUCCESS 2/2; isolated browser 49290239504 SUCCESS 72/72 local-only.
+- Post-merge live proof run 49291261675 (executed 13:00:45Z) still shows health / both domains serving old `ae555f...`; mobile catalogue includes Noël; hydrated browser remains 12/48 with stale Add. The merge has not been published to the public runtime.
+- Public network/SEO baseline: A 209.145.49.63 on both hosts; www CNAME to apex; HTTP HEAD 307 to HTTPS; HTTPS root 200; health 200; robots 200; sitemap 200. TLS chain validates (Let's Encrypt YR2), exact host SAN and expiry Jan 24 2027. No HSTS header, CAA/DS/DNSKEY answer observed. NS1–NS4 mysecurecloudhost; MX mail.pppmtl.com. DNS is resolving externally; no public DNS outage evidence.
+- Main CI 49291586664: DB job SUCCESS; quality job queued. Native workflow 49291586617 in progress. Enhanced exact-main live probe run 49291803262 queued.
+- Coolify fallback run 49291452327 SKIPPED (prior main SHA); no native Coolify connector/browser context, deployment logs, active digest or rollback snapshot exposed in this chat. Do not assert deployment or invoke alternative hosting/fallback without the configured authorized route. Resource ID in older docs: `r13hz1mmbi4eeoc6ssxbvxnv`.
+- Operational production proofs 0/6; CI PostgreSQL ephemeral only. Google Drive admin-disabled.
+
+Full evidence: `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+
+---
+
 ## PPP deployment post-merge checkpoint — 14 décembre 2026, 07 h 58 HNE
 
 Main merge SHA: `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Candidate exact CI [49290239482](https://github.com/takatakca/pppmtl/actions/runs/49290239482) SUCCESS 2/2; candidate local browser QA [49290239504](https://github.com/takatakca/pppmtl/actions/runs/49290239504) SUCCESS 72/72. Main exact CI [49291586664](https://github.com/takatakca/pppmtl/actions/runs/49291586664) and native [49291586617](https://github.com/takatakca/pppmtl/actions/runs/49291586617) were queued at this checkpoint. Do not infer deploy from merge or CI.
