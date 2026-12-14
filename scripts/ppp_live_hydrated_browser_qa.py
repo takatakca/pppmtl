@@ -117,13 +117,15 @@ def run_case(browser, host, mode, lang, target):
         assert box["y"] >= -1 and box["y"] + box["height"] <= viewport["height"] + 1
 
         if target != "7up":
-            # A stale deep link must be an exit-only notice: exactly one button,
-            # no price, modifier, related-item CTA, form field, or outgoing link.
-            expect(dialog.get_by_role("button")).to_have_count(1)
-            expect(dialog.locator("input,textarea,select,[data-sheet-group],a[href]")).to_have_count(0)
+            # Fast-fail on the actual DOM state instead of waiting 15s for a
+            # count that is already wrong on the public site.
+            assert button_count == 1, f"stale item exposes {button_count} buttons: {button_texts}"
+            assert button_texts[0].strip() == back, f"unexpected exit button: {button_texts}"
+            assert field_count == 0, f"stale item exposes form fields: {field_count}"
+            structure_count = dialog.locator("[data-sheet-group],a[href]").count()
+            assert structure_count == 0, f"stale item exposes options/links: {structure_count}"
             assert not price_lines, f"stale item still exposes prices: {price_lines}"
             expect(dialog.get_by_text(notice, exact=True)).to_be_visible()
-            expect(dialog.get_by_role("button", name=add, exact=False)).to_have_count(0)
             described = dialog.get_attribute("aria-describedby")
             assert described and dialog.locator("[id=" + json.dumps(described) + "]").inner_text() == notice
             exit_button = dialog.get_by_role("button", name=back, exact=True)

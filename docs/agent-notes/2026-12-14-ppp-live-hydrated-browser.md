@@ -56,3 +56,9 @@ Le nouveau workflow dédié ne peut pas déclencher son premier événement pull
 - Le premier script de diagnostic utilisait une expression régulière trop échappée pour les prix. Le contrôle de boutons restait valide, mais l'extraction des prix n'était pas fiable; elle est remplacée par une collecte directe des lignes contenant le caractère dollar, sans regex ni échappement.
 - Les tests candidate #96 ont maintenant terminé sur le HEAD f226c293 : CI SUCCESS 2/2, 46 fichiers / 352 tests pass, 4 fichiers / 34 tests skipped; QA navigateur 72/72, 108 labels / 0 gaps, local-only, mutation=0. Le nouveau test utilise les vrais menuRepository.getItem() pour les trois articles, vérifie isAvailable=false, canAddCartLine=false à la location globale et NDG, et rend un dialogue exit-only dans les trois langues.
 - Code main relu : ppp-store.tsx appelle canAddCartLine avant de persister une ligne; canAddCartLine main exige item.isAvailable. Donc le bouton visible Clean Water/Cheesecake devrait être rejeté par le store main si actionné, mais le clic n'a pas été fait. Noël main est available:true, donc passe ce garde; le candidat corrige le snapshot à false. Aucun test ne clique Add.
+
+
+## Cycle 14a — diagnostic live en échec rapide — 14 décembre 2026, 06:10 HNE
+
+- Le run [49271937807](https://github.com/takatakca/pppmtl/actions/runs/49271937807) sur le HEAD 9972304 est en cours; le test précédent attendait jusqu'à 15 secondes pour une assertion de count déjà fausse, ce qui allonge inutilement les 36 cas stale.
+- La recette passe à des assertions DOM directes `assert button_count == 1`, `button_texts[0] == back`, `field_count == 0`, zéro groupes/liens et zéro ligne de prix. Sur le site LIVE actuel, le nombre de boutons échoue immédiatement avec la liste réelle au lieu d'attendre le timeout. Aucun comportement du site ni aucune action mutante n'est exécuté.
