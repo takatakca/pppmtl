@@ -36,3 +36,9 @@ Single next priority: prove hydrated ItemSheet for the three stale links and 7up
 - Chaque hôte : Clover 195 articles/18 catégories/226 groupes; mobile 174 offres/17 catégories; 173/174 exactes. Seul écart `service-traiteur-noel` absent Clover mais présent mobile. Les 173 offres communes conservent prix/options identiques. Échec du probe = exactement deux `unexpected_offer:service-traiteur-noel`; aucun échec GET. Le SHA servi ne correspond toujours pas à main `7cc84e276b8323e09517a9ecbb91cae1c931620d`.
 - Ce relevé confirme le run 49203367808, sans correction de l'écart Noël. Ne pas déclarer la parité catalogue ni la release main exacte.
 - CI standard #90 sur la tête `562a919` [49204300740](https://github.com/takatakca/pppmtl/actions/runs/49204300740) SUCCESS 2/2; navigateur candidat [49204300714](https://github.com/takatakca/pppmtl/actions/runs/49204300714) SUCCESS 24/24.
+
+
+## Recontrôle du dernier head — 13 décembre 2026, 22:20 HNE
+- Head audit `771ecb10533e91f184b960c33169d76207dacf4b`; [probe 49204604625](https://github.com/takatakca/pppmtl/actions/runs/49204604625), job 151369838363 : fixtures offline PASS, 16/16 GET HTTP 200, health stable avant/après à `ae555f102112fd0a69e0fa07660c889e158552e5`.
+- Clover 195/18/226, offres attendues 173, mobiles 174, exact 173/174 sur chaque hôte; seul écart = `service-traiteur-noel` mobile mais absent du flux Clover. Deux erreurs `unexpected_offer`, aucun GET en échec. SHA servi ≠ main `7cc84e276b8323e09517a9ecbb91cae1c931620d`.
+- [CI standard #90](https://github.com/takatakca/pppmtl/actions/runs/49204604603) SUCCESS 2/2 sur le head `771ecb10`; [QA candidat](https://github.com/takatakca/pppmtl/actions/runs/49204604671) SUCCESS 24/24 sur le SHA #88 exact. Le run précédent 49204300704 est confirmé; aucune parité catalogue n'est revendiquée.
