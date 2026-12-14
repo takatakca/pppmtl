@@ -1,14 +1,14 @@
-## OOEUF NDG — contrôle de déploiement 14 décembre 2026 — 01 h 55 HNE
+## OOEUF NDG — publication / mapping domaine 14 décembre 2026 — 02 h 04 HNE
 
-- HEAD `main` exact `825f71d220dd160d74e530db3515e0976e5a1be1`; CI [49215634464](https://github.com/takatakca/pppmtl/actions/runs/49215634464) SUCCESS 2/2.
-- PR #43 merged à `e286613cc65871e35b99a457d80560435e9ace7a`.
-- Dernier workflow deploy observé sur ce HEAD : [49231360848](https://github.com/takatakca/pppmtl/actions/runs/49231360848), job `151455847491`, SKIPPED. Aucun accès aux logs / événements Coolify natifs. Pas de fallback, POST, deploy, restart ou secret lu.
-- Dernier SHA runtime prouvé `ae555f102112fd0a69e0fa07660c889e158552e5` concerne `pppmtl.com`/`www.pppmtl.com`; dernier probe du 13 décembre (16:07 HNE) 10/10 GET 200, mais SHA différent du main à ce moment. Cette preuve ne concerne pas le domaine officiel OOEUF `ooeuf.ca`.
-- `ooeuf.ca` crawlé aujourd'hui : 193 articles/17 catégories, CTA de cueillette/livraison, Uber Eats et DoorDash; horaires footer NDG/SL 11–23. `/order` affiche 17 catégories; pages locations nommées « Bin Molle & Bin Dure ».
-- Source main associe le domaine à OOEUF, racine BrandStorePage (deux rails de marque + extras appel), horaires NDG 16–03, marketplace Uber/DD masqués. Le source route `/order` est PPP Pizzeria NDG et registry NDG affiche PPP Pizzeria. Public et source ne concordent pas; SHA/mapping réellement servi inconnu.
-- Vérifier le mapping domaine + SHA/image/digest/readiness en lecture seule avec l'opérateur ou un GET `/healthz` horodaté sur apex/www OOEUF avant toute correction. Aucune mutation de production autorisée.
-- DoorDash 34525477 affiche « OOeuf n'est pas actif ». Uber UUID affiché comme O'OEUFS EXPRESS (H4B 2V5, 16:30–03:15, Big Matt 12 $, livraison non disponible sans adresse). Garder `live:false` jusqu'à preuve et approbation.
-- Reset refusé par Matt le 13 décembre à 11:07 HNE; aucun reset. Pas de commande, paiement, email, modification marchand, DNS, secret, deploy ou restart.
+- Main de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI `49231981981` PENDING; dernier deploy workflow [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) SKIPPED. Aucun deploy/restart ou accès Coolify natif.
+- Compare dernier runtime `ae555f102112fd0a69e0fa07660c889e158552e5` → main : 18 commits/0 behind, sept chemins documentaires seulement; aucun delta app. Sonde 10/10 GET 200 du 13 décembre concernait `pppmtl.com`/`www.pppmtl.com`, pas OOEUF.
+- Apex `ooeuf.ca` crawlé aujourd'hui : 193 articles / 17 catégories, NDG+SL, heures affichées 11–23, noms de location « Bin Molle & Bin Dure »; /order menu global; points Rewards non actifs, cartes-cadeaux sans achat online, app preview demo.
+- `www.ooeuf.ca` crawl daté de trois jours : page déjeuner Montréal-Nord+SL, 6241 Bd Léger H1G 6K8 et 5839 Jean-Talon E H1S 1M4; 514-458-4587 / WhatsApp 450-999-4999; aucun Somerled/NDG listé.
+- Source main mappe www et apex sur la même marque OOEUF (`resolveBrandId` retire www); source root BrandStorePage attend deux rails de menu marque + extras téléphoniques, NDG 16–03, alors `/order` et registry affichent encore PPP NDG. Public apex/www ne concorde pas clairement. Cause exacte et runtime SHA inconnus.
+- GET `/healthz` de l'apex et du www OOEUF inaccessible au lecteur Web; cette erreur de lecteur ne prouve pas l'indisponibilité. Opérateur doit fournir mapping + SHA/digest/logs redacted/read-only ou GET horodaté exact avant toute intervention.
+- Uber/DD OOEUF restent live:false; DoorDash 34525477 dit « OOeuf n'est pas actif ». Pas d'activation, d'adresse privée ou de panier.
+- Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. Aucun reset, email, achat, commande, paiement, merchant write, secret, DNS, deploy ou restart.
+
 
 ---
 ## OOEUF NDG — vérification de publication 13 décembre 2026, 16 h 07 HNE
