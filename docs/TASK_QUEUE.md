@@ -1,3 +1,13 @@
+## PPP P0 — remaining exact release gates, 14 December 2026, 08:27 HNE
+
+1. Current main 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Main CI 49294376425: web job SUCCESS and PostgreSQL test steps SUCCESS; PR98 CI 49294472933 SUCCESS2/2. App candidate native 49290239492 fully built Android APK/AAB + iOS simulator artifacts. These do not establish live release.
+2. Current exact public run 49294472877: both apex/www /healthz 200 but serve old ae555f; mobile 174 items still includes Noël orderable $434.88; live browser 12/48 (7UP only positive). Must deploy one approved path first, then exact SHA on both hosts, 173/173 catalogue, 48/48 browser.
+3. Exact main config diagnostic 49294375984 SUCCESS: fallback variable false/unset; webhook/API token secrets missing. No native Coolify connector/session. Authorized hosting operator to supply redacted Coolify app/branch/domain mapping, deployment event/logs, image digest, readiness and rollback snapshot; or admin provisions exactly one fallback method outside this chat. Do not enable both.
+4. Production proof 0/6: PostgreSQL prod/RLS/backup-restore; durable Clover order+payment; HMAC webhook/replay; refund; exactly-once kitchen printing/recovery; existing delivered SMTP trace. No order/payment/refund/email here.
+5. Drive still DISABLED_BY_ADMIN; Workspace admin must re-enable before sync.
+
+---
+
 ## PPP P0 — remaining hard gates, 14 December 2026, 08:24 HNE
 
 1. **Deployment gate:** PR96 fixes merged at e368; current main 3f864 is docs-only beyond diagnostic commit. Live run 49294472877 proves both hosts still serve ae555f, Noel remains orderable at $434.88, hydrated browser 12/48.
