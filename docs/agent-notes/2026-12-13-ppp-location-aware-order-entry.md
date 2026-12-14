@@ -1,0 +1,66 @@
+# PPP — Phase 2 location-aware order entry
+
+Date: 13 December 2026 (HNE)
+Scope: PPP Pizzeria only. No other brand or franchise project is included.
+
+## Decision and priority
+
+The highest-priority safe customer-facing improvement identified in the latest #37 handoff is to make the first homepage order action respect the selected restaurant. The existing homepage hero and "Order PPP your way" section previously linked directly to `/order` and rendered marketplace links from a brand-wide registry. The selected restaurant is stored separately in `selectedLocationId`; the legacy menu's `locationId` defaults to NDG. A visitor who selected Saint-Léonard could therefore be sent into the NDG direct-order experience or see NDG marketplace links.
+
+The source-of-truth guard is `canOrder(RestaurantLocation)`: a location may start PPP Direct only when its lifecycle is `open` and `ordering.direct` is true. Saint-Léonard currently has `ordering: emptyOrdering` and `menuScope: "not-published"`. No marketplace URL is currently configured in that location record. Do not infer availability from its public Uber Eats menu link or old DoorDash references.
+
+## Implementation in this branch
+
+Branch: `fix/ppp-location-aware-order-entry-20261213`
+Base: `main` at `7cc84e276b8323e09517a9ecbb91cae1c931620d`.
+
+Files changed:
+- `src/components/home/hero.tsx`: import `useSelectedRestaurantLocation` and `canOrder`; direct-order CTA now links to `/order` only when the selected location passes the guard. Otherwise it opens the existing location-specific order options. The mobile top-deal card uses the same guard so its deep link cannot bypass the primary CTA.
+- `src/components/home/order-your-way.tsx`: reads the selected restaurant, shows the direct-order link only when eligible, and otherwise presents truthful location-details and location-switching actions. Marketplace cards are resolved from that restaurant's configured URLs only. No configured URLs means no marketplace cards and a clear status message.
+- `src/lib/location-ordering.ts`: pure resolver that returns only marketplace channels explicitly configured on the supplied location. It does not inherit brand-wide links.
+- `src/lib/__tests__/location-ordering.test.ts`: tests NDG's configured marketplace set and ensures Saint-Léonard inherits no NDG marketplace destinations.
+
+## Exact customer-facing copy
+
+English:
+- Direct-eligible: "Pickup or delivery straight from our NDG kitchen on Somerled — full menu, every option."
+- Not eligible: "Online ordering is not available for this location on our website yet. Check its details or choose another kitchen."
+- No configured marketplace: "No verified delivery-app ordering link is listed for this location yet."
+- Actions: "Location details" and "Choose another location".
+
+French:
+- Direct-eligible: "Cueillette ou livraison directement de notre cuisine NDG sur Somerled — menu complet, toutes les options."
+- Not eligible: "La commande en ligne sur notre site n’est pas encore offerte pour cette succursale. Consultez ses détails ou choisissez une autre cuisine."
+- No configured marketplace: "Aucun lien de commande par application de livraison n’est confirmé pour cette succursale."
+- Actions: "Détails de la succursale" and "Choisir une autre succursale".
+
+Spanish:
+- Direct-eligible: "Recogida o entrega directamente desde nuestra cocina de NDG en Somerled — menú completo y todas las opciones."
+- Not eligible: "Los pedidos en línea desde nuestro sitio aún no están disponibles para esta sucursal. Consulta sus detalles o elige otra cocina."
+- No configured marketplace: "Todavía no hay un enlace de pedido por aplicación de entrega confirmado para esta sucursal."
+- Actions: "Detalles de la sucursal" and "Elegir otra sucursal".
+
+## Acceptance / QA checklist
+
+- [ ] Exact branch-head CI passes: production build, TypeScript, lint/Prettier, unit tests.
+- [ ] NDG selected: hero direct CTA still opens the NDG order page; "Order PPP your way" still offers direct ordering and only the NDG-configured marketplaces.
+- [ ] Saint-Léonard selected: hero CTA does not navigate to `/order`; it opens the existing location options. The mobile top-deal card cannot bypass the guard.
+- [ ] Saint-Léonard selected: the conversion section shows location details and choose-another-location actions; no NDG Uber Eats, DoorDash or Skip cards appear.
+- [ ] Closed, temporarily closed and coming-soon locations never get a direct-order CTA.
+- [ ] Switching from Saint-Léonard back to NDG restores the eligible direct-order CTA and NDG's configured channels.
+- [ ] Verify EN/FR/ES copy, desktop/mobile layouts, keyboard focus, accessible names, and no horizontal overflow.
+- [ ] Verify the selected location persists after refresh and every CTA still reflects it.
+- [ ] Re-run the existing #88 candidate QA and the #90 catalog/API probe after the change; do not attribute their earlier results to this new head.
+- [ ] Only after owner approval, a redacted read-only Coolify active-revision/rollback snapshot, and all release checks: consider a separately authorized release. This branch/PR is not deployed.
+
+## Remaining dependencies and owners
+
+- Engineering: review the code, resolve any CI findings, complete interactive tests.
+- Matt / owner: explicit approval is required before merge or publication.
+- Coolify operator: provide a timestamped redacted read-only active revision, container health and rollback snapshot.
+- Merchant/operator: do not activate Saint-Léonard Uber Eats, DoorDash or Skip until its official merchant/storefront state and destination are confirmed and added to the location registry.
+- Privacy owner: review any later analytics expansion under Loi 25 before instrumentation.
+
+## Safety and release boundary
+
+No order, cart submission, payment, refund, merchant write, email, external send, purchase, secret, DNS, deploy, restart or production data access was performed. No branch was merged. The six production proof gates remain separate and open; this UI change does not certify checkout or production operations.
