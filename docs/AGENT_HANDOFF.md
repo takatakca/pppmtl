@@ -1,3 +1,9 @@
+## PPP — #91 independent browser acceptance
+
+Latest #37/Drive successor: #88 QA 24/24 already proved; #91 separate and not transferred. [Runbook location browser](agent-notes/2026-12-13-ppp-location-browser-qa.md): exact #91 head 2c7fa3c3, 36 isolated scenarios, marketplace/route/selection persistence and hero label. Runner outcome pending. Do not merge/deploy. Matt + Coolify rollback snapshot and 0/6 business evidence still gate release.
+
+---
+
 ## PPP — état le plus récent, 13 décembre 2026, 22 h 21 HNE — NON FINALISÉE
 
 - PR #90 OPEN/DRAFT/UNMERGED, head testé avant cette mise à jour documentaire `771ecb10533e91f184b960c33169d76207dacf4b`; CI standard [49204604603](https://github.com/takatakca/pppmtl/actions/runs/49204604603) SUCCESS 2/2.
