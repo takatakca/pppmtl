@@ -1,0 +1,52 @@
+# PPP Pizzeria — reprise du 14 décembre 2026, 02 h 05 HNE
+
+**Verdict : PPP NON FINALISÉ à 100 %.** Cette relève sépare strictement les preuves de code/CI/recette des preuves d’exploitation en production. Aucun ordre réel, paiement, remboursement, écriture marchande, email, partage de données personnelles, reset, changement secret/DNS, déploiement ou redémarrage n'a été effectué.
+
+## Références exactes
+
+- Dépôt : `takatakca/pppmtl`.
+- `main` au début de ce checkpoint : `6e57d7bc9731f784998944eaf94e1c7755927d3f`. L'API de branche retourne `protected=false`.
+- CI de la tête `6e57d7bc9731f784998944eaf94e1c7755927d3f` : [49231981981](https://github.com/takatakca/pppmtl/actions/runs/49231981981), **QUEUED/PENDING** lors de la relève; les poussées documentaires intermédiaires sont annulées. La dernière CI antérieure, sur `825f71d220dd160d74e530db3515e0976e5a1be1`, [49215634464](https://github.com/takatakca/pppmtl/actions/runs/49215634464), était **SUCCESS 2/2**.
+- Déploiement fallback le plus récent observé pour `6e57d7bc9731f784998944eaf94e1c7755927d3f` : [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515), **SKIPPED**. Aucun log natif Coolify / revision / image / container n'est accessible ici; aucun déploiement n'est affirmé.
+- Le compare public runtime `ae555f102112fd0a69e0fa07660c889e158552e5` → `main` `6e57d7bc9731f784998944eaf94e1c7755927d3f` retourne 9 commits / 0 behind, six chemins modifiés, tous documentation/worklog : `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, note historique OOEUF. Aucun fichier applicatif n'est différent; cela ne remplace pas une preuve du SHA Git exact dans le runtime.
+
+## Sonde publique, GET-only
+
+- [P0, run 48892512200, tentative 39, job 151456641111](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/39) : **10/10 GET HTTP 200** sur `pppmtl.com` et `www.pppmtl.com` pour `/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard`, `/marques/ooeuf`. Les deux health checks annoncent `status=ok` et le même SHA servi `ae555f102112fd0a69e0fa07660c889e158552e5`.
+- La tentative 39 attendait alors `825f71d...`; le contrôle strict a échoué sur les deux comparaisons SHA (`MAIN_RELEASE_MATCHES_BOTH=False`, deux erreurs SHA uniquement). Sur la tête maintenant `6e57d7bc9731f784998944eaf94e1c7755927d3f`, la preuve exacte n'est pas encore établie. La tentative 40 du même workflow est en file d'attente; une deuxième sonde catalogue indépendante [49210563517, tentative 4](https://github.com/takatakca/pppmtl/actions/runs/49210563517) est également en file d'attente. Lire leurs journaux avant toute nouvelle conclusion. Ces deux workflows sont anonymes GET-only; aucune mutation n'est effectuée.
+- Le lecteur web a crawlé aujourd'hui la page [menu](https://pppmtl.com/menu) : 17 catégories, 174 produits et **service traiteur NOEL à 434,88 $ avec CTA « Add »** (section Family Combos). C'est un défaut public confirmé; la correction catalogue de #92 n'est pas publiée.
+- La page [Saint-Léonard](https://pppmtl.com/locations/saint-leonard) indique l'établissement « In operation », 5839 Rue Jean-Talon E, (450) 999-4999, tous les jours 11 h–23 h, mais affiche « Online ordering unavailable here » et seulement un lien Uber Eats.
+- [Rewards](https://pppmtl.com/rewards) indique que les points ne sont pas encore accumulés/suivis et que l'inscription n'est pas disponible.
+- La page /franchise crawled il y a deux jours gardait les anciennes promesses; dans le source #94, les six piliers EN/FR/ES sont corrigés, mais la meta description SEO mentionne encore « loyal customer base » / « digital-first ordering ecosystem ». L'acceptation navigateur #96 ne teste pas cette meta; revue éditoriale requise avant publication.
+
+## PRs PPP et recette intégrée
+
+Les PR #92/#94/#95/#96 restent **OPEN / DRAFT / UNMERGED**. Elles ne sont pas fusionnées ni rebasées dans ce checkpoint; leur base commune pour #94/#95/#96 reste `825f71d...`, et #92 part de `7cc84e2...`. Par rapport au `main` actuel `6e57d7bc9731f784998944eaf94e1c7755927d3f`, les comparaisons GitHub sont divergentes et les PR sont signalées non mergeables jusqu'à resynchronisation/revue :
+
+- [#92 — catalogue #88 + localisation #91](https://github.com/takatakca/pppmtl/pull/92), head `d236f298f691ce986f8f2bf4c040c4fe3758ec3f`, compare actuel : 2 ahead / 15 behind; CI exact [49219531555](https://github.com/takatakca/pppmtl/actions/runs/49219531555) SUCCESS.
+- [#94 — texte de franchise EN/FR/ES](https://github.com/takatakca/pppmtl/pull/94), head `94112163a50a9ba8d7cfc2bb3482e79499904e90`, 3 ahead / 9 behind; CI exact [49223740597](https://github.com/takatakca/pppmtl/actions/runs/49223740597) SUCCESS.
+- [#95 — garde panier/checkout contre mismatch de succursale](https://github.com/takatakca/pppmtl/pull/95), head `b76706bd78175cf2471300dc2b602951c571a2dc`, 2 ahead / 9 behind; CI exact [49225774287](https://github.com/takatakca/pppmtl/actions/runs/49225774287) SUCCESS 2/2.
+- [#96 — recette isolée intégrant les blobs source/tests exacts de #92 + #95 + #94](https://github.com/takatakca/pppmtl/pull/96), head `ea70c713590f7f8ca24171998c557a10c9cc560c`, parent unique historique `825f71d...`, compare actuel 1 ahead / 9 behind. Aucun chevauchement parmi les 18 blobs source/test sélectionnés (13 de #92, 4 de #95, 1 de #94). PR #96 comprend 25 fichiers au total (source, tests, workflow, notes) et reste Draft/non fusionnée.
+- CI standard exacte #96 [49231250124](https://github.com/takatakca/pppmtl/actions/runs/49231250124) : **SUCCESS 2/2**; TS, lint, tests, build Nitro et test PostgreSQL éphémère. Les tests DB/validateur s'exécutent sur base CI jetable, pas sur la base de production.
+- Recette navigateur #96 [49231250261, job 151455488911](https://github.com/takatakca/pppmtl/actions/runs/49231250261) : **SUCCESS**, journal intégral lu, `BROWSER_QA_PASS=72/72`; 24 scénarios articles, 36 localisation, 6 panier/checkout, 6 franchise, EN/FR/ES, desktop/mobile; `HERO_LABEL_CHECKS=108 HERO_LABEL_GAPS=0`. La préparation/l'exécution se fait sur le candidat local `127.0.0.1:4173`, namespace réseau loopback-only, navigateur limité aux lectures, requêtes externes bloquées. Le panier utilisé est synthétique/local; les lignes périmées sont retirées et une ligne valide conservée; `mutation=0` sur les contrôles checkout. Aucun formulaire de commande n'est soumis, aucun paiement/commande n'est déclenché, aucun réseau marchand n'est joint. **Ces tests ne sont pas des preuves LIVE ou métier.**
+- #96 n'est pas mergeable par rapport à la tête courante, car la base a avancé de neuf commits documentaires. Ne pas rebase/merge/publier automatiquement; synchronisation et review exactes nécessaires après décision du propriétaire.
+
+## Production : six preuves toujours absentes (0/6)
+
+1. **PostgreSQL production** : registre migrations, RLS/roles least-privilege (`ppp_app`), sauvegarde et restauration vérifiée sur l'environnement réel.
+2. **Clover** : commande durable, Hosted Checkout, événement de paiement autoritatif et rapprochement.
+3. **Webhook** : HMAC vérifié en production, idempotence/rejeu durable et reprise après redémarrage.
+4. **Refund** : preuve préexistante d'un remboursement autorisé ou test sandbox distinctement approuvé; aucun remboursement exécuté.
+5. **Cuisine** : impression physique exactly-once, outbox/worker/scheduler et recovery après panne.
+6. **SMTP** : preuve expurgée d'un reçu déjà délivré ou sink sandbox non délivrant; aucun email envoyé.
+
+## Actions externes exactes
+
+- **Opérateur Coolify / hébergement**, ressource `r13hz1mmbi4eeoc6ssxbvxnv` : remettre un relevé strictement read-only, horodaté et expurgé : release/image/container actif, readiness, events/deployment logs et rollback connu; migrations DB/RLS/role `ppp_app`; date de dernière sauvegarde et résultat du dernier restore-test; outbox/worker/scheduler; présence/état webhook sans valeur de secret; file imprimante/état de dispatch; présence/état SMTP et traces existantes sans contenu client. Ne pas envoyer de secret, cookie, identifiant client ou donnée personnelle; aucun restart/deploy/config write.
+- **Matt / propriétaire PPP** : confirmer par écrit Poutine Steak master 7,56 $ vs Clover 9,00 $; cheesecake entier 60,00 $ vs Clover 66,58 $; approuver les photos Pizza Tacos, Combo #5, Combo #7 et Cheesecake Fraise; confirmer heures et canaux/store IDs par succursale; examiner le SHA candidat avant toute autorisation de publication. Les changements catalogue/marchands restent gelés sans confirmation.
+- **Administrateur Workspace** : Google Drive répond toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. Réactiver/autoriser le connecteur; seulement après cela copier cette note dans le journal PPP existant et relire la copie. **Aucune lecture, écriture ou synchronisation Drive n'est revendiquée.**
+- **Administrateur GitHub** : `main` retourne `protected=false`; activer les règles de branche et exiger les checks avant toute fusion. L'endpoint détaillé de protection retourne 403 à cette intégration; aucun changement de règles n'a été fait.
+
+## Garde-fous maintenus
+
+Pas de merge, rebase, force-push, deploy, restart, fallback activation, DNS, secret, merchant write, test d'achat, commande, paiement, refund, client PII, email, reset ou disconnect. Les changements de notes de cette reprise restent sur une branche doc dédiée et une PR Draft; `main` et les branches source #92/#94/#95/#96 restent inchangées.
