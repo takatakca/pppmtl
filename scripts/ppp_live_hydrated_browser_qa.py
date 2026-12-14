@@ -102,13 +102,13 @@ def run_case(browser, host, mode, lang, target):
         button_count = dialog.get_by_role("button").count()
         add_count = dialog.get_by_role("button", name=add, exact=False).count()
         field_count = dialog.locator("input,textarea,select").count()
-        price_tokens = re.findall(r"\\$\\s?\\d+(?:\\.\\d{2})?", dialog_text)
+        price_lines = [line.strip() for line in dialog_text.splitlines() if "$" in line]
         print(
             f"OBSERVE host={host} mode={mode} locale={lang} item={target} "
             f"dialog_text={json.dumps(dialog_text[:500], ensure_ascii=False)} "
             f"buttons={json.dumps(button_texts, ensure_ascii=False)} "
             f"button_count={button_count} add_count={add_count} "
-            f"fields={field_count} prices={json.dumps(price_tokens)}",
+            f"fields={field_count} price_lines={json.dumps(price_lines)}",
             flush=True,
         )
         box = dialog.bounding_box()
@@ -121,7 +121,7 @@ def run_case(browser, host, mode, lang, target):
             # no price, modifier, related-item CTA, form field, or outgoing link.
             expect(dialog.get_by_role("button")).to_have_count(1)
             expect(dialog.locator("input,textarea,select,[data-sheet-group],a[href]")).to_have_count(0)
-            assert not price_tokens, f"stale item still exposes prices: {price_tokens}"
+            assert not price_lines, f"stale item still exposes prices: {price_lines}"
             expect(dialog.get_by_text(notice, exact=True)).to_be_visible()
             expect(dialog.get_by_role("button", name=add, exact=False)).to_have_count(0)
             described = dialog.get_attribute("aria-describedby")
@@ -165,7 +165,7 @@ def run_case(browser, host, mode, lang, target):
         assert not errors, "page JS error: " + "; ".join(errors[:3])
         print(
             f"PASS host={host} mode={mode} locale={lang} item={target} "
-            f"external_blocked={blocked['external']} mutation=0",
+            f"external_blocked={blocked['external']} mutation=0 credentials=0",
             flush=True,
         )
         return True
