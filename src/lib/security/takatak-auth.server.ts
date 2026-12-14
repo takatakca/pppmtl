@@ -54,7 +54,15 @@ function configuredTakatakIssuer(): string | null {
   const raw = env("TAKATAK_AUTH_ISSUER") ?? DEFAULT_TAKATAK_ISSUER;
   try {
     const url = new URL(raw);
-    if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) return null;
+    if (
+      url.protocol !== "https:" ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash
+    ) {
+      return null;
+    }
     return url.toString().replace(/\/+$/, "");
   } catch {
     return null;
