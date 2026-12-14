@@ -1,3 +1,9 @@
+## PPP — statut cycle 15 — 14 décembre 2026, 06:12 HNE
+
+**HOLD / NO-GO / NON FINALISÉ à 100 % LIVE.** Public browser run 49264346536 FAILED 12/48: three stale deep links still show old purchase UI; Clean Water and Cheesecake are unavailable in main snapshot but ItemSheet lacks guard; cart/server reject them; Noël is available in main and passes cart/server. PR #96 candidate 795a871 CI 2/2 with 353 tests pass / 34 skipped; local browser prior head 72/72; current exact-head QA in progress. PR #98 diagnostic HEAD d1cc93 adds fast-fail UI and public /healthz SHA reads; CI and browser runs queued. Main 97c65d2 protected=false; P0/Coolify workflows skipped; production 0/6. Matt decision needed before merge/deploy; operator and GitHub admin gates remain.
+
+---
+
 ## PPP — statut courant / cycle 13 — 14 décembre 2026
 
 **HOLD / NO-GO / production 0/6.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, protected=false, rulesets []. P0 attempt46 : 10/10 GET200 mais apex/www servent `ae555f102112fd0a69e0fa07660c889e158552e5`, pas main; deux erreurs SHA. Catalogue attempt6 : 16/16 GET200, 173/174, Noël mobile-only. Deploy 49270948799 SKIPPED.

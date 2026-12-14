@@ -1,3 +1,9 @@
+## PPP — deployment proof cycle 15 — 14 décembre 2026, 06:12 HNE
+
+Public hydrated browser proof 49264346536 FAILED 12/48: all 12 7up positives pass; 36 stale deep links still render old ItemSheet. Observed DOM: Clean Water 17 buttons, Add $0.42; Noël 17 buttons, Add $434.88; Cheesecake 26 buttons/options and Add cross-sells, $8.25; mutation=0, credentials=0. Main snapshot has Clean Water=false, Cheesecake=false, Noël=true; main ItemSheet does not gate availability. Cart/server guard the first two but Noël passes; candidate #96 adds exit-only ItemSheet and Noël=false. PR #96 current 795a871 CI 49272340673 SUCCESS 2/2 (353 pass/34 skipped), local QA prior head 72/72, exact current QA 49272340700 in progress. PR #98 current d1cc93 CI 49272684474 and live proof 49272684527 queued; script now reads /healthz SHA for apex/www. Main 97c65d2 protected=false, P0/Coolify workflows skipped, production 0/6. Matt approval required for merge/deploy; no order/payment/email/purchase/reset/logout/secret/DNS/merchant write.
+
+---
+
 ## PPP — preuve de release / cycle 13 — 14 décembre 2026
 
 - Main SHA `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; protected=false, rulesets [].

@@ -1,3 +1,17 @@
+## PPP — file d'actions cycle 15 — 14 décembre 2026, 06:12 HNE
+
+- [x] Preuve LIVE navigateur 49264346536 : 12/48; 36 stale items présentent encore l'ancien ItemSheet; Clean Water/Add 0,42 $, Noël/Add 434,88 $, Cheesecake options/Add cross-sells 8,25 $; 7up 12/12; mutation=0.
+- [x] Analyse data/cart/server : main snapshot Clean Water et Cheesecake false, Noël true; ItemSheet main sans garde; cart/server refusent les deux premiers, Noël passe le garde main.
+- [x] PR #96 HEAD 795a871 CI 49272340673 SUCCESS 2/2, 353 pass / 34 skipped; tests actual getItem→cart→UI→server ajoutés; QA exact HEAD 49272340700 en cours, QA précédent 72/72.
+- [x] PR #98 HEAD d1cc93 : ajout fast-fail et GET /healthz apex/www; CI 49272684474 et live browser 49272684527 queued.
+- [ ] Lire les SHA /healthz et finir la recette publique sur HEAD courant.
+- [ ] Décision Matt sur fusion/publication contrôlée; opérateur Coolify read-only; admin GitHub protection main.
+- [ ] Production 0/6.
+
+Aucun merge/deploy, commande/paiement/refund, email, achat, reset, logout, secret, DNS ou écriture marchande.
+
+---
+
 ## PPP — actions après cycle 13 — 14 décembre 2026
 
 - [ ] **Matt / owner — release :** autoriser explicitement le SHA exact de publication et le plan rollback, séparément.
