@@ -1,3 +1,15 @@
+## PPP — P0 post-merge LIVE recovery — 14 décembre 2026, 08 h 03 HNE
+
+1. Read exact post-merge main CI [49291586664] and native build [49291586617]. DB job main has succeeded; quality/native steps continue.
+2. Read enhanced post-merge live audit [49291803262]: compare live /healthz commit to dynamically resolved main `e3681d5881a2e3fa691f45988eda38ff341c79b9`, verify stale IDs absent in mobile catalog, capture DNS/TLS/robots/sitemap. Both hosts were still `ae555f...` at 13:00 UTC post-merge.
+3. If runtime remains stale, establish Coolify native app/connection/deploy event/active image+digest and rollback via the authorized Coolify route; no Coolify plugin or native browser context exists in this chat, fallback skipped. Do not use alternate host or expose secrets.
+4. After release, rerun anonymous hydrated browser on both hosts: 48/48, stale-item dialogs exit-only, 7UP positive control, location switch/cart checkout stays fail-closed.
+5. Run catalogue/mobile/Clover parity 173/173, no Noël stale ID, no Add for unavailable items. Do not call live when catalog mismatch remains.
+6. Six business proofs remain 0/6: prod DB/RLS/backup+restore, durable Clover, signed webhook/replay, refund proof, exactly-once print/recovery, existing delivered SMTP trace.
+7. Google Drive is disabled by Workspace policy; no mirror write possible until admin enables it.
+
+---
+
 ## PPP — P0 post-merge verification — 14 décembre 2026, 07 h 58 HNE
 
 1. Read exact main CI [49291586664] and native job [49291586617]; do not use pre-merge CI as main proof.
