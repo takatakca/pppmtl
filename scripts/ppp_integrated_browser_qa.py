@@ -143,6 +143,21 @@ def franchise_case(browser, mode, lang):
     ctx, page, blocked, errors = context_for(browser, mode, lang)
     try:
         location.visit(page, "/franchise", lang)
+        # Assert SEO metadata wiring without endorsing the owner-pending marketing copy.
+        description = page.locator('meta[name="description"]')
+        og_description = page.locator('meta[property="og:description"]')
+        canonical = page.locator('link[rel="canonical"]')
+        og_url = page.locator('meta[property="og:url"]')
+        expect(description).to_have_count(1)
+        expect(og_description).to_have_count(1)
+        expect(canonical).to_have_count(1)
+        expect(og_url).to_have_count(1)
+        assert page.title().strip(), "missing franchise document title"
+        assert (description.get_attribute("content") or "").strip(), "empty SEO description"
+        assert (og_description.get_attribute("content") or "").strip(), "empty Open Graph description"
+        canonical_href = canonical.get_attribute("href") or ""
+        assert urlsplit(canonical_href).path == "/franchise", "wrong franchise canonical path"
+        assert og_url.get_attribute("content") == canonical_href, "Open Graph URL differs from canonical"
         main = page.locator("main")
         for heading in PILLARS[lang]:
             element = main.get_by_role("heading", name=heading, exact=True)
