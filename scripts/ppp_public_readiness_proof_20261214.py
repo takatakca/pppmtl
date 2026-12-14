@@ -61,6 +61,13 @@ def json_get(url: str) -> dict:
     return value
 
 
+def html_get(url: str) -> str:
+    status, final, body = read(url, max_bytes=2_000_000)
+    if status != 200 or final != url:
+        fail(f"unexpected_html_response:{status}")
+    return body.decode("utf-8", "replace")
+
+
 def coolify_public_root() -> None:
     url = "https://coolify.takatak.ca/"
     req = Request(url, method="GET", headers={"User-Agent": UA, "Cache-Control": "no-cache"})
@@ -95,7 +102,10 @@ def coolify_public_root() -> None:
     print(f"COOLIFY_FINAL_HTTP={status}", flush=True)
     print(f"COOLIFY_FINAL_HOST={parsed.hostname or ''}", flush=True)
     print("COOLIFY_TLS_VERIFIED=true", flush=True)
-    print(f"COOLIFY_PUBLIC_REACHABLE={str(status in (200, 401) and parsed.hostname == 'coolify.takatak.ca').lower()}", flush=True)
+    print(
+        f"COOLIFY_PUBLIC_REACHABLE={str(status in (200, 401) and parsed.hostname == 'coolify.takatak.ca').lower()}",
+        flush=True,
+    )
     if status not in (200, 401) or parsed.hostname != "coolify.takatak.ca":
         fail("coolify_public_not_reachable")
 
@@ -113,7 +123,7 @@ def ppp_public_readiness() -> None:
         and isinstance(served, str)
         and SHA_RE.fullmatch(served)
     )
-    print(f"PPP_HEALTH_HTTP=200", flush=True)
+    print("PPP_HEALTH_HTTP=200", flush=True)
     print(f"PPP_SERVED_SHA={served}", flush=True)
     print(f"PPP_SHA_EQUALS_MAIN={served == expected}", flush=True)
     if not ok or served != expected:
@@ -132,8 +142,10 @@ def ppp_public_readiness() -> None:
     if not all(isinstance(v, bool) for v in (online, card, interac)):
         fail("invalid_checkout_flags")
 
-    print(f"MOBILE_ITEMS={len(items)}", flush=True)
-    print(f"MOBILE_CATEGORIES={len(categories)}", flush=True)
+    item_count = len(items)
+    category_count = len(categories)
+    print(f"MOBILE_ITEMS={item_count}", flush=True)
+    print(f"MOBILE_CATEGORIES={category_count}", flush=True)
     print(f"ONLINE_ORDERING_READY={str(online).lower()}", flush=True)
     print(f"CARD_READY={str(card).lower()}", flush=True)
     print(f"INTERAC_ENABLED={str(interac).lower()}", flush=True)
@@ -143,6 +155,26 @@ def ppp_public_readiness() -> None:
     # key + webhook secret + REST token + durable DATABASE_URL presence.
     if online is not True or card is not True:
         fail("online_ordering_not_ready")
+
+    # Resolve search-index/cache ambiguity with direct no-cache HTML from the live host.
+    home = html_get("https://pppmtl.com/")
+    menu = html_get("https://pppmtl.com/menu")
+    home_match = re.search(r"—\s*(\d+)\s+items,\s*pickup or delivery\.", home, re.I)
+    menu_match = re.search(r"(\d+)\s+categories\s*[·&middot;]+\s*(\d+)\s+products", menu, re.I)
+    if not home_match or not menu_match:
+        fail("public_html_count_marker_missing")
+    home_items = int(home_match.group(1))
+    menu_categories = int(menu_match.group(1))
+    menu_items = int(menu_match.group(2))
+    print(f"HOME_DIRECT_ITEMS={home_items}", flush=True)
+    print(f"MENU_DIRECT_ITEMS={menu_items}", flush=True)
+    print(f"MENU_DIRECT_CATEGORIES={menu_categories}", flush=True)
+    print(
+        f"PUBLIC_HTML_MOBILE_COUNT_MATCH={str(home_items == menu_items == item_count and menu_categories == category_count).lower()}",
+        flush=True,
+    )
+    if home_items != item_count or menu_items != item_count or menu_categories != category_count:
+        fail("public_html_mobile_count_mismatch")
 
     clover = json_get("https://pppmtl.com/api/public/clover-menu")
     items_live = clover.get("items")
