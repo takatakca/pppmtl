@@ -1,3 +1,13 @@
+## PPP deployment post-merge checkpoint — 14 décembre 2026, 07 h 58 HNE
+
+Main merge SHA: `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Candidate exact CI [49290239482](https://github.com/takatakca/pppmtl/actions/runs/49290239482) SUCCESS 2/2; candidate local browser QA [49290239504](https://github.com/takatakca/pppmtl/actions/runs/49290239504) SUCCESS 72/72. Main exact CI [49291586664](https://github.com/takatakca/pppmtl/actions/runs/49291586664) and native [49291586617](https://github.com/takatakca/pppmtl/actions/runs/49291586617) were queued at this checkpoint. Do not infer deploy from merge or CI.
+
+Previous production probe on main before merge: both hosts 10/10 GET200 but runtime `ae555f102112fd0a69e0fa07660c889e158552e5`, not prior main; catalogue 173/174; live browser 12/48 stale controls. New PR #98 transport check `49291803262` queued; it compares live health SHA against dynamically resolved main and probes catalogue/DNS/TLS/robots/sitemap.
+
+Coolify fallback [49291452327](https://github.com/takatakca/pppmtl/actions/runs/49291452327) SKIPPED on prior main SHA; no native Coolify session/log/resource digest/snapshot/rollback available here. No evidence of successful deployment on `e3681d5...` yet. Production gates remain 0/6; CI PostgreSQL is ephemeral, not prod proof. Google Drive connector admin-disabled in this session. See `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+
+---
+
 ## PPP production checkpoint — 14 décembre 2026, 07 h 52 HNE
 
 Latest main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; both production hosts still serve `ae555f102112fd0a69e0fa07660c889e158552e5` per P0 runner attempt47. Both health endpoints return 200/status ok; 10/10 GET checks succeed, but exact SHA check fails twice. Catalogue probe attempt7 is 173/174 with `service-traiteur-noel` as unexpected mobile offer; live hydrated check attempt2 is 12/48 and still exposes stale Add controls. No HTTP 503 observed.
