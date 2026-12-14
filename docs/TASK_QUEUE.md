@@ -1,3 +1,14 @@
+## PPP — P0 post-merge verification — 14 décembre 2026, 07 h 58 HNE
+
+1. Read exact main CI [49291586664] and native job [49291586617]; do not use pre-merge CI as main proof.
+2. Read transport probe #98 [49291803262] and latest live hydrated run; confirm /healthz exact SHA `e3681d5881a2e3fa691f45988eda38ff341c79b9` on apex + www; verify DNS/TLS, redirects, robots/sitemap.
+3. Confirm mobile catalog has no Clean Water/Cheesecake/Noël stale IDs; Clover/mobile parity and all stale hydrated dialog controls pass; 7UP positive control remains Add-capable.
+4. If production SHA remains old, obtain operator Coolify snapshot/logs/mapping/readiness/rollback through the authorized native session; fallback 49291452327 and 49291306168 SKIPPED. Do not expose secrets or enable two deploy triggers.
+5. Complete six production proofs (DB/RLS/backup+restore, durable Clover, signed webhook/replay, refund proof, exactly-once print/recovery, pre-existing delivered SMTP trace). Current status 0/6.
+6. Workspace admin must restore Google Drive connector before read/write/read-back; current status admin-disabled.
+
+---
+
 ## PPP P0 — suite du contrôle LIVE, 14 décembre 2026, 07 h 52 HNE
 
 1. Terminer la CI exacte #96 HEAD `a0e4e3f741692fb39efe1d66f2605ed359e37159` (49290239482) et recette intégrée exact HEAD (49290239504); ne pas réutiliser les résultats verts d'un HEAD antérieur pour la nouvelle copie SEO.
