@@ -1,3 +1,9 @@
+## Po Poulet — gate de validation après notes (14 Dec 2026)
+
+- [ ] Obtenir CI exacte du HEAD final de la branche PR #45 après les commits de notes; ne pas réutiliser #49245577481/#49234678053, qui concernent d’anciens HEAD.
+- [ ] Réconcilier la PR avec main : dernier compare lu 55 ahead / 28 behind, mergeable=false; aucun merge/rebase aveugle.
+
+
 ## Po Poulet — angle C next queue (14 Dec 2026; NON FINALISÉ)
 
 - [ ] Matt: maintain or explicitly change the owner scope “Saint-Léonard only”; NDG / Somerled may not be added without explicit approval.
