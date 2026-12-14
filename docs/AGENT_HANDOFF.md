@@ -1,3 +1,8 @@
+## Po Poulet — read-back post-écriture final (14 décembre 2026)
+
+Après les commits d’angle C, le dernier HEAD observé avant ce rafraîchissement documentaire était e91df28f9325785ef7f6729a565f486c5eb77566; PR #45 OPEN/DRAFT/UNMERGED, mergeable=false, base stale 97c65d2e; compare main c7b0e57e → PR = 55 ahead / 28 behind, 11 chemins documentaires uniquement. Aucun run CI exact n’a été retourné pour ce HEAD lors du read-back. Les CI vertes #49245577481 et #49234678053 concernent les HEAD antérieurs 157d50ac et 592b89af; main #49299355648 concerne c7b0e57e. Ne pas qualifier les derniers commits de notes de CI-verts avant le résultat exact-head. Voir docs/agent-notes/2026-12-14-po-poulet-angle-c-notes-ci-queue.md.
+
+
 ## Po Poulet — angle C : CI / Coolify / conformité commande (14 décembre 2026, 14 h 29 HNE)
 
 **NON FINALISÉ.** Continuer depuis la note [Po Poulet angle C](agent-notes/2026-12-14-po-poulet-angle-c-notes-ci-queue.md). Main exact SHA checked: c7b0e57e6900cb9d60186d2e18b7bbec87a8164e. Main CI #49299355648 SUCCESS 2/2; diagnostic #49299355553 SUCCESS with fallback switch false_or_unset and webhook/API token secrets missing. Requested previous PR SHA 592b89af CI #49234678053 SUCCESS 2/2; actual current PR #45 HEAD 157d50ac565964e465d42ef815b0f1d77fd9a6ba CI #49245577481 SUCCESS 2/2. PR #45 remains OPEN/DRAFT/UNMERGED, mergeable=false, base 97c65d2e821c1a2b92012da0aa7b48d7afa78c63. Compare current main→PR = 44 ahead / 28 behind, ten docs-only paths; do not merge/rebase blindly.
