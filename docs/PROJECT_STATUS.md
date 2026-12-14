@@ -1,3 +1,17 @@
+## PPP — successor finalization checkpoint — 13 December 2026, 23:27 HNE
+
+**NOT 100% LIVE.** Main `7cc84e276b8323e09517a9ecbb91cae1c931620d`; candidate PR #92 `5c3206dbd1df72c3c75a0d4749d833c7f88d71be` is OPEN/DRAFT/UNMERGED. Candidate CI 2/2; integrated browser 78/78; 108 location labels; 4/4 candidate catalogue checks and 173/173 isolated parity. Production still serves `ae555f102112fd0a69e0fa07660c889e158552e5`; GET-only audit had 16/16 HTTP 200 but catalogue parity 173/174 due `service-traiteur-noel` being mobile-only and absent from public Clover. Candidate fix is not published. Production operational gates remain 0/6.
+
+Release blockers: explicit Matt approval for this exact candidate SHA; redacted read-only Coolify active revision/image/SHA/readiness/volumes/backup/rollback snapshot for resource `r13hz1mmbi4eeoc6ssxbvxnv`; then authorized publication and fresh exact-SHA/public acceptance. Do not merge/deploy/restart or trigger fallback before prerequisites.
+
+Competitor check: Pizza Pizza official app/website advertises postal-code location selection, saved profiles/addresses, repeat-last-order, future orders and delivery tracking. #92 already addresses PPP's most important differentiators (location-aware routing and fail-closed catalogue/cart); repeat-order/tracking deferred until durable identity/order/event evidence exists.
+
+P0 separate security hold: public repository tree reveals potentially confidential business-document paths; contents not opened, no visibility/history/credential action. Owner/security response required. Detailed counts and evidence are in the private Drive technical journal and the successor note.
+
+No application code, merge, deployment, restart, order, payment, refund, merchant write, email, external customer send, purchase, secret/DNS change or reset in this checkpoint. Detailed record: `docs/agent-notes/2026-12-13-ppp-finalization-successor.md`.
+
+---
+
 ## OOEUF NDG — contrôle courant 13 décembre 2026, 16 h 07 HNE
 
 **NON FINALISÉ.** Main `9fc3c431329a32bbfb22d5232d475dbf0188150f`; CI exacte [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2. Compare à la dernière révision servie `ae555f102112fd0a69e0fa07660c889e158552e5` : 2 commits, 0 behind, 7 documents seulement, aucun fichier app/config/menu/migration.
