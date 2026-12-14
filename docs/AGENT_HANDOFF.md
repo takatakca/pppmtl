@@ -1,12 +1,44 @@
-## PPP — recette intégrée isolée #92/#95/#94 — 14 décembre 2026
+## PPP — recette intégrée isolée #96 — réconciliation 14 décembre 2026, 02 h 06 HNE
 
-CI #95 exacte verte. Candidat de recette à parent unique main, 18 blobs vérifiés, scripts navigateur isolés. Voir `docs/agent-notes/2026-12-14-ppp-integrated-92-95-94.md` ; CI et preuve navigateur à vérifier sur tête exacte; production 0/6. Aucun merge/déploiement/achat/paiement/reset/email. Relais #37 et Drive.
+**NON FINALISÉ / aucune publication.** Avant cette réconciliation documentaire, la PR #96 avait le HEAD `ea70c713590f7f8ca24171998c557a10c9cc560c`. CI intégrée [49231250124](https://github.com/takatakca/pppmtl/actions/runs/49231250124) : SUCCESS 2/2. Recette navigateur [49231250261](https://github.com/takatakca/pppmtl/actions/runs/49231250261), job 151455488911 : SUCCESS, `BROWSER_QA_PASS=72/72` (24 articles, 36 localisations, 6 panier/checkout, 6 franchise), EN/FR/ES desktop+mobile, `mutation=0` pour les scénarios checkout et requêtes externes bloquées. Aucun appel marchand ni transaction.
+
+Depuis le parent de #96 (`825f71d220dd160d74e530db3515e0976e5a1be1`), `main` a avancé jusqu'à `6e57d7bc9731f784998944eaf94e1c7755927d3f` par 9 commits. Le compare GitHub ne montre que `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md` et `docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md`; **aucun fichier applicatif PPP, config, catalogue, migration ou test n'a changé sur main**. Le statut mergeable de #96 était devenu false à cause du chevauchement des journaux. Cette passe réconcilie uniquement les deux fichiers partagés de #96 avec leur version actuelle de main, tout en conservant ce bloc PPP au-dessus. Les sources/test de la recette restent inchangés.
+
+Le rerun anonyme `catalogue-readonly` du workflow 49210563517, relancé depuis le job historique sûr, était encore `queued` au contrôle de 02 h 06 HNE. Ne pas affirmer de nouvelle preuve LIVE avant sa conclusion. Dernière preuve historique reste runtime `ae555f102112fd0a69e0fa07660c889e158552e5`, 16/16 GET 200, parité 173/174 avec `service-traiteur-noel` inattendu. Production reste 0/6 (PostgreSQL/restore, Clover durable, webhook signé/rejeu, remboursement, impression/recovery, SMTP existant).
+
+**Après cette réconciliation :** relire le nouveau HEAD de #96, sa mergeability et sa CI exacte; la modification est documentaire seulement mais toute conclusion de release doit utiliser la tête réelle. Aucune fusion de PR, déploiement, restart, reset, DNS/secret, achat, commande, paiement, remboursement, courriel ou déconnexion.
 
 ---
 
-## OOEUF NDG — relève courante 13 décembre 2026 — 23 h 53 HNE
+## OOEUF NDG — relève 14 décembre 2026 — 02 h 04 HNE
 
-**NON FINALISÉ — aucune action destructive ou commerciale.** PR #43 est fusionnée (e286613cc65871e35b99a457d80560435e9ace7a). HEAD main 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI 49164287741 SUCCESS. Le runtime exact précédemment prouvé est ae555f102112fd0a69e0fa07660c889e158552e5; main a 3 commits docs-only d'avance, donc le SHA complet actuel n'est pas attesté en production. Dernière sonde 16:07 HNE : 10/10 GET 200 sur apex/www, SHA ancien sur les deux; comparaison SHA échoue uniquement. Pas de nouvelle sonde dans cette reprise. Uber Eats et DoorDash OOEUF restent live:false; footer marketplace partagé ambigu, Clover 6280 JS-only, validations propriétaires manquantes. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, aucune lecture/écriture possible. Matt a refusé le reset; ne jamais reset. Prochaines actions : owner PPP/UX tranche footer/déjeuners; Matt confirme Clover/Uber/DoorDash via portails; opérateur fournit snapshot Coolify strictement read-only; Workspace admin réactive Drive puis copie/read-back. Détail : docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md. Aucun email, achat, commande, paiement, merchant write, deploy ou restart.
+**NON FINALISÉ — incohérence apex/www et source, SHA LIVE du domaine OOEUF inconnu.** Dépôt `takatakca/pppmtl`, HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI de ce HEAD [49231981981](https://github.com/takatakca/pppmtl/actions/runs/49231981981) était PENDING au contrôle. PR #43 est fusionnée à `e286613cc65871e35b99a457d80560435e9ace7a`. Dernier workflow Coolify sur ce HEAD [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) / job `151457813295` SKIPPED. SHA runtime OOEUF non prouvé.
+
+### Contradiction publique apex / www — P0
+- Apex [ooeuf.ca](https://ooeuf.ca/) crawlé aujourd'hui : 193 articles / 17 catégories, cueillette/livraison, Uber Eats/DoorDash, NDG + Saint-Léonard et heures affichées 11 h–23 h; fiches `/locations/*` titulées « Bin Molle & Bin Dure »; Rewards/points/inscription indisponibles, carte-cadeau sans achat en ligne, aperçu app marqué contenu démo.
+- [www.ooeuf.ca](https://www.ooeuf.ca/) est crawlé depuis trois jours et présente une ancienne vitrine déjeuner Montréal-Nord + Saint-Léonard : 6241 boul. Léger, H1G 6K8 et 5839 rue Jean-Talon E, H1S 1M4; téléphone +1 514-458-4587, WhatsApp +1 450-999-4999; ramassage Clover + livraison Uber/DoorDash. Aucun Somerled / NDG n'y est listé.
+- `src/config/brands.ts` associe `ooeuf.ca` à OOEUF et `resolveBrandId` retire le préfixe `www.` avant recherche du domaine : la source attend donc la même marque sur apex et www. Elle définit NDG 6280 Av Somerled H3X 2B6 / 16:00–03:00 et le menu de marque dédié (2 rails, 6 burgers, 6 hot-dogs/poutines, 10 extras déjeuner appel seulement). La route racine (`src/routes/index.tsx`) rend `BrandStorePage` pour ce domaine; public apex/www ne correspond pas à cette source dans les crawls examinés.
+- Source `src/routes/order.tsx` et registry `src/config/locations.ts` restent centrées sur PPP Pizzeria NDG, autre indice de routage partagé; `/order` apex OOEUF affiche 17 catégories généralistes et les pages `/locations/ndg` / `saint-leonard` ont le titre « Bin Molle & Bin Dure ». Cause exacte (runtime ancien, DNS/proxy, mapping Coolify ou autre) inconnue; ne rien changer à l'aveugle.
+
+### GitHub / LIVE
+- Main de base : `6e57d7bc9731f784998944eaf94e1c7755927d3f`. Compare depuis le dernier runtime prouvé `ae555f102112fd0a69e0fa07660c889e158552e5` : 18 commits ahead / 0 behind, 7 fichiers de documentation seulement; aucun delta app/config/menu/migration.
+- CI 49231981981 PENDING sur ce HEAD; dernier deploy workflow 49231987515 SKIPPED. Branch `main` non protégée (`protected=false`, rulesets `[]`). La dernière sonde runner connue 48892512200 attempt 31 / job 151239191942 a fait 10/10 GET 200 sur `pppmtl.com` et `www.pppmtl.com`, runtime `ae555f`; elle ne prouve rien sur `ooeuf.ca` et ne correspond pas au HEAD actuel.
+- `/healthz` de `ooeuf.ca` et `www.ooeuf.ca` inaccessible au lecteur Web; ce résultat n'est pas une preuve de panne. Aucun journal Coolify natif, SHA de conteneur ou digest fourni.
+
+### Marchands et garde-fous
+- Uber Eats UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash `34525477` restent `live:false` en source, test de garde présent. DoorDash 34525477 affiche « OOeuf n'est pas actif ». Uber O'OEUFS EXPRESS affiche H4B 2V5 / 16:30–03:15 / Big Matt 12 $ / Livraison non disponible avant saisie d'adresse; ne pas entrer d'adresse personnelle ni tester panier/pickup.
+- Clover 6280 : menu/modificateurs dynamiques non certifiés par le lecteur Web. Aucun achat, commande, paiement, modification marchand ou activation.
+- Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune lecture/écriture possible.
+
+### Actions externes exactes
+1. **Matt / owner** : confirmer quel contenu est la vitrine OOEUF autorisée; arbitrer adresse, heures, menu/prix NDG, présence/absence de Montréal-Nord, nom officiel des fiches et éventuelle ancienne marque déjeuner.
+2. **Opérateur Coolify/hébergement** : fournir un export expurgé, strictement read-only et horodaté du mapping `ooeuf.ca` + `www.ooeuf.ca`, ressource/app, image/digest/commit/conteneur actif, readiness, événements/logs. Alternative : GET `/healthz` autorisé sur les deux hôtes avec code HTTP, corps et SHA exact. Aucun restart/deploy/DNS.
+3. **Matt / Clover** : confirmer store 6280, menu et modificateurs publiés, prix Big Matt et rattachement OOEUF.
+4. **Matt / Uber Eats + DoorDash** : vérifier l'UUID et le store 34525477 dans les portails; DoorDash est affiché inactif, conserver `live:false` jusqu'à preuve et approbation distincte.
+5. **Workspace admin** : réactiver Google Drive; ensuite mettre à jour le journal OOEUF existant et faire read-back, sans doublon.
+
+Pas de correction code, PR, déploiement, redémarrage, secret, DNS, achat, commande, paiement, courriel ou reset. Reset refusé par Matt le 13 décembre 11:07 HNE — toujours interdit. Détail complet : `docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md`.
+
 
 ---
 ## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
