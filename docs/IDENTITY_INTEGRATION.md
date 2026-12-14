@@ -37,3 +37,12 @@ Owner decision: the customer goes to takatak.ca first (TAKATAK auth, Google ther
 - Tests: `src/lib/security/__tests__/takatak-auth.test.ts` (forged key, wrong audience, replayed nonce, wrong state, cancelled consent), real-PostgreSQL customer_ref test, and a browser round trip against a stand-in provider.
 
 Owner steps to switch it on: (1) TAKATAK Supabase → Authentication → Sign In / Providers → Google (Google Cloud OAuth client); (2) a "Continue with Google" button on takatak.ca's login page (repo takatakca/takatak-v1 — today it offers e-mail and SMS only); (3) Authentication → OAuth Server → add client, redirect `https://pppmtl.com/auth/takatak/callback`; (4) Coolify: `TAKATAK_OAUTH_CLIENT_ID`, `TAKATAK_OAUTH_CLIENT_SECRET`, redeploy.
+
+
+## 2026-12-14 — downstream provider-fetch security boundary
+
+The PPP/BOLON/BMBD TAKATAK adapters now have a source-only hardening proposal in draft PRs: PPP #99, BOLON #4, BMBD #67. The adapter accepts `TAKATAK_AUTH_ISSUER` only as a clean HTTPS URL without embedded credentials, query or fragment; authorization-code token and userinfo fetches refuse redirects; JWKS fetches use manual redirect handling so a 3xx is rejected; provider responses are marked `no-store`. Four regression tests cover invalid issuer configuration and token/JWKS/userinfo redirect attempts. The default issuer, client registration, nonce, and current OAuth scopes remain unchanged. All three exact-head CI runs passed; none of these PRs is merged or deployed.
+
+**Policy clarification:** older notes in this document refer to a phone scope and earlier email/SMS setup. The current TAKATAK login-method policy supersedes the older phone-first wording: email-code and Google only; SMS/Twilio is not enabled. The OIDC `phone` claim scope is a separate consent/data-scope decision, not SMS login. Matt must explicitly confirm whether PPP/BOLON/BMBD still require that claim scope. No change is made until that decision is recorded.
+
+This does not activate SSO. The canonical issuer/KIDs/merged-JWKS/client/redirect/nonce contract, Coolify runtime SHA, production database reconciliation, and authorized end-to-end acceptance remain unverified.

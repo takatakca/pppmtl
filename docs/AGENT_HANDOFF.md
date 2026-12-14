@@ -1,3 +1,15 @@
+## TAKATAK Auth downstream OIDC fetch hardening — 2026-12-14
+
+**SOURCE/CI PASS — NOT LIVE / NOT ACTIVATED.** PPP PR [#99](https://github.com/takatakca/pppmtl/pull/99) is OPEN / DRAFT / UNMERGED. Source/test head: `bcc90f04ce7d67f88f6421380eedf9a67bc171f9`; exact-head CI [49273858025](https://github.com/takatakca/pppmtl/actions/runs/49273858025) SUCCESS. The PR adds clean-HTTPS parsing for `TAKATAK_AUTH_ISSUER` (rejects HTTP, userinfo, query and fragment), `redirect: "error"` for token and userinfo, `redirect: "manual"` for JWKS, `cache: "no-store"`, and four regression cases covering invalid issuer plus token/JWKS/userinfo redirects. The default issuer, client registration, nonce behavior and OAuth scopes (including the current `phone` claim scope) are unchanged.
+
+The same source/test hardening is mirrored in BOLON PR [#4](https://github.com/takatakca/BOLON.CA/pull/4), head `ca3bb3bd94932b5f4b0bf156c71158127c1db538`, exact-head CI [49273884630](https://github.com/takatakca/BOLON.CA/actions/runs/49273884630) SUCCESS, and BMBD PR [#67](https://github.com/takatakca/BMBD.CA/pull/67), head `00cdc9ff45552fd405e09ce8812c18725d8b0ffb`, exact-head CI [49273960298](https://github.com/takatakca/BMBD.CA/actions/runs/49273960298) SUCCESS. Both remain OPEN / DRAFT / UNMERGED. CI validates source/tests and isolated PostgreSQL integration only; it does not prove production SSO or Coolify deployment.
+
+**Owner/operator gates remain:** Matt must confirm the canonical issuer, Auth KIDs, merged JWKS publisher/URL, client IDs, redirects, nonce and whether the existing OAuth `phone` claim scope is required by PPP/BOLON/BMBD. No scope change was made. The current login-method policy is email-code + Google only; SMS/Twilio remains disabled. The separate OIDC phone-claim scope must not be mistaken for SMS login activation. Operator must provide authorized read-only Coolify/deployed-SHA evidence and fresh public issuer/JWKS receipts before any LIVE claim.
+
+No email/OTP/SMS, login/logout, reset, purchase/payment, secret access/change, production DB operation, merge, approval or deployment occurred. These PRs are source hardening only.
+
+---
+
 ## OOEUF NDG — relève 14 décembre 2026 — 02 h 04 HNE
 
 **NON FINALISÉ — incohérence apex/www et source, SHA LIVE du domaine OOEUF inconnu.** Dépôt `takatakca/pppmtl`, HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI de ce HEAD [49231981981](https://github.com/takatakca/pppmtl/actions/runs/49231981981) était PENDING au contrôle. PR #43 est fusionnée à `e286613cc65871e35b99a457d80560435e9ace7a`. Dernier workflow Coolify sur ce HEAD [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) / job `151457813295` SKIPPED. SHA runtime OOEUF non prouvé.
