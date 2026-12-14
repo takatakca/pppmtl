@@ -637,3 +637,13 @@ Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateu
 - [ ] Owner approval + redacted Coolify active-revision/rollback snapshot before merge/deploy. Six operational proof gates remain open.
 
 No merge/deploy/order/payment/refund/email/external send/purchase/secret/DNS/restart. inntime.ca and Délices d'Aden untouched.
+
+
+### PPP — verified Saint-Léonard marketplace URL — 13 Dec 2026 22:42 HNE
+
+- [x] Followed PPP's own Saint-Léonard location page's Uber Eats link; exact storefront title and address match 5839 Rue Jean-Talon E.
+- [x] Added only the exact Uber Eats URL to Saint-Léonard's location ordering registry; no DoorDash/Skip URL and no inherited NDG links.
+- [x] Added unit assertion that Saint-Léonard resolves exactly one channel: Uber Eats, with the official URL.
+- [ ] Re-run exact-head CI on the updated PR #91 head; no new run is yet available.
+- [ ] Browser QA location selection, /order and item deep links, EN/FR/ES, desktop/mobile, and actual Uber Eats outbound destination (do not submit an order).
+- [ ] Keep delivery availability address-dependent; do not claim delivery is available to all addresses. No merge/deploy until Matt approval and redacted Coolify rollback snapshot.
