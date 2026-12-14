@@ -1,3 +1,9 @@
+## Po Poulet — cycle 2 : contrôle des parcours et des storefronts (14 décembre 2026, 03 h 28 HNE)
+
+**NON FINALISÉ.** /order relu aujourd'hui affiche « Commander NDG » et un menu 17 catégories alors que son pied de page affiche Po Poulet SL au 5839. Les pages NDG et Saint-Léonard sont titrées « Bin Molle & Bin Dure »; leurs liens Uber ouvrent les storefronts de cette marque (6280 Somerled / 5839 Jean-Talon), pas un listing identifié Po Poulet. NDG Uber affiche 16 h 30–03 h 15; SL Uber 11 h–23 h et livraison non disponible avant saisie d'adresse. Aucun test panier/checkout, aucune adresse client, aucune commande/paiement. Le propriétaire doit confirmer l'Uber store approuvé et l'ID DoorDash. Aucun SHA runtime/Coolify; ne pas modifier les canaux.
+
+---
+
 ## Po Poulet — cycle 1 de continuité (14 décembre 2026, 03 h 26 HNE)
 
 **P0 NON FINALISÉ.** PR #45 reste OPEN/DRAFT/UNMERGED, tête vérifiée 592b89af1f404d7cf9aa4d09986a927be10efcea; CI exacte PR 49234678053 SUCCESS 2/2 et CI main 49232512427 SUCCESS 2/2. Compare main→branche : 36 ahead / 0 behind, 10 fichiers documentation seulement. Lecture publique du jour : homepage Po Poulet Saint-Léonard affiche aussi Po Poulet NDG et commande directe Somerled; pages NDG et Saint-Léonard portent le nom Bin Molle & Bin Dure; SL indique commande téléphonique. Source/tests main exigent Po Poulet SL seulement, sans Somerled ni DoorDash 27982486. Aucun SHA LIVE ni preuve Coolify natif; /healthz, /api/release et www non lisibles par le lecteur Web (limite de lecture, pas preuve de panne). Fallbacks Coolify et release probe SKIPPED. Drive exact : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Le tableau de coordination foodhubca#105 refuse les nouveaux commentaires (HTTP 403 : plus de 2 500 commentaires). Aucun changement de production ou marchand, aucun email.
