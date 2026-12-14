@@ -74,7 +74,11 @@ export function OrderYourWay() {
                   onClick={openLocationSheet}
                   className="press-tap border border-border px-5 py-4 font-display text-lg uppercase leading-none transition-colors hover:border-primary focus-ppp"
                 >
-                  {t("Choose another location", "Choisir une autre succursale", "Elegir otra sucursal")}
+                  {t(
+                    "Choose another location",
+                    "Choisir une autre succursale",
+                    "Elegir otra sucursal",
+                  )}
                 </button>
               </>
             )}
@@ -93,37 +97,41 @@ export function OrderYourWay() {
       {locationMarketplaces.length > 0 ? (
         <>
           <p className="mt-6 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-            {t("Or order with a delivery app", "Ou commandez avec une app de livraison", "O pide con una aplicación de entrega")}
+            {t(
+              "Or order with a delivery app",
+              "Ou commandez avec une app de livraison",
+              "O pide con una aplicación de entrega",
+            )}
           </p>
           <ul className="mt-2 -mx-3 flex snap-x snap-mandatory gap-2 overflow-x-auto px-3 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
             {locationMarketplaces.map((c, i) => (
-          <li key={c.id} className="min-w-[11rem] shrink-0 snap-start sm:min-w-0">
-            <Reveal delay={120 + i * 90}>
-              <a
-                href={c.orderingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackExternalOrder(c.id)}
-                className="press-tap group flex h-full flex-col justify-between gap-4 border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
-              >
-                <img
-                  src={c.logo ?? ""}
-                  alt=""
-                  loading="lazy"
-                  className="h-10 w-auto max-w-full self-start transition-transform duration-300 group-hover:-translate-y-1"
-                />
-                <span>
-                  <span className="block font-display text-2xl uppercase leading-none">
-                    {c.name}
-                  </span>
-                  <span className="mt-1 flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground">
-                    {t(c.labelEn, c.labelFr)}
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </span>
-              </a>
-            </Reveal>
-          </li>
+              <li key={c.id} className="min-w-[11rem] shrink-0 snap-start sm:min-w-0">
+                <Reveal delay={120 + i * 90}>
+                  <a
+                    href={c.orderingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackExternalOrder(c.id)}
+                    className="press-tap group flex h-full flex-col justify-between gap-4 border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
+                  >
+                    <img
+                      src={c.logo ?? ""}
+                      alt=""
+                      loading="lazy"
+                      className="h-10 w-auto max-w-full self-start transition-transform duration-300 group-hover:-translate-y-1"
+                    />
+                    <span>
+                      <span className="block font-display text-2xl uppercase leading-none">
+                        {c.name}
+                      </span>
+                      <span className="mt-1 flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground">
+                        {t(c.labelEn, c.labelFr)}
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </span>
+                  </a>
+                </Reveal>
+              </li>
             ))}
           </ul>
         </>
