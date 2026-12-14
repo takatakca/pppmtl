@@ -1,6 +1,6 @@
 ## GoogleAds — 14 décembre 2026
 
-Docs seulement : `docs/agent-notes/2026-12-14-googleads-saint-leonard.md`. Campagne Saint-Léonard prête et importée en pause. Écart : les sites de marque ooeuf/pipita/ocrepe/bolon affichent NDG 11–23 (approuvé : 16–03). — Claude
+Docs seulement : `docs/agent-notes/2026-12-14-googleads-saint-leonard.md`. Campagne Saint-Léonard prête et importée en pause. Correction 09:05 : pas d'écart. NDG 11–23 suit les consignes du propriétaire (seul PPP NDG est à 16–03) ; voir `docs/agent-notes/2026-12-14b-googleads-correction.md`. — Claude
 
 ---
 
