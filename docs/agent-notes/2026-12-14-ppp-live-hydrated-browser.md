@@ -19,3 +19,8 @@
 
 ## Limite connue
 - Le résultat initial peut exposer le comportement actuel avant publication du correctif #96. Ne pas corriger la production dans cette PR et ne pas fusionner/déployer sans les portes de décision propriétaires et de release/rollback déjà consignées dans l'issue #37.
+
+
+## Workflow trigger correction — 14 décembre 2026, 05:07 HNE
+
+Le nouveau workflow ajouté dans cette PR n'est pas encore présent sur main et GitHub ne le planifie donc pas comme workflow de pull_request sur sa première introduction. Pour obtenir la preuve exacte sans fusionner, le job `live-hydrated-readonly` a aussi été ajouté au workflow P0 GET-only déjà présent sur main (`.github/workflows/ppp-p0-get-proof-20261211.yml`). Ce workflow existant est déclenché par le pull_request; son job P0 reste limité à sa branche dédiée et SKIPPED ici, tandis que le nouveau job live ne tourne que pour cette branche. Les deux jobs sont en permissions contents:read; le navigateur bloque toute méthode autre que GET/HEAD et tout hôte externe.
