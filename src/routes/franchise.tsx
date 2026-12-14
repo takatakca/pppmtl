@@ -75,15 +75,18 @@ const pillars = [
   {
     en: {
       t: "The digital system",
-      d: "Menu search and ordering by location. Loyalty and account services are not yet fully available.",
+      d:
+        "Menu search and ordering by location. Loyalty and account services are not yet fully available.",
     },
     fr: {
       t: "Le système numérique",
-      d: "Recherche du menu et commande par succursale. Les services de fidélité et de compte ne sont pas encore pleinement disponibles.",
+      d:
+        "Recherche du menu et commande par succursale. Les services de fidélité et de compte ne sont pas encore pleinement disponibles.",
     },
     es: {
       t: "El sistema digital",
-      d: "Búsqueda del menú y pedidos por sucursal. Los servicios de fidelización y cuenta aún no están plenamente disponibles.",
+      d:
+        "Búsqueda del menú y pedidos por sucursal. Los servicios de fidelización y cuenta aún no están plenamente disponibles.",
     },
   },
   {
@@ -181,7 +184,11 @@ function FranchisePage() {
             </Reveal>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {[
-                { label: t("Open", "Ouvert", "Abierto"), rows: openLocations, dot: "bg-primary" },
+                {
+                  label: t("Open", "Ouvert", "Abierto"),
+                  rows: openLocations,
+                  dot: "bg-primary",
+                },
                 {
                   label: t("Coming soon", "Bientôt", "Próximamente"),
                   rows: comingSoonLocations,
