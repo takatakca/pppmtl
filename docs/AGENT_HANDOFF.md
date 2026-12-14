@@ -1,3 +1,13 @@
+## PPP Pizzeria — état post-merge LIVE — 14 décembre 2026, 08 h 03 HNE
+
+PR #96 merged to `main` at `e3681d5881a2e3fa691f45988eda38ff341c79b9`; exact candidate CI 49290239482 SUCCESS 2/2 and candidate integrated QA 49290239504 SUCCESS 72/72 local-only. This is not yet live. **Post-merge** runner #49291261675, executed 13:00:45–13:00:48 UTC, reports /healthz 200/status ok but still serves old `ae555f102112fd0a69e0fa07660c889e158552e5` on both hosts. Mobile catalogue still includes Noël; live browser 12/48 with Clean Water/Cheesecake/Noël Add controls still exposed. Transport baseline: A 209.145.49.63 both; www CNAME apex; HTTP 307→HTTPS; TLS Let's Encrypt YR2 SAN-valid to Jan 24 2027; robots/sitemap 200; no HSTS/CAA/DS returned. The enhanced exact-main compare + stale-ID probe is queued as [49291803262](https://github.com/takatakca/pppmtl/actions/runs/49291803262).
+
+Main CI [49291586664](https://github.com/takatakca/pppmtl/actions/runs/49291586664): PostgreSQL job successful, quality job queued. Native [49291586617](https://github.com/takatakca/pppmtl/actions/runs/49291586617) in progress. Coolify fallback [49291452327](https://github.com/takatakca/pppmtl/actions/runs/49291452327) SKIPPED before merge; no post-merge deploy/log/resource snapshot proof. No Coolify connector exposed; no native Coolify browser context. Google Drive admin-disabled. Production proofs 0/6. See [detailed successor recheck](agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md).
+
+Next: read exact main CI/native outcomes; complete enhanced PR98 post-merge exact-SHA/catalog and DNS/TLS probe; only then certify if main SHA is actually served and live browser/catalog stale-item tests pass. If still old SHA, native Coolify operator access and logs/image/rollback are an external hard blocker; do not use alternate hosting or enable fallback blindly.
+
+---
+
 ## PPP — post-merge release checkpoint, 14 décembre 2026, 07 h 58 HNE
 
 PR #96 has merged by normal merge to main at `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Exact candidate CI [49290239482](https://github.com/takatakca/pppmtl/actions/runs/49290239482) SUCCESS 2/2 and isolated browser QA [49290239504](https://github.com/takatakca/pppmtl/actions/runs/49290239504) SUCCESS 72/72 / 108 labels / 0 gaps, local candidate only. New main CI [49291586664](https://github.com/takatakca/pppmtl/actions/runs/49291586664) and native run [49291586617](https://github.com/takatakca/pppmtl/actions/runs/49291586617) were QUEUED. No production release proof yet. Prior live runtime was `ae555f...`; P0 attempt47 had 10/10 GET200 but SHA mismatch; catalogue attempt7 173/174; hydrated live attempt2 12/48. Fresh post-merge probe required.
