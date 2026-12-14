@@ -66,3 +66,8 @@ Cette section remplace les statuts « en file » du checkpoint initial ci-dessus
 - Google Drive a été vérifié le 14 décembre : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Aucune lecture/écriture/synchronisation Drive.
 
 Le dossier opérationnel reste 0/6. Les actions attendues restent inchangées : opérateur Coolify fournit le snapshot strictement read-only expurgé; Matt confirme tarifs, photos, horaires, canaux et autorise explicitement une révision exacte; administrateur Workspace réactive Drive; administrateur GitHub active la protection de main et les checks. Aucun email/achat/commande/paiement/refund/PII, mutation de production, secret, DNS, déploiement ou redémarrage n'a été effectué.
+
+
+## Publication des notes — PR #97
+
+Cette relève documentaire est publiée en [PR #97](https://github.com/takatakca/pppmtl/pull/97), OPEN / DRAFT / UNMERGED, head 19b3ef3b304dac31e782f2a76bb1cf4874cfa2f1, base 97c65d2e821c1a2b92012da0aa7b48d7afa78c63. GitHub indique mergeable=false; ne pas fusionner. La PR contient uniquement les notes/handoff/status/queue/deployment/worklog, pas de source applicative. La base main a deux commits documentaires de plus que la branche de départ.
