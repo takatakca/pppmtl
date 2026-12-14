@@ -24,3 +24,8 @@
 ## Workflow trigger correction — 14 décembre 2026, 05:07 HNE
 
 Le nouveau workflow ajouté dans cette PR n'est pas encore présent sur main et GitHub ne le planifie donc pas comme workflow de pull_request sur sa première introduction. Pour obtenir la preuve exacte sans fusionner, le job `live-hydrated-readonly` a aussi été ajouté au workflow P0 GET-only déjà présent sur main (`.github/workflows/ppp-p0-get-proof-20261211.yml`). Ce workflow existant est déclenché par le pull_request; son job P0 reste limité à sa branche dédiée et SKIPPED ici, tandis que le nouveau job live ne tourne que pour cette branche. Les deux jobs sont en permissions contents:read; le navigateur bloque toute méthode autre que GET/HEAD et tout hôte externe.
+
+
+## Correction syntaxe workflow — 14 décembre 2026, 05:09 HNE
+
+La première tentative de déclenchement a produit des runs sans jobs (workflow YAML invalide) parce que la commande `run:` utilisait une chaîne quoted suivie d'arguments non quoted. La commande est maintenant dans un bloc YAML `run: |` et le `if` du job utilise une expression GitHub explicite. Aucun job de navigateur n'a démarré pendant les runs invalides. Revalider le workflow existant sur PR #98 avant de conclure.

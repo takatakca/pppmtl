@@ -40,7 +40,7 @@ jobs:
         run: python3 -u scripts/ppp-p0-get-proof-20261211.py
 
   live-hydrated-readonly:
-    if: github.event_name == 'pull_request' && github.head_ref == 'audit/ppp-live-hydrated-browser-20261214'
+    if: ${{ github.event_name == 'pull_request' && github.head_ref == 'audit/ppp-live-hydrated-browser-20261214' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -54,4 +54,5 @@ jobs:
           "$RUNNER_TEMP/ppp-live-browser/bin/pip" install playwright==1.51.0
           "$RUNNER_TEMP/ppp-live-browser/bin/python" -m playwright install --with-deps chromium
       - name: Verify real public deep links with anonymous GET/HEAD only
-        run: "$RUNNER_TEMP/ppp-live-browser/bin/python" scripts/ppp_live_hydrated_browser_qa.py
+        run: |
+          "$RUNNER_TEMP/ppp-live-browser/bin/python" scripts/ppp_live_hydrated_browser_qa.py
