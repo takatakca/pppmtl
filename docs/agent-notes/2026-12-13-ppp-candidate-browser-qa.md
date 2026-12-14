@@ -16,3 +16,9 @@ Catalogue proof already 173/174 each host on #90; Noël is the known mismatch. O
 - CI standard de la tête #90 [49203632114](https://github.com/takatakca/pppmtl/actions/runs/49203632114) **SUCCESS 2/2**, incluant PostgreSQL 16, rôle limité, isolation tenant, paiements/leases, tests, lint, TypeScript et build.
 
 **Conclusion :** le candidat local passe la matrice prévue. Il reste l'approbation explicite de Matt et le snapshot Coolify/rollback avant publication #88. Après publication autorisée seulement, répéter le test navigateur et l'audit catalogue sur le SHA réellement servi, puis prouver les six portes métier.
+
+
+## Rerun de stabilité — tête audit finale 562a919, 22:18 HNE
+- [Run 49204300714](https://github.com/takatakca/pppmtl/actions/runs/49204300714), job 151368843075, **SUCCESS**; le candidat reste le SHA exact #88 `7c7ddeb67a328b00a54711225452eec24025d3c8`.
+- Les 24 scénarios ont été rejoués et ont tous affiché PASS; `BROWSER_QA_PASS=24/24`, `isolated_network=loopback_only`. Aucune différence observée avec la première exécution. La limite sur le sélecteur de langue et l'absence de preuve LIVE demeurent.
+- CI standard #90 sur la tête `562a919374f0cba741f0971e951fa0c9b1d9c40c` : [49204300740](https://github.com/takatakca/pppmtl/actions/runs/49204300740) SUCCESS 2/2.
