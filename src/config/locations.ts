@@ -295,7 +295,8 @@ export const restaurantLocations: RestaurantLocation[] = [
     // is controlled by Uber Eats. Do not inherit NDG's DoorDash or Skip destinations.
     ordering: {
       ...emptyOrdering,
-      uberEats: "https://www.ubereats.com/ca/store/ppp-pizzeria-saint-leonard/Yn0J8I-0V_KOwWpxmErSZw",
+      uberEats:
+        "https://www.ubereats.com/ca/store/ppp-pizzeria-saint-leonard/Yn0J8I-0V_KOwWpxmErSZw",
     },
     discovery: { birdeye: null, restoEnLigne: null },
     legacy: {},
