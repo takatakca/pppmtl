@@ -1,3 +1,15 @@
+## PPP — publication gate and latest runtime evidence — 13 December 2026, 23:27 HNE
+
+**No deployment performed.** The canonical candidate is PR #92, exact SHA `5c3206dbd1df72c3c75a0d4749d833c7f88d71be`, based on main `7cc84e276b8323e09517a9ecbb91cae1c931620d`. Candidate CI [49210343693](https://github.com/takatakca/pppmtl/actions/runs/49210343693) SUCCESS 2/2. Combined acceptance [job 151389050655](https://github.com/takatakca/pppmtl/actions/runs/49210563619/job/151389050655) SUCCESS: loopback-only browser 78/78, 108 labels, candidate catalogue 4/4, parity 173/173.
+
+Latest public GET-only audit [job 151389049222](https://github.com/takatakca/pppmtl/actions/runs/49210563517/job/151389049222): 16/16 GET HTTP 200 across apex/www; both serve `ae555f102112fd0a69e0fa07660c889e158552e5`, not main or candidate. Live catalogue 173/174; mobile offers `service-traiteur-noel` absent from public Clover. The probe fails this parity assertion; HTTP reachability passed. Do not call the candidate LIVE.
+
+Before any release, require (1) Matt's explicit approval of exact candidate SHA and (2) redacted read-only Coolify active image/revision/SHA/readiness/volumes/backup/rollback snapshot for resource `r13hz1mmbi4eeoc6ssxbvxnv`. No native Coolify operator context/snapshot was available in this session. Do not activate alternate deploy fallback, restart, or manually deploy. After authorized publication, re-check exact SHA on both hosts, 173/173 catalogue parity, browser flows and rollback path.
+
+Production operational evidence remains 0/6: PostgreSQL/RLS/backup-restore; durable Clover order/payment; signed webhook/idempotency/replay; refund reconciliation; print-once/recovery; existing redacted SMTP delivery. No email may be sent in this task.
+
+---
+
 ## OOEUF NDG — vérification de publication 13 décembre 2026, 16 h 07 HNE
 
 - `main` = `9fc3c431329a32bbfb22d5232d475dbf0188150f`; CI [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2.
