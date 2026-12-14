@@ -1,3 +1,14 @@
+## PPP P0 — suite du contrôle LIVE, 14 décembre 2026, 07 h 52 HNE
+
+1. Terminer la CI exacte #96 HEAD `a0e4e3f741692fb39efe1d66f2605ed359e37159` (49290239482) et recette intégrée exact HEAD (49290239504); ne pas réutiliser les résultats verts d'un HEAD antérieur pour la nouvelle copie SEO.
+2. Utiliser la route Coolify réellement autorisée et disponible; fallback 49277148669 est SKIPPED, aucun snapshot/rollback natif fourni. N'exposer aucun secret et ne pas activer deux déclencheurs de déploiement.
+3. Après toute publication, exiger SHA exact de main sur `pppmtl.com` et `www.pppmtl.com`, /healthz status ok, catalogue Clover/mobile 173/173 sans Noël mobile-only, deep links stale exit-only / zéro CTA Add; relancer les probes GET/HEAD uniquement.
+4. Obtenir les 6 preuves d'exploitation de prod : PostgreSQL/RLS/backup-restore; commande et paiement Clover durables; webhook signé/replay; refund autorisé ou preuve sandbox; worker/outbox + impression exactly-once/recovery; preuve SMTP préexistante et expurgée (aucun envoi).
+5. Revalidation DNS/TLS/robots/sitemap depuis un réseau externe fonctionnel; curl local de cette session n'a pas résolu les domaines et ne permet aucune conclusion sur DNS public.
+6. Google Drive : réactivation Workspace admin nécessaire avant sync/read-back; actuel `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`.
+
+---
+
 ## PPP — file d'actions cycle 20 — 14 décembre 2026, 06:34 HNE
 
 - [x] PR #96 exact a823751 CI 2/2, 47 files/355 tests pass, Node mobile logic tests pass; native store addLine fail-closed.
