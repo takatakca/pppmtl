@@ -1,3 +1,13 @@
+## PPP Pizzeria — déploiement 14 décembre 2026, 02 h 24 HNE
+
+Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2, fallback latest [49234797226](https://github.com/takatakca/pppmtl/actions/runs/49234797226) SKIPPED. Runtime P0 [attempt41](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/41) répond 10/10 GET200, SHA apex/www `ae555f102112fd0a69e0fa07660c889e158552e5`, pas 97c65d2; uniquement deux échecs SHA. Catalogue #90 attempt4 : Noël absent Clover, présent mobile sur apex/www (173/174).
+
+PR #96 candidate HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`, mergeable Draft, CI 49233774173 SUCCESS 2/2 + navigateur 49233774239 72/72; preuve locale uniquement. Probe P0 candidat 49233774184 SKIPPED. Aucun log natif Coolify/image/rollback fourni; pas de deploy/restart. Toute publication nécessite autorisation Matt et rollback vérifiable.
+
+Détail : [note PPP de continuité](agent-notes/2026-12-14-ppp-continuation-0205.md).
+
+---
+
 ## OOEUF NDG — publication / mapping domaine 14 décembre 2026 — 02 h 04 HNE
 
 - Main de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI `49231981981` PENDING; dernier deploy workflow [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) SKIPPED. Aucun deploy/restart ou accès Coolify natif.

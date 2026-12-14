@@ -1,3 +1,13 @@
+## PPP Pizzeria — statut actualisé 14 décembre 2026, 02 h 24 HNE
+
+**NON FINALISÉ.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2; fallback courant connu SKIPPED; protected=false.
+
+PR #96 : HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`, 6 ahead / 0 behind de main, mergeable=true mais Draft/unmerged; CI exact-head [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2 et navigateur exact [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239) 72/72, 108 labels / 0 gaps, loopback-only. P0 candidat [49233774184](https://github.com/takatakca/pppmtl/actions/runs/49233774184) SKIPPED; pas de preuve LIVE nouvelle.
+
+LIVE : P0 main attempt41 10/10 GET200 mais runtime `ae555f` ≠ main `97c65d2`; catalogue public Noël mobile-only, parité 173/174. Les six portes métier production restent 0/6. Méta SEO franchise encore à arbitrer/commenter en #96. Drive DISABLED_BY_ADMIN; aucune synchro. [Checkpoint détaillé](agent-notes/2026-12-14-ppp-continuation-0205.md).
+
+---
+
 ## OOEUF NDG — statut 14 décembre 2026 — 02 h 04 HNE
 
 **NON FINALISÉ — apex/www et source `main` ne sont pas réconciliés; SHA LIVE OOEUF non vérifié.**

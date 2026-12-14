@@ -1,3 +1,21 @@
+## PPP Pizzeria — queue 14 décembre 2026, 02 h 24 HNE
+
+- [x] PR #96 synchronisée sans rebase destructif à main `97c65d2`, exact HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`; compare 6 ahead / 0 behind, mergeable=true, Draft/unmerged.
+- [x] CI exacte #96 [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2 (46 test files PASS / 4 skip; 351 tests PASS / 34 skip; PostgreSQL CI éphémère 34 PASS).
+- [x] QA navigateur exacte #96 [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239) SUCCESS 72/72, 108 hero labels / 0 gaps, locales EN/FR/ES desktop/mobile, 6 checkout mutation=0.
+- [x] Revue candidate: commentaire #96/7691295056 demande validation propriétaire/SSR test sur méta-description SEO restante.
+- [ ] Matt/owner : approuver formulation SEO franchise; confirmer Poutine 7,56/9,00 $, cheesecake entier 60/66,58 $, quatre photos, heures et IDs/canaux. Revue et autorisation explicite du SHA release avant toute fusion/publication.
+- [ ] Obtenir une nouvelle preuve P0 LIVE après toute publication autorisée; actuelle attempt41 10/10 GET200, mais runtime ae555f ≠ main 97c65d2.
+- [ ] Résoudre le désaccord catalogue public : Clover 195 / expected 173, mobile 174; `service-traiteur-noel` absent Clover vendable mais encore mobile sur les deux hôtes; parité 173/174. Correction testée en candidat, pas LIVE.
+- [ ] Opérateur Coolify : pack read-only expurgé (revision/image/digest/conteneur/readiness/events/rollback, DB migrations/RLS/role, backup restore, outbox/worker, webhook, printer, SMTP) resource r13hz1mmbi4eeoc6ssxbvxnv.
+- [ ] Production 0/6 : preuve préexistante PostgreSQL/RLS/backup-restore; Clover durable; HMAC/replay; refund autorisé; impression exactly-once/recovery; reçu SMTP delivered.
+- [ ] Workspace admin: Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; réactiver, puis copier et relire les notes.
+- [ ] GitHub admin: main protected=false; activer règles/checks requis.
+
+Détail : [note de reprise](agent-notes/2026-12-14-ppp-continuation-0205.md). Aucun merge, deploy, restart, reset, email, achat, commande, paiement, refund ou action marchande.
+
+---
+
 ## OOEUF NDG — file P0 14 décembre 2026 — 02 h 04 HNE
 
 - [x] HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI 49231981981 PENDING au contrôle; deploy 49231987515 SKIPPED.
