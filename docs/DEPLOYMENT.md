@@ -1,3 +1,9 @@
+## PPP — deployment proof cycle 19 — 14 décembre 2026, 06:27 HNE
+
+Public mobile catalog GET on both hosts returns 174 items; clean-water/cheesecake absent; Noël present orderable=true at $434.88 and checkout.onlineOrdering=true. Health 2/2, runtime SHA ae555f differs from main 97c65d2. Hydrated browser 12/48: 7up 12/12, 36 stale links expose old ItemSheet; Clean Water Add $0.42, Cheesecake options/cross-sell Add $8.25, Noël Add $434.88; mutation=0. PR #96 exact candidate f23251a CI 2/2 (355 pass/34 skipped), QA 72/72 local-only. PR #98 CI 2/2, public catalog 0/2, live browser 12/48. CI-only Clover Checkout NDG unconfigured; LIVE checkout.onlineOrdering=true. Matt approval required; no merge/deploy. Main protected=false, production 0/6.
+
+---
+
 ## PPP — deployment proof cycle 18 — 14 décembre 2026, 06:26 HNE
 
 PR #96 exact HEAD f23251a CI 2/2 (47 files, 355 tests pass/34 skipped), integrated browser QA 72/72, 108 labels/0 gaps; mobile catalogue + mobile check/place stale-ID tests pass. PR #98 HEAD 7cf4f7d adds anonymous GET /api/mobile/v1/catalog to verify stale IDs absent and 7up present on apex/www; CI 49275361214 and live browser 49275360928 queued. Previous public proof /healthz 2/2, runtime ae555f differs from main 97c65d2; browser 12/48, stale links still show Add UI and Noel $434.88; mutation=0. Clover Checkout NDG unconfigured; Matt approval required for merge/deploy. Main protected=false; P0/Coolify skipped; production 0/6.

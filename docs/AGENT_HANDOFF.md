@@ -1,3 +1,34 @@
+## PPP — cycle 19 handoff — 14 décembre 2026, 06:27 HNE
+
+
+
+## Cycle 19 — catalogue mobile LIVE confirme Noël orderable — 14 décembre 2026, 06:27 HNE
+
+**HOLD / NO-GO / NON FINALISÉ À 100 % LIVE.** Aucun merge, déploiement, restart, commande, paiement, email, achat, reset, logout, secret, DNS ou écriture marchande.
+
+### Catalogue mobile public — GET anonyme, deux hôtes
+- PR #98 HEAD [7cf4f7df346807876e8e6261280f17d4dd48fb35](https://github.com/takatakca/pppmtl/commit/7cf4f7df346807876e8e6261280f17d4dd48fb35); CI [49275361214](https://github.com/takatakca/pppmtl/actions/runs/49275361214) SUCCESS 2/2; navigateur [49275360928](https://github.com/takatakca/pppmtl/actions/runs/49275360928) FAILED.
+- `LIVE_HEALTH_PASS=2/2`, `LIVE_CATALOG_PASS=0/2`, `LIVE_BROWSER_QA_PASS=12/48`.
+- GET `/api/mobile/v1/catalog` sur pppmtl.com et www : 174 items; clean-water et cheesecake absents; `service-traiteur-noel` présent, `orderable=true`, prix 434.88, `checkout.onlineOrdering=true` sur les deux hôtes. Le mobile API public confirme donc un chemin de commande activé pour Noël.
+- 48 cas UI : 7up 12/12; 36 deep links stale exposent encore l'ancien ItemSheet (Clean Water 17 boutons/Add $0.42; Cheesecake 25 boutons/options/cross-sell Add/$8.25; Noël 17 boutons/Add/$434.88). mutation=0, credentials=0; aucun Add cliqué, aucun POST/check/place, aucune commande ni paiement.
+- /healthz : apex/www servent ae555f102112fd0a69e0fa07660c889e158552e5, différent du main 97c65d2.
+
+### PR #96 — candidat exact-head vert
+- HEAD [f23251a8cc83804f5a89663e6f63d78225f00783](https://github.com/takatakca/pppmtl/commit/f23251a8cc83804f5a89663e6f63d78225f00783), OPEN/DRAFT/UNMERGED.
+- CI [49274757081](https://github.com/takatakca/pppmtl/actions/runs/49274757081) SUCCESS 2/2; 47 fichiers / 355 tests passés, 4 fichiers / 34 tests skipped.
+- QA [49274757086](https://github.com/takatakca/pppmtl/actions/runs/49274757086) SUCCESS 72/72; 108 labels / 0 gaps; local-candidate-only.
+- Couvre UI exit-only, vrais menuRepository items, cart/server guards, mobileCheck/mobilePlace fail-closed, et catalogue mobile qui exclut les trois stale IDs tout en gardant 7up. Snapshot candidat marque Noël false.
+
+### Qualification importante — config test vs LIVE
+- Le test mobilePlace dans GitHub Actions peut renvoyer `location_not_mapped` parce que Clover Checkout NDG n'est pas configuré dans l'environnement CI. Ceci n'est pas un constat de configuration LIVE.
+- Le GET public LIVE dit explicitement `checkout.onlineOrdering=true`; Noël y est `orderable=true`. Ne pas confondre le mock/config CI avec le comportement du site publié.
+
+### Blocages et portes
+- Blocage Matt exact : aucune autorisation explicite de fusion/publication contrôlée du correctif #96; aucun merge/deploy sans cette décision.
+- Main 97c65d2, protected=false; P0/Coolify workflows SKIPPED par gates; aucun POST/deploy/restart/503 observé. Production 0/6.
+
+---
+
 ## PPP — cycle 18 handoff — 14 décembre 2026, 06:26 HNE
 
 

@@ -1,3 +1,17 @@
+## PPP — file d'actions cycle 19 — 14 décembre 2026, 06:27 HNE
+
+- [x] GET public /api/mobile/v1/catalog apex/www: 174 items, Noël orderable=true $434.88, checkout.onlineOrdering=true; clean-water/cheesecake absents.
+- [x] /healthz 2/2, same served SHA ae555f... != main 97c65d2.
+- [x] Browser 12/48, 7up 12/12, 36 stale deep links expose old UI; mutation=0.
+- [x] PR #96 exact f23251a CI 2/2, 355 tests pass/34 skipped, QA 72/72, mobile catalog/check/place tests pass.
+- [x] PR #98 7cf4f7d CI 2/2; mobile catalogue LIVE test fails 0/2 as Noël remains orderable.
+- [ ] Matt decision for controlled merge/deploy; P0/Coolify read-only gates; GitHub main protection.
+- [ ] Production 0/6.
+
+No merge/deploy, order/payment/refund, email, purchase, reset, logout, secret, DNS or merchant write.
+
+---
+
 ## PPP — file d'actions cycle 18 — 14 décembre 2026, 06:26 HNE
 
 - [x] PR #96 exact HEAD f23251a CI 2/2, 355 pass/34 skipped, browser QA 72/72, 108 labels/0 gaps; mobile catalogue and mobile check/place tests pass.
