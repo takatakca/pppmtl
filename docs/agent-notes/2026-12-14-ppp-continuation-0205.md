@@ -90,3 +90,27 @@ Ce read-back clôt la passe documentaire seulement; il ne certifie pas le runtim
 - Le compare final ae555f→97c65d2 reste 20 commits ahead/0 behind et sept chemins documentation seulement, zéro fichier applicatif différent. La parité de code applicatif est donc observée, mais pas le SHA Git exact de la release. Pas de certificat de version LIVE exacte.
 
 Le test local candidat #96 inclut également catalog-copy.test.ts (4 tests SUCCESS dans job 151455488955). Il vérifie que le snapshot marque service-traiteur-noel available=false, que mobileCatalog() filtre les items non disponibles et que catalog.items n'inclut pas cette offre. Cette preuve unitaire de correction locale ne contredit pas le probe public : l'API LIVE expose encore l'offre jusqu'à publication autorisée et nouvelle mesure.
+
+
+---
+
+## Nouvelle continuité #96 synchronisée — 14 décembre 2026, 02 h 24 HNE
+
+### Candidate #96 exact-head actuel
+
+- Main reste `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI exacte [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2; dernier fallback observé [49234797226](https://github.com/takatakca/pppmtl/actions/runs/49234797226) SKIPPED. Main `protected=false`.
+- PR [#96](https://github.com/takatakca/pppmtl/pull/96) est maintenant OPEN / DRAFT / UNMERGED / mergeable=true. Nouvelle tête exacte `9b93a2a91e051cff6f44335ff7c929648665abeb`, premier parent main `97c65d2...`, second parent branche candidate précédente `611092b...`. Le compare current main → #96 est **6 ahead / 0 behind**, sans commits main-only. Réconciliation faite par merge commit à deux parents, en conservant les blobs fonctionnels du candidat; aucun rebase destructif.
+- CI exacte du nouveau HEAD [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2. Job PostgreSQL 16.16 éphémère [151463624100](https://github.com/takatakca/pppmtl/actions/runs/49233774173) : schéma, isolation, durable-order/dispatch 34 tests PASS. Job typecheck/lint/tests/build [151463624351](https://github.com/takatakca/pppmtl/actions/runs/49233774173) : 46 fichiers test PASS / 4 SKIPPED; 351 tests PASS / 34 SKIPPED; build Nitro, TypeScript et lint réussis.
+- QA navigateur exacte [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239), job [151463624005](https://github.com/takatakca/pppmtl/actions/runs/49233774239/job/151463624005), SUCCESS. Journaux : CANDIDATE_SHA = LOCAL_CANDIDATE_SHA = `9b93a2a...`, `isolated_network=loopback_only`, `BROWSER_QA_PASS=72/72`, `HERO_LABEL_CHECKS=108 HERO_LABEL_GAPS=0`. 24 articles, 36 sélections de succursale, 6 paniers/checkout, 6 franchise, EN/FR/ES et desktop/mobile. Six checkout locaux déclarent `mutation=0`; pas de soumission, endpoint marchand, commande, paiement, remboursement ou email.
+- P0 public sur le PR/candidat [49233774184](https://github.com/takatakca/pppmtl/actions/runs/49233774184) **SKIPPED**; la synchronisation candidate n'est donc pas une preuve LIVE.
+- PR #96 commentaire de revue [7691295056](https://github.com/takatakca/pppmtl/pull/96#issuecomment-7691295056) : la méta-description SEO franchise garde « loyal customer base » et « digital-first ordering ecosystem », alors que le contenu visible explique la disponibilité par succursale et les limites fidélité/compte. La QA actuelle ne teste pas `meta[name=description]` ni `og:description`. Revue éditoriale du propriétaire + assertion SSR/browser requises avant de sortir Draft; aucune réécriture marketing non autorisée.
+
+### LIVE / catalogue inchangés
+
+- P0 [48892512200 tentative 41](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/41), attendu main exact `97c65d2...`: 10/10 GET HTTP 200, apex et www servent `ae555f102112fd0a69e0fa07660c889e158552e5`; les 2 échecs sont uniquement les égalités SHA. Compare runtime → main : 20 commits / 7 chemins documentaires, aucun delta applicatif, mais le SHA runtime exact n'est pas main.
+- Sonde catalogue [49210563517 attempt 4](https://github.com/takatakca/pppmtl/actions/runs/49210563517/attempts/4) : Clover 195 items, attendu 173; mobile 174; l'offre `service-traiteur-noel` reste inattendue côté mobile sur apex et www, absente du catalogue Clover vendable. Parité 173/174. La correction existe dans le candidat et est couverte par tests locaux, mais aucun nouveau P0 LIVE n'a validé la correction.
+- 6 portes de preuve opérationnelle production restent 0/6 (PostgreSQL/RLS/backup-restore; Clover commande/paiement durable; webhook HMAC/replay; refund autorisé; impression exactly-once/recovery; SMTP reçu déjà délivré). Tests PostgreSQL CI = environnement éphémère, non preuve production.
+- Google Drive est toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune lecture/écriture/synchronisation. Workspace admin doit réactiver le connecteur puis une copie/lecture de retour peut être faite.
+- Aucun snapshot opérateur Coolify read-only n'a été reçu; pour la ressource `r13hz1mmbi4eeoc6ssxbvxnv`, demander revision/image/digest/conteneur/readiness/events/rollback; DB migration/RLS/ppp_app et backup/restore; outbox/worker; webhook sans secrets; queue imprimante et traces SMTP préexistantes, expurgées. Matt doit approuver prix, photos, heures/canaux et toute release SHA. GitHub admin doit protéger main/required checks.
+
+Aucun merge, déploiement, restart, reset, email, achat, commande, paiement, refund, impression en production, secret, DNS, écriture marchande ou partage PII n'a été effectué.
