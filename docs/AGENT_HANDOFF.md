@@ -1,3 +1,9 @@
+## PPP — candidate #88 browser acceptance (13 décembre 2026)
+
+PR #90 étendue sans changer #88/main. [Runbook browser](agent-notes/2026-12-13-ppp-candidate-browser-qa.md) : exact #88, 24 scénarios locaux, isolation réseau stricte. Résultat runner à lire. Ne pas confondre candidat et LIVE; 0/6 preuves métier.
+
+---
+
 ## PPP — catalogue acceptance probe (13 décembre 2026)
 
 Audit read-only séparé [PR #90](https://github.com/takatakca/pppmtl/pull/90), priorité #88. Source testée 38469570, 10/10 fixtures et 16/16 GET 200; 173/174 exact sur chaque hôte, Noël seul écart par hôte. [Preuve runner](https://github.com/takatakca/pppmtl/actions/runs/49201831827/job/151360952469). Voir [procédure et limites](agent-notes/2026-12-13-ppp-live-catalog-proof.md) et #37. CI complète encore à lire. Prochaine priorité : QA hydratée FR/EN/ES des liens après autorisation/publication #88 et nouvelle concordance catalogue. Aucun merge/deploy. PR #88 intacte, 0/6 preuves métier.
