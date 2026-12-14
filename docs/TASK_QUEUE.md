@@ -624,3 +624,16 @@ Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateu
 - [x] Add a route-level `/order` fail-closed guard so secondary/legacy deep links cannot bypass the selected-location check.
 - [x] Extend unit assertions: NDG direct-order eligible; Saint-Léonard not eligible and inherits no marketplace links.
 - [ ] Verify direct `/order` and `/order?item=...` with Saint-Léonard selected render the unavailable page, not NDG menu/cart.
+
+
+## PPP Pizzeria — PR #91 correction checkpoint — 13 Dec 2026 22:40 HNE
+
+- [x] Read exact-head CI 49206205490 logs: build/typecheck passed; lint exposed Prettier errors and conditional useMemo after early return; PostgreSQL schema/tenant-isolation passed.
+- [x] Correct hero.tsx formatting on isolated branch (commit 039134d17cafaf27c74555a0adc06e9117378a4d).
+- [x] Move order.tsx useMemo above early return and fix Prettier expression (commit 8c912c304ec575c5c94356463aa852d1cdaefaf2).
+- [ ] Obtain fresh exact-head CI for corrected branch; GitHub run lookup returned no workflow for corrected commit yet.
+- [ ] Complete browser QA on corrected PR #91 head: NDG, Saint-Léonard, closed and coming-soon; direct /order and /order?item=...; EN/FR/ES; desktop/mobile; location switch/persistence; ensure no blocked-location menu/cart.
+- [ ] Repeat catalogue/API probe against final candidate and exact served SHA after separately authorized release.
+- [ ] Owner approval + redacted Coolify active-revision/rollback snapshot before merge/deploy. Six operational proof gates remain open.
+
+No merge/deploy/order/payment/refund/email/external send/purchase/secret/DNS/restart. inntime.ca and Délices d'Aden untouched.
