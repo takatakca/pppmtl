@@ -1,3 +1,14 @@
+## PPP — relevé final avant décision de publication, 13 décembre 2026, 22 h 18 HNE
+
+- PR #90 OPEN/DRAFT/UNMERGED; tête audit `562a919374f0cba741f0971e951fa0c9b1d9c40c`. CI standard [49204300740](https://github.com/takatakca/pppmtl/actions/runs/49204300740) SUCCESS 2/2.
+- QA candidat #88 exact `7c7ddeb67a328b00a54711225452eec24025d3c8` : première exécution [49203632071](https://github.com/takatakca/pppmtl/actions/runs/49203632071) et rerun [49204300714](https://github.com/takatakca/pppmtl/actions/runs/49204300714) SUCCESS **24/24** chacun. Local loopback-only, quatre articles × trois langues × desktop/mobile. Le sélecteur de langue n'est pas couvert; aucun test sur le domaine public.
+- Probe catalogue public le plus récent [49204300704](https://github.com/takatakca/pppmtl/actions/runs/49204300704) : 16/16 GET200, 173/174 exact sur apex/www, Noël seul écart; SHA servi `ae555f10` stable, différent du main `7cc84e27`. Le probe échoue volontairement sur les deux écarts Noël; aucun GET en échec.
+- PR #88 OPEN/DRAFT/UNMERGED, CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2, non publiée. Publication conditionnée à l'approbation explicite de Matt et au snapshot Coolify expurgé/rollback. 0/6 preuves métier.
+- Supabase gratuit seulement : l'organisation connectée est Pro; aucun projet PPP distinct, métadonnées seulement, aucune requête DB ou modification.
+- Next: Matt confirme la publication/rollback #88; opérateur fournit snapshot Coolify read-only expurgé. Ensuite seulement : publication contrôlée, SHA exact sur apex/www, QA publique/locale et parité catalogue; obtenir les six preuves métier. Aucun email, transaction, achat, paiement, déploiement ou changement de plan.
+
+---
+
 ## PPP — résultat final QA candidat #88 (13 décembre 2026, 22 h 13 HNE)
 
 - PR #90 OPEN/DRAFT/UNMERGED, head `33066825b43d5419df0d9b7f73059ea5fb15529d`. CI exacte [49203632114](https://github.com/takatakca/pppmtl/actions/runs/49203632114) SUCCESS 2/2.
