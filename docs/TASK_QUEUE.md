@@ -1,19 +1,18 @@
-## PPP Pizzeria — queue actualisée 14 décembre 2026, 02 h 07 HNE
+## PPP Pizzeria — queue 14 décembre 2026, 02 h 24 HNE
 
-[PR #97](https://github.com/takatakca/pppmtl/pull/97) contient les notes de cette reprise; Draft, non fusionnée, non mergeable. Ne pas fusionner sans mise à niveau/revue de base.
+- [x] PR #96 synchronisée sans rebase destructif à main `97c65d2`, exact HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`; compare 6 ahead / 0 behind, mergeable=true, Draft/unmerged.
+- [x] CI exacte #96 [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2 (46 test files PASS / 4 skip; 351 tests PASS / 34 skip; PostgreSQL CI éphémère 34 PASS).
+- [x] QA navigateur exacte #96 [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239) SUCCESS 72/72, 108 hero labels / 0 gaps, locales EN/FR/ES desktop/mobile, 6 checkout mutation=0.
+- [x] Revue candidate: commentaire #96/7691295056 demande validation propriétaire/SSR test sur méta-description SEO restante.
+- [ ] Matt/owner : approuver formulation SEO franchise; confirmer Poutine 7,56/9,00 $, cheesecake entier 60/66,58 $, quatre photos, heures et IDs/canaux. Revue et autorisation explicite du SHA release avant toute fusion/publication.
+- [ ] Obtenir une nouvelle preuve P0 LIVE après toute publication autorisée; actuelle attempt41 10/10 GET200, mais runtime ae555f ≠ main 97c65d2.
+- [ ] Résoudre le désaccord catalogue public : Clover 195 / expected 173, mobile 174; `service-traiteur-noel` absent Clover vendable mais encore mobile sur les deux hôtes; parité 173/174. Correction testée en candidat, pas LIVE.
+- [ ] Opérateur Coolify : pack read-only expurgé (revision/image/digest/conteneur/readiness/events/rollback, DB migrations/RLS/role, backup restore, outbox/worker, webhook, printer, SMTP) resource r13hz1mmbi4eeoc6ssxbvxnv.
+- [ ] Production 0/6 : preuve préexistante PostgreSQL/RLS/backup-restore; Clover durable; HMAC/replay; refund autorisé; impression exactly-once/recovery; reçu SMTP delivered.
+- [ ] Workspace admin: Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; réactiver, puis copier et relire les notes.
+- [ ] GitHub admin: main protected=false; activer règles/checks requis.
 
-- [x] Vérifier main 97c65d et CI 49232512427 SUCCESS 2/2; runtime ae555f: 20 commits / 7 chemins docs seulement, zéro différence applicative; SHA exact non égal.
-- [x] P0 attempt41 : 10/10 GET 200, les deux hôtes même SHA ae555f, expected main 97c65d2; échec seulement sur SHA.
-- [x] Catalogue #90 attempt4 : validateur 10/10 tests; Clover 195 items/18 catégories/226 groupes vs attendu 173; mobile 174/17; seul écart Noël inattendu (absent Clover, présent mobile sur apex/www).
-- [x] #96 CI 2/2 et QA navigateur 72/72 sur candidat local only; 108 hero labels / 0 gap; mutation=0; aucun checkout/achat soumis.
-- [ ] Matt : revue candidate #96 et autorisation explicite d'une révision exacte/plan réversible avant publication; confirmer Poutine Steak 7,56 $ vs 9,00 $, cheesecake entier 60,00 $ vs 66,58 $, quatre photos, heures et IDs/canaux.
-- [ ] Opérateur Coolify : snapshot read-only expurgé (release/image/container/events/readiness/rollback, DB migrations/RLS/ppp_app, sauvegarde+restore, worker/outbox, webhook sans secrets, imprimante, SMTP) ressource r13hz1mmbi4eeoc6ssxbvxnv.
-- [ ] 0/6 preuves production : Postgres/RLS/restore; Clover durable/hosted checkout/reconciliation; HMAC/idempotence/replay; refund autorisé; impression exactly-once/recovery; SMTP existant ou sink non-délivrant.
-- [ ] Corriger/valider meta description franchise (« loyal customer base » / « digital-first ordering ecosystem ») et ajouter assertion SSR; la recette #96 ne teste pas cette meta.
-- [ ] Workspace admin : réactiver Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false puis synchroniser et relire la copie; aucune synchro actuelle.
-- [ ] GitHub admin : protéger main et rendre les checks obligatoires; actuellement protected=false.
-
-Détail : [note de preuve](agent-notes/2026-12-14-ppp-continuation-0205.md). Aucun merge, deploy, reset, commande, paiement, email, PII, DNS ou secret.
+Détail : [note de reprise](agent-notes/2026-12-14-ppp-continuation-0205.md). Aucun merge, deploy, restart, reset, email, achat, commande, paiement, refund ou action marchande.
 
 ---
 
