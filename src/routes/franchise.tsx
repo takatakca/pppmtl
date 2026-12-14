@@ -24,7 +24,8 @@ export const Route = createFileRoute("/franchise")({
       { property: "og:title", content: "Franchise With PPP Pizzeria" },
       {
         property: "og:description",
-        content: "Discover the PPP Pizzeria restaurant concept, current locations and location-specific ordering options.",
+        content:
+          "Discover the PPP Pizzeria restaurant concept, current locations and location-specific ordering options.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -41,8 +42,14 @@ const pillars = [
       t: "The brand",
       d: "A distinct red-forward identity across the PPP Pizzeria locations listed here.",
     },
-    fr: { t: "La marque", d: "Une identité rouge et distincte dans les succursales PPP Pizzeria présentées ici." },
-    es: { t: "La marca", d: "Una identidad roja y distintiva en las sucursales PPP Pizzeria que se muestran aquí." },
+    fr: {
+      t: "La marque",
+      d: "Une identité rouge et distincte dans les succursales PPP Pizzeria présentées ici.",
+    },
+    es: {
+      t: "La marca",
+      d: "Una identidad roja y distintiva en las sucursales PPP Pizzeria que se muestran aquí.",
+    },
   },
   {
     en: {
