@@ -183,27 +183,58 @@ def run_case(browser, host, mode, lang, target):
         context.close()
 
 
+
+def run_health(browser, host):
+    context, page, blocked, errors = make_context(browser, host, "desktop", "en")
+    try:
+        response = page.goto(
+            "https://" + host + "/healthz",
+            wait_until="domcontentloaded",
+            timeout=30000,
+        )
+        assert response is not None and response.status == 200, (
+            f"healthz returned {response.status if response else 'no response'}"
+        )
+        health = response.json()
+        commit = str(health.get("commit", "")).lower()
+        assert health.get("status") == "ok" and health.get("service") == "pppmtl"
+        assert re.fullmatch(r"[a-f0-9]{40}", commit), f"invalid served commit: {commit}"
+        assert blocked["mutation"] == 0 and blocked["credentials"] == 0
+        assert not errors, "health page JS error: " + "; ".join(errors[:3])
+        print(f"HEALTH host={host} status=ok served_commit={commit}", flush=True)
+        return True
+    except Exception as error:
+        print(f"HEALTH_FAIL host={host} reason={str(error)[:500]}", flush=True)
+        return False
+    finally:
+        context.close()
+
+
 def main():
     results = []
     total_external = 0
     total_mutations = 0
     expect.set_options(timeout=15000)
+    health_results = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         for host in HOSTS:
+            health_results.append(run_health(browser, host))
             for mode in VIEWPORTS:
                 for lang in LOCALES:
                     for target in TARGETS:
                         results.append(run_case(browser, host, mode, lang, target))
         browser.close()
+    health_passed = sum(health_results)
     passed = sum(results)
+    print(f"LIVE_HEALTH_PASS={health_passed}/{len(health_results)}", flush=True)
     print(
         f"LIVE_BROWSER_QA_PASS={passed}/{len(results)} "
         f"scope=anonymous_live_readonly hosts={len(HOSTS)} "
         f"viewports={len(VIEWPORTS)} locales={len(LOCALES)} items={len(TARGETS)}",
         flush=True,
     )
-    return 0 if all(results) else 1
+    return 0 if all(results) and all(health_results) else 1
 
 
 if __name__ == "__main__":

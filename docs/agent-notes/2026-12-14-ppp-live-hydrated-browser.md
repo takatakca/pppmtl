@@ -62,3 +62,9 @@ Le nouveau workflow dédié ne peut pas déclencher son premier événement pull
 
 - Le run [49271937807](https://github.com/takatakca/pppmtl/actions/runs/49271937807) sur le HEAD 9972304 est en cours; le test précédent attendait jusqu'à 15 secondes pour une assertion de count déjà fausse, ce qui allonge inutilement les 36 cas stale.
 - La recette passe à des assertions DOM directes `assert button_count == 1`, `button_texts[0] == back`, `field_count == 0`, zéro groupes/liens et zéro ligne de prix. Sur le site LIVE actuel, le nombre de boutons échoue immédiatement avec la liste réelle au lieu d'attendre le timeout. Aucun comportement du site ni aucune action mutante n'est exécuté.
+
+
+## Cycle 14b — SHA runtime lu directement par /healthz — 14 décembre 2026, 06:11 HNE
+
+- Le script navigateur live ajoute deux GET anonymes à /healthz (apex + www), sans cookies/Authorization, pour lire le SHA de build servi par chaque hôte. Il exige HTTP 200, service pppmtl, statut ok et SHA 40 hex; il imprime les deux SHA pour comparaison directe avec main.
+- Les 48 deep links restent testés ensuite, dans les mêmes contextes GET/HEAD-only. Ce contrôle aide à distinguer un build ancien, un routage divergent et un défaut de garde ItemSheet; aucune écriture n'est tentée.
