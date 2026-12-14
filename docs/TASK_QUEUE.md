@@ -620,3 +620,7 @@ Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateu
 - [ ] Complete browser QA for NDG, Saint-Léonard, closed and coming-soon locations, EN/FR/ES, desktop/mobile.
 - [ ] Owner approval + redacted Coolify active revision/rollback snapshot before any merge or release.
 - [ ] Repeat #88 candidate browser QA and #90 catalog/API checks against the final candidate and exact served SHA after separately authorized publication.
+
+- [x] Add a route-level `/order` fail-closed guard so secondary/legacy deep links cannot bypass the selected-location check.
+- [x] Extend unit assertions: NDG direct-order eligible; Saint-Léonard not eligible and inherits no marketplace links.
+- [ ] Verify direct `/order` and `/order?item=...` with Saint-Léonard selected render the unavailable page, not NDG menu/cart.
