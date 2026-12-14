@@ -1,3 +1,20 @@
+## PPP Pizzeria — queue au 14 décembre 2026, 02 h 05 HNE
+
+- [x] Relecture main/PR/CI/déploiement et notes canoniques; main relevé 6e57d7b, CI exacte encore queued/pending, fallback Coolify SKIPPED.
+- [x] Probe GET-only attempt 39 : 10/10 GET 200, SHA runtime ae555f identique apex/www, mais SHA main non servi; attempt 40 et probe catalogue #90 attempt4 queued.
+- [x] Candidate #96 : exact 18 blobs source/test (13 #92, 4 #95, 1 #94), CI 2/2 et navigateur 72/72; 108 hero label checks, 0 gap; local loopback only, panier synthétique, mutation=0; aucun checkout/achat soumis.
+- [ ] Owner release decision : review candidate SHA #96 ea70c713590f7f8ca24171998c557a10c9cc560c, puis approbation explicite et plan réversible avant toute fusion/publication.
+- [ ] Revoir/actualiser la meta description franchise (loyal customer base / digital-first ordering ecosystem) et ajouter assertion SSR si validé; ne pas déclarer marketing meta corrigée sur la seule base des 72 cas.
+- [ ] Matt : confirmer Poutine Steak 7,56 $ vs 9,00 $, cheesecake entier 60,00 $ vs 66,58 $, quatre photos officielles, heures et IDs/canaux des succursales.
+- [ ] Opérateur : dossier Coolify/DB/RLS/backup-restore/outbox/webhook/printer/SMTP strictement read-only et expurgé pour r13hz1mmbi4eeoc6ssxbvxnv.
+- [ ] Production 0/6 : preuves réelles PostgreSQL+restore, Clover durable, webhook HMAC/replay, refund autorisé, impression exactly-once/recovery, SMTP existant ou sink non-délivrant.
+- [ ] Workspace admin : réactiver Google Drive (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false) puis copier et relire la note; rien n'est synchronisé à cette date.
+- [ ] GitHub admin : activer protection de main et checks requis; API retourne protected=false.
+
+Détail : [note de reprise du 14 décembre](agent-notes/2026-12-14-ppp-continuation-0205.md). Aucune fusion, publication, commande, paiement, courriel, reset, secret ou changement DNS.
+
+---
+
 ## OOEUF NDG — file de travail P0, 14 décembre 2026 — 01 h 55 HNE
 
 - [x] Relire AGENTS.md, DECISIONS.md et notes canoniques OOEUF avant intervention.
