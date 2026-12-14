@@ -608,3 +608,15 @@ Garder cette tâche ouverte. Voir [audit OOEUF](https://github.com/takatakca/ppp
 - [ ] **PR #82** : garder DRAFT/UNMERGED; current-main base 3dd745f, CI 48892512207 SUCCESS 2/2, strict probe 48892512200 SUCCESS 10/10; PR #80 fermée UNMERGED superseded.
 
 Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateur. [Note d'audit](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+## PPP Pizzeria — Phase 2 location-aware conversion entry point (13 December 2026)
+
+- [x] Re-read current #37 handoff and confirm priority: selected-kitchen guard for homepage conversion CTAs.
+- [x] Guard hero direct CTA and mobile top-deal deep link with `canOrder(selectedRestaurant)`.
+- [x] Make OrderYourWay direct CTA and marketplace links location-scoped.
+- [x] Add `orderingChannelsForLocation` helper and unit tests for NDG vs Saint-Léonard.
+- [x] Record exact EN/FR/ES copy and acceptance matrix in [implementation note](agent-notes/2026-12-13-ppp-location-aware-order-entry.md).
+- [ ] Read exact branch-head CI; fix only verified failures.
+- [ ] Complete browser QA for NDG, Saint-Léonard, closed and coming-soon locations, EN/FR/ES, desktop/mobile.
+- [ ] Owner approval + redacted Coolify active revision/rollback snapshot before any merge or release.
+- [ ] Repeat #88 candidate browser QA and #90 catalog/API checks against the final candidate and exact served SHA after separately authorized publication.
