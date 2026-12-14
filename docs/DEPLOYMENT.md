@@ -1,3 +1,13 @@
+## PPP — deployment state with exact configuration evidence — 14 December 2026, 08:24 HNE
+
+Current main 3f86496...; app fixes are already merged at e3681d5. Fresh exact-main live probe [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) expected 3f86496 but both /healthz responses return old ae555f; mobile catalogue 174 items includes Noël orderable $434.88; live browser 12/48. Basic DNS/TLS/HTTP health/robots/sitemap good; no 503.
+
+Fallback config diagnostic [49294321379](https://github.com/takatakca/pppmtl/actions/runs/49294321379) SUCCESS: fallback variable false/unset, webhook secret missing, API token secret missing. No secret values printed. Thus the GitHub Actions fallback is not configured. The native Coolify GitHub App connection is preferred by README but its dashboard, connection state, resource, deployment events/logs, image digest and rollback are not visible/available in this chat. Browser origin context absent, no Coolify plugin/action. Do not use alternative host or enable fallback blindly. Need an authorized hosting operator to establish a single deployment path and supply redacted evidence.
+
+Main CI at app release e368 SUCCESS2/2; current-main CI 49294376425 pending. PR98 CI 49294472933 PostgreSQL job SUCCESS; build job queued. Candidate Android APK/AAB artifact success; iOS package pending. Production business proofs 0/6; Drive admin-disabled. Full proof set in dated successor audit note.
+
+---
+
 ## PPP deployment checkpoint — 14 December 2026, 08:16 HNE
 
 Current main SHA 82214f34a0491590fec4139082927f15d5aa9605 (safe non-deployment diagnostic workflow added after app release merge e3681d5). Main app CI at e368 49291586664 SUCCESS2/2. Last exact live compare 49291803262 expected e368 but served ae555f on both; mobile catalog still includes Noël orderable $434.88; hydrated live browser 12/48. New current-main diagnostic run 49294321379, CI 49294321370 and exact main live probe 49294472877 are queued.
