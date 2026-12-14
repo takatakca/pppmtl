@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Bike, Mic, Phone, Search, ShoppingBag, X } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -11,7 +11,8 @@ import { CartPanel } from "@/components/order/cart-panel";
 import { AllCategoriesSheet } from "@/components/order/all-categories-sheet";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import { DeliveryAddressSheet } from "@/components/order/delivery-address-sheet";
-import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { usePPP, useSelectedLocation, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { canOrder } from "@/config/locations";
 import { menuRepository } from "@/lib/menu-repository";
 import { localizedName, localizedDescription } from "@/lib/search";
 import { cartTotals } from "@/lib/cart";
@@ -53,6 +54,8 @@ export const Route = createFileRoute("/order")({
 
 function OrderPage() {
   const { locationId, mode, setMode, lang, t, openLocationSheet, openCart, cart } = usePPP();
+  const selectedRestaurant = useSelectedRestaurantLocation();
+  const directOrderAvailable = canOrder(selectedRestaurant);
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/order" });
   const location = useSelectedLocation();
@@ -100,6 +103,58 @@ function OrderPage() {
     if (filter === "deals") return base.filter((i) => i.compareAtPrice != null);
     return base;
   }, [query, lang, locationId, activeCategory, filter]);
+
+  if (!directOrderAvailable) {
+    return (
+      <div className="min-h-dvh bg-background pb-28 lg:pb-0">
+        <PPPHeader />
+        <main className="mx-auto max-w-3xl px-3 pb-16 pt-24 sm:px-6">
+          <p className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-accent">
+            {selectedRestaurant.neighborhood}
+          </p>
+          <h1 className="mt-2 font-display text-4xl uppercase leading-none sm:text-6xl">
+            {t(
+              "Online ordering is not available here yet",
+              "La commande en ligne n’est pas encore offerte ici",
+              "Los pedidos en línea aún no están disponibles aquí",
+            )}
+          </h1>
+          <p className="mt-4 max-w-xl text-sm text-muted-foreground">
+            {t(
+              "This location does not currently accept PPP Direct orders on this website. View its details or choose another kitchen.",
+              "Cette succursale n’accepte pas actuellement les commandes PPP Direct sur ce site. Consultez ses détails ou choisissez une autre cuisine.",
+              "Esta sucursal no acepta actualmente pedidos PPP Direct en este sitio. Consulta sus detalles o elige otra cocina.",
+            )}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              to="/locations/$slug"
+              params={{ slug: selectedRestaurant.slug }}
+              className="bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
+            >
+              {t("Location details", "Détails de la succursale", "Detalles de la sucursal")}
+            </Link>
+            <button
+              type="button"
+              onClick={openLocationSheet}
+              className="border border-border px-5 py-3 font-display text-lg uppercase leading-none focus-ppp"
+            >
+              {t(
+                "Choose another location",
+                "Choisir une autre succursale",
+                "Elegir otra sucursal",
+              )}
+            </button>
+          </div>
+        </main>
+        <PPPFooter />
+        <LocationSheet />
+        <OrderSheet />
+        <SearchOverlay />
+        <CartPanel />
+      </div>
+    );
+  }
 
   const activeName = categories.find((c) => c.id === activeCategory);
   const popular = useMemo(() => menuRepository.getPopularItems(locationId, 10), [locationId]);
