@@ -1,3 +1,9 @@
+## PPP — relève du 14 décembre 2026, 01:09 HNE — garde panier / checkout
+
+NON FINALISÉ. Branche isolée `fix/ppp-checkout-location-guard-20261214-0109` issue de `825f71d220dd160d74e530db3515e0976e5a1be1`; voir `docs/agent-notes/2026-12-14-ppp-checkout-location-guard.md`. Nouveau défaut statique de sélection de succursale, correction PPP uniquement et tests de garde préparés; CI exacte et QA intégrée #92 encore à vérifier. #92/#94 conservées intactes. Ne pas fusionner, publier ou déclencher une transaction. Production 0/6, snapshot Coolify/rollback et accord propriétaire requis. Journal canonique #37 + Drive. SHA de branche et CI à reporter dans #37 après readback.
+
+---
+
 ## OOEUF NDG — relève courante 13 décembre 2026 — 23 h 53 HNE
 
 **NON FINALISÉ — aucune action destructive ou commerciale.** PR #43 est fusionnée (e286613cc65871e35b99a457d80560435e9ace7a). HEAD main 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI 49164287741 SUCCESS. Le runtime exact précédemment prouvé est ae555f102112fd0a69e0fa07660c889e158552e5; main a 3 commits docs-only d'avance, donc le SHA complet actuel n'est pas attesté en production. Dernière sonde 16:07 HNE : 10/10 GET 200 sur apex/www, SHA ancien sur les deux; comparaison SHA échoue uniquement. Pas de nouvelle sonde dans cette reprise. Uber Eats et DoorDash OOEUF restent live:false; footer marketplace partagé ambigu, Clover 6280 JS-only, validations propriétaires manquantes. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, aucune lecture/écriture possible. Matt a refusé le reset; ne jamais reset. Prochaines actions : owner PPP/UX tranche footer/déjeuners; Matt confirme Clover/Uber/DoorDash via portails; opérateur fournit snapshot Coolify strictement read-only; Workspace admin réactive Drive puis copie/read-back. Détail : docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md. Aucun email, achat, commande, paiement, merchant write, deploy ou restart.
