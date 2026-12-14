@@ -13,11 +13,16 @@ describe("orderingChannelsForLocation", () => {
     ]);
   });
 
-  it("does not inherit NDG marketplace links for Saint-Léonard", () => {
+  it("uses only Saint-Léonard's verified Uber Eats storefront and no NDG links", () => {
     const saintLeonard = restaurantLocations.find(
       (location) => location.id === "loc-saint-leonard",
     )!;
     expect(canOrder(saintLeonard)).toBe(false);
-    expect(orderingChannelsForLocation(saintLeonard)).toEqual([]);
+    expect(orderingChannelsForLocation(saintLeonard).map((channel) => channel.id)).toEqual([
+      "uber_eats",
+    ]);
+    expect(orderingChannelsForLocation(saintLeonard)[0]?.orderingUrl).toBe(
+      "https://www.ubereats.com/ca/store/ppp-pizzeria-saint-leonard/Yn0J8I-0V_KOwWpxmErSZw",
+    );
   });
 });
