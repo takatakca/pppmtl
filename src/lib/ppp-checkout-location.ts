@@ -14,8 +14,8 @@ export function canContinuePPPDirect(
   const location = locationById(selectedLocationId);
   return Boolean(
     location &&
-      location.id === menuLocationId &&
-      location.menuScope === "verified" &&
-      canOrder(location),
+    location.id === menuLocationId &&
+    location.menuScope === "verified" &&
+    canOrder(location),
   );
 }
