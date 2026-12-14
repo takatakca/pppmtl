@@ -29,7 +29,12 @@ describe("mobile order API refuses retained unavailable Clover deep links", () =
   it("returns item_unavailable from check and refuses place before create/submit", async () => {
     const previousSecret = process.env["PPP_ORDER_ACCESS_SECRET"];
     process.env["PPP_ORDER_ACCESS_SECRET"] = "s".repeat(40);
-    const createSpy = vi.spyOn(orderService, "createOrder").mockImplementation(() => {\n      throw new Error("Unavailable mobile item must not reach createOrder");\n    });\n    const submitSpy = vi.spyOn(orderService, "submitOrder").mockImplementation(async () => {\n      throw new Error("Unavailable mobile item must not reach submitOrder");\n    });
+    const createSpy = vi.spyOn(orderService, "createOrder").mockImplementation(() => {
+      throw new Error("Unavailable mobile item must not reach createOrder");
+    });
+    const submitSpy = vi.spyOn(orderService, "submitOrder").mockImplementation(async () => {
+      throw new Error("Unavailable mobile item must not reach submitOrder");
+    });
 
     try {
       for (const id of staleIds) {
