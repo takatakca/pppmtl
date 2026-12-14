@@ -1,3 +1,9 @@
+## PPP production status — post-merge 14 décembre 2026, 07 h 58 HNE
+
+PR #96 merged to main at `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Exact candidate CI 49290239482 SUCCESS 2/2; isolated acceptance 49290239504 SUCCESS 72/72 local-candidate-only. Main CI 49291586664 and native build 49291586617 queued at this checkpoint. **This is not a live deployment certificate.** Last known live SHA ae555f...; previous exact probe 10/10 GET200 but both hosts served old SHA; catalogue 173/174; hydrated browser 12/48. Post-merge transport probe/health/catalogue/browser still outstanding. Coolify deployment route not confirmed, fallback skipped; production gates 0/6; Google Drive admin-disabled this session. See `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+
+---
+
 ## PPP Pizzeria — état courant au 14 décembre 2026, 07 h 52 HNE
 
 **Production : PARTIEL / NON CERTIFIÉ.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; dernier runtime identifié `ae555f102112fd0a69e0fa07660c889e158552e5` (apex et www). Le probe P0 attempt47 donne 10/10 GET200 et health status ok mais 2/2 SHA mismatch. Le catalogue public reste 173/174 attendu; Noël est exposé côté mobile à $434.88; l'audit navigateur public est 12/48, les articles stale exposant encore Add. Aucun 503 n'a été observé par ces runs.
