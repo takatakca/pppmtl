@@ -1,3 +1,17 @@
+## Po Poulet — angle C next queue (14 Dec 2026; NON FINALISÉ)
+
+- [ ] Matt: maintain or explicitly change the owner scope “Saint-Léonard only”; NDG / Somerled may not be added without explicit approval.
+- [ ] Matt: confirm official daily hours (site/source 11:00–23:00; ON2GO indexed crawl 09:00–23:00; earlier 11 Dec snapshot 09:00–21:00).
+- [ ] Matt: identify the approved Uber storefront at 5839 (currently titled BIN MOLLE & BIN DURE, affiliation not proved) and the exact DoorDash ID for Po Poulet / Jean-Talon. Keep 34494017 live:false; 27982486 is forbidden; 32501399 belongs to Poulet Poulet, not a substitute.
+- [ ] Coolify operator: provide sanitized read-only host→resource/app, image digest, release, served SHA/container per popoulet.ca and www, readiness, deployment events/logs, timestamped GET /healthz and /api/release if exposed.
+- [ ] Engineering, only after owner scope decision: diagnose the public NDG /order default vs Po Poulet SL-only config; prepare a branch/preview fix and CI, no production write/deploy.
+- [ ] Merchant/ops: provide redacted evidence for production tenant/store mapping and use an authorized no-charge sandbox for any future order-flow acceptance. No live order/payment/refund.
+- [ ] Workspace admin: restore Google Drive; then update existing Po Poulet note and verify read-back. Current state DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false.
+- [ ] Before any merge: re-reconcile PR #45 against current main; current head is 44 ahead / 28 behind, base SHA stale, mergeable=false. No blind merge or rebase.
+
+Evidence and detail: [Po Poulet angle C note](agent-notes/2026-12-14-po-poulet-angle-c-notes-ci-queue.md).
+
+
 ## Po Poulet — cycle 4 : nouvelle preuve publique et cohérence source (14 décembre 2026, 03 h 34 HNE)
 
 **P0 NON FINALISÉ — aucun changement applicatif ou marchand.** La relecture publique du 14 décembre confirme que le rendu apex reste incohérent avec le contrat de marque dans main : la page d'accueil affiche 193 articles, mentionne « Po Poulet NDG » et promet une commande directe depuis Somerled; `/order` affiche « Commander NDG » et 17 catégories, alors que le pied de page identifie Po Poulet Saint-Léonard au 5839 Jean-Talon; les fiches NDG et Saint-Léonard sont nommées « Bin Molle & Bin Dure ». Le lien Uber de Saint-Léonard mène bien à un storefront du même nom, à l'adresse du 5839, 11 h–23 h; le site indique « Livraison non disponible » et demande de saisir une adresse, ce qui n'a pas été fait. Aucun panier, checkout, adresse, commande ou paiement n'a été tenté.
