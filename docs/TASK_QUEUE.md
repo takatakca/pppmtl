@@ -1,3 +1,17 @@
+## PPP — file d'actions cycle 20 — 14 décembre 2026, 06:34 HNE
+
+- [x] PR #96 exact a823751 CI 2/2, 47 files/355 tests pass, Node mobile logic tests pass; native store addLine fail-closed.
+- [x] Native workflow npm ci/typecheck/unit tests success; iOS/Android bundle in progress.
+- [x] Public mobile catalog: 174 items, Noël orderable=true $434.88, checkout.onlineOrdering=true; health 2/2, runtime ae555f != main.
+- [x] Browser public 12/48; 36 stale links expose old UI; mutation=0.
+- [ ] Exact-head integrated browser and native bundle completion.
+- [ ] Matt decision for controlled merge/deploy; P0/Coolify gates; GitHub main protection.
+- [ ] Production 0/6.
+
+No merge/deploy, order/payment/refund, email, purchase, reset, logout, secret, DNS or merchant write.
+
+---
+
 ## PPP — file d'actions cycle 19 — 14 décembre 2026, 06:27 HNE
 
 - [x] GET public /api/mobile/v1/catalog apex/www: 174 items, Noël orderable=true $434.88, checkout.onlineOrdering=true; clean-water/cheesecake absents.

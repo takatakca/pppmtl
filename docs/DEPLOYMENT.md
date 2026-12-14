@@ -1,3 +1,9 @@
+## PPP — deployment proof cycle 20 — 14 décembre 2026, 06:34 HNE
+
+PR #96 exact HEAD a823751 CI 2/2 (47 files, 355 tests pass/34 skipped), mobile Node logic guard tests pass; native store.addLine rejects absent/unorderable item. Native app workflow 49276668543 typecheck/unit tests success, Android/iOS bundle in progress; integrated browser 49276668599 in progress. Public mobile catalog on apex/www returns Noël orderable=true at $434.88 and checkout.onlineOrdering=true; health 2/2 runtime ae555f != main 97c65d2; browser 12/48 with stale UI, mutation=0. PR #98 CI 2/2, public catalog 0/2, browser 12/48. CI Clover Checkout NDG unconfigured only in test environment; live checkout enabled. Matt approval required; no merge/deploy; production 0/6.
+
+---
+
 ## PPP — deployment proof cycle 19 — 14 décembre 2026, 06:27 HNE
 
 Public mobile catalog GET on both hosts returns 174 items; clean-water/cheesecake absent; Noël present orderable=true at $434.88 and checkout.onlineOrdering=true. Health 2/2, runtime SHA ae555f differs from main 97c65d2. Hydrated browser 12/48: 7up 12/12, 36 stale links expose old ItemSheet; Clean Water Add $0.42, Cheesecake options/cross-sell Add $8.25, Noël Add $434.88; mutation=0. PR #96 exact candidate f23251a CI 2/2 (355 pass/34 skipped), QA 72/72 local-only. PR #98 CI 2/2, public catalog 0/2, live browser 12/48. CI-only Clover Checkout NDG unconfigured; LIVE checkout.onlineOrdering=true. Matt approval required; no merge/deploy. Main protected=false, production 0/6.

@@ -1,3 +1,9 @@
+## PPP — statut cycle 20 — 14 décembre 2026, 06:34 HNE
+
+**HOLD / NO-GO / NON FINALISÉ À 100 % LIVE.** PR #96 exact a823751 CI 2/2, 355 tests pass/34 skipped, mobile Node logic guards pass; native store.addLine fail-closed. Native iOS/Android bundle and exact-head integrated browser remain in progress. Public mobile catalog confirms Noël orderable=true $434.88 with checkout.onlineOrdering=true; runtime SHA ae555f != main 97c65d2; public browser 12/48. No Add click/POST/order/payment. Matt approval absent; no merge/deploy. Main protected=false; P0/Coolify skipped; production 0/6.
+
+---
+
 ## PPP — statut cycle 19 — 14 décembre 2026, 06:27 HNE
 
 **HOLD / NO-GO / NON FINALISÉ à 100 % LIVE.** Public mobile catalog on apex/www confirms Noël orderable=true at $434.88 with checkout.onlineOrdering=true; clean-water and cheesecake absent. Runtime SHA ae555f != main 97c65d2. Public browser 12/48: 7up 12/12, 36 stale deep links expose old UI; mutation=0. PR #96 exact candidate f23251a CI 2/2, 355 tests pass, QA 72/72; mobile tests pass. PR #98 CI 2/2, public catalog check 0/2, live browser 12/48. Clover Checkout NDG unconfigured only in CI, not LIVE; public checkout is enabled. Matt decision required before merge/deploy. Main protected=false; P0/Coolify skipped; production 0/6.
