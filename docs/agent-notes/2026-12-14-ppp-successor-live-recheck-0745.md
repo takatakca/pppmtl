@@ -1,0 +1,76 @@
+# PPPMTL — reprise successeur et preuves LIVE — 14 décembre 2026, 07 h 45 HNE
+
+**Verdict : NON 100 % LIVE — correctif candidat non publié; runtime et catalogue toujours non conformes.**  
+Dépôt : `takatakca/pppmtl` · domaines : `pppmtl.com`, `www.pppmtl.com`.
+
+## 1. Référence source et candidat
+
+- `main` exact : `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`.
+- Dernier runtime attesté sur les deux domaines : `ae555f102112fd0a69e0fa07660c889e158552e5`.
+- Compare runtime → main : 20 commits / 0 behind, sept chemins documentaires seulement. Aucun delta d'application/config/catalogue/migration. Le runtime exécute donc le même code applicatif que main, mais son SHA Git n'est pas le SHA attendu.
+- Candidat de corrections : PR [#96](https://github.com/takatakca/pppmtl/pull/96), branche `audit/ppp-integrated-92-95-94-20261214`, non fusionnée et non déployée à ce point de contrôle. HEAD de travail actuel : `a0e4e3f741692fb39efe1d66f2605ed359e37159`.
+- Correctifs présents dans le candidat : disponibilité alignée sur le feed Clover; `service-traiteur-noel` non vendable; garde ItemSheet exit-only sur les deep links périmés; protections panier/checkout/mobile côté client et serveur; panier non transféré vers une autre cuisine; CTA et marketplaces localisés; contenu franchise FR/EN/ES factuel et options par succursale.
+- Copie franchise corrigée dans cette passe : retrait des assertions non justifiées « loyal customer base », « proven kitchen model » et « digital-first ordering ecosystem ». Meta-description et og:description factuelles; assertions Playwright exactes ajoutées. Commits candidats : `b99122d47b8a8563e4cf40a2686fc32e6f3d703c`, `b18d4951dc5cff1ceae6565b00f6bca6385da090`, formatage `a0e4e3f741692fb39efe1d66f2605ed359e37159`.
+
+## 2. Nouvelle preuve publique — 14 décembre 2026
+
+### P0 GET-only / health et routes
+
+Run [48892512200, attempt 47](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/47), job `151652117293`, horodatage UTC 12:45:30–12:45:33 :
+
+- SHA main attendu résolu dynamiquement : `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`.
+- 10/10 GET HTTP 200 : `/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard`, `/marques/ooeuf` sur apex et www.
+- `/healthz` : status ok sur les deux, SHA servi `ae555f102112fd0a69e0fa07660c889e158552e5` sur chacun.
+- `APEX_WWW_SHA_MATCH=True`; `PROBE_VALID=False`, deux échecs uniquement : SHA apex et www ≠ SHA main attendu.
+- Aucun HTTP 503 mesuré; aucune mutation.
+
+### Catalogue Clover vs mobile
+
+Run [49210563517, attempt 7](https://github.com/takatakca/pppmtl/actions/runs/49210563517), job `151651939495`, UTC 12:45:20–12:45:30 :
+
+- Feed Clover GET 200 : 195 items, 18 catégories, 226 groupes; 173 offres attendues.
+- Catalogue mobile GET 200 : 174 items / 17 catégories.
+- Parité exacte : **173/174 — FAIL** sur apex et www.
+- Écart confirmé : `service-traiteur-noel` apparaît côté mobile sans correspondance dans le catalogue Clover vendable; il demeure proposé à 434,88 $ dans le catalogue mobile public. Les deep links GET répondent 200, mais ceci n'est pas une preuve de commande.
+- 10 tests de fixtures hors ligne passent; aucune action marchande.
+
+### Dialogues publics hydratés
+
+Run [49275360928, attempt 2](https://github.com/takatakca/pppmtl/actions/runs/49275360928), job `151651953782`, terminé UTC 12:46:32 :
+
+- `LIVE_HEALTH_PASS=2/2`; `LIVE_CATALOG_PASS=0/2`; `LIVE_BROWSER_QA_PASS=12/48`.
+- 7UP contrôle positif : 12/12 PASS.
+- Les 36 scénarios des trois articles périmés échouent sur les deux hôtes, deux tailles d'écran et trois langues. Le DOM sert encore l'ancien ItemSheet : Clean Water 17 boutons et Add à 0,42 $; Cheesecake 25 boutons, variantes/extras et Add de cross-sell à partir de 8,25 $; Noël 17 boutons et Add à 434,88 $.
+- Mutation=0, credentials=0; aucun bouton Add cliqué, aucun POST, aucune commande, aucun paiement.
+
+## 3. Vérification locale de réseau / limites
+
+- `curl` depuis le conteneur de cette session retourne `curl: (6) Could not resolve host` pour les deux domaines. `getent` et `openssl s_client` ne peuvent donc pas fournir de résolution/certificat depuis ce conteneur.
+- Ce résultat décrit uniquement le résolveur/réseau local de l'agent; il **ne prouve pas** un DNS public défaillant. Le runner GitHub, lui, a résolu les deux hôtes et récupéré les endpoints ci-dessus.
+- Le lecteur Web ne restitue pas `/healthz`, `robots.txt`, `sitemap.xml`, les détails de certificat ou les headers bruts. DNS autoritatif, DNSSEC, redirections exactes, chaîne TLS et expirations restent **non vérifiés**.
+
+## 4. Tests candidats et mobile natif
+
+- Le candidat antérieur `a8237511dd69ba03c2cfda6b7620b0d84785a1b2` a une CI web/PostgreSQL **SUCCESS 2/2** (`49276668539`) et une recette intégrée **72/72** (`49276668599`), local-candidate-only / loopback-only, 108 labels / 0 gaps, 24 articles, 36 localisations, 6 checkout, 6 franchise, EN/FR/ES desktop/mobile.
+- Ces résultats appartiennent à l'ancien SHA et ne certifient pas les modifications de copie ajoutées depuis.
+- Première CI du HEAD copie `b18d4951...` : build Nitro et TypeScript SUCCESS, lint FAIL uniquement 3 violations Prettier dans `src/routes/franchise.tsx`. Corrigé par le commit de formatage `a0e4e3f...`.
+- Pour le HEAD `a0e4e3f741692fb39efe1d66f2605ed359e37159`, runs exacts déclenchés : CI `49290239482`; recette intégrée `49290239504`; natif `49290239492`. Au relevé, CI en attente, recette intégrée en file, natif en cours. **Ne pas déclarer ces résultats verts avant la conclusion exacte.**
+- Native précédent `49276668543`, attempt 2 : iOS simulator, typecheck/unit tests et bundle JS passent; Android APK/AAB échoue car Gradle ne résout pas le plugin `org.gradle.toolchains.foojay-resolver-convention:1.0.0` depuis Maven Central/Google/Gradle Plugin Portal. La reproduction n'a pas corrigé le problème; aucun upload store réalisé. La web release et le build Android sont des contrôles distincts.
+
+## 5. Déploiement / preuves opérationnelles
+
+- Dernier workflow GitHub fallback Coolify de main [49277148669](https://github.com/takatakca/pppmtl/actions/runs/49277148669) : **SKIPPED**. Le workflow de fallback reste volontairement inactif; ne pas l'activer sans les variables/secrets autorisés et sans vérifier qu'il ne ferait pas double-déploiement avec Coolify natif.
+- Aucun journal ou snapshot natif Coolify accessible ici. Ressource mentionnée dans les anciens runbooks : `r13hz1mmbi4eeoc6ssxbvxnv`. Image/digest/conteneur/revision active, readiness de ressource, événements, snapshot de rollback et preuve de restauration n'ont pas été fournis.
+- Six preuves d'exploitation production restent **0/6** : (1) migrations/RLS/rôle limité/backups+restore PostgreSQL; (2) commande et paiement Clover durables; (3) webhook HMAC et anti-rejeu; (4) preuve de remboursement existante ou sandbox explicitement autorisé; (5) worker/outbox et impression exactement une fois + récupération; (6) preuve SMTP déjà livrée tirée de journaux existants uniquement.
+- Les tests PostgreSQL CI utilisent une base éphémère; ils ne prouvent pas l'état de la base production.
+
+## 6. Drive et communications
+
+- Découverte actuelle du plugin Google Drive : `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucun outil Google Drive n'est exposé dans cette session. Les commentaires antérieurs de #37 indiquent que le journal Drive PPP avait été mis à jour/read-back dans une session précédente; aucune nouvelle écriture Drive n'est revendiquée ici.
+- Aucun courriel, achat, paiement, commande, remboursement réel, reset, logout, déconnexion, changement DNS, secret ou écriture marchande exécuté.
+
+## 7. Verdict et prochaine action
+
+**NON 100 % LIVE.** Le serveur répond sur les routes vérifiées, mais sert un SHA antérieur; le catalogue mobile présente un article non vendable; les deep links hydratés exposent encore Add sur les articles périmés. Le candidat corrige ces défauts côté code et tests, mais la publication et les preuves opérationnelles ne sont pas établies.
+
+Prochaine action : terminer et relire CI + recette intégrée exactes du HEAD `a0e4e3f741692fb39efe1d66f2605ed359e37159`; ensuite examiner les routes disponibles de publication native sans exposer secrets ni activer le fallback à l'aveugle. Après publication, relancer immédiatement les contrôles GET-only/P0, parité Clover-mobile et navigateur hydraté sur apex/www. Ne certifier que lorsque le SHA exact est servi par les deux hôtes, la parité vendable est complète, les parcours stale sont exit-only et les preuves de production sont présentes.
