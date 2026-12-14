@@ -1,27 +1,32 @@
-## PPP Pizzeria — état courant 14 décembre 2026, 02 h 05 HNE
+## PPP Pizzeria — statut actualisé 14 décembre 2026, 02 h 07 HNE
 
-**NON FINALISÉ.** Main 6e57d7bc9731f784998944eaf94e1c7755927d3f; CI exacte 49231981981 queued/pending; fallback Coolify 49231987515 SKIPPED. Runtime vu par P0 attempt 39: SHA ae555f102112fd0a69e0fa07660c889e158552e5, 10/10 GET 200 apex/www, mais non égal au main; les neuf commits runtime→main sont documentaires (six chemins). Probe 40 + probe catalogue #90 attempt 4 en file. La page menu publique donne 17 catégories/174 produits et expose encore service traiteur NOEL 434,88 $ avec Add. Saint-Léonard : en opération 11 h–23 h, commande directe indisponible; Rewards non actif.
+**NON FINALISÉ.** Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; CI 49232512427 IN_PROGRESS, fallback 49232518663 SKIPPED; main protected=false. Runtime apex/www = ae555f102112fd0a69e0fa07660c889e158552e5, 10/10 GET 200 et même SHA, mais 20 commits doc-only derrière main et pas égal au SHA main. P0 attempt40 échoue uniquement sur SHA; catalogue public #90 attempt4 échoue uniquement sur service-traiteur-noel mobile (absent Clover, présent mobile), parité 173/174. Menu public : 17 catégories/174 produits, Noël encore 434,88 $ avec Add. Saint-Léonard : 11 h–23 h, commande directe indisponible; Rewards pas actif.
 
-#96 Draft/unmerged : CI intégrée 2/2 et recette navigateur 72/72 sur candidat local seulement (24 articles, 36 localisation, 6 checkout local synthétique, 6 franchise; 108 labels / 0 gaps). #92/#94/#95 Draft, bases anciennes, divergent; aucun merge/publication. Six preuves production absentes (0/6). Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchro. Voir [détail et propriétaires](agent-notes/2026-12-14-ppp-continuation-0205.md).
+#96 Draft/unmerged : CI 2/2; navigateur local 72/72, 24 articles + 36 localisation + 6 panier/checkout + 6 franchise, 108 labels/0 gaps; panier synthétique, aucune commande réelle. #92/#94/#95/#96 restent Draft/divergentes. Production 0/6. Drive DISABLED_BY_ADMIN; pas de synchro. [Checkpoint complet](agent-notes/2026-12-14-ppp-continuation-0205.md).
 
 ---
 
-## OOEUF NDG — statut 14 décembre 2026 — 01 h 55 HNE
+## OOEUF NDG — statut 14 décembre 2026 — 02 h 04 HNE
 
-**NON FINALISÉ — la page publique de `ooeuf.ca` n'est pas rapprochée de la source `main`; SHA LIVE du domaine OOEUF non vérifié.**
+**NON FINALISÉ — apex/www et source `main` ne sont pas réconciliés; SHA LIVE OOEUF non vérifié.**
 
-- Main exact : `825f71d220dd160d74e530db3515e0976e5a1be1`. PR #43 merged (`e286613cc65871e35b99a457d80560435e9ace7a`). CI exacte [49215634464](https://github.com/takatakca/pppmtl/actions/runs/49215634464) SUCCESS 2/2; jobs PostgreSQL et build/typecheck/lint/tests tous deux réussis.
-- Dernier workflow Coolify sur ce HEAD observé [49231360848](https://github.com/takatakca/pppmtl/actions/runs/49231360848) SKIPPED. `main` non protégé, rulesets `[]`. Pas de journaux Coolify ni SHA runtime OOEUF.
-- Dernier runtime SHA connu `ae555f102112fd0a69e0fa07660c889e158552e5` et probe 10/10 GET 200 du 13 décembre concernent `pppmtl.com`/`www.pppmtl.com`, pas `ooeuf.ca`. 9 commits documentaires / 0 behind séparent ce SHA de main; pas de changement applicatif dans ces 9 commits.
+- Main de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`. PR #43 merged à `e286613cc65871e35b99a457d80560435e9ace7a`. CI [49231981981](https://github.com/takatakca/pppmtl/actions/runs/49231981981) était PENDING; deploy workflow [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) SKIPPED. Branch `main` non protégée; rulesets `[]`.
+- Compare depuis le runtime précédemment prouvé `ae555f102112fd0a69e0fa07660c889e158552e5` : 18 commits ahead / 0 behind, sept fichiers Markdown seulement, aucun delta app/config/menu/migration. Le dernier probe 10/10 GET 200 (48892512200 attempt 31) concernait `pppmtl.com` et `www.pppmtl.com`, pas le domaine OOEUF.
 
-### État du domaine OOEUF
-- `ooeuf.ca` aujourd'hui : 193 articles, 17 catégories, boutons cueillette/livraison et Uber/DD; horaires NDG et SL 11 h–23 h. `/order` expose les 17 catégories PPP; `/locations/ndg` et `/locations/saint-leonard` ont le titre « Bin Molle & Bin Dure ». [Audit public](agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
-- Source main : host `ooeuf.ca` assigné à OOEUF; home de marque `BrandStorePage`, menu source deux rails (6 burgers, 6 hot-dogs/poutines) et 10 extras déjeuner appel seulement; source NDG 6280 Av Somerled H3X 2B6, 16:00–03:00; marketplace links Uber/DD `live:false`. Source route `/order` indique PPP Pizzeria NDG, registry locations indique PPP Pizzeria pour NDG. Divergence public/source, racine non déterminée.
-- Uber Eats : UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a; fiche O'OEUFS EXPRESS NDG H4B 2V5 / 16:30–03:15 / Big Matt 12 $ / livraison indisponible avant adresse. DoorDash 34525477 : « OOeuf n'est pas actif ». Maintenir les deux `live:false`.
-- Rewards/points/inscription en préparation; achat de cartes-cadeaux non disponible; aperçus app marqués contenu démo.
-- Reset refusé le 13 décembre à 11:07 HNE; toujours interdit. Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`.
+### Sites et source — divergence critique
+- Apex [ooeuf.ca](https://ooeuf.ca/) crawlé aujourd'hui : 193 articles / 17 catégories, CTA cueillette/livraison, Uber/DD, NDG + Saint-Léonard, heures affichées 11 h–23 h. Fiches locations titulées « Bin Molle & Bin Dure ». Rewards en préparation; points/inscription indisponibles; cartes-cadeaux sans achat online; aperçu app « contenu démo ».
+- [www.ooeuf.ca](https://www.ooeuf.ca/) crawlé il y a trois jours : site déjeuner Montréal-Nord + Saint-Léonard; locations 6241 boul. Léger H1G 6K8 et 5839 rue Jean-Talon E H1S 1M4; téléphone 514-458-4587 et WhatsApp 450-999-4999; aucun NDG/Somerled dans cette page.
+- Source main : `ooeuf.ca` est le domaine OOEUF; `resolveBrandId` retire `www.` et associe donc www et apex à la même marque. Source NDG : 6280 Av Somerled H3X 2B6, 16:00–03:00; BrandStorePage attend deux rails de marque + dix extras déjeuner à commander par téléphone. Route `/order` et registry `locations` contiennent encore PPP Pizzeria NDG. La sortie publique apex/www ne correspond pas clairement à la source; cause inconnue.
+- `/healthz` apex et www inaccessible au lecteur Web (non preuve d'outage); mapping, SHA, digest et logs Coolify non obtenus.
 
-Prochaine étape : propriétaire confirme domaine/app, menu, horaires et identité de fiche; opérateur fournit preuve de mapping/SHA Coolify et GET /healthz strictement read-only; Matt confirme les portails Clover/Uber/DD. Pas de correction aveugle ni activation marchande.
+### Canaux
+- Uber UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash `34525477` restent `live:false`; le test de garde les protège. DoorDash affiche « OOeuf n'est pas actif ». Uber affiche H4B 2V5 / 16:30–03:15 / Big Matt 12 $ / livraison non disponible avant adresse. Clover 6280 non certifié dynamiquement.
+- Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. Reset interdit (refus du 13 décembre, 11:07 HNE).
+
+Prochaine action : Matt arbitre le site OOEUF autorisé (menu, heures, points de vente, téléphone); opérateur fournit mapping/SHA/app en lecture seule; Matt confirme Clover et canaux dans portails. Ne rien publier ou activer avant ces preuves.
+
+---
+
 
 ---
 ## OOEUF NDG — contrôle courant 13 décembre 2026, 16 h 07 HNE
