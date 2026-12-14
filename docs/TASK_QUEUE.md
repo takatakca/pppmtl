@@ -654,3 +654,11 @@ No merge/deploy/order/payment/refund/email/external send/purchase/secret/DNS/res
 - [x] Benchmark direct competitor Pizza Pizza from official Google Play and Apple App Store listings.
 - [x] Record PPP strengths, gaps and prioritized recommendations in [competitor analysis](agent-notes/2026-12-13-ppp-competitor-analysis.md).
 - [ ] Execute only after release gates: location-aware ordering, catalogue parity, durable order lifecycle, then saved addresses/repeat/future orders and validated loyalty.
+
+
+### PPP PR #91 — second CI correction checkpoint — 13 Dec 2026 22:47 HNE
+
+- [x] Read run 49206996440: build/typecheck and PostgreSQL isolation passed; lint reported only Prettier line-width errors at hero.tsx:24 and locations.ts:298.
+- [x] Apply exact Prettier corrections: commits 592818db088b1d22b5e9326604954ffb8c332951 and 55f88420c05b40de2af59c65b395f5fb79967679.
+- [ ] Read exact-head CI for corrected code commit 55f8842; no pull_request/push workflow returned yet.
+- [ ] Browser QA remains outstanding; no browser originating context available in this session.
