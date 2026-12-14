@@ -1,3 +1,17 @@
+## PPP — file d'actions cycle 17 — 14 décembre 2026, 06:23 HNE
+
+- [x] Runtime /healthz 2/2 : apex/www = ae555f102112fd0a69e0fa07660c889e158552e5; main = 97c65d2.
+- [x] Public browser 49272684527 : 12/48; 7up 12/12; 36 stale links expose UI; Clean Water Add $0.42, Cheesecake options/Add $8.25, Noël Add $434.88; mutation=0.
+- [x] PR #96 candidate 795a871 CI 2/2, 353 pass/34 skipped, browser 72/72; new HEAD f23251a adds mobile check/place + mobile catalogue tests, CI pending.
+- [x] PR #98 CI 2/2; public live browser 12/48 with runtime SHA.
+- [ ] Read exact-head CI/QA for PR #96 f23251a.
+- [ ] Matt decision for controlled merge/deploy; Clover Checkout NDG config; operator Coolify read-only; GitHub branch protection.
+- [ ] Production 0/6.
+
+No merge/deploy, order/payment/refund, email, purchase, reset, logout, secret, DNS or merchant write.
+
+---
+
 ## PPP — file d'actions cycle 16 — 14 décembre 2026, 06:16 HNE
 
 - [x] Runtime /healthz exact : apex/www = ae555f102112fd0a69e0fa07660c889e158552e5; main = 97c65d2e821c1a2b92012da0aa7b48d7afa78c63.

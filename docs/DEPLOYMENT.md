@@ -1,3 +1,9 @@
+## PPP — deployment proof cycle 17 — 14 décembre 2026, 06:23 HNE
+
+Runtime /healthz 2/2: apex/www serve ae555f102112fd0a69e0fa07660c889e158552e5 != main 97c65d2. Public hydrated browser 49272684527 FAILED 12/48: 7up 12/12; 36 stale links expose old ItemSheet; Clean Water Add $0.42, Cheesecake options/cross-sell Add $8.25, Noël Add $434.88; mutation=0. PR #96 prior exact candidate 795a871 CI 2/2 (353 tests pass/34 skipped), QA 72/72; current HEAD f23251a adds real mobile check/place tests with fail-closed spies and mobile catalog exclusion, CI pending. Clover Checkout NDG unconfigured; mobilePlace can return location_not_mapped first. Matt approval required before merge/deploy. Main protected=false; P0/Coolify skipped; production 0/6.
+
+---
+
 ## PPP — deployment proof cycle 16 — 14 décembre 2026, 06:16 HNE
 
 Public /healthz 2/2: apex/www serve ae555f102112fd0a69e0fa07660c889e158552e5, not main 97c65d2. Hydrated browser 49272684527 FAILED 12/48: 7up positive 12/12; 36 stale deep-link cases expose old ItemSheet. Clean Water 17 buttons/Add $0.42, Cheesecake 25 buttons/options/cross-sell Add $8.25, Noël 17 buttons/Add $434.88; mutation=0, credentials=0. Main snapshot has Clean Water=false, Cheesecake=false, Noël=true; ItemSheet main lacks availability guard; cart/server reject first two but Noël passes. PR #96 exact candidate 795a871 CI 2/2 (353 tests pass/34 skipped), QA 72/72 local-only. PR #98 d1cc93 CI 2/2, public test failed 12/48. PR #97 docs CI 2/2. Main protected=false; P0/Coolify workflows skipped; production 0/6. Matt approval required before merge/deploy.
