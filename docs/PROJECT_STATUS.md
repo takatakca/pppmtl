@@ -1,3 +1,10 @@
+## PPP — Angle D statut LIVE — 14 décembre 2026
+
+**NON FINALISÉ — NO-GO LIVE.** Main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`; source CI [49319083110](https://github.com/takatakca/pppmtl/actions/runs/49319083110) SUCCESS is not proof of production. GET-only #105 [49321482335](https://github.com/takatakca/pppmtl/actions/runs/49321482335) = 36/36 HTTP200 but both hosts still serve f370; main expects 9f1; deep/database fields absent. Browser proof #98 attempt3 = 48/48, mobile catalog 173 and Noel not orderable; separate public /menu still 174 entries with Noël $434.88 Add. Six production evidence gates = 0/6.
+
+PR #97/#98/#99/#85 remain OPEN/DRAFT/UNMERGED (PR #98 overall run failure from transport attempt1 despite browser attempt3 48/48). Issue #37 open, 276 comments; operator evidence at comment 7709759268 still shows f370 on apex/www. Coolify diagnostic fallback false/unset, fallback secrets missing, native App not exposed; deploy 49321783616 skipped. Main protected=false. Drive connector disabled/not available; no sync.
+
+Matt's next decision: confirm release target and the intended public treatment of Noël; authorize an operator-only read-only snapshot of existing native Coolify deployment state and rollback. No release/deploy/production write performed. Full detail: angle-D independent recheck note.
 ## OOEUF NDG — statut 14 décembre 2026 — 02 h 04 HNE
 
 **NON FINALISÉ — apex/www et source `main` ne sont pas réconciliés; SHA LIVE OOEUF non vérifié.**

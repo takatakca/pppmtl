@@ -1,3 +1,18 @@
+## PPP — Angle D P0 decision queue — 14 décembre 2026
+
+- [x] Re-read canonical GitHub notes before evidence collection; confirmed main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`.
+- [x] Verify PR #97/#98/#99/#85 heads, exact check-runs and compare to current main; all remain OPEN/DRAFT/UNMERGED, details in angle-D audit note.
+- [x] Recheck issue #37 and latest operator evidence: open, 276 comments; runtime f370 still reported on apex/www at 13:26 HNE.
+- [x] Public GET-only evidence: #105 36/36 HTTP200 but exact SHA mismatch and deep fields absent; #98 attempt3 browser 48/48 and mobile catalog 173/Noël not orderable; public /menu still displays 174 and Noël $434.88 Add.
+- [ ] **Matt:** authorize/confirm whether `9f1b6d5c046d6e56387f2a853897f3706c01b54a` is the release target; decide how Noel should appear in the public SSR menu while non-orderable; approve privacy/legal content #85 and OIDC owner parameters #99 before any merge.
+- [ ] **Coolify operator:** redacted read-only snapshot of resource `r13hz1mmbi4eeoc6ssxbvxnv`: domain/branch, completed deployment, active commit/image/digest, events/logs, readiness and rollback. Confirm native release path. Do not activate Actions fallback in parallel.
+- [ ] After proof of authorized release promotion, run one existing GET-only SHA/deep-health check against both hosts. Then obtain the six production attestations: PostgreSQL backup/restore; durable Clover order/payment reconciliation; signed webhook replay/idempotence; authorized refund; physical print exactly-once/recovery; SMTP delivery. Current count 0/6.
+- [ ] Workspace admin restore Drive connector; current status DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no Drive sync claimed.
+- [ ] GitHub admin restore main branch protection (currently protected=false).
+
+No deployment, restart, DNS, merchant write, order, checkout, payment, refund, email or secret action is authorized by this checklist.
+See `docs/agent-notes/2026-12-14-ppp-angle-d-independent-readonly-recheck.md`.
+
 ## OOEUF NDG — file P0 14 décembre 2026 — 02 h 04 HNE
 
 - [x] HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI 49231981981 PENDING au contrôle; deploy 49231987515 SKIPPED.

@@ -1,3 +1,13 @@
+## PPP — Angle D release evidence — 14 décembre 2026
+
+**NO-GO LIVE.** Main `9f1b6d5c046d6e56387f2a853897f3706c01b54a` has CI [49319083110](https://github.com/takatakca/pppmtl/actions/runs/49319083110) SUCCESS, but no exact production promotion evidence. The latest deep-read-only probe #105 [49321482335](https://github.com/takatakca/pppmtl/actions/runs/49321482335) made 18 × GETs to apex/www; all 36 returned HTTP200 and all reported `f370132716fa21c76c6562586e5fc058877fc059`, not main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`. `deep` / database readiness fields absent; probe invalid; no mutation/auth.
+
+PR #98 current public hydrated attempt3 passed 48/48 and mobile catalog 173 with Noel not orderable; public SSR /menu still lists 174 products and Noël at $434.88 with Add. Thus partial live UI/catalog improvement on f370 is not full surface consistency or current-main proof.
+
+Deploy workflow latest [49321783616](https://github.com/takatakca/pppmtl/actions/runs/49321783616) SKIPPED. Diagnostic [49319083109](https://github.com/takatakca/pppmtl/actions/runs/49319083109): fallback switch false/unset; webhook and API token missing; native Coolify GitHub App not exposed to Actions. Do not enable the fallback or guess a deploy path. Require owner-approved target + operator read-only resource/mapping/branch/image SHA/digest/event/log/readiness/rollback snapshot first. No HTTP503 received in this pass.
+
+Six actual production attestations remain 0/6. Google Drive unavailable; nothing synced. Full recheck: `docs/agent-notes/2026-12-14-ppp-angle-d-independent-readonly-recheck.md`.
+
 ## OOEUF NDG — publication / mapping domaine 14 décembre 2026 — 02 h 04 HNE
 
 - Main de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI `49231981981` PENDING; dernier deploy workflow [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) SKIPPED. Aucun deploy/restart ou accès Coolify natif.

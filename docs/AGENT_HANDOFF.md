@@ -1,3 +1,11 @@
+## PPP — Angle D recheck 14 décembre 2026 — NO-GO LIVE
+
+Main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`; CI [49319083110](https://github.com/takatakca/pppmtl/actions/runs/49319083110) green is source/ephemeral PostgreSQL CI only. Exact anonymous GET proof #105 [49321482335](https://github.com/takatakca/pppmtl/actions/runs/49321482335), 18 attempts × 2 hosts, HTTP 200 but both still serve runtime `f370132716fa21c76c6562586e5fc058877fc059`; `deep`/database absent; probe invalid; mutation=0/auth=0. Main contains new /healthz?deep=1 code but is not public runtime.
+
+PR #98 public hydrated attempt3 improves 48/48 and API mobile catalog 173, Noel non-orderable; however GET /menu still shows 174 and service traiteur Noel $434.88 + Add. PR #97/#98/#99/#85 remain open drafts; see angle-D note for per-head CI and exact compare results. #37 open, latest operator note still reports f370 on both hosts at 13:26 HNE. Coolify diagnostic shows fallback off/unset, fallback secrets absent, native app not exposed; deploy [49321783616](https://github.com/takatakca/pppmtl/actions/runs/49321783616) skipped. Production operations 0/6. Drive disabled by admin, no sync. Main protected=false.
+
+Next: Matt approves the candidate SHA / Noel public menu treatment and authorizes operator-only read-only snapshot of native Coolify mapping, deployed image/SHA, latest event/log, readiness/rollback. No promotion until owner/operator authorization. No email or production action.
+See `docs/agent-notes/2026-12-14-ppp-angle-d-independent-readonly-recheck.md`.
 ## GoogleAds — 14 décembre 2026
 
 Docs seulement : `docs/agent-notes/2026-12-14-googleads-saint-leonard.md`. Campagne Saint-Léonard prête et importée en pause. Correction 09:05 : pas d'écart. NDG 11–23 suit les consignes du propriétaire (seul PPP NDG est à 16–03) ; voir `docs/agent-notes/2026-12-14b-googleads-correction.md`. — Claude

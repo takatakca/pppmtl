@@ -92,3 +92,82 @@
 - Google Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; lecture et synchronisation impossibles dans cette session. Rien n'est déclaré synchronisé.
 
 **Verdict : NON FINALISÉ — NO-GO LIVE.** Le code correctif est fusionné et la CI source est verte, mais le runtime public est 48 commits derrière main, le catalogue diverge et 36/48 scénarios UI échouent. Aucun acte de production n'a été autorisé ni exécuté.
+
+
+## Angle D — reprise indépendante et seconde preuve — 14 décembre 2026
+
+**Verdict maintenu : NON FINALISÉ — NO-GO LIVE.** Cette passe est distincte des angles PPP consacrés aux corrections produit, au catalogue ou aux succursales. Aucun code applicatif n'est modifié ici. Les résultats ci-dessous réconcilient le nouveau test public réussi sur l'ancien runtime, la divergence de la page menu, et la preuve GET profonde qui montre que le runtime n'est toujours pas aligné sur main.
+
+### État GitHub exact et quatre PR suivies
+
+- Main exact au début et après relecture préalable des notes : `9f1b6d5c046d6e56387f2a853897f3706c01b54a`, commit « feat(ppp): runtime deep database readiness on /healthz (#104) ». Comparaison depuis le checkpoint angle-D précédent `f370132716fa21c76c6562586e5fc058877fc059` : 9 commits ahead / 0 behind; changements source/runtime incluant `.github/workflows/ci.yml`, deux tests `production-readiness`, `src/lib/orders/production-readiness.server.ts` (211 lignes) et `src/routes/healthz.ts` (40 ajouts / 12 suppressions). Le runtime public f370 n'a donc pas ces changements de readiness.
+- Main CI push exacte [49319083110](https://github.com/takatakca/pppmtl/actions/runs/49319083110) SUCCESS : qualité, TypeScript/lint/tests/build et job PostgreSQL de CI SUCCESS. Ce PostgreSQL est un runner éphémère, pas une preuve de la base de production.
+- PR #97 — docs — OPEN / DRAFT / UNMERGED; head `4cfde15685c327f365f91ae3c73f652f74fadccc`, base enregistrée `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; 109 ahead / 38 behind la tête main actuelle, compare divergent, mergeable=false. Head check-runs = aucun; commit status pending avec 0 statuses. Les CI SUCCESS antérieures de la branche documentaire ne sont pas une CI de sa tête actuelle, encore moins une preuve LIVE.
+- PR #98 — navigateur public — OPEN / DRAFT / UNMERGED; head `a53ee34dbd60b6b57e9636aac2fa9d5261b90624`; compare au main actuel 14 ahead / 38 behind, divergent. CI qualité + PostgreSQL [49294472933](https://github.com/takatakca/pppmtl/actions/runs/49294472933) SUCCESS 2/2 sur ce head. Le run public [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877), tentative 3, demeure globalement FAILURE car le job transport-readonly d'une tentative précédente a échoué. Son job live-hydrated-readonly [151717099238](https://github.com/takatakca/pppmtl/actions/runs/49294472877/job/151717099238) est néanmoins SUCCESS et donne le résultat public navigateur détaillé ci-dessous. Ne pas requalifier le run complet en SUCCESS.
+- PR #99 — durcissement OIDC — OPEN / DRAFT / UNMERGED; head `2ae1a79133bc0a40bd88c870d261c52d6717f437`; compare 6 ahead / 38 behind, divergent. CI qualité et PostgreSQL [49274744070](https://github.com/takatakca/pppmtl/actions/runs/49274744070) SUCCESS 2/2; public-readonly [49274743983](https://github.com/takatakca/pppmtl/actions/runs/49274743983) SKIPPED. La validation d'issuer/redirect reste non fusionnée et non activée; revue humaine requise pour issuer, KIDs, clients, redirects, nonce et claim phone.
+- PR #85 — confidentialité Loi 25 — OPEN / DRAFT / UNMERGED; head `893899f2155f0102fbcd0eea5f04df837c4e4816`; compare 9 ahead / 79 behind, divergent. CI qualité et PostgreSQL [49274482425](https://github.com/takatakca/pppmtl/actions/runs/49274482425) SUCCESS 2/2; public-readonly [49274482524](https://github.com/takatakca/pppmtl/actions/runs/49274482524) SKIPPED. La branche propose politique FR/EN/ES, responsable nommé et liens de suppression; les fichiers main sont encore anciens et la page publique n'a pas été certifiée par cette CI. Approbation propriétaire et revue juridique restent requises.
+- Issue [#37](https://github.com/takatakca/pppmtl/issues/37) toujours OPEN; lecture à 276 commentaires, mise à jour la plus récente visible à 18:34:20Z. Les commentaires `7708310686` et `7709759268` rapportent que le main est `9f1b6d5c046d6e56387f2a853897f3706c01b54a` et que les deux hôtes servent toujours f370; ils demandent le snapshot opérateur Coolify, gardent les six attestations de production à 0/6 et déconseillent tout rerun tant que l'opérateur n'a pas fourni un delta.
+
+### Production — trois signaux à ne pas confondre
+
+1. **Runtime exact / deep health.** Run audit GET-only [49321482335](https://github.com/takatakca/pppmtl/actions/runs/49321482335), job `151811974902`, attempt 3 : 18 essais successifs entre 16:24:50 et 16:27:46 UTC (11:24:50–11:27:46 HNE), sur `pppmtl.com` et `www.pppmtl.com`. Chaque appel a répondu HTTP 200, mais les 36 réponses contenaient le SHA runtime `f370132716fa21c76c6562586e5fc058877fc059`, et non le SHA main attendu `9f1b6d5c046d6e56387f2a853897f3706c01b54a`. Dans chaque réponse `deep`, `database`, `productionCertification` et `remainingExternalEvidence` étaient absents/null. Résumé exact : `DEEP_READINESS_PROBE_VALID=false`, `MUTATION=0`, `AUTH_CREDENTIALS=0`. Le HTTP 200 prouve le handler/ancien runtime accessible, pas la release cible ni readiness DB.
+2. **API mobile et boîte de dialogue hydratée.** La tentative 3 du job navigateur #98 a interrogé les deux hôtes en lecture anonyme. `HEALTH=2/2`; chaque catalogue mobile contient 173 items, `stale_present=[]`, `noel_orderable=False`, `noel_price=None`. Les 48 scénarios (2 hôtes × 2 viewports × 3 langues × 4 items) passent : 12 cas 7UP positifs; 36 cas Clean Water, Cheesecake Chocolat Chips et Service Traiteur Noël affichent un dialogue de refus localisé, exactement un bouton de retour, zéro prix, zéro champ, zéro Add. `LIVE_BROWSER_QA_PASS=48/48`; `mutation=0`, `credentials=0`. C'est une vraie amélioration vérifiée de l'UI/API publique sur le runtime `f370132...`, mais pas sur le SHA `9f1b6d5c046d6e56387f2a853897f3706c01b54a`.
+3. **Menu public SSR / catalogue web.** Le crawl GET indépendant de [`/menu`](https://pppmtl.com/menu) observé le 14 décembre affiche encore 17 catégories / 174 produits et une ligne « service traiteur NOEL » à 434,88 $ avec CTA Add. Cela contredit les 173 articles mobile et le dialogue stale exit-only. Aucun bouton n'a été cliqué. La liste publique des menus et le catalogue mobile ne sont donc pas cohérents; la présentation d'un CTA sur le menu web reste un risque commercial même si la sonde d'ItemSheet refuse le deep link.
+
+### Routes, sécurité et readiness
+
+- GET public [`/`](https://pppmtl.com/) accessible; [`/order`](https://pppmtl.com/order) sélectionne NDG et ne prouve pas commande réelle. [`/locations/saint-leonard`](https://pppmtl.com/locations/saint-leonard) indique 5839 Rue Jean-Talon E, 11 h–23 h et « Online ordering unavailable here »; la fiche renvoie vers Uber Eats avec vérification par adresse. Aucun canal n'est activé ou testé transactionnellement.
+- Le nouveau code main de `/healthz?deep=1` appelle `productionDatabaseReadiness`, interroge uniquement les catalogues PostgreSQL dans `BEGIN TRANSACTION READ ONLY`, contrôle le rôle restreint, les privilèges, 4 tables RLS/FORCE RLS/politiques tenant et 5 fonctions. Il doit retourner des booléens et `productionCertification: "not_proved"` tant que les autres preuves manquent. Le code est sur main après PR #104; le runtime public ne le sert pas encore, donc le probe n'a pas prouvé PostgreSQL de production.
+- Le workflow deploy Coolify [49321783616](https://github.com/takatakca/pppmtl/actions/runs/49321783616) et les runs précédents au SHA main sont SKIPPED. Diagnostic [49319083109](https://github.com/takatakca/pppmtl/actions/runs/49319083109) : `COOLIFY_FALLBACK_SWITCH=false_or_unset`, `COOLIFY_DEPLOY_WEBHOOK_SECRET=missing`, `COOLIFY_API_TOKEN_SECRET=missing`, `COOLIFY_NATIVE_GITHUB_APP=not_exposed_to_github_actions`. Ne pas activer le fallback ni supposer le mode natif. Aucun accès Coolify direct, événement, image/digest ou rollback obtenu.
+- La protection de main demeure `protected=false`; lecture du détail branch protection refusée avec 403 par l'intégration.
+- Aucune requête n'a démontré un HTTP 503 Coolify. Les URL `/healthz?deep=1`, `/privacy.html`, `/data-deletion.html`, robots/sitemap n'étaient pas accessibles via le lecteur web dans ce passage; cela est une limite d'outil, pas une preuve d'indisponibilité. Les résultats précédents du transport runner (HTTP 200 robots/sitemap, TLS 1.3, pas de HSTS observé) concernaient le runtime précédent et ne sont pas une certification transport complète du SHA actuel.
+
+### Six portes opérationnelles réelles — toujours 0/6
+
+1. Attestation PostgreSQL de production, rôle/RLS/privilèges et backup + restauration vérifiée.
+2. Commande Clover réellement persistée, Hosted Checkout/paiement et rapprochement.
+3. Webhook Clover signé, anti-rejeu, idempotence durable et reprise.
+4. Remboursement réellement autorisé et rapproché.
+5. Impression physique exactement une fois, ACK et récupération outbox/worker.
+6. Reçu SMTP déjà livré ou preuve de sandbox non distribuante.
+
+Les tests CI, mocks, le check PostgreSQL éphémère, le code du probe, le navigateur et les HTTP 200 ne ferment aucune de ces portes.
+
+### Registre — 24 cycles indépendants de cette passe
+
+1. Relecture main de `AGENT_HANDOFF` à SHA `9f1b6d5c046d6e56387f2a853897f3706c01b54a`.
+2. Relecture main de `PROJECT_STATUS` à SHA `9f1b6d5c046d6e56387f2a853897f3706c01b54a`.
+3. Relecture main de `TASK_QUEUE` à SHA `9f1b6d5c046d6e56387f2a853897f3706c01b54a`.
+4. Relecture main de `DEPLOYMENT` à SHA `9f1b6d5c046d6e56387f2a853897f3706c01b54a`.
+5. Relecture main de `WORKLOG` à SHA `9f1b6d5c046d6e56387f2a853897f3706c01b54a`.
+6. Relecture de la note angle-D précédente blob `4959b6eea2decef3031228fdbe324bdc58f5c5c1`.
+7. Recherche plugin Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`.
+8. Recherche ciblée Bibliothèque PPP / fiche maître / journal : aucun résultat; pas une preuve d'absence du document Drive.
+9. Lecture repo + branche main et comparaison du SHA exact; main = `9f1b6d5c046d6e56387f2a853897f3706c01b54a`, `protected=false`.
+10. CI par SHA du main : [49319083110](https://github.com/takatakca/pppmtl/actions/runs/49319083110), SUCCESS.
+11. Lecture par SHA du commit main et comparaison depuis f370 : 9 commits, incluant le probe deep-readiness.
+12. PR #97 metadata, head, base et changed files relus; OPEN/DRAFT/UNMERGED, 109 ahead / 38 behind.
+13. PR #97 check-runs exactes et commit status : aucun check-run, pending / 0 statuses.
+14. PR #98 metadata, changed files et comparaison : OPEN/DRAFT/UNMERGED, 14 ahead / 38 behind.
+15. PR #98 CI exacte [49294472933](https://github.com/takatakca/pppmtl/actions/runs/49294472933), SUCCESS 2/2.
+16. PR #98 logs transport du run [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) : première tentative FAIL SHA/catalogue sur ae555f; distincte de la tentative 3 navigateur.
+17. PR #98 logs navigateur attempt 3 : 48/48 et catalogue API 173, Noel false sur runtime f370.
+18. Crawl GET de `/menu` : 174/17 et Noël CTA $434.88 toujours visible.
+19. Crawl GET `/locations/saint-leonard` : adresse/heures et commande directe unavailable.
+20. Crawl GET accueil et `/order` : NDG sélectionné, liens publics/états UI; aucun checkout.
+21. PR #99 metadata, changed files, compare et CI par SHA : 6 ahead / 38 behind, qualité + PostgreSQL SUCCESS, public-readonly SKIPPED.
+22. PR #85 metadata, changed files, privacy/data-deletion source comparison and CI by SHA : 9 ahead / 79 behind, qualité + PostgreSQL SUCCESS, public-readonly SKIPPED; aucun feu vert légal.
+23. Issue #37 relue et comparée aux derniers commentaires `7708310686` et `7709759268`; état open, 276 commentaires, runtime f370 toujours signalé à 13:26 HNE.
+24. Run #105 [49321482335](https://github.com/takatakca/pppmtl/actions/runs/49321482335) relu avec 18×2 GET, SHA mismatch, deep/database absents, zéro mutation/credentials; diagnostic Coolify + deploy SKIPPED relus.
+
+### Décision nécessaire / prochain geste
+
+- **Matt :** confirmer le SHA `9f1b6d5c046d6e56387f2a853897f3706c01b54a` comme candidat de release et autoriser l'opérateur à inspecter le chemin Coolify natif déjà configuré, puis décider explicitement du traitement de la ligne Noël (retrait/maintien non commandable et cohérence du menu web) ainsi que des textes légaux #85 et de la configuration OIDC #99. Aucune de ces décisions n'est présumée.
+- **Opérateur Coolify :** fournir un relevé strictement read-only et expurgé de la ressource `r13hz1mmbi4eeoc6ssxbvxnv` : domain/branch mapping, dernier déploiement terminé, commit/image/digest actif, événements/logs, readiness et rollback. Ne pas inclure de secrets. Ne pas activer le fallback Actions en parallèle du natif.
+- Après preuve de promotion autorisée de `9f1b6d5c046d6e56387f2a853897f3706c01b54a`, le probe #105 existant peut être relancé une seule fois par l'opérateur avec GET seulement. Ensuite il faudra obtenir les six attestations métier; sans elles, le statut ne pourra pas passer à FINALISÉ.
+
+### Restrictions effectivement respectées
+
+Aucune commande/commande réelle, aucun panier ni checkout soumis, aucun Add cliqué, aucun paiement/refund, aucun email ou brouillon, aucun accès secret/PII, aucun DNS, aucune action Coolify, aucun restart, aucun déploiement, aucun merge/rebase, aucune modification PR, aucun nouveau workflow/issue/commentaire parallèle. Les seules écritures de cette reprise sont les notes GitHub demandées; Drive indisponible, aucune synchronisation revendiquée.
+
+**Verdict final de ce checkpoint : NON FINALISÉ — NO-GO LIVE.**
