@@ -1,3 +1,9 @@
+## PPP — current status after exact post-merge probe, 14 December 2026, 08:07 HNE
+
+NOT 100% LIVE. Main merge SHA e3681d5881a2e3fa691f45988eda38ff341c79b9; main CI 49291586664 SUCCESS 2/2. Post-merge exact probe 49291803262 dynamically expected e368, but both health endpoints served ae555f102112fd0a69e0fa07660c889e158552e5; both mobile catalogs have 174 rows including service-traiteur-noel orderable at $434.88; release checks 0/4; hydrated browser 12/48. DNS/TLS/robots/sitemap are healthy. Coolify fallback workflow was skipped eight times; native Coolify access and rollback evidence unavailable. Production operating proofs 0/6; Drive disabled by admin. Full evidence in the dated successor audit note.
+
+---
+
 ## PPP Pizzeria — statut après fusion, 14 décembre 2026, 08 h 03 HNE
 
 **NON 100 % LIVE.** PR #96 merged to main `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Candidate CI 49290239482 SUCCESS 2/2, candidate local browser QA 49290239504 SUCCESS 72/72. Post-merge production runner 49291261675 still returns old health SHA `ae555f102112fd0a69e0fa07660c889e158552e5` on apex/www; mobile catalog still includes `service-traiteur-noel`; live hydrated result 12/48 (Clean Water, Cheesecake and Noël dialogs still include Add). DNS/TLS baseline valid: A 209.145.49.63 both, www CNAME apex, HTTP 307→HTTPS, HTTPS/health/robots/sitemap 200, Let's Encrypt certs SAN-valid to Jan 24 2027. No HSTS or CAA/DS record observed.
