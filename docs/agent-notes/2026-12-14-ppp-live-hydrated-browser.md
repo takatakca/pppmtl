@@ -29,3 +29,8 @@ Le nouveau workflow ajouté dans cette PR n'est pas encore présent sur main et 
 ## Correction syntaxe workflow — 14 décembre 2026, 05:09 HNE
 
 La première tentative de déclenchement a produit des runs sans jobs (workflow YAML invalide) parce que la commande `run:` utilisait une chaîne quoted suivie d'arguments non quoted. La commande est maintenant dans un bloc YAML `run: |` et le `if` du job utilise une expression GitHub explicite. Aucun job de navigateur n'a démarré pendant les runs invalides. Revalider le workflow existant sur PR #98 avant de conclure.
+
+
+## Workflow trigger correction — 14 décembre 2026, 05:10 HNE
+
+Le nouveau workflow dédié ne peut pas déclencher son premier événement pull_request tant qu'il n'existe pas sur main. Pour lancer la preuve sur cette PR sans fusion, le job strictement GET/HEAD est aussi ajouté au workflow CI déjà présent sur main, avec condition exacte sur la branche audit dédiée. Le job P0 strict existant est restauré à sa version main inchangée. Le workflow dédié garde un workflow_dispatch limité à main pour les reprises ultérieures après intégration. Les runs initiaux de fichiers workflow invalides n'ont exécuté aucun job; leur syntaxe run/if a été corrigée dans le commit précédent.

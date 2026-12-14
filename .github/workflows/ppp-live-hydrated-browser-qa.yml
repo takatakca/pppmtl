@@ -3,13 +3,14 @@ name: PPP live hydrated deep-link browser proof
 on:
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   live-hydrated-readonly:
-    if: github.head_ref == 'audit/ppp-live-hydrated-browser-20261214'
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.head_ref == 'audit/ppp-live-hydrated-browser-20261214') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
