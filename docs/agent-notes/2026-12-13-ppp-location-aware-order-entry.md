@@ -75,3 +75,8 @@ Additional acceptance tests:
 - [ ] NDG still renders the ordering interface.
 - [ ] Switching locations then navigating to `/order` respects the new selected location after state persistence.
 - [ ] Closed, temporarily closed and coming-soon locations all fail closed.
+
+
+## CI correction checkpoint — 13 Dec 2026, 22:40 HNE
+
+The first exact-head CI run 49206205490 on f3b055264409363fd03eedaf352934b67834768e completed with server build and TypeScript success, PostgreSQL schema/tenant-isolation success, but lint failure. The lint log identified Prettier formatting in hero.tsx and order.tsx and a real React Hooks violation: useMemo was called after the early return for non-direct locations. Corrected hero destructuring format in commit 039134d17cafaf27c74555a0adc06e9117378a4d; moved useMemo above the conditional return and formatted the translated CTA expression in commit 8c912c304ec575c5c94356463aa852d1cdaefaf2. Main remains unchanged. No new workflow run was returned for corrected head by pull_request or push lookup; exact-head CI remains pending/unverified. Browser QA is not run because the connected browser requires its originating browser context. PR #91 remains OPEN/DRAFT/UNMERGED. Next: exact-head CI, browser matrix (four location lifecycle states × direct/item deep link × EN/FR/ES × desktop/mobile), then catalog/API probe. Owner approval and redacted Coolify rollback snapshot required before release. No production mutation or transaction.
