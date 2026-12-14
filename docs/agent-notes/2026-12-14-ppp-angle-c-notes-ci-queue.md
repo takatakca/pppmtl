@@ -3,6 +3,7 @@
 Date : 14 décembre 2026 (America/Toronto)
 Dépôt : [takatakca/pppmtl](https://github.com/takatakca/pppmtl)
 Branche de revendication : `docs/ppp-angle-c-refill-20261214`
+PR documentaire : [#101](https://github.com/takatakca/pppmtl/pull/101), OPEN / DRAFT / UNMERGED (CI exacte en attente de la tête finale).
 Base exacte : `c7b0e57e6900cb9d60186d2e18b7bbec87a8164e` (main, 14 décembre 2026 08:39 HNE)
 Statut : **NON FINALISÉ — audit documentaire / CI / queue; aucune certification de production.**
 
