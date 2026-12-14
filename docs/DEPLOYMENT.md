@@ -11,7 +11,24 @@
 - Reset refusé par Matt le 13 décembre à 11:07 HNE; aucun reset. Pas de commande, paiement, email, modification marchand, DNS, secret, deploy ou restart.
 
 ---
+## OOEUF NDG — vérification de publication 13 décembre 2026, 16 h 07 HNE
 
+- `main` = `9fc3c431329a32bbfb22d5232d475dbf0188150f`; CI [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2.
+- Preuve [job 151239191942 / run 48892512200 attempt 31](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151239191942) : 10/10 routes HTTP 200 sur apex/www à 16:07:53–16:07:55 HNE. `/healthz` renvoie `ae555f102112fd0a69e0fa07660c889e158552e5` sur les deux hôtes; main attendu `9fc3c431...`; hôtes égaux entre eux mais exact-main check false, deux erreurs SHA seulement.
+- Git compare ae555f→9fc3 est de 2 commits docs-only, aucun fichier app. La version applicative servie correspond donc au code applicatif actuel; **le SHA complet de main n'est pas servi**.
+- Déploiement Coolify runs `49117563526`, `49117914168`, `49118031604`, `49118188910` : SKIPPED. Runtime HTTP observé; native deployment state/events/logs non inspectés. Ne pas activer de fallback concurrent, ni redémarrer ou déployer manuellement.
+- Sonde anonyme GET-only, sans cookie/auth, contents read-only. Pas de POST, panier, achat, commande, paiement ou action marchande.
+- OOEUF route `/marques/ooeuf` HTTP 200 sur les deux domaines. Le CTA mène à Clover 6280 (web reader JS only); footer marketplace mène PPP Pizzeria plutôt qu'OOEUF. Uber direct OOEUFS EXPRESS listing a des différences d'adresse/heures/prix et requiert une adresse pour statuer sur delivery. Les deux liens OOEUF externes restent `live:false`.
+- Matt refuse le reset OOEUF (13 décembre 2026, 11:07 HNE). Aucun reset; cette règle est permanente dans la présente relève.
+
+---
+## OOEUF NDG — vérification de publication 12 décembre 2026 — 23 h 42 HNE (13 décembre 2026, 04:42 UTC)
+
+- Main exact : `ae555f102112fd0a69e0fa07660c889e158552e5`; CI [49054987224](https://github.com/takatakca/pppmtl/actions/runs/49054987224) SUCCESS 2/2.
+- Preuve runtime exacte : [run 48892512200 attempt 25 / job 150924885930](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150924885930). `git ls-remote` a résolu le main attendu; `/healthz` sur apex et www HTTP 200 avec le SHA exact; `/orders`, `/support/order`, `/locations/saint-leonard`, `/marques/ooeuf` HTTP 200 sur les deux domaines, 10/10. Marqueurs OOEUF/Big Matt/Clover présents, zéro échec.
+- Workflows Coolify `49055064479`, `49061335077` et `49061337471` : SKIPPED. La preuve HTTP établit la version publique réellement servie; elle ne fournit pas les événements/logs natifs Coolify ni l'image/conteneur actif de `r13hz1mmbi4eeoc6ssxbvxnv`. Opérateur : fournir le snapshot read-only expurgé; ne pas relancer ni redémarrer.
+- Sonde anonyme, GET-only, contents:read, checkout sans credentials persistants; aucune écriture marchand, cookie, authentification, POST, panier, checkout, commande ou paiement. Les SHA de release apex/www sont identiques; les hashes HTML diffèrent malgré leur taille identique, donc aucune identité octet pour octet du SSR n'est revendiquée.
+- Configuration OOEUF : Uber Eats UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash 34525477 restent masqués `live:false`. La page web publique expose Clover et le footer PPP partagé; décisions owner et preuves marchandes manquent. Production PPP demeure 0/6.
 
 ---
 ## PPP Saint-Léonard — publication / health (11 décembre 2026 — contrôle ~13 h 15 HNE)
