@@ -175,3 +175,31 @@ Fresh PR98 run [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49
 
 Conclusion unchanged: this is a verified stale deployment, not a transport/DNS/TLS failure. The release commit e368 is in source and CI-green; latest main 3f864 contains only docs. Public production is still on ae555f; mobile catalogue still sells the unlisted Noël item. Fallback deployment is gated and skipped repeatedly; native Coolify app/dashboard/logs/resource/rollback remain unavailable. Do not enable the fallback while native path cannot be ruled out.
 
+
+## 13. Final current-main browser + exact fallback configuration diagnostic — 14 December 2026, 08:24 HNE
+
+### Current main and public app state
+- Current main is `3f86496e5b45fa9e58a41ec31c0eed409b904ea8`; the only delta from diagnostic commit `82214f34a0491590fec4139082927f15d5aa9605` is one documentation commit with exactly three paths (WORKLOG.md, docs/AGENT_HANDOFF.md, docs/agent-notes/2026-12-14-googleads-saint-leonard.md). No app changes.
+- Fresh exact-main public proof: PR98 workflow [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877), resolved expected SHA `3f86496...`, both apex + www served old `ae555f102112fd0a69e0fa07660c889e158552e5`; both mobile catalogs contain Noël with orderable=true and 434.88 price; transport probe summary 0/4 checks. DNS/TLS/HTTP/robots/sitemap remained valid as above.
+- Browser portion job `151670110407` completed FAIL, exact summary `LIVE_HEALTH_PASS=2/2`, `LIVE_CATALOG_PASS=0/2`, `LIVE_BROWSER_QA_PASS=12/48`, `scope=anonymous_live_readonly`, two hosts, two viewports, three locales, four items. 7UP positive control passes 12/12; all 36 cases across Clean Water, Cheesecake and Noël fail because stale dialogs still expose CTA/Add or active options, including Noël's `Add to order · $434.88`. Mutation=0, credentials=0, no add/checkout click, no POST/order/payment.
+- The transport job intentionally failed after recording exact mismatches: current-main SHA mismatch on both health endpoints and stale Noel on both mobile catalogs. The runner log shows successful DNS resolution, TLS verification and HTTP 200 health/robots/sitemap.
+
+### Fallback configuration — now proven missing, no secrets exposed
+- The safe diagnostic workflow [49294321379](https://github.com/takatakca/pppmtl/actions/runs/49294321379), commit `82214f34...`, completed SUCCESS. Job `151669577353` output:
+  - `COOLIFY_FALLBACK_SWITCH=false_or_unset`
+  - `COOLIFY_DEPLOY_WEBHOOK_SECRET=missing`
+  - `COOLIFY_API_TOKEN_SECRET=missing`
+  - `COOLIFY_NATIVE_GITHUB_APP=not_exposed_to_github_actions`
+- The diagnostic prints only status labels and never prints credential contents; no HTTP call or deploy was performed.
+- The same diagnostic workflow remains on current main `3f86496...`; its fresh run [49294375984](https://github.com/takatakca/pppmtl/actions/runs/49294375984) was still queued when this note was written. The completed 822 diagnostic is enough to show the fallback path was unconfigured at that push; re-read 3f run if it completes.
+- Thus the eight skipped fallback jobs are now explained: the repository switch is false/unset and both required secrets are absent. The fallback cannot run. Do not provision/rotate/create a token here; no Coolify endpoint or least-privilege secret source has been exposed.
+- README says native Coolify GitHub App auto-deploy is the preferred path, with the fallback disabled while native auto-deploy is used. This session cannot access the native Coolify dashboard/connection/Deployment logs. Browser extension requires the original browser context, not present; Coolify plugin/action discovery found none. No alternative hosting provider or deployment path is safe to guess.
+- GitHub Status page at time of check reports All Systems Operational and Actions Operational; no Dec 14 incident. This does not itself explain the per-repository runner queue, but it provides no public incident to attribute it to.
+
+### Validation and external blockers
+- App release PR #96 remains merged to main at e3681d5. Exact candidate CI 49290239482 SUCCESS 2/2; integrated local candidate browser 49290239504 SUCCESS 72/72. Current-main exact CI run 49294376425 pending, server-quality job queued; separate current-main PR98 CI 49294472933 has PostgreSQL job SUCCESS and server-quality job queued.
+- Candidate native build: Android APK/AAB build and artifact upload SUCCESS (job 151656675556); iOS simulator job 151656675896 still in progress. Main native app job 49291586617: JS check SUCCESS, Android package in progress, iOS queued. No app-store upload/signing/submission.
+- Google Drive connector remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no Drive action in this session. GitHub note updates only; no Drive-write claim.
+- Production operating proofs remain 0/6: production PostgreSQL migration/RLS/role/backup restore; durable Clover order+payment; production signed webhook/replay; refund proof; exactly-once kitchen worker/print/recovery; pre-existing delivered SMTP receipt trace.
+
+**Final disposition at this checkpoint: NOT 100% LIVE.** Source fix is merged and candidate CI/QA are green, but production still serves the old application. The webhook fallback is definitively unconfigured; native Coolify connection cannot be inspected from this session. This is a hard external access/configuration blocker: an authorized hosting/repository operator must choose and establish exactly one route (native Coolify GitHub App or fallback with approved webhook/token and branch variable), while supplying a redacted read-only mapping/deployment event/image digest/readiness/rollback snapshot. Do not enable fallback until native route is proven inactive; do not change hosting or secrets here. After one controlled release, require exact main SHA on both hosts, 173/173 catalogue parity with all stale IDs absent, and 48/48 hydrated live browser pass; then separately collect the six production operation proofs.
