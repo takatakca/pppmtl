@@ -104,6 +104,8 @@ function OrderPage() {
     return base;
   }, [query, lang, locationId, activeCategory, filter]);
 
+  const popular = useMemo(() => menuRepository.getPopularItems(locationId, 10), [locationId]);
+
   if (!directOrderAvailable) {
     return (
       <div className="min-h-dvh bg-background pb-28 lg:pb-0">
@@ -139,11 +141,7 @@ function OrderPage() {
               onClick={openLocationSheet}
               className="border border-border px-5 py-3 font-display text-lg uppercase leading-none focus-ppp"
             >
-              {t(
-                "Choose another location",
-                "Choisir une autre succursale",
-                "Elegir otra sucursal",
-              )}
+              {t("Choose another location", "Choisir une autre succursale", "Elegir otra sucursal")}
             </button>
           </div>
         </main>
@@ -157,7 +155,6 @@ function OrderPage() {
   }
 
   const activeName = categories.find((c) => c.id === activeCategory);
-  const popular = useMemo(() => menuRepository.getPopularItems(locationId, 10), [locationId]);
 
   return (
     <div className="min-h-dvh bg-background pb-28 lg:pb-0">
