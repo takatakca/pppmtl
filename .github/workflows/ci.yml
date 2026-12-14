@@ -124,22 +124,3 @@ jobs:
           PPP_TEST_DATABASE_URL: postgres://ppp_ci_role:ppp-ci-tenant-test-password@127.0.0.1:5432/postgres
         run: bunx vitest run src/lib/orders/__tests__/durable-orders.pg.test.ts src/lib/delivery/__tests__/dispatch.pg.test.ts src/lib/payments/__tests__/interac.pg.test.ts src/lib/payments/bmo/__tests__/bmo.pg.test.ts
 
-  live-hydrated-readonly:
-    if: ${{ github.event_name == 'pull_request' && github.head_ref == 'audit/ppp-live-hydrated-browser-20261214' }}
-    name: Anonymous LIVE hydrated deep-link proof
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Install isolated Playwright runtime
-        run: |
-          set -euo pipefail
-          python3 -m venv "$RUNNER_TEMP/ppp-live-browser"
-          "$RUNNER_TEMP/ppp-live-browser/bin/pip" install playwright==1.51.0
-          "$RUNNER_TEMP/ppp-live-browser/bin/python" -m playwright install --with-deps chromium
-      - name: Verify real public deep links with anonymous GET/HEAD only
-        run: |
-          "$RUNNER_TEMP/ppp-live-browser/bin/python" scripts/ppp_live_hydrated_browser_qa.py

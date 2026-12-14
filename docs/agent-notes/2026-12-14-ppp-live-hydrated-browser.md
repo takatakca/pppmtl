@@ -34,3 +34,11 @@ La première tentative de déclenchement a produit des runs sans jobs (workflow 
 ## Workflow trigger correction — 14 décembre 2026, 05:10 HNE
 
 Le nouveau workflow dédié ne peut pas déclencher son premier événement pull_request tant qu'il n'existe pas sur main. Pour lancer la preuve sur cette PR sans fusion, le job strictement GET/HEAD est aussi ajouté au workflow CI déjà présent sur main, avec condition exacte sur la branche audit dédiée. Le job P0 strict existant est restauré à sa version main inchangée. Le workflow dédié garde un workflow_dispatch limité à main pour les reprises ultérieures après intégration. Les runs initiaux de fichiers workflow invalides n'ont exécuté aucun job; leur syntaxe run/if a été corrigée dans le commit précédent.
+
+
+## Live browser result 1 — diagnostic continuation — 14 décembre 2026, 05:22 HNE
+
+- Run [49262138072](https://github.com/takatakca/pppmtl/actions/runs/49262138072), job 151558522381, FAILED: `LIVE_BROWSER_QA_PASS=12/48`. Les 12 contrôles positifs 7up passent; les 36 cas clean-water / cheesecake / Noël échouent tous au texte d'indisponibilité attendu non trouvé dans le dialogue hydraté. La réponse dialog existe; le test ne prouve pas encore si Add est présent, car il échoue avant de compter les boutons. Mutation=0 sur tous les cas; hôtes externes bloqués.
+- Un second run sur le même code a donné le même échec (run 49261927233). Les deux runs sont des GET/HEAD uniquement, sans authentification, achat, commande, paiement ou écriture.
+- La recette est améliorée pour le prochain run : imprimer le texte exact du dialogue, les labels de boutons, le nombre de CTA Add et de champs; bloquer explicitement Cookie/Authorization/Proxy-Authorization et compter toute tentative credentialed. Le job duplicatif de ci.yml est retiré; le workflow dédié reste le seul runner live, tandis que CI standard continue séparément.
+- La prochaine preuve devra déterminer si le texte diffère ou si un CTA Add est réellement exposé. Ne pas conclure à la présence d'un bouton Add sans ce relevé.

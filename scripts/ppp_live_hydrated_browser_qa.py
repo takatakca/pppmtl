@@ -33,7 +33,7 @@ def make_context(browser, host, mode, lang):
         service_workers="block",
         reduced_motion="reduce",
     )
-    blocked = {"external": 0, "mutation": 0}
+    blocked = {"external": 0, "mutation": 0, "credentials": 0}
     errors = []
 
     def intercept(route):
@@ -41,6 +41,9 @@ def make_context(browser, host, mode, lang):
         parsed = urlsplit(request.url)
         if request.method not in ("GET", "HEAD"):
             blocked["mutation"] += 1
+            route.abort()
+        elif request.headers.get("cookie") or request.headers.get("authorization") or request.headers.get("proxy-authorization"):
+            blocked["credentials"] += 1
             route.abort()
         elif parsed.scheme != "https" or parsed.hostname not in HOSTS:
             blocked["external"] += 1
@@ -94,6 +97,17 @@ def run_case(browser, host, mode, lang, target):
         expect(dialog).to_be_visible()
         expect(dialog).to_have_attribute("aria-modal", "true")
         assert parse_qs(urlsplit(page.url).query).get("item") == [target]
+        dialog_text = dialog.inner_text()
+        button_texts = dialog.get_by_role("button").all_text_contents()
+        add_count = dialog.get_by_role("button", name=add, exact=False).count()
+        field_count = dialog.locator("input,textarea,select").count()
+        print(
+            f"OBSERVE host={host} mode={mode} locale={lang} item={target} "
+            f"dialog_text={json.dumps(dialog_text[:500], ensure_ascii=False)} "
+            f"buttons={json.dumps(button_texts, ensure_ascii=False)} "
+            f"add_count={add_count} fields={field_count}",
+            flush=True,
+        )
         box = dialog.bounding_box()
         viewport = VIEWPORTS[mode]
         assert box and box["x"] >= -1 and box["x"] + box["width"] <= viewport["width"] + 1
@@ -141,6 +155,7 @@ def run_case(browser, host, mode, lang, target):
 
         assert cart_is_empty(page), "browser cart changed"
         assert blocked["mutation"] == 0, f"non-GET request attempted: {blocked['mutation']}"
+        assert blocked["credentials"] == 0, f"credentialed request blocked: {blocked['credentials']}"
         assert not errors, "page JS error: " + "; ".join(errors[:3])
         print(
             f"PASS host={host} mode={mode} locale={lang} item={target} "
