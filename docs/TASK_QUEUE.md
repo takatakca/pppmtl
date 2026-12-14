@@ -1,3 +1,18 @@
+## PPP — actions après cycle 13 — 14 décembre 2026
+
+- [ ] **Matt / owner — release :** autoriser explicitement le SHA exact de publication et le plan rollback, séparément.
+- [ ] **Matt / owner — Noël :** masquer l'offre mobile jusqu'à mapping Clover vendable, ou approuver item/catégorie/prix/modificateurs exacts; catalogue live reste 173/174.
+- [ ] **Matt / owner — faits commerciaux :** confirmer claims SEO franchise, adresses, prix, heures, canaux et IDs des succursales (NDG H3X/H4B Uber, Big Matt 10/12 $, DoorDash SL).
+- [ ] **Coolify operator :** snapshot horodaté/expurgé/read-only de r13hz1mmbi4eeoc6ssxbvxnv (revision/image digest/container/readiness/events/rollback) et preuves historiques PostgreSQL/RLS/backup-restore/Clover/webhook/refund/print/SMTP.
+- [ ] **GitHub admin :** protéger main et required checks (protected=false, rulesets []).
+- [ ] **PR #96 :** conserver DRAFT/UNMERGED jusqu'à autorisation; CI 49271121612 SUCCESS 2/2, browser acceptance 49271121639 72/72 local-only. Ne pas présenter comme production.
+- [ ] **PR #98 :** conserver le diagnostic live 36/48 FAILED comme preuve; ne pas modifier les attentes. Attendre le déploiement autorisé du garde ItemSheet puis refaire la QA publique.
+- [ ] **PR #85 Loi 25 :** faire approuver FR/EN/ES et la promesse de suppression 30 jours; revue juridique; synchroniser la branche (8 ahead/41 behind) à main avant fusion, avec résolution contrôlée du chevauchement WORKLOG/AGENT_HANDOFF.
+- [ ] **PR #97 :** cycle 13 ajouté sur la branche documentaire existante; garder DRAFT/UNMERGED.
+- [ ] **Drive :** les journaux PPP et global sont accessibles après le 429 transitoire; append-only et read-back requis.
+- [ ] **Production gates 0/6 :** PostgreSQL/RLS/backup-restore; Clover durable; webhook signé/idempotent; refund autorisé historique; print exactly-once/recovery; SMTP accepted→delivered.
+
+
 ## PPP — file d'actions cycle 12 — 14 décembre 2026, 05:25 HNE
 
 - [x] PR #96 exact-head CI 49263711642 SUCCESS 2/2; 46 test files / 352 tests pass (4/34 skipped); browser QA 72/72, 108 labels / 0 gaps, local only.

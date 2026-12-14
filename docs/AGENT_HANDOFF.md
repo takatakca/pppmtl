@@ -1,3 +1,38 @@
+## PPP — cycle 13 — 14 décembre 2026, 05:49–06:04 HNE
+
+**Verdict : HOLD / NO-GO / production non certifiée.** Relecture des notes PPP et du journal global Drive, relecture GitHub complète, nouvelles vérifications des PR/CI et des deux sondes publiques; avancement d'un volet indépendant confidentialité/Loi 25. Aucun merge, déploiement, redémarrage, achat, commande, paiement, remboursement, impression, courriel, envoi externe, reset, logout ou écriture marchande.
+
+### État de main / PR / CI
+- Main : `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; `protected=false`, rulesets `[]`. Le job de déploiement le plus récent [49270948799](https://github.com/takatakca/pppmtl/actions/runs/49270948799) est SKIPPED; aucun déploiement n'est revendiqué.
+- PR #96 : OPEN / DRAFT / UNMERGED, HEAD `f226c2935d052b80ec4c44bd5978b6e3a8fb915c`; compare main→HEAD 10 ahead / 0 behind, 23 fichiers. CI exacte [49271121612](https://github.com/takatakca/pppmtl/actions/runs/49271121612) SUCCESS 2/2; acceptation intégrée [49271121639](https://github.com/takatakca/pppmtl/actions/runs/49271121639) SUCCESS. Playwright local isolé : `BROWSER_QA_PASS=72/72`, scope `local_candidate_only`, réseau loopback-only, mutation=0. Le candidat `src/components/order/item-sheet.tsx` (blob `5387c13f37120109086c5929aaea20b3909058ca`) ajoute le garde `isItemAvailableAt` et un dialogue exit-only sans Add/formulaire; le fichier main (blob `6275bb30abcafe112808d53dc637639162327f21`) n'a pas ce garde. Test ciblé (blob `a75bef2f6ae28103d6e0b8be315c4804af41181d`) vérifie un seul bouton de sortie pour les indisponibles et le maintien du parcours 7UP. Ce candidat n'est pas live.
+- PR #97 : OPEN / DRAFT / UNMERGED, HEAD avant ce cycle `f8f5c144dda7637c172aaf7c4da4d8e0ff43fffa`; compare main→HEAD 53 ahead / 0 behind, sept fichiers docs uniquement. CI exacte [49264638242](https://github.com/takatakca/pppmtl/actions/runs/49264638242) SUCCESS 2/2. Ce cycle est ajouté sur cette branche documentaire existante; aucun changement à main.
+- PR #98 : OPEN / DRAFT / UNMERGED, HEAD `da15f4adc37da7679984cbcae1778a39a6c1543e`; CI [49264346550](https://github.com/takatakca/pppmtl/actions/runs/49264346550) SUCCESS 2/2. Diagnostic navigateur public [49264346536](https://github.com/takatakca/pppmtl/actions/runs/49264346536) FAILED 36/48 : les 12/12 contrôles positifs 7UP passent; les 36 cas des trois items indisponibles échouent sur l'absence du texte « indisponible en ligne ». Le log OBSERVE montre Add visible pour clean-water et service-traiteur-noel; le cheesecake expose encore son sélecteur de taille/options. Deux hôtes × desktop/mobile × EN/FR/ES; aucune mutation (mutation=0), appels externes bloqués. Ne pas modifier les attentes pour faire passer ce test : il démontre l'état public actuel.
+- PR #85 — volet indépendant Loi 25 : OPEN / DRAFT / UNMERGED, HEAD `436ff815bafb64b14b85d3321c7a321e90d27433`; CI [49271008397](https://github.com/takatakca/pppmtl/actions/runs/49271008397) SUCCESS 2/2; P0 docs SKIPPED. Mise à jour de la politique FR/EN/ES : détail des champs BMO pour Interac et des destinataires/données SMS Twilio (client, personnel autorisé, livreur); ajout de `/data-deletion.html` au sitemap; polices auto-hébergées, aucun appel Google Fonts dans le code candidat. Compare current main→branche : 8 ahead / 41 behind; chevauchement des chemins depuis la base seulement `WORKLOG.md` et `docs/AGENT_HANDOFF.md`. Synchronisation vers main nécessaire avant fusion; aucune synchronisation/fusion tentée. Approbation Matt et revue juridique restent requises.
+- PR #97 CI exacte au HEAD actuel avant cycle : SUCCESS 2/2; le P0 docs est SKIPPED, attendu pour les changements documentaires.
+
+### Preuves publiques fraîches
+- P0 [48892512200 attempt46](https://github.com/takatakca/pppmtl/actions/runs/48892512200), job `151549860389`, 09:56:48Z : 10/10 requêtes anonymes GET HTTP 200 sur apex et www (`/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard`, `/marques/ooeuf`). Les deux hôtes servent `ae555f102112fd0a69e0fa07660c889e158552e5`, différent du main attendu `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; APEX_WWW_SHA_MATCH=True, MAIN_RELEASE_MATCHES_BOTH=False, PROBE_VALID=False, deux échecs SHA. Le runner indique explicitement qu'aucun déploiement n'a été effectué.
+- Catalogue [49210563517 attempt6](https://github.com/takatakca/pppmtl/actions/runs/49210563517), job `151549863140`, 09:56:50–09:57:02Z : 16/16 GET anonymes HTTP 200. Clover 195 items / 18 catégories / 226 groupes; 173 offres vendables attendues; mobile 174 items / 17 catégories; parité exacte 173/174 sur apex et www. `service-traiteur-noel` est absent du catalogue Clover vendable mais présent dans le catalogue mobile; deux erreurs `unexpected_offer`. SHA runtime `ae555f...` stable avant/après. Les deep links HTTP valident seulement le HTML brut; les dialogues hydratés sont testés séparément par PR #98.
+- Le fallback Coolify précédent [49264072240](https://github.com/takatakca/pppmtl/actions/runs/49264072240) et le déploiement le plus récent [49270948799](https://github.com/takatakca/pppmtl/actions/runs/49270948799) sont SKIPPED. Aucun snapshot natif read-only de Coolify n'a été fourni; aucun 503 n'est démontré par ces workflows.
+
+### Portes de production — toujours 0/6
+1. PostgreSQL production : migrations, rôle limité, RLS/tenant isolation, backup et restauration éprouvée.
+2. Commande/paiement Clover durables et réconciliation sur enregistrements existants.
+3. Webhook signé, identité marchand, idempotence et anti-rejeu prouvés sur événements historiques.
+4. Remboursement autorisé et réconcilié sur preuve historique.
+5. Impression exactly-once, ACK et recovery sur preuves historiques.
+6. SMTP accepted→delivered sur trace préexistante.
+
+### Blocages exacts et actions suivantes
+- **Matt / propriétaire :** aucune autorisation explicite du SHA de release et du rollback; décision Noël (masquer l'offre mobile ou approuver mapping Clover item/catégorie/prix/modificateurs); confirmation SEO, adresses, prix, heures, canaux et IDs de succursales.
+- **Opérateur Coolify :** snapshot horodaté, expurgé et read-only de `r13hz1mmbi4eeoc6ssxbvxnv` (revision/image digest/container/readiness/events/rollback) et preuves historiques DB/RLS/backup-restore/outbox/webhook/print/SMTP manquants.
+- **Admin GitHub :** protéger main et required checks; état observé `protected=false`, rulesets `[]`.
+- **PR #85 :** approbation Matt + revue juridique, puis synchronisation contrôlée avec main (branche actuellement 41 commits derrière).
+- **Drive :** première lecture parallèle temporairement refusée par Google Docs API `429 RESOURCE_EXHAUSTED`; les lectures suivantes ont réussi. Les deux journaux Drive sont donc à nouveau accessibles pour l'ajout et le read-back.
+
+Aucun merge, déploiement, restart, transaction marchande, email, envoi externe, achat, reset, logout, secret/DNS change ou action sur `inntime.ca`.
+
+
 ## PPP — cycle 12 handoff — 14 décembre 2026, 05:25 HNE
 
 

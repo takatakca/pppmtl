@@ -1,3 +1,12 @@
+## PPP — statut courant / cycle 13 — 14 décembre 2026
+
+**HOLD / NO-GO / production 0/6.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, protected=false, rulesets []. P0 attempt46 : 10/10 GET200 mais apex/www servent `ae555f102112fd0a69e0fa07660c889e158552e5`, pas main; deux erreurs SHA. Catalogue attempt6 : 16/16 GET200, 173/174, Noël mobile-only. Deploy 49270948799 SKIPPED.
+
+PR #96 OPEN/DRAFT/UNMERGED, HEAD `f226c2935d052b80ec4c44bd5978b6e3a8fb915c`, compare main 10 ahead/0 behind, CI 49271121612 SUCCESS 2/2, acceptation intégrée 49271121639 SUCCESS, Playwright candidat local 72/72; ItemSheet guard corrigé sur candidat uniquement. PR #98 live browser 49264346536 FAILED 36/48; 12/12 7UP pass, 36 cas indisponibles échouent; Add visible sur clean-water et Noël, sélecteur actif sur cheesecake, mutation=0. PR #97 docs HEAD initial `f8f5c144dda7637c172aaf7c4da4d8e0ff43fffa`, CI 49264638242 SUCCESS 2/2, sept fichiers docs. PR #85 confidentialité head `436ff815bafb64b14b85d3321c7a321e90d27433`, CI 49271008397 SUCCESS 2/2; BMO/Twilio précisés, suppression des données dans sitemap; branche 8 ahead/41 behind, Matt/revue juridique et sync requis.
+
+Blocages : Matt doit autoriser séparément release SHA/rollback et arbitrer Noël/SEO/faits des succursales; opérateur Coolify doit fournir snapshot read-only de r13hz1mmbi4eeoc6ssxbvxnv et six preuves historiques; admin GitHub doit protéger main. Aucune mutation de production.
+
+
 ## PPP — statut cycle 12 — 14 décembre 2026, 05:25 HNE
 
 **HOLD / NO-GO / NON FINALISÉ À 100 % LIVE.** PR #96 candidate bb7269f CI 2/2, 352 tests pass / 34 skipped, browser QA 72/72 local-only. PR #98 first public hydrated test failed 12/48: positive 7up 12/12, stale deep links 0/36 expected unavailable copy; mutation=0; Add presence not yet proven. Diagnostic commit da15f4 is running exact live browser and logs text/buttons/Add/fields with credential guards. P0 attempt46 10/10 GET200 but runtime SHA mismatch; catalogue attempt6 173/174, Noël mobile-only. PR #97 docs CI 49263951933 SUCCESS 2/2. Coolify fallback skipped by gate, no 503 observed. Production 0/6; owner/operator gates remain.

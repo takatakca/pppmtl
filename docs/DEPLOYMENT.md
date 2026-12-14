@@ -1,3 +1,15 @@
+## PPP — preuve de release / cycle 13 — 14 décembre 2026
+
+- Main SHA `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; protected=false, rulesets [].
+- P0 [48892512200 attempt46](https://github.com/takatakca/pppmtl/actions/runs/48892512200), job 151549860389 : 10/10 GET200, apex/www servent `ae555f102112fd0a69e0fa07660c889e158552e5`, exact-main false, deux erreurs SHA, aucun déploiement.
+- Catalogue [49210563517 attempt6](https://github.com/takatakca/pppmtl/actions/runs/49210563517), job 151549863140 : 16/16 GET200; Clover 195/18/226; 173 vendables attendus; mobile 174/17; parité 173/174; Noël mobile-only. SHA runtime stable avant/après.
+- Deploy [49270948799](https://github.com/takatakca/pppmtl/actions/runs/49270948799) SKIPPED; pas de snapshot natif read-only Coolify; ne pas lancer de fallback, webhook POST, restart ou déploiement manuel.
+- PR #96 head f226c293 : CI 49271121612 SUCCESS 2/2; acceptation intégrée 49271121639 SUCCESS, 72/72 loopback-only. ItemSheet guard seulement dans le candidat.
+- PR #98 live browser 49264346536 FAILED 36/48; le site public expose encore les dialogues d'items non vendables (Add sur clean-water/Noël; sélecteur actif sur cheesecake), 12/12 7UP positifs; mutation=0.
+- PR #97 docs head f8f5c144 CI 49264638242 SUCCESS 2/2. PR #85 privacy head 436ff815 CI 49271008397 SUCCESS 2/2, draft, 8 ahead/41 behind main.
+- Production 0/6. Aucun merge/deploy/restart/commande/paiement/refund/print/email/achat/reset/logout.
+
+
 ## PPP — deployment proof cycle 12 — 14 décembre 2026, 05:25 HNE
 
 PR #96 exact candidate bb7269f: CI 49263711642 SUCCESS 2/2, 352 tests pass/34 skipped, browser QA 49263711594 SUCCESS 72/72 local-only. PR #98 public browser run 49262138072 FAILED 12/48: all positive 7up cases pass; stale-item dialogs do not contain expected unavailable text; no mutations; Add presence remains undetermined. Diagnostic HEAD da15f4 logs actual dialog/button/Add/field state and blocks credentials; run 49264346536 and CI 49264346550 in progress.
