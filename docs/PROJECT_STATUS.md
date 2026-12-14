@@ -1,3 +1,9 @@
+## PPP — statut fleet pass — 14 décembre 2026, 02:25–02:45 EST
+
+**NOT FINALIZED / HOLD.** Main 97c65d2 CI 49232512427 SUCCESS 2/2. PR #96 head 9b93a2a, CI 49233774173 SUCCESS 2/2, browser 49233774239 72/72 local-only, P0 49233774184 SKIPPED. Strict public P0 attempt42 48892512200: 10/10 GET200 apex/www, route markers pass, but runtime SHA ae555f != expected main 97c65d2; PROBE_VALID=false. Catalogue 49210563517 attempt4 173/174 due mobile-only service-traiteur-noel. PR #97 docs-only CI 49237642446 SUCCESS 2/2, P0 skipped. Production gates 0/6. Owner approvals, preview candidate proof, Coolify snapshot, catalog decision, and production evidence remain open. No merge/deploy/production change/email/external message; inntime.ca untouched.
+
+---
+
 ## PPP Pizzeria — statut actualisé 14 décembre 2026, 02 h 24 HNE
 
 **NON FINALISÉ.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2; fallback courant connu SKIPPED; protected=false.

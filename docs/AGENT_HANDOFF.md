@@ -1,3 +1,19 @@
+## PPP — fleet pass 14 décembre 2026, 02:25–02:45 EST
+
+**HOLD / NOT FINALIZED.** Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63 CI 49232512427 SUCCESS 2/2. PR #96 OPEN/DRAFT/UNMERGED head 9b93a2a91e051cff6f44335ff7c929648665abeb; CI 49233774173 SUCCESS 2/2; local browser QA 49233774239 SUCCESS 72/72; P0 candidate 49233774184 SKIPPED. PR REST reports 29 changed_files against stale base 825f71d; current main→head compare is 6 ahead/0 behind, 23 paths; six extra PR diff paths are documentation only. Reviews #96/#97 empty. Main protected=false/rulesets=[]; protection detail 403.
+
+**Public P0 attempt 42** [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/42), 02:45 EST: all 10 anonymous GETs HTTP 200 across apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Apex/www SHA match, health true, OOEUF/Big Matt/Clover markers true. Both hosts serve ae555f102112fd0a69e0fa07660c889e158552e5 vs expected main 97c65d2...; only two SHA failures, PROBE_VALID=false, no deploy. Runtime→main +20 commits, seven docs-only paths, no app-source delta. Existing P0 workflow checks main, not PR head; candidate pre-merge proof needs an owner-approved non-production preview and candidate-SHA GET-only proof. Do not add #96 to current allowlist and claim it validates candidate.
+
+Catalogue run 49210563517 attempt4: Clover 195 items, expected 173; mobile 174; mobile-only `service-traiteur-noel` causes 173/174 on both hosts. Owner must arbitrate remove-until-mapped vs approve exact Clover mapping; no change.
+
+PR #97 documentation-only branch head 3959cf46; main→PR compare 37 ahead/0 behind, six docs paths; CI 49237642446 SUCCESS 2/2; P0 49237642353 SKIPPED. This note is updated in PR97; keep Draft/unmerged.
+
+Competitor scan: NDG 29 pizzerias avg 4.1; Massalia 4.9/292, Slize 4.9/233, Pizza Prima 4.6/558. Saint-Léonard 13 pizzerias avg 4.0; Boulangerie Pita & Pizza 4.6/383, Pizza Jumbo 4.8/35, Pizza Pizza 4.3/1,029, Pizza Manou 4.2/190. PPP NDG site shows Google 4.0/21 and 16:00–03:00; Saint-Léonard direct online order unavailable on PPP page. Prioritize Saint-Léonard conversion and review volume; no price/catalogue edits.
+
+Owner approval package and 0/6 proof checklist in `docs/agent-notes/2026-12-14-ppp-continuation-0205.md`. Google Drive was successfully readable/writable in this session; earlier DISABLED_BY_ADMIN note is stale. No merge, deploy, production write, email, external message, purchase, reset, disconnect, merchant action or inntime.ca access.
+
+---
+
 ## PPP Pizzeria — mise à jour 14 décembre 2026, 02 h 24 HNE
 
 **NON FINALISÉ.** La PR [#96](https://github.com/takatakca/pppmtl/pull/96) a été synchronisée sur main `97c65d2` par merge commit à deux parents; nouveau HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`, 6 ahead / 0 behind, OPEN/DRAFT/UNMERGED/mergeable=true. CI exacte [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2; navigateur exact [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239) SUCCESS 72/72 (108 libellés, 0 gaps, loopback-only, mutation=0). P0 public candidat [49233774184](https://github.com/takatakca/pppmtl/actions/runs/49233774184) SKIPPED : aucun nouveau certificat LIVE.

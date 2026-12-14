@@ -1,3 +1,19 @@
+## PPP — actions après fleet pass 14 décembre 2026
+
+- [ ] **Owner — PR #96 review:** review exact SHA 9b93a2a91e051cff6f44335ff7c929648665abeb; reconcile PR REST 29-file diff vs current-main compare 23 paths (six doc-only paths); no merge until explicit authorization.
+- [ ] **P0 candidate preview:** existing production P0 checks current main only. Owner/operator to supply approved non-production preview hostname for exact-SHA candidate GET-only proof; do not retarget production script to candidate SHA.
+- [ ] **P0 production release:** latest attempt42 10/10 GET200 but serves ae555f vs expected 97c65d2; no deployment. Need exact runtime SHA and redacted Coolify active revision/image/container/rollback snapshot after separate approval.
+- [ ] **Catalogue arbitration:** 173/174 public parity; service-traiteur-noel mobile-only. Owner chooses remove until Clover mapping exists or approve exact Clover sellable item/category/price/modifiers.
+- [ ] **Franchise SEO:** owner approve/reject “loyal customer base” and “digital-first ordering ecosystem”; add SSR meta/OG assertions; no rewrite before approval.
+- [ ] **Commercial confirmations:** per-location hours, online order modes, delivery store IDs, prices and approved menu/combos.
+- [ ] **Production gates 0/6:** PostgreSQL/RLS/backup-restore; durable Clover order/payment; signed/idempotent webhook; historical authorized refund; kitchen exactly-once/recovery; SMTP delivered receipt. Evidence list in PPP continuation note.
+- [ ] **GitHub admin:** verify/protect main and required checks (protected=false; rulesets []; detailed protection API 403).
+- [ ] **Competitor actions:** NDG review-volume/late-night differentiation; Saint-Léonard direct-order gap; transparent bundles; no changes until owner approves.
+- [ ] **Drive:** current document accessible in this session; stale disabled status corrected in this note.
+- [ ] **Guardrail:** no merge, deploy, production write, email, external message, purchase, reset, disconnect, merchant operation, or inntime.ca touch.
+
+---
+
 ## PPP Pizzeria — queue 14 décembre 2026, 02 h 24 HNE
 
 - [x] PR #96 synchronisée sans rebase destructif à main `97c65d2`, exact HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`; compare 6 ahead / 0 behind, mergeable=true, Draft/unmerged.

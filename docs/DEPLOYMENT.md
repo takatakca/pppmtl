@@ -1,3 +1,16 @@
+## PPP — release evidence fleet pass — 14 décembre 2026, 02:45 EST
+
+- Strict P0 attempt42 [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/42): 10/10 anonymous GET200 on apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf; apex/www SHA equal; expected main 97c65d2, served ae555f102112fd0a69e0fa07660c889e158552e5; 2 SHA failures; no deployment.
+- PR #96 exact candidate 9b93a2a; CI 49233774173 success 2/2; browser 49233774239 72/72 loopback-only; candidate P0 49233774184 skipped. PR REST 29 files vs current main compare 23 paths (six doc-only paths).
+- Runtime→main compare +20 commits, 7 doc-only paths, no app source delta; exact release SHA mismatch still fails strict gate.
+- Public catalogue 49210563517 attempt4: 173/174; service-traiteur-noel mobile-only.
+- PR #97 docs-only CI 49237642446 success 2/2; P0 49237642353 skipped; keep draft.
+- Production 0/6; no Coolify snapshot or operator read-only proof. No merge/deploy/production change.
+- Pre-merge candidate P0 requires owner-approved non-production preview domain and exact candidate-SHA GET-only workflow; current public P0 script tests main SHA only.
+- Separate owner approval required for merge and deployment. Require exact runtime SHA, read-only active Coolify snapshot and known rollback before any deployment.
+
+---
+
 ## PPP Pizzeria — déploiement 14 décembre 2026, 02 h 24 HNE
 
 Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2, fallback latest [49234797226](https://github.com/takatakca/pppmtl/actions/runs/49234797226) SKIPPED. Runtime P0 [attempt41](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/41) répond 10/10 GET200, SHA apex/www `ae555f102112fd0a69e0fa07660c889e158552e5`, pas 97c65d2; uniquement deux échecs SHA. Catalogue #90 attempt4 : Noël absent Clover, présent mobile sur apex/www (173/174).

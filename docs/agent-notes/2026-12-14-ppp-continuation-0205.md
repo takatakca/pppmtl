@@ -114,3 +114,95 @@ Le test local candidat #96 inclut également catalog-copy.test.ts (4 tests SUCCE
 - Aucun snapshot opérateur Coolify read-only n'a été reçu; pour la ressource `r13hz1mmbi4eeoc6ssxbvxnv`, demander revision/image/digest/conteneur/readiness/events/rollback; DB migration/RLS/ppp_app et backup/restore; outbox/worker; webhook sans secrets; queue imprimante et traces SMTP préexistantes, expurgées. Matt doit approuver prix, photos, heures/canaux et toute release SHA. GitHub admin doit protéger main/required checks.
 
 Aucun merge, déploiement, restart, reset, email, achat, commande, paiement, refund, impression en production, secret, DNS, écriture marchande ou partage PII n'a été effectué.
+
+
+---
+
+## FLEET PASS — 14 décembre 2026, 02:25 EST (preuves revalidées jusqu'à 02:45 EST)
+
+### 1. Read-back initial GitHub + Drive
+
+- Main exact `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2.
+- PR #96 OPEN/DRAFT/UNMERGED, head exact `9b93a2a91e051cff6f44335ff7c929648665abeb`, compare current main→head 6 ahead / 0 behind; compare lists 23 changed paths. PR REST still reports `changed_files=29` and base snapshot `825f71d220dd160d74e530db3515e0976e5a1be1`; the six extra paths relative to that stored base are documentation only: WORKLOG, AGENT_HANDOFF, DEPLOYMENT, PROJECT_STATUS, TASK_QUEUE and the OOEUF audit note. Resolve/refresh this diff for owner review; don't assume 29 are all app files or ignore the six doc paths.
+- PR #96 formal review list is empty. Main branch object reports `protected=false`; rulesets endpoint returned []; detailed protection endpoint 403 to this integration. GitHub admin review/protection remains required.
+- PR #97 (this documentation branch) OPEN/DRAFT/UNMERGED, head `3959cf46ec67e45b39038fd24bda7498f17d4107`; current main→PR97 compare 37 ahead / 0 behind, six files, all documentation; CI [49237642446](https://github.com/takatakca/pppmtl/actions/runs/49237642446) SUCCESS 2/2; its P0 run [49237642353](https://github.com/takatakca/pppmtl/actions/runs/49237642353) SKIPPED. PR97 review list empty.
+- Google Drive PPP continuation document was successfully read in this session (89 paragraphs) and was previously updated with the 02:42 QA addendum. This corrects the stale note in this PR that claimed Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; that state is not current for this session. This fleet pass appends the new evidence below to the same Drive document. No inntime.ca access or change.
+
+### 2. PR #96 exact-head and CI recheck
+
+- Exact candidate: `9b93a2a91e051cff6f44335ff7c929648665abeb`; PR #96 remains OPEN/DRAFT/UNMERGED. No approval/review has been submitted.
+- Exact CI [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173): SUCCESS 2/2; quality job 151463624351 (Nitro build, TypeScript, lint; 46 files PASS / 4 SKIPPED; 351 tests PASS / 34 SKIPPED; lint 0 errors / 21 warnings); PostgreSQL job 151463624100 (PostgreSQL 16.16 disposable DB, migrations 0001–0004, readiness 7/7, DB tests 34/34).
+- Exact local browser QA [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239), job 151463624005: SUCCESS; exact SHA verified twice, loopback-only; 72/72, 108 hero-label checks / 0 gaps, EN/FR/ES desktop/mobile, synthetic cart, zero mutation attempts, external requests blocked.
+- Candidate P0 [49233774184](https://github.com/takatakca/pppmtl/actions/runs/49233774184) SKIPPED. These local tests do not certify production.
+
+### 3. Public strict P0 endpoints — attempt 42
+
+Latest exact log inspected: [run 48892512200, attempt 42](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/42), job 151476985251, 2026-12-14 07:45:15 UTC / 02:45:15 EST. The run was on dedicated branch `audit/ppp-p0-strict-parity-main-20261211`; expected SHA was read dynamically from current public main.
+
+All 10 anonymous GETs returned HTTP 200:
+
+| Path | apex | www |
+|---|---:|---:|
+| `/healthz` | 200 | 200 |
+| `/orders` | 200 | 200 |
+| `/support/order` | 200 | 200 |
+| `/locations/saint-leonard` | 200 | 200 |
+| `/marques/ooeuf` | 200 | 200 |
+
+Additional log markers: `HEALTH status_ok=True sha_valid=True`; orders HTML marker true and old opening notice false; support route marker true and initial checkbox true; Saint-Léonard raw SSR has no inactive 33598081 or NDG 28040070 markers; OOEUF/Big Matt/Clover CTA all true; `APEX_WWW_SHA_MATCH=True`.
+
+**Only two strict failures:** both hosts serve `ae555f102112fd0a69e0fa07660c889e158552e5`, while expected current main is `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`. Thus `MAIN_RELEASE_MATCHES_BOTH=False`, `PROBE_VALID=False failures=2`. Runner explicitly states no deployment occurred. Runtime→main compare remains 20 commits ahead / 0 behind, seven documentation-only paths, no app-source differences; exact Git SHA nevertheless does not match.
+
+The P0 workflow on main uses:
+- `pull_request` to main only when `github.head_ref == audit/ppp-p0-strict-parity-main-20261211`;
+- `workflow_dispatch` only when `github.ref == refs/heads/main`;
+- the proof script resolves current `refs/heads/main` dynamically and tests that SHA on public production.
+Therefore PR #96 and PR #97 P0 jobs are skipped. Merely adding #96 to the current branch allowlist would still test the public site's current main SHA, not the PR candidate SHA. A true pre-merge candidate public proof requires an owner-approved non-production preview target and a separate GET-only proof that expects the PR head SHA. Do not point a candidate-SHA test at production before deployment. No workflow change or dispatch was made.
+
+### 4. Public catalogue parity blocker
+
+Latest previous public GET-only catalogue run [49210563517 attempt 4](https://github.com/takatakca/pppmtl/actions/runs/49210563517/attempts/4), job 151457857611:
+- Clover: 195 raw items, 18 categories, 226 groups; 173 expected sellable mapped slots.
+- Mobile catalog: 174 offers / 17 categories.
+- Parity 173/174 on apex and www.
+- `service-traiteur-noel` is absent from Clover's sellable public menu but still offered by mobile on both hosts. clean-water and cheesecake-chocolat-chips absent both; 7up present both.
+- 10 local validator tests passed; public parity probe failed only on the unexpected mobile Noël offer.
+Candidate unit tests filter unavailable catalogue items, but this local correction is not a live fix. Owner must choose: remove mobile-only Noël offer until a valid Clover sellable mapping exists, or approve a properly categorized/configured Clover product and revalidate. No catalogue/Clover change was made.
+
+### 5. Exact owner approval package — ready for decision, not sent
+
+**Release candidate:** PR #96, SHA `9b93a2a91e051cff6f44335ff7c929648665abeb`; CI 49233774173 PASS 2/2; local browser QA 49233774239 PASS 72/72. Candidate is still DRAFT; no formal reviews. Public production P0 attempt 42 has 10/10 GET200 but fails exact release SHA (runtime ae555f vs main 97c65d2). Production operations remain 0/6.
+
+**Decisions requested from PPP owner (separate approvals; no implied authorization):**
+1. **Candidate/review:** approve PR #96 for formal review and confirm the 23 current-main candidate paths; resolve the six documentation-only PR REST diff paths and stale base metadata. No merge implied.
+2. **Pre-merge candidate proof:** approve a non-production preview hostname/resource for exact-SHA anonymous GET-only proof of PR #96. The existing production P0 script checks current main, not PR head; do not weaken its SHA contract or run candidate SHA against production. If no preview exists, keep HOLD.
+3. **Franchise SEO copy:** approve or reject the current meta description: “a proven multi-location kitchen system, loyal customer base and digital-first ordering ecosystem.” The claims “loyal customer base” and “digital-first ordering ecosystem” are not substantiated by the current availability/loyalty QA. If rejected, owner must approve a factual replacement before code is changed; add SSR/browser assertions for `meta[name=description]` and `og:description`.
+4. **Noël catalogue:** choose one: (A) keep `service-traiteur-noel` unavailable on mobile until Clover has a sellable category mapping; (B) owner approves the exact Clover item/category/price/modifiers and availability, then a fresh public 173/174 parity check must pass. No product/price change without approval.
+5. **Commercial facts:** confirm per-location ordering modes, hours, delivery links/store IDs and the approved pizza/combos/catalogue/prices; no assumptions or automatic edits.
+6. **Release authorization:** after candidate review, pre-merge proof, catalogue arbitration and owner acceptance, separately authorize the exact main SHA and production deployment window. Require operator-supplied read-only active Coolify revision/image digest/container/readiness/events and known rollback before any deployment. Merge approval and deployment approval are distinct.
+
+**GitHub admin:** main currently reports `protected=false`; rulesets returned []; branch-protection details 403 to integration. Admin must verify and establish required checks / protected main before any merge. No branch-protection change was made.
+
+### 6. Production proof checklist — 0/6, all require pre-existing evidence or authorized read-only operator output
+
+1. **PostgreSQL / RLS / backup-restore:** version/instance and migration ledger with checksums; app role `ppp_app` flags (`rolsuper`, `rolbypassrls`), membership and least privilege; table `relrowsecurity` + `relforcerowsecurity`; `pg_policies` for orders, payments, webhook and outbox; proof server sets transaction-local tenant context from verified entitlement (not browser payload); backup timestamp/size/checksum/retention and report of a prior restore test on isolated target. Read-only SQL only; no DDL/DML/production restore.
+2. **Clover durable order/payment:** pre-existing pseudonymized order row correlated to provider checkout/payment ID, amount/currency, tenant/store, state transitions, provider event and reconciliation; persistence after an already-observed restart. No test order, capture or merchant call.
+3. **Webhook signature/idempotency:** historical HMAC/signature verification outcome and algorithm/version (never key), timestamp/replay window, hashed event ID, durable unique record, duplicate rejected without double effect, outbox result. No replay or new event.
+4. **Refund:** existing authorized refund record, actor/role, pseudonymized original payment, amount/currency, provider-confirmed result and accounting reconciliation. If none exists, remain NOT PROVED; no refund.
+5. **Kitchen exactly-once/recovery:** historical outbox/idempotency key, lease/fencing token, attempts, pseudonymized job ID, printer ACK and order correlation; prior isolated recovery test proves ambiguous job is not automatically reprinted. No physical print/requeue/restart.
+6. **SMTP receipt delivery:** pre-existing provider accepted→delivered events, timestamps, hashed message ID, masked recipient, receipt type and no bounce, correlated to pseudonymized order. No new email/test send.
+
+All evidence must state source, environment, timestamp/timezone, resource/revision/SHA, method (read-only query or pre-existing log), outcome and limits. Redact credentials, tokens, cookies, card data and customer PII. PostgreSQL CI (34 tests) is ephemeral and cannot substitute for production evidence. Gates remain **0/6**.
+
+### 7. Competitor scan — current PPP storefront catchments
+
+Sources use review snapshots collected 1 December 2026; third-party ratings are directional and not directly comparable with PPP's own Google widget.
+
+- NDG/CDN-DG listing: 29 pizzerias, mean 4.1/5; Massalia 4.9/292, Pizzeria Slize NDG 4.9/233, Pizza Prima 4.6/558. Pizza Prima is within ~1 km of PPP NDG and differentiates on thin crust, fresh in-house dough, 2-for-1 specials and online delivery. Pizzeria Melrose is within ~750 m and positions Neapolitan pizza with 72-hour dough, dine-in/patio, takeout and delivery. Pizza Pizza competes on late hours and chain familiarity; Mr Smoke Et Slice on pizza + burgers/wings/pitas. Massalia is a wider-catchment premium kosher/Neapolitan and mobile-catering benchmark, not a same-block competitor.
+- Saint-Léonard listing: 13 pizzerias, mean 4.0/5; Boulangerie Pita & Pizza 4.6/383, Pizza Jumbo 4.8/35, Pizza Pizza 4.3/1,029; Pizza Manou 4.2/190 on the business listing. Boulangerie Pita & Pizza combines pizza, pitas/man'ouché, poutine and wings; Pizza Jumbo competes with broad combos (pizza/poutine/subs/wings); Pizza Manou on Jean-Talon is a classic value competitor; La Bella Italiana offers wood-fired pizza, pasta and gelato; Pizzeria Gusto offers wood-fired Italian dine-in; Pizza 2 pour 1 competes on deals.
+- PPP's public website currently shows NDG Google 4.0/21 reviews (widget last synced 9 Aug 2026), $10–$20 and 16:00–03:00 hours. This is a small public review base; don't compare rating figures directly to the aggregator. PPP's Saint-Léonard page says direct online ordering is not available there yet. That is the clearest digital conversion gap against nearby takeout/delivery competitors.
+- Strategic implications: preserve NDG's late-night position but distinguish from Pizza Pizza with accurate menu/fast pickup; resolve Saint-Léonard direct-order availability or clearly route to approved third-party channels; build non-incentivized post-order review volume; make bundle/value positioning explicit; fix 173/174 catalogue parity before promoting the Noël offer. No prices, menu, hours, or channel changes were made.
+
+### 8. Guardrails and completion status
+
+No merge, deployment, production change, restart, Coolify mutation, Clover/menu write, order, payment, refund, physical print, email, purchase, reset, disconnect, comment or external message. `inntime.ca` untouched. The exact public P0 routes pass HTTP, but exact runtime SHA does not match main; candidate QA is local-only; production gates 0/6. **PPP remains NOT FINALIZED / HOLD.**
