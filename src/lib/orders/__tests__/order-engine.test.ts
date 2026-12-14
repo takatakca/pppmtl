@@ -192,9 +192,10 @@ describe("pre-launch checkout catalog isolation and bounded input", () => {
       }
       expect(product.isAvailable, id).toBe(false);
       const request = requestFor(product);
-      expect(validateOrder(request).errors.map((error) => error.code), id).toContain(
-        "item_unavailable",
-      );
+      expect(
+        validateOrder(request).errors.map((error) => error.code),
+        id,
+      ).toContain("item_unavailable");
       expect(createOrder(request).ok, id).toBe(false);
     }
   });
