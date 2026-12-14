@@ -1,3 +1,18 @@
+## PPP — actions prioritaires après contrôle 21 h 05 HNE
+
+- [x] Relire les notes GitHub/Drive et reprendre le checkpoint existant, sans reset.
+- [x] Vérifier main `7cc84e276b8323e09517a9ecbb91cae1c931620d` et CI exacte [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2.
+- [x] Relire PR #88, son diff, son CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2 et sa divergence main (7 ahead/1 behind; main-only = quatre documents).
+- [x] Rejouer la sonde GET-only [48892512200 attempt36/job151342048174](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151342048174) : 10/10 GET 200, SHA ae555f10 sur les deux hôtes, SHA attendu main 7cc84e27; deux échecs SHA seulement.
+- [x] Mettre à jour et relire le journal technique Drive; analyser Pizza Pizza.
+- [ ] **Matt / propriétaire** : autoriser explicitement le périmètre PR #88, la fusion, la publication Coolify et les conditions de retour arrière. Aucun merge/deploy avant cet accord.
+- [ ] **Opérateur Coolify** : snapshot strictement read-only/expurgé pour `r13hz1mmbi4eeoc6ssxbvxnv` : SHA/image/conteneur/readiness/events/logs, migrations/RLS, backup+restore, worker/outbox, webhook sans secret, imprimante, SMTP.
+- [ ] **Après autorisation seulement** : intégrer #88 seule; vérifier l'arbre testé, CI 2/2 sur le nouveau main, déploiement natif terminé au SHA exact, deux domaines et 10/10 GET; revalider flux Clover/mobile et liens profonds FR/EN/ES.
+- [ ] Refaire la lecture directe `/api/public/clover-menu` et `/api/mobile/v1/catalog` (les endpoints n'ont pas pu être lus dans cette passe).
+- [ ] Fermer séparément les six preuves métier de production; aucun email ne peut être envoyé dans ce mandat, seulement consulter des traces existantes expurgées ou sink non délivrant.
+
+---
+
 ## PPP — tâches P0 ouvertes au 2026-12-13 20:17 HNE
 
 - [x] Relire notes GitHub (AGENTS/WORKLOG/AGENT_HANDOFF/PROJECT_STATUS/TASK_QUEUE/DEPLOYMENT/DECISIONS + issue #37) et notes Drive (fiche maître + journal technique).
