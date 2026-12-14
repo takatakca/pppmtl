@@ -1,3 +1,9 @@
+## Po Poulet — cycle 3 : intégrations et blocages administratifs (14 décembre 2026, 03 h 31 HNE)
+
+**P0 BLOQUÉ / NON FINALISÉ.** HEAD avant checkpoint : e2721ec10c28b5d40fc7530cf489e9be34045056; PR #45 OPEN/DRAFT/UNMERGED, base main 97c65d2. CI exacte visible 49244673929 PENDING; release probe GET-only 49244673939 SKIPPED. Drive re-découvert : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, aucune action Drive. Recherche intégrations : aucun connecteur Coolify. /healthz, www, /api/release non accessibles au lecteur Web, aucun HTTP status d'origine ni SHA runtime. GitHub branch protection API 403 Resource not accessible by integration, rulesets []. foodhubca#105 commentaire refusé 403 Commenting is disabled on issues with more than 2500 comments. Aucun achat, commande, paiement, email, modification marchand, DNS, secret, déploiement ou restart.
+
+---
+
 ## Po Poulet — cycle 2 : contrôle des parcours et des storefronts (14 décembre 2026, 03 h 28 HNE)
 
 **NON FINALISÉ.** /order relu aujourd'hui affiche « Commander NDG » et un menu 17 catégories alors que son pied de page affiche Po Poulet SL au 5839. Les pages NDG et Saint-Léonard sont titrées « Bin Molle & Bin Dure »; leurs liens Uber ouvrent les storefronts de cette marque (6280 Somerled / 5839 Jean-Talon), pas un listing identifié Po Poulet. NDG Uber affiche 16 h 30–03 h 15; SL Uber 11 h–23 h et livraison non disponible avant saisie d'adresse. Aucun test panier/checkout, aucune adresse client, aucune commande/paiement. Le propriétaire doit confirmer l'Uber store approuvé et l'ID DoorDash. Aucun SHA runtime/Coolify; ne pas modifier les canaux.
@@ -683,3 +689,19 @@ P0 remains open; do not publish Po Poulet direct-order or marketplace claims unt
 - No purchase, cart/checkout, order, payment, refund, merchant write, deployment/restart, DNS/secret change, personal-data sharing or email.
 
 **P0 — NON FINALISÉ; CI et documentation validées, runtime et autorisations métier non certifiés.**
+## Po Poulet — file P0, cycle 3 accès externes (14 décembre 2026, 03 h 31 HNE)
+
+- [x] Drive re-vérifié : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun outil Drive.
+- [x] Aucun connecteur Coolify découvert; aucune lecture de panneau natif.
+- [x] Tentatives GET navigateur : popoulet.ca/healthz, www.popoulet.ca, www.popoulet.ca/healthz, popoulet.ca/api/release non accessibles par le lecteur; aucun status origine ni SHA.
+- [x] Branch protection API refusée 403 Resource not accessible by integration; rulesets [].
+- [x] Coordination foodhubca#105 impossible : 403 Commenting is disabled on issues with more than 2500 comments.
+- [ ] Workspace admin : rendre Google Drive disponible, puis mettre à jour le document existant Po Poulet et faire read-back.
+- [ ] Opérateur Coolify : transmettre l'export redacted / read-only hôte→app/resource, image/digest, SHA conteneur par hostname, release, readiness, events/logs et GET /healthz horodaté.
+- [ ] Matt : confirmer scope Saint-Léonard vs NDG, heures 09–21 ou 11–23, compte Uber et ID DoorDash Jean-Talon. Garder tout canal non prouvé inactif.
+- [ ] PR #45 : attendre la CI terminale du nouveau HEAD et conserver OPEN/DRAFT/UNMERGED jusqu'aux décisions et preuves. Aucun deploy, reset, achat, commande, paiement, email, DNS ou secret.
+
+Maintenir P0 NON FINALISÉ.
+
+---
+
