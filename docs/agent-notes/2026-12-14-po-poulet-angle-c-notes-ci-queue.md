@@ -129,3 +129,8 @@ Lecture-retour post-écriture effectuée après les commits documentaires initia
 - Drive après l’écriture GitHub : toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun outil Google Drive disponible, donc aucun read/write/sync ou read-back Drive possible.
 
 Le statut reste **NON FINALISÉ**. Ne pas fusionner PR #45 sur sa base ancienne/divergente; ne pas déclarer le dernier commit de notes CI-vert tant que GitHub n’affiche pas un résultat exact-head.
+
+
+## Dernier état de branche après le read-back (14 décembre 2026)
+
+Après l’enregistrement de la seconde vérification, le HEAD du suivi documentaire Po Poulet est devenu e91df28f9325785ef7f6729a565f486c5eb77566 (mise à jour WORKLOG). PR #45 reste OPEN/DRAFT/UNMERGED, mergeable=false, base 97c65d2e821c1a2b92012da0aa7b48d7afa78c63. Compare main c7b0e57e → e91df28f : DIVERGED, 55 ahead / 28 behind, merge base 97c65d2e; 11 chemins tous documentaires. La recherche Actions exacte pour e91df28f avec event pull_request retourne zéro run à ce moment. Les succès #49245577481, #49234678053 et #49299355648 restent attachés à leurs SHA respectifs antérieurs, pas à e91df28f. Les commits finaux d’actualisation documentaire sont donc en attente de leur propre preuve CI exacte.
