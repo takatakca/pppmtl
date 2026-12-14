@@ -1,0 +1,21 @@
+# PPP — live hydrated deep-link browser proof — 14 décembre 2026
+
+## Périmètre distinct
+- PR #90 vérifie la parité du catalogue et les réponses HTTP GET des deep links, mais son propre rapport précise que cela ne prouve pas les dialogues hydratés.
+- PR #96 vérifie les dialogues hydratés, mais uniquement sur le build candidat local, dans un réseau loopback isolé.
+- Cette PR teste le site public réel, sans authentification ni cookies, sur apex et www, desktop/mobile, EN/FR/ES, pour clean-water, cheesecake-chocolat-chips, service-traiteur-noel et le contrôle positif 7up.
+
+## Sécurité de la recette
+- Contextes Playwright neufs; aucune identité, adresse, session client ou cookie.
+- Le navigateur autorise uniquement HTTPS GET/HEAD vers pppmtl.com et www.pppmtl.com. Toute méthode autre que GET/HEAD ou tout hôte externe est bloqué et compté.
+- Les trois deep links attendus indisponibles doivent montrer le dialogue d'indisponibilité, un seul bouton de sortie, aucun champ, aucun lien et aucun CTA Add. Le test vérifie Escape, focus clavier et panier vide.
+- 7up est le contrôle positif : son CTA Add est seulement inspecté et n'est jamais cliqué.
+- Aucune navigation vers checkout, aucun clic commande, aucun paiement, aucun appel marketplace, aucune mutation, aucun courriel, aucun déploiement.
+
+## Critère
+- 48 cas (2 hôtes × 2 viewports × 3 langues × 4 articles).
+- Le workflow doit rester rouge si un item indisponible est encore commandable, si une requête mutante est tentée, si un domaine externe est nécessaire, ou si un dialogue/hydratation n'est pas conforme.
+- Les résultats sont des preuves publiques de navigation/présentation uniquement, pas de commande, de paiement ou de disponibilité de livraison.
+
+## Limite connue
+- Le résultat initial peut exposer le comportement actuel avant publication du correctif #96. Ne pas corriger la production dans cette PR et ne pas fusionner/déployer sans les portes de décision propriétaires et de release/rollback déjà consignées dans l'issue #37.
