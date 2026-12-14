@@ -92,3 +92,8 @@ PR #91 now sets only `ordering.uberEats` for Saint-Léonard to that official URL
 ## Direct competitor benchmark
 
 Completed a public-source direct competitor benchmark of Pizza Pizza. Detailed findings and source links are in [the competitor analysis](2026-12-13-ppp-competitor-analysis.md). Key comparison: Pizza Pizza's app listings advertise saved identity/address, repeat orders, future ordering and delivery tracking; PPP's differentiators are its broad multi-concept menu and EN/FR/ES public site. PPP should prioritize truthful location/channel routing and catalogue availability, then prove durable order status before building repeat/future orders or loyalty. No price comparison, transaction, or competitor account access was performed.
+
+
+## Second CI correction checkpoint — 13 Dec 2026, 22:47 HNE
+
+Run 49206996440 on candidate code commit 77c1fcb18f0e69a711329eda2e4d862704fcb16e completed with Nitro build and TypeScript SUCCESS and PostgreSQL schema/tenant-isolation SUCCESS. Lint failed only on Prettier line width at hero.tsx line 24 and locations.ts line 298. Applied exact wrapping corrections: hero commit 592818db088b1d22b5e9326604954ffb8c332951; location registry commit 55f88420c05b40de2af59c65b395f5fb79967679. The GitHub workflow lookup for corrected code commit 55f8842 returned no run for pull_request or push; exact-head CI remains unverified. Browser QA not run. Do not release or merge.
