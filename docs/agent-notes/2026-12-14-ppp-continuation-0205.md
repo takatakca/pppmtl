@@ -206,3 +206,24 @@ Sources use review snapshots collected 1 December 2026; third-party ratings are 
 ### 8. Guardrails and completion status
 
 No merge, deployment, production change, restart, Coolify mutation, Clover/menu write, order, payment, refund, physical print, email, purchase, reset, disconnect, comment or external message. `inntime.ca` untouched. The exact public P0 routes pass HTTP, but exact runtime SHA does not match main; candidate QA is local-only; production gates 0/6. **PPP remains NOT FINALIZED / HOLD.**
+
+
+## Reprise PPP — cycle 1, 14 décembre 2026, 03 h 20 HNE
+
+### Vérification indépendante du dépôt, CI, runtime et LIVE
+
+- Dépôt accessible : `takatakca/pppmtl`, branche par défaut `main`, publique, non archivée. HEAD confirmé par l'API commits : `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`.
+- CI exacte de ce HEAD : run push `49232512427`, terminé `success`. Jobs terminés `success` : `151459690638` (Nitro build, TypeScript, lint, tests) et `151459690924` (PostgreSQL éphémère, migrations, rôle limité, contrôle readiness SELECT-only/READ ONLY, isolation tenant et tests commandes durables/worker). Cela prouve la CI, pas la vraie base PPP.
+- Déploiement : fallback workflow `49234797226`, job `151466978172`, conclusion `skipped`. Aucun journal Coolify natif, digest/image/conteneur actif ni SHA de déploiement n'est exposé dans cette session; aucune commande deploy/restart n'a été exécutée.
+- Comparaison du dernier SHA runtime historique `ae555f102112fd0a69e0fa07660c889e158552e5` vers main : 20 commits ahead / 0 behind, sept chemins, exclusivement WORKLOG et notes Markdown; aucun fichier applicatif/configuration/menu/migration n'a changé dans ce delta.
+- P0 main [run 48892512200, attempt 42](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/42), job `151476985251` : 10/10 GET anonymes HTTP 200 sur apex et www pour `/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard`, `/marques/ooeuf`. Les deux health payloads servent `ae555f102112fd0a69e0fa07660c889e158552e5`, au lieu du SHA attendu `97c65d2...`; `APEX_WWW_SHA_MATCH=True`, `MAIN_RELEASE_MATCHES_BOTH=False`, `PROBE_VALID=False`, exactement deux échecs SHA. Aucune route en échec HTTP et aucun déploiement lors de cette sonde.
+- Vérification publique de la fiche PPP Saint-Léonard : la page confirme 5839 Rue Jean-Talon E, (450) 999-4999, 11:00–23:00 chaque jour, mentionne Uber Eats mais dit explicitement « Online ordering unavailable here ». Le lecteur Web n'a pas pu ouvrir `/healthz` directement; seule la sonde GitHub ci-dessus fournit les réponses de santé.
+
+### Action utile du cycle 1
+
+- Prise de travail consignée en tête du WORKLOG dans le commit `d9e4c848d1f5aba7d247d9c6b701bb7ff516ec29` sur la branche documentaire PR #97; le read-back a confirmé l'entrée `active`.
+- Ajout de ce relevé factuel au journal PPP existant, sans toucher à `main`, au code produit, à la configuration de déploiement ou aux données de production.
+
+### Limites maintenues
+
+Le code applicatif public est dans une lignée identique à main pour le différentiel comparé, mais le SHA Git complet en production ne correspond pas au main attendu. Cela reste un écart de release non résolu, pas une preuve d'outage ni une autorisation de déploiement.
