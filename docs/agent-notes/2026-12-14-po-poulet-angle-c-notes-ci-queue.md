@@ -115,3 +115,17 @@ La CI verte actuelle prouve les tests automatisés sur environnements CI. Elle n
 Aucun changement source/config/test, aucune fusion, aucun déploiement, redémarrage, modification DNS, secret ou configuration de production. Aucun ajout de panier, adresse de livraison, checkout, commande, paiement, remboursement, activation marketplace, écriture Clover, ni email. Aucune donnée personnelle ou secret n’a été consulté ou partagé.
 
 **Verdict : P0 — NON FINALISÉ.** Les CI GitHub sont vertes sur les SHA vérifiés; la preuve Coolify native et la conformité d’une commande restent absentes. Le rendu public contient encore la route NDG et des fiches Bin Molle & Bin Dure qui ne correspondent pas au contrat source/test Po Poulet Saint-Léonard seulement.
+
+
+## Seconde re-vérification après publication des notes GitHub
+
+Lecture-retour post-écriture effectuée après les commits documentaires initiaux :
+
+- PR #45 toujours OPEN / DRAFT / UNMERGED / mergeable=false; base SHA toujours 97c65d2e821c1a2b92012da0aa7b48d7afa78c63.
+- Tête de branche au read-back : 96e169052db7df604a14fc12571d232e6aaf692d (commit de mise à jour WORKLOG). PR changed_files=11.
+- Compare main c7b0e57e → cette tête : DIVERGED, 53 ahead / 28 behind, merge base 97c65d2e; les onze chemins visibles restent de la documentation, sans source/config/test/migration.
+- Les six fichiers relus après écriture : WORKLOG, AGENT_HANDOFF, PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT et cette note d’angle C. Les blobs retournés sont les lectures-retours du dépôt; le WORKLOG contient l’entrée finale et les références des commits de la note et du handoff.
+- La recherche Actions par le SHA 96e169052db7df604a14fc12571d232e6aaf692d et event pull_request n’a retourné aucun run au moment de cette seconde vérification. La CI verte #49245577481 appartient à l’ancien HEAD 157d50ac; la CI #49234678053 au SHA demandé 592b89af; la CI main #49299355648 au SHA c7b0e57e. Ne pas réutiliser ces succès comme une preuve de CI exacte du dernier commit documentaire.
+- Drive après l’écriture GitHub : toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun outil Google Drive disponible, donc aucun read/write/sync ou read-back Drive possible.
+
+Le statut reste **NON FINALISÉ**. Ne pas fusionner PR #45 sur sa base ancienne/divergente; ne pas déclarer le dernier commit de notes CI-vert tant que GitHub n’affiche pas un résultat exact-head.
