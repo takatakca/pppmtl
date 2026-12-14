@@ -1,3 +1,10 @@
+## OOEUF NDG — contrôle de continuité 13 décembre 2026 — 23 h 53 HNE
+
+**NON FINALISÉ.** Main exact 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI exacte [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS. PR #43 merged à e286613cc65871e35b99a457d80560435e9ace7a. Depuis le runtime prouvé ae555f102112fd0a69e0fa07660c889e158552e5, compare = 3 commits ahead / 0 behind, sept documents seulement; aucun delta applicatif. Dernière sonde publique 16:07 HNE : 10/10 GET 200 apex/www mais SHA servi ae555f... et non le main actuel; aucun nouveau probe depuis. Le lecteur web ne peut pas ouvrir /healthz; fiche OOEUF consultée = crawl indiqué yesterday, pas preuve live.
+
+OOEUF : Clover CTA, H3X 2B6, 16:00–03:00, Big Matt 10 $, dix déjeuners téléphone. Footer PPP Direct/Uber/DD/Skip est partagé et mène aux canaux PPP Pizzeria, pas une validation OOEUF. Clover 6280 JS-only. Uber UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a et DoorDash 34525477 live:false; candidat DD 27870472 non vérifié. Uber direct listing diverge (H4B 2V5, 16:30–03:15, Big Matt 12 $). Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Reset refusé le 13 décembre 11:07 HNE. Production PPP 0/6. Voir audit détaillé.
+
+---
 ## OOEUF NDG — contrôle courant 13 décembre 2026, 16 h 07 HNE
 
 **NON FINALISÉ.** Main `9fc3c431329a32bbfb22d5232d475dbf0188150f`; CI exacte [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2. Compare à la dernière révision servie `ae555f102112fd0a69e0fa07660c889e158552e5` : 2 commits, 0 behind, 7 documents seulement, aucun fichier app/config/menu/migration.
