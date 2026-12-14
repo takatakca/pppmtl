@@ -68,3 +68,10 @@ Le nouveau workflow dédié ne peut pas déclencher son premier événement pull
 
 - Le script navigateur live ajoute deux GET anonymes à /healthz (apex + www), sans cookies/Authorization, pour lire le SHA de build servi par chaque hôte. Il exige HTTP 200, service pppmtl, statut ok et SHA 40 hex; il imprime les deux SHA pour comparaison directe avec main.
 - Les 48 deep links restent testés ensuite, dans les mêmes contextes GET/HEAD-only. Ce contrôle aide à distinguer un build ancien, un routage divergent et un défaut de garde ItemSheet; aucune écriture n'est tentée.
+
+
+## Cycle 18 — endpoint public catalogue mobile GET-only — 14 décembre 2026, 06:26 HNE
+
+- Nouveau sous-scope indépendant : le script public lit `GET /api/mobile/v1/catalog` sur apex et www, dans un contexte anonyme sans Cookie/Authorization, en plus de /healthz et des 48 deep links.
+- Il vérifie que clean-water, cheesecake-chocolat-chips et service-traiteur-noel sont tous absents de `items`, et que le contrôle positif 7up reste présent; il journalise aussi noel_orderable, prix Noël et checkout.onlineOrdering. Ce test permet de prouver la divergence éventuelle entre catalogue mobile et deep-link web sans appeler les endpoints POST /check ou /place.
+- La recette ne clique aucun bouton, n'écrit aucun panier et ne crée aucune commande.

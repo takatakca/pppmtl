@@ -210,31 +210,77 @@ def run_health(browser, host):
         context.close()
 
 
+
+def run_mobile_catalog(browser, host):
+    context, page, blocked, errors = make_context(browser, host, "desktop", "en")
+    try:
+        response = page.goto(
+            "https://" + host + "/api/mobile/v1/catalog",
+            wait_until="domcontentloaded",
+            timeout=30000,
+        )
+        assert response is not None and response.status == 200, (
+            f"mobile catalog returned {response.status if response else 'no response'}"
+        )
+        catalog = response.json()
+        items = catalog.get("items")
+        assert isinstance(items, list), "mobile catalog has no items array"
+        ids = {item.get("id") for item in items if isinstance(item, dict)}
+        stale_ids = {"clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"}
+        noel = next(
+            (item for item in items if isinstance(item, dict) and item.get("id") == "service-traiteur-noel"),
+            None,
+        )
+        checkout = catalog.get("checkout", {})
+        print(
+            f"MOBILE_CATALOG host={host} items={len(items)} "
+            f"stale_present={json.dumps(sorted(ids & stale_ids))} "
+            f"noel_orderable={bool(noel and noel.get('orderable'))} "
+            f"noel_price={noel.get('price') if noel else None} "
+            f"online_ordering={checkout.get('onlineOrdering') if isinstance(checkout, dict) else None}",
+            flush=True,
+        )
+        assert not (ids & stale_ids), f"public mobile catalog exposes stale IDs: {sorted(ids & stale_ids)}"
+        assert "7up" in ids, "mobile catalog lost positive control 7up"
+        assert blocked["mutation"] == 0 and blocked["credentials"] == 0
+        assert not errors, "mobile catalog JS error: " + "; ".join(errors[:3])
+        return True
+    except Exception as error:
+        print(f"MOBILE_CATALOG_FAIL host={host} reason={str(error)[:500]}", flush=True)
+        return False
+    finally:
+        context.close()
+
+
 def main():
     results = []
     total_external = 0
     total_mutations = 0
     expect.set_options(timeout=15000)
     health_results = []
+    catalog_results = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         for host in HOSTS:
             health_results.append(run_health(browser, host))
+            catalog_results.append(run_mobile_catalog(browser, host))
             for mode in VIEWPORTS:
                 for lang in LOCALES:
                     for target in TARGETS:
                         results.append(run_case(browser, host, mode, lang, target))
         browser.close()
     health_passed = sum(health_results)
+    catalog_passed = sum(catalog_results)
     passed = sum(results)
     print(f"LIVE_HEALTH_PASS={health_passed}/{len(health_results)}", flush=True)
+    print(f"LIVE_CATALOG_PASS={catalog_passed}/{len(catalog_results)}", flush=True)
     print(
         f"LIVE_BROWSER_QA_PASS={passed}/{len(results)} "
         f"scope=anonymous_live_readonly hosts={len(HOSTS)} "
         f"viewports={len(VIEWPORTS)} locales={len(LOCALES)} items={len(TARGETS)}",
         flush=True,
     )
-    return 0 if all(results) and all(health_results) else 1
+    return 0 if all(results) and all(health_results) and all(catalog_results) else 1
 
 
 if __name__ == "__main__":
