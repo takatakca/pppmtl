@@ -1,3 +1,11 @@
+## PPP Pizzeria — relève successeur LIVE — 14 décembre 2026, 07 h 52 HNE
+
+**NON 100 % LIVE.** Voir [audit complet](agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md). Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; runtime attesté `ae555f102112fd0a69e0fa07660c889e158552e5` sur apex + www. Probe P0 [48892512200 attempt47](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/47) : 10/10 GET200, santé OK, deux SHA mismatch. Catalogue [49210563517 attempt7](https://github.com/takatakca/pppmtl/actions/runs/49210563517) : 173/174, `service-traiteur-noel` non vendable mais présent/orderable côté mobile. Hydrated browser [49275360928 attempt2](https://github.com/takatakca/pppmtl/actions/runs/49275360928) : 12/48; Add encore visible sur Clean Water, Cheesecake cross-sells et Noël $434.88.
+
+Candidat #96 draft; dernier HEAD `a0e4e3f741692fb39efe1d66f2605ed359e37159`, corrections code/menu/location/SEO (SEO franchise factual copy). Exact CI [49290239482] pending et QA [49290239504] queued au relevé. Aucun merge/deploy. Coolify fallback [49277148669](https://github.com/takatakca/pppmtl/actions/runs/49277148669) SKIPPED; ressource Coolify et rollback read-only non disponibles. 6 preuves métier production = 0/6. Google Drive découvert `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; pas d'outil Drive accessible dans ce chat. Ne pas affirmer une copie Drive. Prochaine étape : lire les conclusions exactes CI/QA #96, puis déterminer une publication réversible sur la route autorisée; après publication refaire P0, catalogue et hydrated browser sur les deux hôtes.
+
+---
+
 ## PPP — cycle 20 handoff — 14 décembre 2026, 06:34 HNE
 
 
