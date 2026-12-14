@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Bike, MapPin, Mic, Search, ShoppingBag, Star } from "lucide-react";
-import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { usePPP, useSelectedLocation, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { canOrder } from "@/config/locations";
 import { menuRepository } from "@/lib/menu-repository";
 import { getDiscountedItems } from "@/lib/promotions";
 import { localizedName } from "@/lib/search";
@@ -20,8 +21,10 @@ const cravings = [
 ];
 
 export function Hero() {
-  const { lang, mode, setMode, openSearch, openLocationSheet, locationId, t } = usePPP();
+  const { lang, mode, setMode, openSearch, openLocationSheet, openOrderSheet, locationId, t } = usePPP();
   const location = useSelectedLocation();
+  const selectedRestaurant = useSelectedRestaurantLocation();
+  const directOrderAvailable = canOrder(selectedRestaurant);
   const { containerRef, layer } = usePointerDepth(14);
   const showcase = menuRepository.getPopularItems(locationId, 3);
   const topDeal = getDiscountedItems(locationId, 1)[0];
@@ -183,15 +186,25 @@ export function Hero() {
                 ))}
               </div>
 
-              <Link
-                to="/order"
-                search={orderSearch()}
-                className="cta-glow cta-motion press-tap mt-2 flex w-full items-center justify-center gap-2 bg-primary py-3 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp lg:py-3.5 lg:text-2xl"
-              >
-                {mode === "pickup"
-                  ? t("Start pickup order", "Commander en cueillette", "Pedir para recoger")
-                  : t("Start delivery order", "Commander en livraison", "Pedir a domicilio")}
-              </Link>
+              {directOrderAvailable ? (
+                <Link
+                  to="/order"
+                  search={orderSearch()}
+                  className="cta-glow cta-motion press-tap mt-2 flex w-full items-center justify-center gap-2 bg-primary py-3 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp lg:py-3.5 lg:text-2xl"
+                >
+                  {mode === "pickup"
+                    ? t("Start pickup order", "Commander en cueillette", "Pedir para recoger")
+                    : t("Start delivery order", "Commander en livraison", "Pedir a domicilio")}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={openOrderSheet}
+                  className="cta-glow cta-motion press-tap mt-2 flex w-full items-center justify-center gap-2 bg-primary py-3 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp lg:py-3.5 lg:text-2xl"
+                >
+                  {t("View this location's options", "Voir les options de cette succursale", "Ver las opciones de esta sucursal")}
+                </button>
+              )}
             </div>
           </div>
 
