@@ -1,3 +1,15 @@
+## PPP Pizzeria — vérification déploiement 14 décembre 2026, 02 h 05 HNE
+
+- Main au relevé : 6e57d7bc9731f784998944eaf94e1c7755927d3f; CI exacte 49231981981 pending/queued au checkpoint; fallback 49231987515 SKIPPED.
+- P0 run 48892512200 attempt 39 : 10/10 GET 200 sur apex/www, /healthz status ok mais SHA servi ae555f102112fd0a69e0fa07660c889e158552e5, différent de main. Compare runtime→main = neuf commits/six chemins docs-only, aucun delta app; la version native Coolify/active image n'est pas authentifiée ici. Tentative 40 + sonde #90 attempt4 queued.
+- Pas d'accès aux logs/events/rollback native Coolify. Ne pas activer le fallback, déployer ou redémarrer. L'opérateur doit fournir un snapshot read-only/expurgé de la ressource r13hz1mmbi4eeoc6ssxbvxnv et rollback existant.
+- Ne pas publier #92/#94/#95/#96 sans décision explicite de Matt et preuve read-only du release/rollback. #96 est candidat local QA, 72/72, pas déploiement.
+- Aucun changement production, paiement, commande, refund, données client ou email.
+
+Détail : [note de reprise du 14 décembre](agent-notes/2026-12-14-ppp-continuation-0205.md).
+
+---
+
 ## OOEUF NDG — contrôle de déploiement 14 décembre 2026 — 01 h 55 HNE
 
 - HEAD `main` exact `825f71d220dd160d74e530db3515e0976e5a1be1`; CI [49215634464](https://github.com/takatakca/pppmtl/actions/runs/49215634464) SUCCESS 2/2.
