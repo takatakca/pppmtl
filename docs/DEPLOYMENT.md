@@ -1,3 +1,11 @@
+## PPP deployment checkpoint — 14 December 2026, 08:16 HNE
+
+Current main SHA 82214f34a0491590fec4139082927f15d5aa9605 (safe non-deployment diagnostic workflow added after app release merge e3681d5). Main app CI at e368 49291586664 SUCCESS2/2. Last exact live compare 49291803262 expected e368 but served ae555f on both; mobile catalog still includes Noël orderable $434.88; hydrated live browser 12/48. New current-main diagnostic run 49294321379, CI 49294321370 and exact main live probe 49294472877 are queued.
+
+Eight Coolify fallback jobs for e368 skipped. Fallback requires PPPMTL_DEPLOY_VIA_ACTIONS=true and two secrets. PR100 adds a diagnostic that checks presence only, prints no values and makes no deploy call. Native Coolify GitHub App is README preferred, but no dashboard/session/plugin/logs/resource mapping/rollback is available in this chat. Do not enable fallback unless native route proven inactive. DNS/TLS/HTTP/robots/sitemap healthy. Native mobile app JS tests green; iOS/Android packaging outstanding. Production proofs 0/6; Drive admin disabled. Full evidence in successor audit note.
+
+---
+
 ## PPP deployment post-merge reality — 14 December 2026, 08:07 HNE
 
 Main SHA e3681d5881a2e3fa691f45988eda38ff341c79b9; main CI 49291586664 SUCCESS 2/2. Production is still on ae555f: enhanced probe 49291803262 expected e368 but both hosts served ae555f; catalog 174 items includes Noël orderable $434.88; release exact/catalog checks 0/4; live browser 12/48. DNS A 209.145.49.63 both; www CNAME apex; HTTP 307 to HTTPS; HTTPS/health/robots/sitemap 200; Let's Encrypt YR2 TLS1.3 SAN-valid to Jan 24 2027. Eight fallback Coolify runs skipped. Workflow requires repository variable PPPMTL_DEPLOY_VIA_ACTIONS=true plus deploy webhook/API token secrets. No native Coolify connector/session, resource mapping, deploy event/logs or rollback snapshot available in this chat; do not trigger fallback blindly. No evidence of a successful production release. Operational proofs 0/6; Drive admin-disabled.
