@@ -134,7 +134,8 @@ def main():
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
     assert revision == CANDIDATE, "wrong candidate revision"
     # Fail closed unless the shell established an isolated namespace with loopback only.
-    assert set(os.listdir("/sys/class/net")) == {"lo"}, "network not isolated"
+    interfaces = json.loads(subprocess.check_output(["ip", "-j", "link", "show"], text=True))
+    assert {entry["ifname"] for entry in interfaces} == {"lo"}, "network not isolated"
     env = {"PATH": os.environ["PATH"], "HOME": os.environ["HOME"],
            "HOST": "127.0.0.1", "NITRO_HOST": "127.0.0.1", "PORT": "4173",
            "NITRO_PORT": "4173", "NODE_ENV": "production", "SOURCE_COMMIT": CANDIDATE}

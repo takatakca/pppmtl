@@ -10,7 +10,7 @@ permissions:
 jobs:
   candidate-browser:
     if: github.head_ref == 'audit/ppp-live-catalog-parity-20261213'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       CANDIDATE_SHA: 7c7ddeb67a328b00a54711225452eec24025d3c8
