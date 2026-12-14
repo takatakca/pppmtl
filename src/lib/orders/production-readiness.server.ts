@@ -127,7 +127,10 @@ SELECT
   ), false) AS functions_ready
 `;
 
-function failed(reason: "not_configured" | "query_failed", configured: boolean): ProductionDatabaseReadiness {
+function failed(
+  reason: "not_configured" | "query_failed",
+  configured: boolean,
+): ProductionDatabaseReadiness {
   return {
     configured,
     connected: false,
