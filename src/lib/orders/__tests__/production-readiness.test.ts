@@ -1,10 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { probeProductionDatabaseReadiness } from "../production-readiness.server";
-import type {
-  PppSqlClient,
-  PppSqlPool,
-  PppSqlResult,
-} from "../postgres-transactions.server";
+import type { PppSqlClient, PppSqlPool, PppSqlResult } from "../postgres-transactions.server";
 
 function fakePool(row?: Record<string, unknown>, failCatalog = false) {
   const statements: string[] = [];
@@ -12,7 +8,8 @@ function fakePool(row?: Record<string, unknown>, failCatalog = false) {
   const client: PppSqlClient = {
     async query<Row = Record<string, unknown>>(statement: string): Promise<PppSqlResult<Row>> {
       statements.push(statement);
-      if (failCatalog && statement.includes("expected_tables")) throw new Error("catalog unavailable");
+      if (failCatalog && statement.includes("expected_tables"))
+        throw new Error("catalog unavailable");
       if (statement.includes("expected_tables")) {
         return { rows: (row ? [row] : []) as Row[] };
       }
@@ -53,7 +50,9 @@ describe("production database readiness", () => {
     expect(fixture.statements).toContain("SET LOCAL lock_timeout = '2s'");
     expect(fixture.statements.at(-1)).toBe("COMMIT");
     expect(fixture.statements.join("\n")).toContain("pg_catalog.pg_policies");
-    expect(fixture.statements.join("\n")).not.toMatch(/FROM\s+ppp\.(orders|inbound_webhooks|fulfillment_outbox)/i);
+    expect(fixture.statements.join("\n")).not.toMatch(
+      /FROM\s+ppp\.(orders|inbound_webhooks|fulfillment_outbox)/i,
+    );
     expect(fixture.released()).toBe(true);
   });
 
