@@ -254,3 +254,43 @@ Le code applicatif public est dans une lignée identique à main pour le différ
 - Vérification Plugin Management fraîche dans cette session: Google Drive = `status=DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`. Aucun outil Drive disponible, donc aucune lecture/écriture/synchronisation Drive possible. La ligne antérieure de ce handoff indiquant un accès Drive positif est non reproductible à cette session; retenir le statut frais et demander à l'administrateur Workspace de rétablir l'accès. Ne pas prétendre à une synchronisation.
 - GitHub GET `/branches/main/protection` retourne exactement HTTP 403 `Resource not accessible by integration`; les notes antérieures rapportent main non protégée, mais cette intégration ne peut pas revalider l'objet protection maintenant.
 - Aucun email, achat, commande, paiement, refund, print, reset, secret, DNS, merge, deploy, restart ou écriture production.
+
+
+## Cycle 7 — fleet pass, live release and per-store channels — 14 décembre 2026, 04:10–04:16 HNE
+
+**Statut : HOLD / NON FINALISÉ / production 0/6.** Périmètre exclusif PPP Pizzeria, dépôt takatakca/pppmtl. Cette passe a relu GitHub et les journaux Drive canoniques, puis relancé uniquement le job P0 GET-only déjà échoué; aucun travail d'une autre PR n'a été réimplémenté.
+
+### GitHub / PR / CI exacts
+- Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2.
+- Runtime ae555f102112fd0a69e0fa07660c889e158552e5 → main compare : 20 commits ahead / 0 behind; exactement sept fichiers docs/worklog, aucun fichier source application différent. Le SHA complet servi reste différent et le P0 strict doit continuer à échouer sur ce critère.
+- PR #96 OPEN/DRAFT/UNMERGED, HEAD 9b93a2a91e051cff6f44335ff7c929648665abeb; main→head 6 ahead/0 behind, 23 chemins candidat. REST affiche 29 changed_files à cause de son base snapshot historique 825f71d; les six chemins additionnels sont docs seulement. CI [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2; browser [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239) 72/72 local-candidate-only; P0 49233774184 SKIPPED; reviews formelles absentes. Ne pas toucher la branche #96 active.
+- PR #97 reste sur sa branche docs existante, OPEN/DRAFT/UNMERGED, HEAD 94f7ccaa93defa78a5ab2fe04bb015be62776ab1; main→head 46 ahead/0 behind, sept chemins documentaires seulement. CI [49247835041](https://github.com/takatakca/pppmtl/actions/runs/49247835041) SUCCESS 2/2; P0 docs 49247835098 SKIPPED. Ce cycle ajoute uniquement de la documentation à cette branche existante.
+- PRs #90/#91/#92/#94/#95 sont toujours des travaux distincts ouverts; pas de branche ou correctif concurrent créé.
+- Main branch API protected=false; rulesets []; endpoint détaillé protection 403 à l'intégration. Aucune règle modifiée.
+
+### Preuve publique stricte — P0 attempt44
+- Workflow/script inspectés avant action : permissions contents:read, checkout persist-credentials:false, git ls-remote public pour résoudre le main attendu, cinq chemins HTTPS anonymes GET par hôte, sans cookies, Authorization, POST, panier, checkout ou mutation.
+- Rerun du job déjà échoué uniquement : run [48892512200 attempt44](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/44), job 151524202474, terminé 09:14:23Z / 04:14:23 HNE.
+- 10/10 GET HTTP200 sur apex et www pour /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Santé true, SHA valide, marqueurs orders/support/SL/OOEUF/Big Matt/Clover présents; aucun ancien avis d'ouverture, aucun ID SL inactif 33598081 ou NDG 28040070 dans le SSR SL.
+- SHA attendu main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; SHA servi sur les deux domaines ae555f102112fd0a69e0fa07660c889e158552e5. APEX_WWW_SHA_MATCH=True, MAIN_RELEASE_MATCHES_BOTH=False, PROBE_VALID=False failures=2, les deux échecs étant uniquement les mismatches SHA. Le log précise qu'aucun déploiement n'a été effectué.
+
+### Pages et canaux publics — GET/lecture uniquement
+- [Menu](https://www.pppmtl.com/menu) : 17 catégories, 174 produits; service traiteur NOEL est encore affiché dans Family Combos à 434,88 $ avec bouton Add. Dernière comparaison structurée Clover/mobile reste 173/174 (run 49210563517 attempt4); Noël est absent du flux Clover vendable et visible côté mobile. Aucun changement catalogue.
+- [Locations](https://www.pppmtl.com/locations) : NDG 6280 Av. Somerled, H3X 2B6, tous les jours 16:00–03:00; Saint-Léonard 5839 Rue Jean-Talon E, H1S 1M4, tous les jours 11:00–23:00.
+- [NDG](https://www.pppmtl.com/locations/ndg) expose PPP Direct, Uber Eats, DoorDash et Skip. Son [Uber listing](https://www.ubereats.com/ca/store/ppp-pizzeria-ndg/3Ek_uhIPUpylCMrvapJt6Q) correspond au 6280 Somerled et aux heures 16:00–03:00, affiche Delivery Available, mais le code postal est H4B 2V5 contre H3X 2B6 sur le site PPP. Big Matt est à 12,00 $ sur Uber vs 10,00 $ sur le site; l'écart est cohérent avec l'ancienne règle v3 de majoration plateforme 20 %, mais le catalogue maître est daté/version 2026-10-23 et ne justifie pas une correction sans confirmation Matt. Le lien DoorDash du site mène à une URL dont le slug contient le store 28040070, correspondant à l'ancien registre maître; la page était bloquée par un écran cookie, donc seule la cible URL a été vérifiée.
+- [Saint-Léonard](https://www.pppmtl.com/locations/saint-leonard) : 5839 Rue Jean-Talon E, 11:00–23:00; lien Uber Eats mais texte explicite “Online ordering unavailable here”; pas de PPP Direct ou DoorDash dans la section de commande du lieu. Le [Uber listing](https://www.ubereats.com/ca/store/ppp-pizzeria-saint-leonard/Yn0J8I-0V_KOwWpxmErSZw) confirme nom/adresse/rue/heures, affiche “Delivery unavailable” et un sélecteur Pickup. Aucune adresse de livraison saisie; ni disponibilité pickup ni livraison n'est certifiée. L'ancien DoorDash SL ID 33598081 reste non confirmé; ne pas l'utiliser/réactiver sans confirmation officielle. Le P0 SSR ne trouve ni 33598081 ni 28040070 sur la page SL.
+- Aucun login, adresse client, panier, commande, paiement ou action marchand n'a été tenté.
+
+### Drive — hiérarchie des sources
+- Journal de continuité PPP 1GkquxRZQwhKP-7AavzJNxAxyC0Y7PVN8ZvmzDw3fRkk (modifié 08:50:54Z) et journal global 1INKCVRpKyGi7i91Fi4hOwoaP51lQiBb2rrsd7MLDk_A (modifié 08:35:23Z) relus avant écriture.
+- Fiche maître distincte 00 — FICHE MAÎTRE — PPP Pizzeria modifiée 2026-12-09, corps daté 2026-10-26; catalogue maître v3.md modifié 2026-12-10, version du corps 2026-10-23. Les traiter comme références historiques, pas comme preuve fraîche des canaux ou du storefront. Aucun de ces deux fichiers historiques n'a été modifié.
+- Ce cycle est append-only dans les journaux PPP et global; aucun contenu historique remplacé.
+
+### Blocages / décisions / production
+- Matt/propriétaire : arbitrer Noël (retirer mobile jusqu'au mapping Clover ou approuver item/catégorie/prix/modificateurs), approuver/rejeter les claims SEO franchise, confirmer H3X vs H4B et les heures/prix/canaux/store IDs par lieu, confirmer l'identité DD Saint-Léonard, autoriser distinctement le SHA de release et le rollback.
+- Opérateur Coolify : snapshot horodaté, expurgé, strictement read-only de la ressource r13hz1mmbi4eeoc6ssxbvxnv : active revision/image digest/container/readiness/events/rollback; DB migration ledger/RLS/ppp_app; backup + rapport restore isolé; outbox/worker; webhook signé sans secret; printer ACK/recovery; logs SMTP historiques.
+- GitHub admin : protéger main et required checks (protected=false, rulesets [], détail 403).
+- Production reste 0/6 : PostgreSQL/RLS/backup-restore; Clover order/payment durable; webhook signature/idempotence/anti-rejeu; refund autorisé historique; impression exactly-once/recovery; SMTP accepted→delivered préexistant.
+- Lecteur web n'a pas pu récupérer /healthz, robots.txt, sitemap.xml ni /fr,/en,/es; ces échecs du lecteur n'établissent aucun statut HTTP du site. Le runner GET-only est la preuve brute de /healthz. Aucun autre changement sûr et indépendant ne ferme les portes sans décisions owner/opérateur.
+
+Aucun merge, déploiement, production write, email/envoi externe, achat, commande, paiement, refund, impression, reset, logout ou disconnect. inntime.ca intact.

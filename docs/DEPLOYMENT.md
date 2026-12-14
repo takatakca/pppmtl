@@ -1,3 +1,12 @@
+## PPP — preuve de release / cycle 7 — 14 décembre 2026, 04:10–04:16 HNE
+
+- [P0 attempt44](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/44), job 151524202474, 09:14:23Z: 10/10 anonymous GET200 on apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Both health responses report healthy and serve ae555f102112fd0a69e0fa07660c889e158552e5; expected current main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63. Host parity true; exact-main match false; two SHA-only failures. No deployment.
+- Runtime SHA→main compare: 20 ahead/0 behind, seven documentation paths only, no application-source delta. This is not an exact release SHA proof.
+- Main CI 49232512427 SUCCESS 2/2. PR #96 exact candidate CI 49233774173 SUCCESS 2/2 and local browser 49233774239 72/72; candidate P0 49233774184 SKIPPED. PR #97 docs head 94f7cca CI 49247835041 SUCCESS 2/2; docs P0 49247835098 SKIPPED.
+- Public menu still 17 categories/174 products; service traiteur NOEL $434.88 Add. Structured parity remains last proven 173/174 (49210563517 attempt4). NDG/SL public channel checks and exact addresses are in cycle 7 handoff.
+- Do not run deploy fallback, manually deploy or restart. Production gates remain 0/6. Require owner release/rollback approval and read-only Coolify active revision/image/rollback snapshot before any future deployment.
+- No merge, deployment, production mutation, merchant action, order, payment, refund, print, email, purchase, reset, logout or disconnect.
+
 ## PPP — release proof / cycle 6 — 14 décembre 2026, 03:32–03:42 HNE
 
 - [P0 attempt43](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/43), job 151499699185: 10/10 anonymous GET200 across apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Both hosts serve `ae555f102112fd0a69e0fa07660c889e158552e5`; expected main is `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`. Host parity true; main release match false; exactly two SHA failures. No deployment.

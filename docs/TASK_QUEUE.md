@@ -1,3 +1,18 @@
+## PPP — actions après cycle 7 — 14 décembre 2026
+
+- [ ] **Matt / owner — Noël catalogue:** decide hide service-traiteur-noel from mobile until sellable Clover mapping exists, or approve exact item/category/price/modifiers. Public page still shows $434.88 Add; structured parity last measured 173/174.
+- [ ] **Matt / owner — franchise SEO:** approve/reject “loyal customer base” and “digital-first ordering ecosystem”; only then add SSR/meta/OG assertions.
+- [ ] **Matt / owner — store identity:** confirm NDG official postal code (site H3X 2B6 vs Uber H4B 2V5), hours, price/channel IDs; confirm whether SL DoorDash ID 33598081 is still valid and whether it should be listed. Current SL location page shows Uber link only and “Online ordering unavailable here”; linked Uber listing says delivery unavailable and shows Pickup selector. No address or order test.
+- [ ] **Matt / owner — release:** approve exact main SHA and rollback plan separately from code review/merge.
+- [ ] **Coolify operator:** redacted read-only snapshot for resource r13hz1mmbi4eeoc6ssxbvxnv: active revision/image digest/container, readiness, events/logs, rollback; DB migration ledger/RLS/ppp_app; backup and prior isolated restore proof; outbox/worker; webhook status/signature without secret; printer ACK/recovery; historical SMTP delivery logs.
+- [ ] **Production 0/6:** PostgreSQL/RLS/backup-restore; durable Clover order/payment; signed/idempotent/anti-replay webhook; authorized historical refund; exactly-once kitchen print/recovery; SMTP accepted→delivered evidence.
+- [ ] **GitHub admin:** protect main and require checks; branch API reports protected=false, rulesets [], detailed protection API 403.
+- [ ] **Candidate #96:** review exact SHA 9b93a2a; CI 2/2 + local QA 72/72 are not production proof; candidate P0 skipped; owner review remains absent.
+- [ ] **Docs PR #97:** keep DRAFT/UNMERGED; current head 94f7cca; CI 49247835041 SUCCESS 2/2; P0 docs skipped.
+- [ ] **Drive:** append-only updates completed in PPP continuation journal and global live journal; leave stale master fiche and catalogue master unchanged until owner approves refresh.
+
+Maintain **HOLD / NO-GO**. No merge, deployment, transaction, merchant write, email, purchase, reset, logout or disconnect.
+
 ## PPP — file d'actions / cycle 6 — 14 décembre 2026, 03:32–03:42 HNE
 
 - [x] Sonde P0 anonyme tentative 43 [run 48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/43), job 151499699185 : 10/10 GET200 sur apex/www; les deux servent `ae555f102112fd0a69e0fa07660c889e158552e5` au lieu de main `97c65d2...`; deux échecs SHA seulement, aucun déploiement.

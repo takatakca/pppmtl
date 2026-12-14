@@ -1,3 +1,15 @@
+## PPP — statut courant / cycle 7 — 14 décembre 2026, 04:10–04:16 HNE
+
+**HOLD / NON FINALISÉ / production 0/6.** Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63, CI 49232512427 SUCCESS 2/2. Fresh P0 attempt44 job 151524202474: 10/10 anonymous GET200 on apex/www, but both serve ae555f102112fd0a69e0fa07660c889e158552e5 instead of expected main; exactly two SHA failures; no deploy. Runtime→main +20/0, seven docs-only paths, no app source delta, exact SHA gate still fails.
+
+PR #96 remains OPEN/DRAFT/UNMERGED, head 9b93a2a; exact CI 49233774173 2/2, browser 49233774239 72/72 local-only, P0 skipped. PR #97 docs-only remains OPEN/DRAFT/UNMERGED, head 94f7cca; current-main compare 46 ahead/0 behind, seven docs paths; CI 49247835041 SUCCESS 2/2, P0 skipped. Other active PRs #90/#91/#92/#94/#95 untouched.
+
+Fresh public storefront check: menu 174/17; service-traiteur-noel $434.88 still Add, parity last structured 173/174. NDG page exposes PPP Direct/Uber/DD/Skip; Uber listing matches store and hours but postal code H4B vs site H3X. Saint-Léonard page shows 11–23 and Uber link but direct ordering unavailable; Uber listing says delivery unavailable with Pickup selector, neither modality certified without an approved address test. Historical DoorDash SL ID 33598081 not confirmed.
+
+Drive PPP continuation and global live journals were read; separate master fiche (modified Dec9, body dated Oct26) and product master v3 (modified Dec10, body version Oct23) are historical, not current live evidence. No edit to either master.
+
+Production gates 0/6; owner catalogue/SEO/store identity/release approvals, Coolify read-only active-release/rollback and pre-existing production evidence, and GitHub main protection remain open. No merge/deploy/production write/email/external message/purchase/order/payment/refund/print/reset/logout; inntime.ca untouched.
+
 ## PPP — statut courant / cycle 6 — 14 décembre 2026, 03:32–03:42 HNE
 
 **HOLD / NON FINALISÉ / production 0/6.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI 49232512427 SUCCESS 2/2. Fresh P0 attempt43 job 151499699185: 10/10 GET200 on apex/www, both hosts serve `ae555f102112fd0a69e0fa07660c889e158552e5`, not expected main; exactly two SHA mismatch failures. No deploy. Menu still 17 categories / 174 products with `service traiteur NOEL` 434.88$ Add; Saint-Léonard online direct ordering unavailable.
