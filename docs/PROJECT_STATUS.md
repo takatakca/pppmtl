@@ -1,3 +1,11 @@
+## PPP Pizzeria — current checkpoint, 14 December 2026, 08:16 HNE
+
+NOT 100% LIVE. Main SHA 82214f34a0491590fec4139082927f15d5aa9605 (only addition after release merge is non-deploying workflow diagnostic). App merge e368 has exact CI 49291586664 SUCCESS2/2. Last exact live test 49291803262 expected e368 but both public hosts served ae555f; mobile catalog still contains Noël orderable $434.88; hydrated live QA 12/48. DNS/TLS/robots/sitemap are healthy. Eight fallback deploys skipped; no native Coolify session/logs/resource/rollback.
+
+PR100 merged diagnostic run 49294321379 queued; current main CI 49294321370 queued; exact live/transport probe to current main 822 run 49294472877 queued. Native package checks JS green, Android running/iOS queued. Drive admin-disabled. Production operating proofs 0/6. Full state in dated successor audit note.
+
+---
+
 ## PPP — current status after exact post-merge probe, 14 December 2026, 08:07 HNE
 
 NOT 100% LIVE. Main merge SHA e3681d5881a2e3fa691f45988eda38ff341c79b9; main CI 49291586664 SUCCESS 2/2. Post-merge exact probe 49291803262 dynamically expected e368, but both health endpoints served ae555f102112fd0a69e0fa07660c889e158552e5; both mobile catalogs have 174 rows including service-traiteur-noel orderable at $434.88; release checks 0/4; hydrated browser 12/48. DNS/TLS/robots/sitemap are healthy. Coolify fallback workflow was skipped eight times; native Coolify access and rollback evidence unavailable. Production operating proofs 0/6; Drive disabled by admin. Full evidence in the dated successor audit note.
