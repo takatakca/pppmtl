@@ -1,0 +1,94 @@
+name: PPP deep production readiness proof
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ppp-deep-live-proof-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deep-readiness:
+    if: github.head_ref == 'audit/ppp-deep-live-proof-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Resolve current main and prove deep health on apex and www
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          expected_main="$(curl -fsSL --retry 2 --connect-timeout 10 --max-time 20             https://api.github.com/repos/takatakca/pppmtl/commits/main | jq -r '.sha')"
+
+          if [[ ! "$expected_main" =~ ^[a-f0-9]{40}$ ]]; then
+            echo "INVALID_EXPECTED_MAIN=$expected_main"
+            exit 1
+          fi
+
+          echo "EXPECTED_MAIN_SHA=$expected_main"
+          failures=0
+
+          for host in pppmtl.com www.pppmtl.com; do
+            body="$(mktemp)"
+            code="$(curl -sS --retry 2 --retry-delay 2 --connect-timeout 10 --max-time 30               -H 'Cache-Control: no-cache'               -H 'Pragma: no-cache'               -o "$body" -w '%{http_code}'               "https://$host/healthz?deep=1" || true)"
+
+            echo "HOST=$host HTTP=$code"
+            cat "$body" | jq -c '{
+              status,
+              service,
+              commit,
+              deep,
+              database,
+              productionCertification,
+              remainingExternalEvidence
+            }' || true
+
+            if [[ "$code" != "200" ]]; then
+              failures=$((failures + 1))
+              echo "FAIL host=$host reason=http_$code"
+              continue
+            fi
+
+            jq -e --arg expected "$expected_main" '
+              .status == "ok" and
+              .service == "pppmtl" and
+              .commit == $expected and
+              .deep == true and
+              .database.configured == true and
+              .database.connected == true and
+              .database.roleRestricted == true and
+              .database.privilegesReady == true and
+              .database.schemaReady == true and
+              .database.tablesReady == true and
+              .database.functionsReady == true and
+              .database.ready == true and
+              .database.reason == "ok" and
+              .productionCertification == "not_proved" and
+              (.remainingExternalEvidence | sort) == (
+                [
+                  "backup_restore",
+                  "clover_payment_reconciliation",
+                  "physical_print_recovery",
+                  "refund",
+                  "signed_webhook_replay",
+                  "smtp_receipt_delivery"
+                ] | sort
+              )
+            ' "$body" >/dev/null || {
+              failures=$((failures + 1))
+              echo "FAIL host=$host reason=deep_readiness_mismatch"
+            }
+          done
+
+          echo "DEEP_READINESS_FAILURES=$failures"
+          if [[ "$failures" -ne 0 ]]; then
+            exit 1
+          fi
+
+          echo "DEEP_READINESS_PROBE_VALID=true"
+          echo "MUTATION=0"
+          echo "AUTH_CREDENTIALS=0"
