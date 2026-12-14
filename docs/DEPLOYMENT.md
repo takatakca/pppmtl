@@ -1,3 +1,11 @@
+## PPP — deployment proof cycle 12 — 14 décembre 2026, 05:25 HNE
+
+PR #96 exact candidate bb7269f: CI 49263711642 SUCCESS 2/2, 352 tests pass/34 skipped, browser QA 49263711594 SUCCESS 72/72 local-only. PR #98 public browser run 49262138072 FAILED 12/48: all positive 7up cases pass; stale-item dialogs do not contain expected unavailable text; no mutations; Add presence remains undetermined. Diagnostic HEAD da15f4 logs actual dialog/button/Add/field state and blocks credentials; run 49264346536 and CI 49264346550 in progress.
+
+P0 attempt46 10/10 GET200 but runtime SHA ae555f differs from main 97c65d2; compare shows docs-only divergence. Catalogue attempt6 173/174 with Noël mobile-only. Coolify fallback 49264072240 SKIPPED by gate; no deploy POST or observed 503. Production 0/6.
+
+---
+
 ## PPP — deployment proof cycle 11 — 14 décembre 2026, 05:20 HNE
 
 PR #96 candidate bb7269f adds explicit source snapshot non-sellable assertions for Noël and all three retained stale deep links; exact CI/QA pending. PR #98 adds a separate 48-case anonymous live hydrated browser proof, GET/HEAD-only, with external hosts and mutations blocked; quality and PostgreSQL CI are green, browser run(s) still in progress. P0 attempt46 remains 10/10 GET200 but runtime SHA ae555f differs from main 97c65d2; runtime→main compare 20 commits/seven docs-only paths. Catalogue attempt6 remains 173/174 with Noël mobile-only. Coolify fallback 49262077379 SKIPPED, no deployment POST and no 503 observed by that workflow. Production 0/6.

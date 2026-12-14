@@ -1,3 +1,17 @@
+## PPP — file d'actions cycle 12 — 14 décembre 2026, 05:25 HNE
+
+- [x] PR #96 exact-head CI 49263711642 SUCCESS 2/2; 46 test files / 352 tests pass (4/34 skipped); browser QA 72/72, 108 labels / 0 gaps, local only.
+- [x] PR #98 live browser initial run 49262138072 = 12/48; 7up passes 12/12; 36 stale item dialogs missing expected unavailable text; mutation=0; Add presence not yet counted.
+- [x] PR #98 diagnostic update da15f4 logs actual dialog/buttons/Add/fields and blocks credentials; new live run 49264346536 + CI 49264346550 in progress.
+- [x] P0 attempt46 10/10 GET200 but SHA != main; catalogue attempt6 173/174, Noël mobile-only.
+- [x] PR #97 docs CI 49263951933 SUCCESS 2/2.
+- [ ] Await diagnostic browser result and decide whether the live dialog still exposes Add.
+- [ ] Owner/operator approvals and production proof gates remain 0/6.
+
+No merge/deploy, order/payment/refund, email, purchase, reset, secret, DNS, logout or merchant write.
+
+---
+
 ## PPP — file d'actions cycle 11 — 14 décembre 2026, 05:20 HNE
 
 - [x] PR #96 : assertions snapshot non vendable pour Noël et trois deep links historiques; nouveau HEAD bb7269f; CI/QA exact-head en cours.

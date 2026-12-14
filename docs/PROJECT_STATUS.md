@@ -1,3 +1,9 @@
+## PPP — statut cycle 12 — 14 décembre 2026, 05:25 HNE
+
+**HOLD / NO-GO / NON FINALISÉ À 100 % LIVE.** PR #96 candidate bb7269f CI 2/2, 352 tests pass / 34 skipped, browser QA 72/72 local-only. PR #98 first public hydrated test failed 12/48: positive 7up 12/12, stale deep links 0/36 expected unavailable copy; mutation=0; Add presence not yet proven. Diagnostic commit da15f4 is running exact live browser and logs text/buttons/Add/fields with credential guards. P0 attempt46 10/10 GET200 but runtime SHA mismatch; catalogue attempt6 173/174, Noël mobile-only. PR #97 docs CI 49263951933 SUCCESS 2/2. Coolify fallback skipped by gate, no 503 observed. Production 0/6; owner/operator gates remain.
+
+---
+
 ## PPP — statut cycle 11 — 14 décembre 2026, 05:20 HNE
 
 **HOLD / NO-GO / NON FINALISÉ à 100 % LIVE.** PR #96 candidate bb7269f has explicit tests pinning Noël and three stale deep links as non-sellable; exact CI/QA pending. PR #98 live hydrated browser proof (48 cases, GET/HEAD-only, no credentials, no mutations) has standard quality and PostgreSQL jobs successful, browser job(s) in progress. P0 attempt46 10/10 GET200 but runtime SHA mismatch; runtime→main 20 commits / seven docs-only files. Catalogue attempt6 16/16 GET200 but 173/174, Noël mobile-only. Coolify fallback skipped by gate, no 503 observed by that workflow. Production 0/6; owner/operator gates remain.

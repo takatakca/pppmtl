@@ -1,3 +1,36 @@
+## PPP — cycle 12 handoff — 14 décembre 2026, 05:25 HNE
+
+
+
+## Cycle 12 — résultat LIVE navigateur initial et diagnostic suivant — 14 décembre 2026, 05:25 HNE
+
+**HOLD / NO-GO / NON FINALISÉ À 100 % LIVE.** Les tests et correctifs continuent; aucun merge, déploiement, restart, commande, paiement, email, achat, reset, logout, secret, DNS ou écriture marchande.
+
+### PR #96 — candidat local exact-head vert
+- HEAD `bb7269f58078b058ee5c8db10c7b2c621205ca95`, PR OPEN/DRAFT/UNMERGED/mergeable=true.
+- CI [49263711642](https://github.com/takatakca/pppmtl/actions/runs/49263711642) SUCCESS 2/2; 46 fichiers de tests passés / 4 skipped; 352 tests passés / 34 skipped.
+- QA navigateur [49263711594](https://github.com/takatakca/pppmtl/actions/runs/49263711594) SUCCESS 72/72, 108 hero labels / 0 gaps, desktop/mobile EN/FR/ES, local-candidate-only, loopback, mutation=0.
+- Les tests de catalogue pin Noël et les trois deep links comme non vendables; cette réussite reste locale au candidat, pas LIVE.
+
+### PR #98 — premier résultat navigateur LIVE
+- HEAD antérieur `2cf7102f49665cf4a1463667e9698f655d85acb0`, run [49262138072](https://github.com/takatakca/pppmtl/actions/runs/49262138072), job 151558522381 FAILED avec `LIVE_BROWSER_QA_PASS=12/48`.
+- **12/12 contrôles positifs 7up passent**; les 36 cas clean-water / cheesecake-chocolat-chips / service-traiteur-noel échouent sur l'assertion du texte d'indisponibilité exact, dans les deux hôtes, les deux viewports et les trois langues. Le dialogue accessible existe, mais le texte attendu n'est pas trouvé. Le test initial n'a pas compté les boutons car il s'arrêtait à cette assertion; donc la présence d'un CTA Add n'est pas encore prouvée. `mutation=0` sur tous les cas; les hôtes externes ont été bloqués.
+- Un second run [49261927233](https://github.com/takatakca/pppmtl/actions/runs/49261927233) sur le même code a confirmé le même échec.
+- Le diagnostic est renforcé sur le nouveau HEAD PR #98 `da15f4adc37da7679984cbcae1778a39a6c1543e` : log du texte réel du dialogue, labels de boutons, nombre Add/champs; blocage explicite Cookie/Authorization/Proxy-Authorization. Le job duplicatif de CI a été retiré; le workflow live dédié est seul runner. Le nouveau run [49264346536](https://github.com/takatakca/pppmtl/actions/runs/49264346536) et CI [49264346550](https://github.com/takatakca/pppmtl/actions/runs/49264346550) sont en cours.
+- PR #98 reste OPEN/DRAFT/UNMERGED; aucun clic Add, aucun panier modifié, aucune commande/paiement.
+
+### Release et Coolify
+- P0 main attempt46 : 10/10 GET200, mais runtime `ae555f...` ≠ main `97c65d2...`; deux erreurs SHA.
+- Runtime→main compare : 20 commits / sept fichiers docs-only, aucun delta app source.
+- Catalogue attempt6 : 16/16 GET200, 10 fixtures pass, 173/174; Noël mobile-only.
+- Coolify fallback [49264072240](https://github.com/takatakca/pppmtl/actions/runs/49264072240) SKIPPED par son gate; aucun POST, aucun restart et aucun 503 observé par ce workflow. Les tâches de code/tests ne se sont pas arrêtées à ce statut.
+- PR #97 docs head `2fcabb2379c1b18261298158326d97ae7ca9daf2` CI [49263951933](https://github.com/takatakca/pppmtl/actions/runs/49263951933) SUCCESS 2/2; six fichiers du cycle 11 relus.
+
+### Portes restantes
+Propriétaire PPP : décision Noël, claims SEO, faits des succursales, SHA de release et rollback. Opérateur Coolify : snapshot read-only expurgé et preuves DB/RLS/backup/restore/outbox/webhook/print/SMTP. Admin GitHub : protection main et required checks. Production 0/6.
+
+---
+
 ## PPP — cycle 11 handoff — 14 décembre 2026, 05:20 HNE
 
 
