@@ -227,3 +227,30 @@ No merge, deployment, production change, restart, Coolify mutation, Clover/menu 
 ### Limites maintenues
 
 Le code applicatif public est dans une lignée identique à main pour le différentiel comparé, mais le SHA Git complet en production ne correspond pas au main attendu. Cela reste un écart de release non résolu, pas une preuve d'outage ni une autorisation de déploiement.
+
+
+## Reprise PPP — cycle 2, 14 décembre 2026, 03 h 25 HNE
+
+### Candidat applicatif et QA indépendante
+
+- PR [#96](https://github.com/takatakca/pppmtl/pull/96) toujours OPEN / DRAFT / UNMERGED / mergeable=true; HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`. Comparaison avec le main actuel `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`: 6 ahead / 0 behind, 23 chemins applicatifs/tests. Aucune fusion ou publication.
+- CI exacte [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2. Job général: build Nitro, TypeScript, lint, 46 fichiers testés / 4 ignorés, 351 tests passés / 34 ignorés. Job PostgreSQL: schéma, migrations, rôle limité, lecture READ ONLY de readiness, isolation tenant/atomicité/worker, 34 tests éphémères réussis.
+- QA navigateur exacte [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239), job `151463624005`, SUCCESS. Journal brut: checkout du SHA candidat exact, serveur local/loopback seulement, EN/FR/ES desktop/mobile, 72/72 PASS, 108 hero labels / 0 gaps; paniers synthétiques, appels externes bloqués, checkout mutation=0. P0 candidat [49233774184](https://github.com/takatakca/pppmtl/actions/runs/49233774184) SKIPPED: aucun contrôle LIVE candidat.
+- Reviews GitHub formelles de #96: tableau vide. Le commentaire [#7691295056](https://github.com/takatakca/pppmtl/pull/96#issuecomment-7691295056) reste à arbitrer: promesse SEO « loyal customer base » / « digital-first ordering ecosystem » non validée par une assertion de méta-description/OG; approbation éditoriale propriétaire requise. Aucune réécriture automatique.
+
+### Catalogue public, divergence à ne pas masquer
+
+- Audit [49210563517, attempt 4](https://github.com/takatakca/pppmtl/actions/runs/49210563517/attempts/4), job `151457857611`, FAILED sur la parité (et non sur HTTP): les deux domaines répondent HTTP 200. Pour chaque hôte: Clover 195 items / 18 catégories / 226 groupes, attendu 173; mobile 174 items / 17 catégories; exact parity 173/174=false. `service-traiteur-noel`: `live_offer=False`, `mobile_offer=True`; erreurs exactes `pppmtl.com:unexpected_offer:service-traiteur-noel` et `www.pppmtl.com:unexpected_offer:service-traiteur-noel`.
+- Le snapshot `src/data/clover/inventory.snapshot.json` du candidat est SHA `7977e809d75be81bcdc588781771c37b635007fa`; celui de main est SHA `ca8e5cf07def33f052bf3abc224219a24e36b029`. Recherche exacte du slug dans les deux snapshots: zéro occurrence. Le test navigateur de page de détail ne prouve donc pas la vente Clover de l'article; aucune mapping/activation/retire n'a été faite.
+- Décision restante au propriétaire: retirer l'offre mobile jusqu'à mapping vendable Clover, ou approuver l'entrée Clover exacte (catégorie, prix, modificateurs) avant toute modification.
+
+### CI de la PR documentaire #97 — exact HEAD
+
+- La branche documentaire #97 est au HEAD `82a815e456603304142be622a1b46c617a5feb31`. CI push [49243562734](https://github.com/takatakca/pppmtl/actions/runs/49243562734) terminée SUCCESS 2/2; jobs `151495994538` et `151495994803` et toutes les étapes terminés success. P0 documentaire [49243562648](https://github.com/takatakca/pppmtl/actions/runs/49243562648) SKIPPED, attendu pour une PR docs-only.
+- Read-back du code des workflows: `.github/workflows/ci.yml` se déclenche sur push main et pull_request vers main; il ne définit pas d'exception paths-ignore pour les notes. Le run exact 49243562734 a finalement été retrouvé via check-suites/check-runs et suivi jusqu'à conclusion.
+
+### Accès, correction de continuité et garde-fous
+
+- Vérification Plugin Management fraîche dans cette session: Google Drive = `status=DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`. Aucun outil Drive disponible, donc aucune lecture/écriture/synchronisation Drive possible. La ligne antérieure de ce handoff indiquant un accès Drive positif est non reproductible à cette session; retenir le statut frais et demander à l'administrateur Workspace de rétablir l'accès. Ne pas prétendre à une synchronisation.
+- GitHub GET `/branches/main/protection` retourne exactement HTTP 403 `Resource not accessible by integration`; les notes antérieures rapportent main non protégée, mais cette intégration ne peut pas revalider l'objet protection maintenant.
+- Aucun email, achat, commande, paiement, refund, print, reset, secret, DNS, merge, deploy, restart ou écriture production.

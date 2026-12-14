@@ -1,3 +1,21 @@
+## PPP — file d'actions, état cycle 2 — 14 décembre 2026, 03:25 HNE
+
+- [x] Vérifier main exact `97c65d2e821c1a2b92012da0aa7b48d7afa78c63` + CI 49232512427: SUCCESS 2/2.
+- [x] Lire les logs exact-head PR #96: CI 49233774173 SUCCESS 2/2; QA locale 49233774239 SUCCESS 72/72 / 108 labels / 0 gaps / mutation=0.
+- [x] Lire le probe catalogue public 49210563517 attempt4: 195 Clover / 173 attendus / 174 mobile; Noël mobile-only; 173/174 sur les deux hôtes.
+- [x] Publier et relire note/canonical handoff/queue pour cycle 2; PR documentaire #97 exact HEAD `82a815e`, CI 49243562734 SUCCESS 2/2; P0 docs SKIPPED.
+- [ ] **Owner:** décider retrait temporaire de `service-traiteur-noel` mobile ou mapping Clover vendable exact (catégorie, prix, modificateurs). Ne pas changer sans approbation.
+- [ ] **Owner:** valider/rejeter les promesses SEO franchise signalées au commentaire #96/7691295056; ajouter assertion SSR meta + OG après décision. Aucun texte marketing sans approbation.
+- [ ] **Matt/owner:** fournir confirmation heures, prix, photos, canaux, store IDs et autoriser explicitement un SHA release/rollback avant toute fusion/publication.
+- [ ] **Coolify operator:** fournir un snapshot read-only expurgé de la ressource `r13hz1mmbi4eeoc6ssxbvxnv` (revision/image/digest/container/readiness/events/rollback et preuves DB/RLS/backup/outbox/webhook/printer/SMTP). Aucun accès opérateur ou artefact livré dans cette passe.
+- [ ] **Production readiness: 0/6:** PostgreSQL/RLS/backup-restore; Clover durable/Hosted Checkout; webhook signé HMAC/replay; refund autorisé historique; impression exactly-once/recovery; preuve SMTP accepted→delivered existante. Seulement des preuves préexistantes anonymisées/read-only sont recevables.
+- [ ] **Workspace admin:** Google Drive actuel `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; activer le connecteur puis copier/relire les notes. Aucune sync effectuée.
+- [ ] **GitHub admin:** GET branch protection renvoie 403 `Resource not accessible by integration`; les notes disent main non protégée mais état protection impossible à relire via intégration. Mettre main + required checks sous protection.
+- [ ] **Release gate:** P0 main attempt42 10/10 GET200 mais runtime `ae555f...` != main `97c65d2...`; fallback 49234797226 SKIPPED; pas de snapshot Coolify. Aucun déploiement sans autorisation et SHA/rollback prouvés.
+- [ ] **Guardrails:** aucun merge, deploy, production write, email, achat, commande, paiement, refund, print, reset, secret, DNS, merchant action ou PII.
+
+---
+
 ## PPP — actions après fleet pass 14 décembre 2026
 
 - [ ] **Owner — PR #96 review:** review exact SHA 9b93a2a91e051cff6f44335ff7c929648665abeb; reconcile PR REST 29-file diff vs current-main compare 23 paths (six doc-only paths); no merge until explicit authorization.

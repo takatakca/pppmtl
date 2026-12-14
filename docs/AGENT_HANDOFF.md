@@ -1,3 +1,17 @@
+## PPP — cycle 2 / relève mise à jour — 14 décembre 2026, 03:25 HNE
+
+**HOLD / NOT FINALIZED.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2. P0 attempt42 reste 10/10 GET200 mais les deux domaines servent runtime `ae555f102112fd0a69e0fa07660c889e158552e5`, pas main; seulement deux mismatches SHA. Fallback deploy [49234797226](https://github.com/takatakca/pppmtl/actions/runs/49234797226) SKIPPED; aucun snapshot natif Coolify.
+
+PR #96 candidate `9b93a2a...` OPEN/DRAFT/UNMERGED; CI 49233774173 SUCCESS 2/2, navigateur local exact 49233774239 SUCCESS 72/72; P0 candidat 49233774184 SKIPPED. Aucune review formelle; SEO à arbitrer (#7691295056). Catalogue public 173/174; `service-traiteur-noel` mobile-only et absent Clover vendable. Décision propriétaire obligatoire; aucune édition catalogue.
+
+PR #97 docs branch HEAD `82a815e456603304142be622a1b46c617a5feb31`; CI exacte 49243562734 SUCCESS 2/2; P0 docs 49243562648 SKIPPED. Notes cycle 2 publiées dans la note PPP et TASK_QUEUE, puis relues.
+
+**Correction accès Drive :** contrôle frais de cette session = `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchronisation. Une ligne antérieure de cette relève disait le contraire (accès temporaire positif); elle est obsolète pour cette session et ne remplace pas le statut du connecteur actuel. Workspace admin doit réactiver l'intégration avant synchronisation.
+
+**Next:** propriétaire — décision catalogue + validation SEO + approbation d'un SHA release; opérateur Coolify — snapshot strictement read-only et expurgé pour ressource `r13hz1mmbi4eeoc6ssxbvxnv`; Workspace admin — réactiver Drive; GitHub admin — activer protection main et checks requis. Les six preuves opérationnelles restent 0/6. Aucun merge/deploy/production write/email/order/payment/reset/secret/DNS.
+
+---
+
 ## PPP — fleet pass 14 décembre 2026, 02:25–02:45 EST
 
 **HOLD / NOT FINALIZED.** Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63 CI 49232512427 SUCCESS 2/2. PR #96 OPEN/DRAFT/UNMERGED head 9b93a2a91e051cff6f44335ff7c929648665abeb; CI 49233774173 SUCCESS 2/2; local browser QA 49233774239 SUCCESS 72/72; P0 candidate 49233774184 SKIPPED. PR REST reports 29 changed_files against stale base 825f71d; current main→head compare is 6 ahead/0 behind, 23 paths; six extra PR diff paths are documentation only. Reviews #96/#97 empty. Main protected=false/rulesets=[]; protection detail 403.
