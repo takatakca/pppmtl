@@ -1,3 +1,11 @@
+## PPP Pizzeria — état courant au 14 décembre 2026, 07 h 52 HNE
+
+**Production : PARTIEL / NON CERTIFIÉ.** Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; dernier runtime identifié `ae555f102112fd0a69e0fa07660c889e158552e5` (apex et www). Le probe P0 attempt47 donne 10/10 GET200 et health status ok mais 2/2 SHA mismatch. Le catalogue public reste 173/174 attendu; Noël est exposé côté mobile à $434.88; l'audit navigateur public est 12/48, les articles stale exposant encore Add. Aucun 503 n'a été observé par ces runs.
+
+Candidat #96 non fusionné, HEAD `a0e4e3f741692fb39efe1d66f2605ed359e37159`; corrections ItemSheet/availability/mobile/location/FR-EN-ES et descriptions franchise factuelles; exact CI 49290239482 + QA 49290239504 encore pending/queued au relevé. Deploy fallback Coolify 49277148669 SKIPPED; aucune preuve de déploiement natif. Production ops 0/6. Drive admin-disabled dans la session actuelle; aucune écriture Drive revendiquée. Détail : `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+
+---
+
 ## PPP — statut cycle 20 — 14 décembre 2026, 06:34 HNE
 
 **HOLD / NO-GO / NON FINALISÉ À 100 % LIVE.** PR #96 exact a823751 CI 2/2, 355 tests pass/34 skipped, mobile Node logic guards pass; native store.addLine fail-closed. Native iOS/Android bundle and exact-head integrated browser remain in progress. Public mobile catalog confirms Noël orderable=true $434.88 with checkout.onlineOrdering=true; runtime SHA ae555f != main 97c65d2; public browser 12/48. No Add click/POST/order/payment. Matt approval absent; no merge/deploy. Main protected=false; P0/Coolify skipped; production 0/6.
