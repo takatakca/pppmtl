@@ -223,7 +223,7 @@ describe("Sign in with TAKATAK", () => {
   it("does not follow a redirect from the authorization token endpoint", async () => {
     configure();
     const { location, flowCookie } = await start();
-    const calls: Array<{ url: string; init?: RequestInit }> = [];
+    const calls: Array<{ url: string; init: RequestInit | undefined }> = [];
     vi.stubGlobal("fetch", vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
       const target = String(url);
       calls.push({ url: target, init });
@@ -246,7 +246,7 @@ describe("Sign in with TAKATAK", () => {
     configure();
     const { location, flowCookie } = await start();
     const nonce = location.searchParams.get("nonce")!;
-    const calls: Array<{ url: string; init?: RequestInit }> = [];
+    const calls: Array<{ url: string; init: RequestInit | undefined }> = [];
     vi.stubGlobal("fetch", vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
       const target = String(url);
       calls.push({ url: target, init });
@@ -273,7 +273,7 @@ describe("Sign in with TAKATAK", () => {
     configure();
     const { location, flowCookie } = await start();
     const nonce = location.searchParams.get("nonce")!;
-    const calls: Array<{ url: string; init?: RequestInit }> = [];
+    const calls: Array<{ url: string; init: RequestInit | undefined }> = [];
     const token = await idToken({ nonce, email: null, name: null });
     vi.stubGlobal("fetch", vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
       const target = String(url);
