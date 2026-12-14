@@ -87,3 +87,8 @@ The first exact-head CI run 49206205490 on f3b055264409363fd03eedaf352934b678347
 The official PPP location page for Saint-Léonard links to an Uber Eats menu. Following the exact link resolves to `https://www.ubereats.com/ca/store/ppp-pizzeria-saint-leonard/Yn0J8I-0V_KOwWpxmErSZw`, titled PPP Pizzeria (Saint-Léonard), with address 5839 Rue Jean-Talon E, matching the PPP location registry. The marketplace page indicates delivery is unavailable until a delivery address is entered and exposes Pickup; therefore the URL is verified, but delivery availability is not universal or guaranteed.
 
 PR #91 now sets only `ordering.uberEats` for Saint-Léonard to that official URL. DoorDash and Skip remain null; no NDG marketplace destination is inherited. The location-ordering test asserts exactly one channel (`uber_eats`) and the exact URL. Commits: `6fad80b9ca484162df2cdaa144c00d87a5fe56fe` (registry) and `77c1fcb18f0e69a711329eda2e4d862704fcb16e` (test). Exact-head CI and browser QA are still outstanding. No marketplace order was placed and no merchant settings were changed.
+
+
+## Direct competitor benchmark
+
+Completed a public-source direct competitor benchmark of Pizza Pizza. Detailed findings and source links are in [the competitor analysis](2026-12-13-ppp-competitor-analysis.md). Key comparison: Pizza Pizza's app listings advertise saved identity/address, repeat orders, future ordering and delivery tracking; PPP's differentiators are its broad multi-concept menu and EN/FR/ES public site. PPP should prioritize truthful location/channel routing and catalogue availability, then prove durable order status before building repeat/future orders or loyalty. No price comparison, transaction, or competitor account access was performed.
