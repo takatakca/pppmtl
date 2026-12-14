@@ -1,3 +1,17 @@
+## PPP Pizzeria — état vérifié 2026-12-13 20:17 HNE
+
+**NON FINALISÉ.** Main 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2. Runtime public apex/www : [sonde GET-only 151324645200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151324645200), 10/10 HTTP 200, mais SHA servi ae555f102112fd0a69e0fa07660c889e158552e5 ≠ main; échecs du probe limités aux deux comparaisons SHA. Code applicatif runtime/main équivalent (3 commits docs-only), SHA Git exact main non servi.
+
+- PR #88 OPEN/DRAFT/UNMERGED, head 7c7ddeb67a328b00a54711225452eec24025d3c8, CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2; fix ItemSheet/cart/catalogue source-only, pas déployé. Déploiement workflow [49172594068](https://github.com/takatakca/pppmtl/actions/runs/49172594068) SKIPPED.
+- Dernier contrôle direct catalogue (18:38 HNE, pas renouvelé à 20:16) : Clover 195 articles/18 catégories/226 groupes; mobile 174 offres, 173/174 concordantes; Noël 434,88 $ absent du flux mais encore commandable; liens clean-water et cheesecake-chocolat-chips encore problématiques sur le runtime connu.
+- Exploitation métier : 0/6 preuves prod (PostgreSQL/RLS/backup-restore; commande/paiement Clover; webhook HMAC/idempotence; remboursement; impression/outbox/recovery; SMTP remis+reçu).
+- Blocage Coolify : snapshot read-only expurgé du resource r13hz1mmbi4eeoc6ssxbvxnv absent; Chrome context error. Main protected=false.
+- Concurrent direct analysé : Pizza Pizza. Différenciateurs : menu par adresse/succursale, delivery/pickup, suivi, repeat/favourites, adresses enregistrées, commandes futures, offres groupées et programme de fidélité en transition. Priorité PPP : fiabilité catalogue et exactitude par succursale avant marketing/loyalty.
+
+Voir docs/agent-notes/2026-12-13-ppp-finalization-chat.md et le ticket [#37](https://github.com/takatakca/pppmtl/issues/37).
+
+---
+
 ## OOEUF NDG — contrôle courant 13 décembre 2026, 16 h 07 HNE
 
 **NON FINALISÉ.** Main `9fc3c431329a32bbfb22d5232d475dbf0188150f`; CI exacte [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2. Compare à la dernière révision servie `ae555f102112fd0a69e0fa07660c889e158552e5` : 2 commits, 0 behind, 7 documents seulement, aucun fichier app/config/menu/migration.

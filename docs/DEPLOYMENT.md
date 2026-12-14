@@ -1,3 +1,13 @@
+## PPP — état publication 2026-12-13 20:17 HNE
+
+- Main 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2.
+- Sonde [48892512200 / job 151324645200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151324645200) : 10/10 GET HTTP 200 sur apex/www; les deux servent ae555f102112fd0a69e0fa07660c889e158552e5; le main attendu est 7cc84e276b8323e09517a9ecbb91cae1c931620d. Échec strict = deux comparaisons SHA seulement; compare Git montre 3 commits docs-only, aucun code app différent.
+- PR #88 head 7c7ddeb67a328b00a54711225452eec24025d3c8, CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2; DRAFT/UNMERGED. Déploiement [49172594068](https://github.com/takatakca/pppmtl/actions/runs/49172594068) SKIPPED. Aucun événement/log natif Coolify ni image/container vérifié.
+- Aucune fusion, aucun déploiement manuel/fallback, aucun restart. Ne pas déclencher la fusion #88 tant que la cible native, le snapshot opérateur et l'image de repli ne sont pas établis et que Matt n'a pas approuvé la séquence. Main protected=false.
+- Vérification détaillée et six gates 0/6 : docs/agent-notes/2026-12-13-ppp-finalization-chat.md.
+
+---
+
 ## OOEUF NDG — vérification de publication 13 décembre 2026, 16 h 07 HNE
 
 - `main` = `9fc3c431329a32bbfb22d5232d475dbf0188150f`; CI [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2.

@@ -1,3 +1,19 @@
+## PPP — reprise finalisation Chat — 2026-12-13 20:17 HNE
+
+**VERDICT : NON FINALISÉE à 100 %.** Reprise du dernier point Drive/GitHub du 13 décembre à 18 h 39 HNE; pas de travail dupliqué.
+
+- Main = 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2; branche non protégée (protected=false).
+- Sonde GET-only fraîche [48892512200 / job 151324645200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151324645200), 20:16:46–20:16:48 HNE : 10/10 HTTP 200 sur apex/www pour /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Les deux hôtes servent ae555f102112fd0a69e0fa07660c889e158552e5, pas le SHA main; deux échecs SHA uniquement, aucun GET en échec. Compare runtime→main : 3 commits docs-only, 0 behind, aucun code app différent.
+- PR [#88](https://github.com/takatakca/pppmtl/pull/88) OPEN/DRAFT/UNMERGED, head 7c7ddeb67a328b00a54711225452eec24025d3c8, CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2; compare main→head 7 ahead/1 behind. Correctif catalogue/ItemSheet testé, pas LIVE. Coolify deploy run [49172594068](https://github.com/takatakca/pppmtl/actions/runs/49172594068) SKIPPED.
+- Dernier catalogue direct connu 18:38 HNE : Clover 195/18/226; mobile 174 offres, 173/174 conformes; Noël 434,88 $ absent du flux mais encore commandable. Ce constat n'a pas été renouvelé par la sonde de 20:16.
+- Production métier 0/6 : PostgreSQL+RLS+backup/restore; commande/paiement Clover durable; webhook HMAC/idempotence; remboursement rapproché; impression cuisine exactly-once/recovery; SMTP livré et reçu.
+- Coolify resource r13hz1mmbi4eeoc6ssxbvxnv : snapshot read-only opérateur encore absent. Chrome : Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again.
+- Benchmark ajouté : Pizza Pizza — address-aware menu, delivery/pickup, order tracking, repeat order/favourites, saved addresses/future orders, bundles, loyalty transition; voir docs/agent-notes/2026-12-13-ppp-finalization-chat.md.
+
+**Prochaine action exacte :** obtenir le snapshot Coolify expurgé et la décision explicite de Matt pour la PR #88 et sa séquence de publication/retour arrière; ensuite seulement intégrer #88, exiger CI 2/2 + déploiement natif terminé au SHA exact, recontrôler catalogue/liens profonds sur les deux domaines, puis fermer chaque preuve métier 0/6. Aucun email.
+
+---
+
 ## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
 
 Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude

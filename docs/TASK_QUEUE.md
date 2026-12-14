@@ -1,3 +1,21 @@
+## PPP — tâches P0 ouvertes au 2026-12-13 20:17 HNE
+
+- [x] Relire notes GitHub (AGENTS/WORKLOG/AGENT_HANDOFF/PROJECT_STATUS/TASK_QUEUE/DEPLOYMENT/DECISIONS + issue #37) et notes Drive (fiche maître + journal technique).
+- [x] Vérifier main 7cc84e27 et CI 49164287741 SUCCESS 2/2.
+- [x] Rejouer la sonde anonyme GET-only : 10/10 HTTP 200; consigner que les deux seuls échecs sont le SHA servi ae555f10 différent du main 7cc84e27.
+- [x] Revoir PR #88 : DRAFT, CI 2/2, fix des liens périmés et disponibilité Noël; non publiée.
+- [x] Analyser Pizza Pizza et enregistrer les pistes de différenciation.
+- [ ] Matt : revue/autorisation explicite de PR #88 et de la séquence de fusion/publication/retour arrière.
+- [ ] Opérateur Coolify : snapshot read-only expurgé pour r13hz1mmbi4eeoc6ssxbvxnv : image/SHA/container/readiness/Deployment/Events/Logs, migrations/RLS, backup+restore, worker/outbox, statut webhook sans secret, imprimante, preuve SMTP.
+- [ ] Après approbation + snapshot : intégrer PR #88 seule; vérifier CI exacte 2/2, arbre testé, déploiement natif terminé au SHA complet; ne pas activer un fallback concurrent.
+- [ ] Après publication : deux domaines, 10/10 GET, SHA exact identique; vérifier /menu et /api/public/clover-menu et /api/mobile/v1/catalog, 173/173 conformes si le flux n'a pas changé; tester les deep links clean-water, cheesecake-chocolat-chips, service-traiteur-noel en FR/EN/ES sans ajout/commande; vérifier 7UP disponible sans commander.
+- [ ] Fermer les 6 preuves métier : PostgreSQL/RLS/backup-restore; Clover durable; webhook HMAC/idempotence; refund autorisé/rapproché; worker/outbox/print-once/recovery; SMTP livré+reçu via preuve préexistante ou sink non délivrant.
+- [ ] PR #85 privacy/Loi 25 : revue propriétaire et juridique; PR #79 voice : intégration et QA micro/mobile/accessibilité si confirmée dans le périmètre.
+
+Interdits respectés : aucun courriel, achat, commande, paiement, remboursement, mutation Clover, reset, déconnexion, secret/DNS, restart ou déploiement effectué.
+
+---
+
 ## OOEUF NDG — tâches P0 ouvertes (13 décembre 2026, 16 h 07 HNE)
 
 - [x] Relecture des notes GitHub OOEUF et état `main` `9fc3c431329a32bbfb22d5232d475dbf0188150f`.
