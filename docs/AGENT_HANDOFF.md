@@ -1237,3 +1237,11 @@ Main ba114fe2a96bc693c7dd4dc7c587f814301ee7b9; CI 48849900422 SUCCESS 2/2; Cooli
 Main 3dd745f3b813800a3e23fa98725b2e976d339e6d, CI 48881065739 SUCCESS 2/2; deploy Coolify 48881201732 / 48892628519 SKIPPED. PR #43 merged. Current strict proof [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200) exact main 3dd745f served on both apex/www, 10/10 GET200 incl /marques/ooeuf; PR #82 exact CI [48892512207] SUCCESS 2/2, remains DRAFT/UNMERGED. PR #80 CLOSED/UNMERGED superseded. PR #79/#45 unrelated drafts.
 
 Owner must decide shared footer / breakfast phone-only. Matt must verify Clover 6280, Uber canonical address/hours/prices/catalogue/pickup-delivery for uuid 6cbb374c-c3a2-5951-b88c-11142bd5121a and exact DoorDash store ID/address/hours (34525477 vs unverified 27870472). Keep Uber/DD live:false. Coolify operator supplies native read-only snapshot. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, no sync; Workspace admin must enable. GitHub admin checks main protection (protected=false; rulesets none). No purchases, orders, payments, refunds, PII, emails, merchant write, deploy or restart.
+
+## 13 décembre 2026 — Phase 2 : location-aware order entry (implementation branch)
+
+- Branch `fix/ppp-location-aware-order-entry-20261213`, based on main `7cc84e276b8323e09517a9ecbb91cae1c931620d`; no merge/deploy.
+- Homepage hero, mobile top-deal CTA and "Order PPP your way" now use the selected `RestaurantLocation` and `canOrder()`. Non-eligible locations are sent to location options/details, not the NDG direct checkout.
+- Marketplace destinations are filtered through `orderingChannelsForLocation()`; a location receives only explicitly configured URLs. Saint-Léonard currently has no configured marketplace URLs and must not inherit NDG's.
+- Unit tests cover NDG's configured channels and the absence of inherited channels for Saint-Léonard. Exact copy, implementation scope, QA matrix and remaining approvals: [Phase 2 note](agent-notes/2026-12-13-ppp-location-aware-order-entry.md).
+- Status: implementation committed on isolated branch; exact-head CI and interactive QA pending. Owner approval and redacted Coolify active revision/rollback evidence remain mandatory before release. No order/payment/refund/email/external send/purchase/secret/DNS/deploy/restart.
