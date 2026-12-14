@@ -281,9 +281,7 @@ describe("Sign in with TAKATAK", () => {
     expect(res.headers.get("location")).toBe("/checkout?signin=failed");
     const jwksCall = calls.find((call) => call.url === `${ISSUER}/.well-known/jwks.json`);
     expect(jwksCall?.init).toMatchObject({ redirect: "manual", cache: "no-store" });
-    expect(
-      calls.some((call) => call.url.startsWith("https://attacker.example/")),
-    ).toBe(false);
+    expect(calls.some((call) => call.url.startsWith("https://attacker.example/"))).toBe(false);
     expect(setCookies(res).has(SESSION_COOKIE)).toBe(false);
   });
 
@@ -320,9 +318,7 @@ describe("Sign in with TAKATAK", () => {
     expect(res.headers.get("location")).toBe("/checkout?signin=signed_in");
     const userinfoCall = calls.find((call) => call.url === `${ISSUER}/oauth/userinfo`);
     expect(userinfoCall?.init).toMatchObject({ redirect: "error", cache: "no-store" });
-    expect(
-      calls.some((call) => call.url.startsWith("https://attacker.example/")),
-    ).toBe(false);
+    expect(calls.some((call) => call.url.startsWith("https://attacker.example/"))).toBe(false);
     expect(setCookies(res).has(SESSION_COOKIE)).toBe(true);
   });
 
