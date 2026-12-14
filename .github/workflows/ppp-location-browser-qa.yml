@@ -13,14 +13,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      CANDIDATE_SHA: 2c7fa3c35ecc8e8eff9de9009ee7a2dc59a626e5
+      CANDIDATE_SHA: 8bdaabcd10658984c9cda13ca4c458b46df3afb0
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 2c7fa3c35ecc8e8eff9de9009ee7a2dc59a626e5
+          ref: 8bdaabcd10658984c9cda13ca4c458b46df3afb0
           path: candidate
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
@@ -30,7 +30,7 @@ jobs:
         working-directory: candidate
         env:
           NITRO_PRESET: node-server
-          SOURCE_COMMIT: 2c7fa3c35ecc8e8eff9de9009ee7a2dc59a626e5
+          SOURCE_COMMIT: 8bdaabcd10658984c9cda13ca4c458b46df3afb0
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"

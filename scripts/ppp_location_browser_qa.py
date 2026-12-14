@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect
 import ppp_candidate_browser_qa as harness
 
-harness.CANDIDATE = "2c7fa3c35ecc8e8eff9de9009ee7a2dc59a626e5"
+harness.CANDIDATE = "8bdaabcd10658984c9cda13ca4c458b46df3afb0"
 NDG = "loc-ndg-somerled"
 SL = "loc-saint-leonard"
 LOCATIONS = {
@@ -43,6 +43,7 @@ COPY = {
            "restaurant": "Datos del restaurante", "selector": "Elige una sucursal", "close": "Cerrar"},
 }
 LABEL_GAPS = []
+LABEL_CHECKS = 0
 
 def visit(page, path, lang):
     response = page.goto(harness.ORIGIN + path, wait_until="domcontentloaded")
@@ -58,6 +59,7 @@ def selected(page, location):
                            arg=location)
 
 def check_home(page, lang, location, report_label=False):
+    global LABEL_CHECKS
     words = COPY[lang]
     slug, name, _ = LOCATIONS[location]
     hero = page.locator("section").filter(has=page.locator(".cta-glow.cta-motion"))
@@ -74,7 +76,8 @@ def check_home(page, lang, location, report_label=False):
         expect(section.get_by_role("button", name=words["switch"], exact=True)).to_have_count(1)
     expect(section.locator('a[target="_blank"]')).to_have_count(len(MARKETS.get(location, ())))
     assert market_urls(section) == sorted(MARKETS.get(location, ())), "marketplace destinations differ"
-    if report_label and location != NDG:
+    if report_label:
+        LABEL_CHECKS += 1
         # The actual location picker must name the selected storefront, not the legacy NDG menu.
         picker = hero.locator("button").filter(has=page.locator("svg.lucide-map-pin"))
         expect(picker).to_have_count(1)
@@ -182,10 +185,10 @@ def run_case(browser, mode, lang, location):
         else:
             section.get_by_role("button", name=words["switch"], exact=True).click()
         choose_location(page, lang, target)
-        check_home(page, lang, target)
+        check_home(page, lang, target, report_label=True)
         page.reload(wait_until="domcontentloaded")
         selected(page, target)
-        check_home(page, lang, target)
+        check_home(page, lang, target, report_label=True)
         visit(page, "/order", lang)
         check_order(page, lang, target)
         harness.assert_cart_empty(page)
@@ -202,6 +205,6 @@ def run_case(browser, mode, lang, location):
 if __name__ == "__main__":
     harness.run_case = run_case
     status = harness.main()
-    print(f"HERO_LABEL_GAPS={len(LABEL_GAPS)} scope=local_candidate_only", flush=True)
+    print(f"HERO_LABEL_CHECKS={LABEL_CHECKS} HERO_LABEL_GAPS={len(LABEL_GAPS)} scope=local_candidate_only", flush=True)
     # Fail overall for a misleading selected-location label even if all route guards passed.
-    raise SystemExit(status or bool(LABEL_GAPS))
+    raise SystemExit(status or bool(LABEL_GAPS) or LABEL_CHECKS != 108)

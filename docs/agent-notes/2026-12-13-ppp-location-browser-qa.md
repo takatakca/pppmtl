@@ -5,3 +5,8 @@ Follow-up #37 and #91. Exact #91 head 2c7fa3c35ecc8e8eff9de9009ee7a2dc59a626e5, 
 Competitive reference: Pizza Pizza official location-dependent ordering https://www.pizzapizza.ca/store/653/delivery and official app https://apps.apple.com/ca/app/pizza-pizza/id425026119. A location selector that displays the old kitchen while applying a different store's guard is misleading. Test the displayed kitchen and local marketplace links as well as route fail-closed. No new price comparison, external checkout or account access.
 
 Owner approval and redacted Coolify rollback snapshot required before release; candidate tests are not LIVE proof. #88 and #91 must be evaluated together only after explicit authorization and fresh exact combined candidate QA, not assumed interchangeable.
+
+
+## First exact #91 run (23:00–23:01 HNE) and fix
+
+[Job 151384300143](https://github.com/takatakca/pppmtl/actions/runs/49209084851/job/151384300143) on 2c7fa3c35ecc8e8eff9de9009ee7a2dc59a626e5: core routes/marketplace/selection/persistence 36/36, but 30/30 non-NDG labels misleadingly displayed PPP NDG, final job FAIL. CI audit 49209084728 SUCCESS 2/2. Narrow existing #91 correction 8bdaabcd10658984c9cda13ca4c458b46df3afb0 uses selectedRestaurant.neighborhood in Hero picker, same source as eligibility; no code change beyond that one component. Retarget same harness to exact new #91 and check all six labels initially, after switching, and after refresh (108 label assertions). No release authorization. Production probe 49209084733/job151384300222 at 22:59:25–36 HNE: 16/16 HTTP 200, catalogue 173/174 each host, only Noël unexpected, stable ae555f10 ≠ main 7cc84e27.

@@ -1,6 +1,6 @@
 ## PPP — #91 independent browser acceptance
 
-Latest #37/Drive successor: #88 QA 24/24 already proved; #91 separate and not transferred. [Runbook location browser](agent-notes/2026-12-13-ppp-location-browser-qa.md): exact #91 head 2c7fa3c3, 36 isolated scenarios, marketplace/route/selection persistence and hero label. Runner outcome pending. Do not merge/deploy. Matt + Coolify rollback snapshot and 0/6 business evidence still gate release.
+Latest #37/Drive successor: #88 QA 24/24 already proved; #91 separate and not transferred. [Runbook location browser](agent-notes/2026-12-13-ppp-location-browser-qa.md): exact #91 head 2c7fa3c3, 36 isolated scenarios, marketplace/route/selection persistence and hero label. Prior exact runner core 36/36, hero label gap 30/30 non-NDG. #91 correction 8bdaabcd; re-pinned browser suite checks 108 labels. New runner result pending. Do not merge/deploy. Matt + Coolify rollback snapshot and 0/6 business evidence still gate release.
 
 ---
 
