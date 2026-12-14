@@ -1,3 +1,9 @@
+## Po Poulet — cycle 1 de continuité (14 décembre 2026, 03 h 26 HNE)
+
+**P0 NON FINALISÉ.** PR #45 reste OPEN/DRAFT/UNMERGED, tête vérifiée 592b89af1f404d7cf9aa4d09986a927be10efcea; CI exacte PR 49234678053 SUCCESS 2/2 et CI main 49232512427 SUCCESS 2/2. Compare main→branche : 36 ahead / 0 behind, 10 fichiers documentation seulement. Lecture publique du jour : homepage Po Poulet Saint-Léonard affiche aussi Po Poulet NDG et commande directe Somerled; pages NDG et Saint-Léonard portent le nom Bin Molle & Bin Dure; SL indique commande téléphonique. Source/tests main exigent Po Poulet SL seulement, sans Somerled ni DoorDash 27982486. Aucun SHA LIVE ni preuve Coolify natif; /healthz, /api/release et www non lisibles par le lecteur Web (limite de lecture, pas preuve de panne). Fallbacks Coolify et release probe SKIPPED. Drive exact : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Le tableau de coordination foodhubca#105 refuse les nouveaux commentaires (HTTP 403 : plus de 2 500 commentaires). Aucun changement de production ou marchand, aucun email.
+
+---
+
 ## OOEUF NDG — statut 14 décembre 2026 — 02 h 04 HNE
 
 **NON FINALISÉ — apex/www et source `main` ne sont pas réconciliés; SHA LIVE OOEUF non vérifié.**
