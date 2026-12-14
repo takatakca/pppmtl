@@ -3,7 +3,7 @@
 [PR #97](https://github.com/takatakca/pppmtl/pull/97) contient les notes de cette reprise; Draft, non fusionnée, non mergeable. Ne pas fusionner sans mise à niveau/revue de base.
 
 - [x] Vérifier main 97c65d et CI 49232512427 SUCCESS 2/2; runtime ae555f: 20 commits / 7 chemins docs seulement, zéro différence applicative; SHA exact non égal.
-- [x] P0 attempt40 : 10/10 GET 200, deux hôtes même SHA ae555f, contrôle exact SHA échoue.
+- [x] P0 attempt41 : 10/10 GET 200, les deux hôtes même SHA ae555f, expected main 97c65d2; échec seulement sur SHA.
 - [x] Catalogue #90 attempt4 : validateur 10/10 tests; Clover 195 items/18 catégories/226 groupes vs attendu 173; mobile 174/17; seul écart Noël inattendu (absent Clover, présent mobile sur apex/www).
 - [x] #96 CI 2/2 et QA navigateur 72/72 sur candidat local only; 108 hero labels / 0 gap; mutation=0; aucun checkout/achat soumis.
 - [ ] Matt : revue candidate #96 et autorisation explicite d'une révision exacte/plan réversible avant publication; confirmer Poutine Steak 7,56 $ vs 9,00 $, cheesecake entier 60,00 $ vs 66,58 $, quatre photos, heures et IDs/canaux.
