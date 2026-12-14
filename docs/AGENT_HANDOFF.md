@@ -1,3 +1,9 @@
+# PPP — dernier handoff angle C (14 décembre 2026)
+
+**NON FINALISÉ.** Handoff le plus récent : [note angle C](agent-notes/2026-12-14-ppp-angle-c-notes-ci-queue.md). Main vérifié `c7b0e57e6900cb9d60186d2e18b7bbec87a8164e`; CI exacte [49299355648](https://github.com/takatakca/pppmtl/actions/runs/49299355648) SUCCESS 2/2; diagnostic read-only [49299355553](https://github.com/takatakca/pppmtl/actions/runs/49299355553) SUCCESS. #97 diverged 109/28 et sans CI exact-head retrouvée; #98 CI verte mais navigateur LIVE [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) FAILURE; #99 CI [49274744070](https://github.com/takatakca/pppmtl/actions/runs/49274744070) SUCCESS mais Draft/non mergeable. Rapport LIVE du commentaire [#37/7700871637](https://github.com/takatakca/pppmtl/issues/37#issuecomment-7700871637) déjà couvert; ne pas relancer ses tests avant une publication autorisée. Drive désactivé dans cette session; aucune sync. Prochaine porte : snapshot Coolify strictement read-only, décision Matt sur SHA + rollback, puis seulement une publication approuvée et nouvelles sondes. Preuves prod 0/6. Aucun email/transaction/secret/deploy/restart.
+
+---
+
 ## GoogleAds — 14 décembre 2026
 
 Docs seulement : `docs/agent-notes/2026-12-14-googleads-saint-leonard.md`. Campagne Saint-Léonard prête et importée en pause. Correction 09:05 : pas d'écart. NDG 11–23 suit les consignes du propriétaire (seul PPP NDG est à 16–03) ; voir `docs/agent-notes/2026-12-14b-googleads-correction.md`. — Claude
