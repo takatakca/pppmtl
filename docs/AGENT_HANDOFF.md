@@ -1,3 +1,13 @@
+## PPP — mise à jour après QA navigateur candidate (13 décembre 2026, 22 h 13 HNE)
+
+- PR #90 OPEN/DRAFT/UNMERGED, head `33066825b43d5419df0d9b7f73059ea5fb15529d`; CI [49203632114](https://github.com/takatakca/pppmtl/actions/runs/49203632114) SUCCESS 2/2.
+- [QA Chromium isolée](https://github.com/takatakca/pppmtl/actions/runs/49203632071), job 151366684692 : **24/24 PASS** sur le SHA exact #88 `7c7ddeb67a328b00a54711225452eec24025d3c8`, 4 articles × EN/FR/ES × desktop/mobile. Loopback-only, réseau externe bloqué; aucune commande/transaction. Le sélecteur de langue n'est pas testé; ce n'est pas LIVE.
+- [Dernière sonde publique](https://github.com/takatakca/pppmtl/actions/runs/49203367808), job 151365850280 : 10/10 fixtures, 16/16 GET200, 173/174 exact par hôte; Noël absent Clover mais présent mobile. SHA servi ae555f10 stable et différent du main 7cc84e27.
+- PR #88 reste non publiée; Matt doit approuver explicitement la fusion/rollback et l'opérateur doit fournir le snapshot Coolify expurgé. Production 0/6. Supabase connecté Pro non autorisé; aucune requête DB.
+- CI exacte de ce checkpoint documentaire PR #89 [49203791993](https://github.com/takatakca/pppmtl/actions/runs/49203791993) SUCCESS 2/2 avant cet addendum.
+
+---
+
 ## PPP — relève actualisée du 13 décembre 2026, vers 21 h 58 HNE — NON FINALISÉE
 
 **Verdict : PPP n'est pas finalisée à 100 %.** Aucun chantier recommencé; PR #88 et PR #90 restent séparées.
