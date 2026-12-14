@@ -50,3 +50,19 @@ Les PR #92/#94/#95/#96 restent **OPEN / DRAFT / UNMERGED**. Elles ne sont pas fu
 ## Garde-fous maintenus
 
 Pas de merge, rebase, force-push, deploy, restart, fallback activation, DNS, secret, merchant write, test d'achat, commande, paiement, refund, client PII, email, reset ou disconnect. Les changements de notes de cette reprise restent sur une branche doc dédiée et une PR Draft; `main` et les branches source #92/#94/#95/#96 restent inchangées.
+
+
+---
+
+## Revalidation delta — 14 décembre 2026, 02 h 07 HNE
+
+Cette section remplace les statuts « en file » du checkpoint initial ci-dessus.
+
+- Main a avancé de 6e57d7b à 97c65d2. Le compare runtime ae555f102112fd0a69e0fa07660c889e158552e5 → ce HEAD est 20 commits ahead / 0 behind, avec seulement sept chemins documentaires (worklog, handoff, deployment, status, queue, audit OOEUF et note Google Ads). Aucun fichier applicatif n'est différent; le SHA complet du runtime reste différent de main.
+- Main HEAD 97c65d2 a sa CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) **IN_PROGRESS** au relevé; son fallback [49232518663](https://github.com/takatakca/pppmtl/actions/runs/49232518663) **SKIPPED**. Branch API: protected=false.
+- P0 [48892512200, tentative 40, job 151458057883](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/40) a résolu 78c65b10da3f31c2ccc5ab2888d1415f95bd284c comme SHA expected (main a avancé à 97c65d2 juste après). Il a refait 10/10 GET 200; apex et www servent le même SHA ae555f102112fd0a69e0fa07660c889e158552e5; la validation stricte échoue uniquement sur les deux comparaisons SHA. Pas de déploiement.
+- Probe catalogue [49210563517, tentative 4, job 151457857611](https://github.com/takatakca/pppmtl/actions/runs/49210563517/attempts/4) : 10 tests locaux du validateur SUCCESS; GET anonymes sur healthz, API Clover et API mobile. Résultat par domaine : Clover 195 items / 18 catégories / 226 groupes; attendu 173; catalogue mobile 174 produits / 17 catégories; parité 173/174. service-traiteur-noel est absent de Clover mais offert par le mobile sur apex et www. clean-water et cheesecake-chocolat-chips sont absents des deux offres; 7up présent des deux côtés. La sonde échoue uniquement sur l'offre mobile inattendue Noël, sur les deux hôtes. Les liens profonds vérifiés par ce script sont HTML-only; le navigateur hydrated est couvert par #96.
+- PR #96 garde ses résultats de candidat : CI 49231250124 SUCCESS 2/2; recette locale [49231250261](https://github.com/takatakca/pppmtl/actions/runs/49231250261) SUCCESS, BROWSER_QA_PASS=72/72, HERO_LABEL_CHECKS=108 / HERO_LABEL_GAPS=0; aucun checkout soumis, panier synthétique, mutation=0. Toutefois #92/#94/#95/#96 restent OPEN/DRAFT/UNMERGED et divergentes de main; comparer head→main requiert synchronisation/review, pas de fusion automatique.
+- Google Drive a été vérifié le 14 décembre : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Aucune lecture/écriture/synchronisation Drive.
+
+Le dossier opérationnel reste 0/6. Les actions attendues restent inchangées : opérateur Coolify fournit le snapshot strictement read-only expurgé; Matt confirme tarifs, photos, horaires, canaux et autorise explicitement une révision exacte; administrateur Workspace réactive Drive; administrateur GitHub active la protection de main et les checks. Aucun email/achat/commande/paiement/refund/PII, mutation de production, secret, DNS, déploiement ou redémarrage n'a été effectué.
