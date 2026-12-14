@@ -1,3 +1,14 @@
+## PPP — contrôle de publication 13 décembre 2026, 21 h 05 HNE
+
+- Main `7cc84e276b8323e09517a9ecbb91cae1c931620d`; CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2.
+- [Probe GET-only](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151342048174), tentative 36, 21:05:39–21:05:41 HNE : 10/10 HTTP 200 sur apex/www; les deux /healthz servent `ae555f102112fd0a69e0fa07660c889e158552e5`, pas main. Deux erreurs SHA, aucun GET en échec.
+- PR #88 head `7c7ddeb67a328b00a54711225452eec24025d3c8`, CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2, OPEN/DRAFT/UNMERGED. Correctif source-only; pas publié. Déploiement [49172594068](https://github.com/takatakca/pppmtl/actions/runs/49172594068) SKIPPED.
+- L'API /api/public/clover-menu et /api/mobile/v1/catalog n'a pas été revalidée dans cette passe; dernier relevé direct 18:38 HNE, historique seulement. Web reader ne peut ouvrir les endpoints JSON; le conteneur n'a pas résolu les domaines.
+- Ne pas déclencher une seconde voie de déploiement. Les notes antérieures exigent l'accord explicite de Matt et un snapshot opérateur Coolify avant fusion/publication. Main reste non protégée.
+- Aucun déploiement/restart manuel ou fallback, aucune transaction ni mutation marchand.
+
+---
+
 ## PPP — état publication 2026-12-13 20:17 HNE
 
 - Main 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2.
