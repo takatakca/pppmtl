@@ -19,12 +19,12 @@ export const Route = createFileRoute("/franchise")({
       {
         name: "description",
         content:
-          "Explore franchising with PPP Pizzeria — a proven multi-location kitchen system, loyal customer base and digital-first ordering ecosystem.",
+          "Explore PPP Pizzeria franchise opportunities. Review the restaurant concept, current locations and ordering options available at each location.",
       },
       { property: "og:title", content: "Franchise With PPP Pizzeria" },
       {
         property: "og:description",
-        content: "The brand, the food, the customer experience and the digital system behind PPP.",
+        content: "Discover the PPP Pizzeria restaurant concept, current locations and location-specific ordering options.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -39,23 +39,23 @@ const pillars = [
   {
     en: {
       t: "The brand",
-      d: "A distinct, red-forward identity people already recognize and crave.",
+      d: "A distinct red-forward identity across the PPP Pizzeria locations listed here.",
     },
-    fr: { t: "La marque", d: "Une identité rouge et distincte que les gens reconnaissent déjà." },
-    es: { t: "La marca", d: "Una identidad roja y distintiva que la gente ya reconoce." },
+    fr: { t: "La marque", d: "Une identité rouge et distincte dans les succursales PPP Pizzeria présentées ici." },
+    es: { t: "La marca", d: "Una identidad roja y distintiva en las sucursales PPP Pizzeria que se muestran aquí." },
   },
   {
     en: {
       t: "The food",
-      d: "Rotisserie chicken, pizza and poutine with a consistent, proven recipe system.",
+      d: "A menu featuring chicken, pizza and poutine; availability varies by location.",
     },
     fr: {
       t: "La nourriture",
-      d: "Poulet rôti, pizza et poutine avec un système de recettes éprouvé.",
+      d: "Un menu de poulet, pizza et poutine; la disponibilité varie selon la succursale.",
     },
     es: {
       t: "La comida",
-      d: "Pollo asado, pizza y poutine con un sistema de recetas probado.",
+      d: "Un menú de pollo, pizza y poutine; la disponibilidad varía según la sucursal.",
     },
   },
   {
@@ -89,29 +89,29 @@ const pillars = [
   {
     en: {
       t: "Support",
-      d: "Operational playbooks and a menu system built for multi-location consistency.",
+      d: "Restaurant and menu information for the locations listed on this site.",
     },
     fr: {
       t: "Soutien",
-      d: "Guides opérationnels et un système de menu pensé pour plusieurs emplacements.",
+      d: "Des renseignements sur le restaurant et le menu des succursales présentées sur ce site.",
     },
     es: {
       t: "Asistencia",
-      d: "Guías operativas y un sistema de menú diseñado para varias sucursales.",
+      d: "Información sobre el restaurante y el menú de las sucursales que aparecen en este sitio.",
     },
   },
   {
     en: {
       t: "Expansion",
-      d: "Already growing beyond a single neighbourhood, with more kitchens ahead.",
+      d: "See the locations listed as open, coming soon or part of the brand's history.",
     },
     fr: {
       t: "Expansion",
-      d: "Déjà en croissance au-delà d'un seul quartier, avec plus de cuisines à venir.",
+      d: "Consultez les succursales indiquées comme ouvertes, à venir ou faisant partie de l'historique de la marque.",
     },
     es: {
       t: "Expansión",
-      d: "En crecimiento más allá de un solo barrio, con más cocinas previstas.",
+      d: "Consulta las sucursales indicadas como abiertas, próximas o parte de la historia de la marca.",
     },
   },
 ];
@@ -141,9 +141,9 @@ function FranchisePage() {
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
               {t(
-                "A proven kitchen model, a brand people already crave, and an ordering ecosystem built for growth.",
-                "Un modèle de cuisine éprouvé, une marque déjà désirée et un écosystème de commande bâti pour la croissance.",
-                "Un modelo de cocina probado, una marca reconocida y un sistema de pedidos diseñado para crecer.",
+                "Explore PPP Pizzeria's restaurant concept, menu and the ordering options currently listed for each location.",
+                "Découvrez le concept de restaurant PPP Pizzeria, son menu et les options de commande actuellement indiquées pour chaque succursale.",
+                "Explora el concepto de restaurante PPP Pizzeria, su menú y las opciones de pedido que se indican actualmente para cada sucursal.",
               )}
             </p>
           </Reveal>
