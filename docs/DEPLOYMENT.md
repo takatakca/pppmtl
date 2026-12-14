@@ -1,3 +1,14 @@
+## OOEUF NDG — vérification de publication 13 décembre 2026 — 23 h 53 HNE
+
+- Main exact 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS.
+- PR #43 merged à e286613cc65871e35b99a457d80560435e9ace7a.
+- Compare depuis le dernier runtime exact ae555f102112fd0a69e0fa07660c889e158552e5 : 3 commits / 0 behind, sept fichiers docs-only; aucun delta applicatif. SHA Git complet du main actuel non attesté en production.
+- Dernière sonde runner anonyme GET-only [48892512200 attempt 31 / job 151239191942](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151239191942), 16:07:53–16:07:55 HNE : 10/10 GET 200, runtime ae555f sur apex et www; comparateur SHA exact-main en échec (2 hôtes). Aucun probe plus récent dans cette reprise. Lecture web /healthz inaccessible.
+- Page OOEUF snapshot crawlé hier : Clover CTA, footer PPP marketplace partagé et ambigu; Clover store 6280 non vérifiable JS-only. Uber/DD OOEUF restent live:false.
+- Coolify logs/events natifs et mapping image/container non inspectés. Aucun déploiement/restart/fallback.
+- Reset refusé par Matt le 13 décembre à 11:07 HNE. Aucun achat, commande, paiement, action marchande ou email.
+
+---
 ## OOEUF NDG — vérification de publication 13 décembre 2026, 16 h 07 HNE
 
 - `main` = `9fc3c431329a32bbfb22d5232d475dbf0188150f`; CI [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2.
