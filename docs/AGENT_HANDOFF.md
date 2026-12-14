@@ -1,3 +1,15 @@
+## PPP — current main + Coolify diagnostic checkpoint — 14 December 2026, 08:16 HNE
+
+Current main SHA 82214f34a0491590fec4139082927f15d5aa9605 (one safe workflow-only commit after app release merge e3681d5). App release PR96 merged, exact candidate CI 2/2 and local browser QA72/72; main CI on e368 49291586664 SUCCESS2/2. Last exact public compare 49291803262 expected e368 and served old ae555f on both; catalog still includes Noël orderable $434.88; live browser 12/48. Do not claim deployed.
+
+PR100 merged safe one-file config diagnostic. [Run 49294321379](https://github.com/takatakca/pppmtl/actions/runs/49294321379) queued; checks the fallback switch and two credential entries by presence only, prints no values, no deployment. Current main CI 49294321370 and exact-main recheck [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) queued. Native main workflow 49291586617 JS check pass; Android in progress/iOS queued.
+
+Eight Coolify fallback jobs for e368 were skipped; native Coolify app/dashboard not exposed to this chat. Browser requires originating browser context and there is no Coolify connector/plugin. Do not enable fallback blindly. Google Drive DISABLED_BY_ADMIN, no Drive write. Production ops 0/6. Full audit: agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md.
+
+Next: read runs 49294321379, 49294321370 and 49294472877. If live still stale, request a redacted authorized native Coolify mapping/events/log/image digest/rollback snapshot; do not change hosting or deployment secrets.
+
+---
+
 ## PPP — hard deployment gate, exact post-merge evidence — 14 December 2026, 08:07 HNE
 
 PR #96 merged normally to main at e3681d5881a2e3fa691f45988eda38ff341c79b9. Candidate exact CI 49290239482 SUCCESS 2/2; local integrated candidate QA 49290239504 SUCCESS 72/72. Main CI 49291586664 SUCCESS 2/2. Enhanced post-merge probe 49291803262 expected e368 but both public hosts served old ae555f102112fd0a69e0fa07660c889e158552e5; mobile catalogs still include Noël orderable at $434.88; live browser 12/48. Transport DNS/TLS/HTTP/robots/sitemap healthy. Eight Coolify fallback runs against e368 were SKIPPED; fallback condition requires PPPMTL_DEPLOY_VIA_ACTIONS=true and webhook/API token secrets. No native Coolify connector/browser/log/resource/rollback access here. Do NOT enable fallback blindly while native auto-deploy may be configured. Production gates 0/6, Drive admin-disabled. Full evidence in agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md. Next: obtain authorized native Coolify mapping/events/rollback, release once, then require exact SHA + catalogue clean + 48/48 browser.
