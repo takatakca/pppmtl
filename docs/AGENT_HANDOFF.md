@@ -1,3 +1,15 @@
+## PPP — definitive current-head evidence, 14 December 2026, 08:27 HNE
+
+Current main `3f86496e5b45fa9e58a41ec31c0eed409b904ea8` (app code unchanged from release merge e368). Main CI [49294376425](https://github.com/takatakca/pppmtl/actions/runs/49294376425): web quality/build SUCCESS; PostgreSQL tests successful, teardown finishing. PR98 audit CI [49294472933](https://github.com/takatakca/pppmtl/actions/runs/49294472933) SUCCESS2/2. Candidate native run [49290239492](https://github.com/takatakca/pppmtl/actions/runs/49290239492) SUCCESS all jobs, including Android APK/AAB and iOS simulator artifacts; no store submissions.
+
+Exact current-main live probe [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) confirms both public hosts still serve `ae555f102112fd0a69e0fa07660c889e158552e5`, not current main; both mobile catalogs still include Noël orderable $434.88; hydrated browser 12/48 (7UP positive control 12/12, stale Clean Water/Cheesecake/Noël fail all 36 cases). 200/healthy network + DNS/TLS/robots/sitemap do not establish app release.
+
+Safe diagnostic on exact main [49294375984](https://github.com/takatakca/pppmtl/actions/runs/49294375984) SUCCESS: `COOLIFY_FALLBACK_SWITCH=false_or_unset`, webhook secret missing, API-token secret missing; no secret values printed or deploy attempted. Native Coolify GitHub App status remains not exposed here (no connector or original browser context). No Coolify logs/resource mapping/image digest/rollback. Do not enable the webhook fallback blindly; README forbids double-trigger with native auto-deploy. This is hard external deployment/control blocker. Drive remains DISABLED_BY_ADMIN; production operational proofs 0/6. Detailed note: `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+
+Next: authorized hosting operator must inspect native Coolify read-only or configure exactly one fallback path via approved least-privilege secrets outside this chat; then deploy once and re-run exact SHA, catalogue and 48/48 hydrated browser. Separately gather six production operational proofs. No orders, payments, refunds, email, reset or merchant writes.
+
+---
+
 ## PPP — exact live blocker proven, 14 December 2026, 08:24 HNE
 
 Current main `3f86496e5b45fa9e58a41ec31c0eed409b904ea8`; delta from 822 diagnostic commit is documentation-only (WORKLOG, AGENT_HANDOFF, Google Ads note). App release is still merged at e3681d5, candidate exact CI 49290239482 SUCCESS2/2 and browser 49290239504 SUCCESS72/72 local only. Fresh exact-main PR98 run [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) resolved 3f but both production hosts serve ae555f; both mobile catalogs still include Noël orderable 434.88; live browser 12/48 (7UP positive control 12/12; Clean Water/Cheesecake/Noël stale Add persists; mutation=0).
