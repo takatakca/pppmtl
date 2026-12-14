@@ -1,32 +1,38 @@
-## OOEUF NDG — reprise de continuité 13 décembre 2026 — 23 h 53 HNE
+## OOEUF NDG — audit de cohérence domaine/source 14 décembre 2026 — 01 h 55 HNE
 
-**Verdict : NON FINALISÉ.** Reprise sans reset, exclusivement OOEUF NDG. Aucun achat, commande, paiement, remboursement, action marchande, déploiement, redémarrage, changement DNS/secret, déconnexion ou courriel.
+**Verdict : NON FINALISÉ — divergence publique importante, SHA LIVE du domaine OOEUF inconnu.** Contrôle en lecture seule. Aucun changement de code, PR, branche, configuration, déploiement, redémarrage, DNS, secret ou portail marchand. Aucun panier, commande, paiement, remboursement, courriel ou reset.
 
-### GitHub — état vérifié
-- PR [#43](https://github.com/takatakca/pppmtl/pull/43) CLOSED/MERGED, merge commit e286613cc65871e35b99a457d80560435e9ace7a.
-- HEAD exact de main, lu via refs/heads/main : 7cc84e276b8323e09517a9ecbb91cae1c931620d. CI exacte [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS, run 910.
-- Comparaison du runtime précédemment prouvé ae555f102112fd0a69e0fa07660c889e158552e5 vers main actuel : 3 commits ahead, 0 behind, exclusivement sept fichiers de documentation; aucun changement applicatif/configuration/menu/migration.
-- Dernière sonde anonyme GET-only [run 48892512200, attempt 31, job 151239191942](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151239191942), 16:07:53–16:07:55 HNE : 10/10 GET HTTP 200 sur apex/www, mais runtime ae555f... alors que main actuel est 7cc84e... . Échec uniquement sur le comparateur SHA (2 hôtes), pas sur les routes HTTP. Aucun probe plus récent obtenu dans cette reprise.
-- Lecture web directe de /healthz sur apex et www inaccessible. La fiche OOEUF publique a été ouverte, mais le résultat est un crawl indiqué yesterday : snapshot indexé, pas preuve HTTP/commit en temps réel.
+### GitHub — dépôt, fusion, CI et publication
+- Dépôt `takatakca/pppmtl`, branche `main`; HEAD exact lu via `refs/heads/main` : `825f71d220dd160d74e530db3515e0976e5a1be1`.
+- PR [#43](https://github.com/takatakca/pppmtl/pull/43) CLOSED/MERGED à `e286613cc65871e35b99a457d80560435e9ace7a`.
+- CI exacte du HEAD [49215634464](https://github.com/takatakca/pppmtl/actions/runs/49215634464) : SUCCESS 2/2. Jobs `151405515307` (PostgreSQL schema/tenant isolation) et `151405515798` (build, typecheck, lint, tests) completed/success.
+- Workflow de déploiement le plus récent observé sur ce HEAD : [49231360848](https://github.com/takatakca/pppmtl/actions/runs/49231360848), job `151455847491`, `skipped`. Un workflow SKIPPED ne prouve ni publication ni panne; aucun accès aux journaux Coolify natifs.
+- Main est non protégé (`protected=false`), API rulesets retourne `[]`. Aucune règle de protection n'a été modifiée.
+- Compare du dernier runtime précédemment prouvé `ae555f102112fd0a69e0fa07660c889e158552e5` vers main : 9 commits ahead, 0 behind, sept chemins documentaires seulement; aucun delta application/config/menu/migration. Dernière sonde publique connue du 13 décembre à 16:07 HNE, run `48892512200` attempt 31 / job `151239191942`, 10/10 GET 200 sur `pppmtl.com` et `www.pppmtl.com`, mais SHA servi `ae555f...` et non le main de l'époque. Cette sonde ne portait pas sur `ooeuf.ca`; aucune preuve de SHA de `ooeuf.ca` n'est disponible.
 
-### Page OOEUF NDG et canaux
-- Snapshot public consulté : NDG 6280 Av Somerled, H3X 2B6; heures 16:00–03:00; Big Matt 10,00 $; CTA principal Clover; dix plats déjeuner indiqués « Not in online ordering yet: call us to order them ».
-- Le footer Order partagé expose PPP Direct, Uber Eats, DoorDash et SkipTheDishes, mais les liens observés conduisent à PPP Pizzeria et ne certifient pas des canaux OOEUF.
-- La fiche Uber Eats indépendante OOEUFS EXPRESS NDG demeure incohérente (H4B 2V5, 16:30–03:15, Big Matt 12,00 $, livraison indisponible sans adresse); aucun lien fiable avec le store Clover 6280 n'est prouvé.
-- Clover 6280 est JS-only pour le lecteur web; menu dynamique et modificateurs non certifiés.
-- Uber Eats UUID 6cbb374c-c3a2-5951-b88c-11142bd5121a et DoorDash 34525477 restent live:false, couverts par le test de garde. DoorDash candidat 27870472 non attribué; ne pas substituer/activer.
+### Découverte P0 — le domaine officiel `ooeuf.ca` ne reflète pas clairement la source actuelle
+- [Accueil officiel OOEUF](https://ooeuf.ca/) consulté le 14 décembre : annonce 193 articles, cueillette/livraison, 17 catégories globales; boutons Uber Eats et DoorDash visibles; NDG et Saint-Léonard sont affichés à 11 h–23 h. [Page `/order`](https://ooeuf.ca/order) présente aussi 17 catégories et le catalogue général PPP, dont 16 desserts.
+- La source `main` attribue bien le domaine `ooeuf.ca` à OOEUF (`src/config/brands.ts`, `resolveBrandId` accepte le domaine exact). Le root route (`src/routes/index.tsx`) doit rendre `BrandStorePage` lorsque l'hôte est une marque non-PPP. `BrandStorePage` construit les sections depuis `brand.menu`; la configuration OOEUF comporte deux rails (6 burgers et 6 hot-dogs/poutines) et dix extras déjeuner explicitement hors Clover/appels téléphoniques. Ce contenu ne correspond pas à la page publique actuelle de 193 articles / 17 catégories.
+- La configuration source NDG indique `6280 Av Somerled, Montréal QC H3X 2B6`, heures `16:00–03:00` (commentaire de source : directive propriétaire 10–11 octobre, actualisée le 26 octobre). Le footer public de `ooeuf.ca` affiche au contraire `11:00–23:00` pour NDG et Saint-Léonard. La fiche publique [locations/ndg](https://ooeuf.ca/locations/ndg) et [locations/saint-leonard](https://ooeuf.ca/locations/saint-leonard) porte le titre `Bin Molle & Bin Dure`, même si le contenu principal dit OOEUF. La registry `src/config/locations.ts` de main porte `PPP Pizzeria — Notre-Dame-de-Grâce` pour la fiche NDG. Écart source/public; cause non déterminée.
+- Le `/order` public OOEUF affiche `Commander NDG`, 17 catégories et le menu partagé; le `src/routes/order.tsx` actuel porte un titre/meta `PPP Pizzeria NDG` et un H1 alimenté par `pppBusiness.shortLocationName`. Ne pas conclure, sans SHA runtime, que le contenu public provient de ce HEAD ou que la correspondance de domaine est correcte.
+- L'accueil OOEUF affiche Rewards « en préparation », aucun point accumulé/compabilisé, inscription indisponible; achat en ligne de cartes-cadeaux indisponible; aperçu d'application explicitement « contenu démo ». Ne pas présenter ces fonctions comme actives.
 
-### Blocages et prochaines actions
-1. Owner PPP/UX : décision écrite sur le footer Order partagé (masquer ou étiqueter comme canaux PPP Pizzeria) et confirmation que les dix déjeuners restent téléphone seulement.
-2. Matt / Clover : confirmation en lecture seule que store 6280 est bien OOEUF NDG et que menu/articles/modificateurs sont publiés.
-3. Matt / Uber Eats : confirmer UUID, point de vente, adresse canonique, heures, prix/catalogue et pickup/livraison; aucune adresse personnelle ni panier.
-4. Matt / DoorDash : établir dans le portail officiel si 34525477 est le store OOEUF NDG ou si 27870472 est un autre commerce; confirmer adresse/heures/état.
-5. Opérateur Coolify : snapshot horodaté, expurgé et strictement read-only de la ressource r13hz1mmbi4eeoc6ssxbvxnv (mapping, release, image/conteneur, readiness, événements/logs); aucun restart/deploy.
-6. Google Workspace admin : Google Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune connexion ni permission Allow once disponible dans cette session. Réactiver une voie autorisée, puis ajouter ce relevé au document OOEUF existant et faire un read-back — sans créer de doublon.
-7. GitHub admin : examiner la protection de main (protected=false, rulesets [] au dernier relevé); aucune modification de gouvernance effectuée.
-8. Exploitation PPP globale : 0/6 preuves de production (DB/RLS/backup-restore, Clover durable, webhook HMAC/idempotence, refund, impression/recovery, SMTP). Les tests CI temporaires ne prouvent pas la production.
+### Marchands — garde-fous confirmés
+- Dans `src/config/brands.ts`, Uber Eats UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash store `34525477` restent `live:false`; `src/lib/brand/__tests__/brands.test.ts` garde ces deux états.
+- [DoorDash store 34525477](https://www.doordash.com/fr-CA/store/34525477/) affiche explicitement `OOeuf n'est pas actif`. Le menu indexé et les modes Pickup/Delivery visibles ne contredisent pas l'avis d'inactivité. Aucun activation.
+- [Uber Eats O'OEUFS EXPRESS NDG](https://www.ubereats.com/ca-fr/store/ooeufs-express-ndg/bLs3TMOiWVG4jBEUK9USGg) indique `6280 Avenue Somerled, H4B 2V5`, heures `16:30–03:15`, Big Matt `12,00 $`, et `Livraison non disponible` avant saisie d'adresse; la FAQ indique que l'éligibilité dépend de l'adresse. Les valeurs diffèrent du site/source OOEUF (H3X 2B6, 16:00–03:00, Big Matt 10,00 $ sur la page marque PPP). Aucune adresse personnelle saisie, aucun pickup ni panier testé.
+- La page `/marques/ooeuf` sur `pppmtl.com` est une autre surface (sous-domaine PPP) et affiche le menu OOEUF limité + footer PPP; ses liens footer mènent à PPP Pizzeria et ne certifient pas OOEUF. Ne pas la confondre avec le domaine propre `ooeuf.ca`.
 
-**Reset explicitement refusé par Matt le 13 décembre à 11:07 HNE : interdit.** PR #88 catalogue Noël est distincte, hors périmètre OOEUF et ne doit pas être fusionnée dans cette passe. Maintenir NON FINALISÉ jusqu'aux preuves marchandes, décisions owner et attestations opérateur. Signature technique : ChatGPT GPT-6 pour TAKATAK; pas une signature légale de Matt.
+### Blocages et prochaine action exacte
+1. **Matt / owner** : confirmer que `ooeuf.ca` doit être servi par `takatakca/pppmtl`/`main`, puis approuver les faits autorisés à publier pour NDG (heures, catalogue 12 items + extras ou autre menu, adresse, Big Matt/prix) et l'identité des pages de succursale. Ne rien modifier avant cet arbitrage.
+2. **Opérateur Coolify** : fournir un relevé horodaté, strictement read-only et expurgé pour le domaine/resource OOEUF : mapping de `ooeuf.ca` et `www.ooeuf.ca`, app/conteneur/image/digest/commit réellement actifs, readiness et logs de déploiement. Alternative : GET `/healthz` anonymisé/autorisé sur les deux hôtes, avec statut, corps et SHA exact. Aucune relance/restart/deploy.
+3. **Matt / Clover** : confirmer en lecture seule que Clover store 6280 appartient à OOEUF NDG, son menu publié, articles et modificateurs, et expliquer l'écart de prix Big Matt.
+4. **Matt / Uber Eats** : confirmer l'UUID, marchand, adresse canonique, horaires, prix et catalogue; préciser pickup/livraison uniquement sur une preuve non personnelle autorisée. Ne saisir aucune adresse personnelle.
+5. **Matt / DoorDash** : store 34525477 est explicitement inactif; confirmer s'il doit rester masqué (recommandé jusqu'à preuve) ou fournir preuve marchande et autorisation distincte. Ne pas substituer 27870472.
+6. **Workspace admin** : Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune lecture/écriture/synchronisation possible. Après réactivation, mettre à jour le journal OOEUF existant et faire un read-back, sans créer de doublon.
+7. **GitHub admin** : examiner `main` non protégé / rulesets vides. Pas de changement effectué.
+
+**Aucune correction applicative ou publication effectuée** : le décalage public/source peut être dû à un runtime, mapping domaine ou configuration qui n'est pas identifié. Une correction aveugle pourrait modifier la boutique visible; elle reste bloquée sur les preuves ci-dessus. Maintenir OOEUF NDG **NON FINALISÉ**. Reset déjà refusé par Matt le 13 décembre 2026 à 11:07 HNE — interdit. Signature technique : ChatGPT GPT-6 pour TAKATAK, sans signature légale de Matt.
 
 ## OOEUF NDG — CONTINUITÉ / contrôle frais 13 décembre 2026 — 16 h 07 HNE (21:07 UTC)
 
