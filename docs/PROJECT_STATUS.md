@@ -1,3 +1,9 @@
+## PPP — statut cycle 9 / QA finale — 14 décembre 2026, 04:59:40 HNE
+
+**HOLD / NO-GO / NON FINALISÉ À 100 % LIVE.** PR #96 candidate 40bfd5d CI 49259533098 SUCCESS 2/2 and integrated browser QA 49259533019 SUCCESS 72/72, 108 labels / 0 gaps; local-only loopback, mutation=0. This does not prove LIVE publication. Main 97c65d2 remains unchanged; public P0 attempt46 10/10 GET200 but runtime ae555f ≠ main; runtime→main compare 20 commits / 7 docs-only paths, no application source diff. Catalogue attempt6 16/16 GET200 but 173/174, Noël mobile-only. PR #97 docs CI 49260446717 SUCCESS 2/2, P0 docs skipped. Coolify fallback 49258045817 skipped; no deploy POST, no observed 503 from workflow. Production 0/6; owner/operator gates remain.
+
+---
+
 ## PPP — statut cycle 9 — 14 décembre 2026, 04:56–04:57 HNE
 
 **HOLD / NO-GO / NON FINALISÉ à 100 % LIVE.** Main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63, protected=false. P0 attempt46 10/10 GET200 but runtime ae555f on both hosts, exact-main false (two SHA mismatches). Runtime→main Git compare 20 commits / 7 docs-only paths, no application source diff; strict exact SHA remains unproven. Catalogue attempt6 16/16 GET200, 173/174, Noël mobile-only. PR #96 candidate commit 40bfd5d added structural franchise SEO meta assertions; CI 49259533098 SUCCESS 2/2; browser QA 49259533019 pending. PR #97 remains docs-only, draft and unmerged. Coolify fallback 49258045817 skipped by workflow gate; no deploy call and no observed 503 in that workflow. Production 0/6. Owner and operator decisions/evidence remain required.

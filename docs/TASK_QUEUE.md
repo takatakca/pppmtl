@@ -1,3 +1,19 @@
+## PPP — file d'actions cycle 9 — résultat final — 14 décembre 2026, 04:59:40 HNE
+
+- [x] PR #96 SEO metadata structure checks added; exact CI 49259533098 SUCCESS 2/2.
+- [x] Browser QA exact-head 49259533019 SUCCESS 72/72; 108 hero labels / 0 gaps; desktop/mobile EN/FR/ES; loopback-only; mutation=0.
+- [x] P0 attempt46 10/10 GET200; runtime SHA mismatch only (two hosts serve ae555f, expected main 97c65d2).
+- [x] Catalogue attempt6 16/16 GET200; fixture tests 10/10; 173/174; Noël mobile-only.
+- [x] Runtime→main compare 20 commits / 7 docs-only files; no application source delta.
+- [ ] Matt / owner: Noël mapping decision, franchise SEO claims approval, store facts, exact release SHA + rollback authorization.
+- [ ] Coolify operator: redacted read-only active release/rollback + existing DB/RLS/backup/restore/outbox/webhook/print/SMTP proof.
+- [ ] GitHub admin: protect main and required checks.
+- [ ] Production 0/6 remains open.
+
+No merge, deploy, restart, order, payment, refund, email, purchase, reset, secret, DNS, logout or merchant write.
+
+---
+
 ## PPP — file d'actions cycle 9 — 14 décembre 2026, 04:56–04:57 HNE
 
 - [x] PR #96 : meta description / OG / canonical / og:url structure added to the six franchise browser cases; commit 40bfd5d; CI 49259533098 SUCCESS 2/2; browser QA 49259533019 pending at checkpoint.

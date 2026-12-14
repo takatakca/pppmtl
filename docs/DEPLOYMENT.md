@@ -1,3 +1,11 @@
+## PPP — release proof cycle 9 — QA candidate finale — 14 décembre 2026, 04:59:40 HNE
+
+PR #96 exact candidate `40bfd5d2126fcb571a15777477f0c572b0223872`: CI 49259533098 SUCCESS 2/2; browser QA 49259533019 SUCCESS 72/72, 108 hero labels / 0 gaps, six franchise metadata cases across desktop/mobile EN/FR/ES. Local-candidate-only, loopback network, mutation=0. This proves the candidate build and tests only, not publication.
+
+Production remains unchanged. P0 attempt46: 10/10 GET200, runtime ae555f not exact main 97c65d2. Runtime→main Git compare 20 commits / seven docs-only paths, no app source difference. Catalogue attempt6: 16/16 GET200, 173/174, service-traiteur-noel mobile-only. Coolify fallback 49258045817 SKIPPED by workflow gate; no deploy POST or restart. Production gates 0/6.
+
+---
+
 ## PPP — release proof cycle 9 — 14 décembre 2026, 04:56–04:57 HNE
 
 P0 attempt46: 10/10 anonymous GET200 apex/www, both serve ae555f102112fd0a69e0fa07660c889e158552e5 instead of expected main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; parity true, exact main false, two SHA-only failures, no deployment. Runtime→main compare: 20 commits, seven documentation-only paths, no application source diff. This explains the SHA difference at the Git source level but does not satisfy the strict exact-main release check.

@@ -1,3 +1,20 @@
+## PPP — cycle 9 QA read-back final — 14 décembre 2026, 04:59:40 HNE
+
+
+
+## Read-back final — QA intégrée exacte du nouveau candidat #96 — 14 décembre 2026, 04:59:40 HNE
+
+- PR #96 HEAD `40bfd5d2126fcb571a15777477f0c572b0223872`, OPEN/DRAFT/UNMERGED/mergeable=true. CI exacte [49259533098](https://github.com/takatakca/pppmtl/actions/runs/49259533098) COMPLETED/SUCCESS 2/2.
+- QA navigateur exacte [49259533019](https://github.com/takatakca/pppmtl/actions/runs/49259533019), job `151549701108` COMPLETED/SUCCESS : **BROWSER_QA_PASS=72/72**, `HERO_LABEL_CHECKS=108`, `HERO_LABEL_GAPS=0`, scope `local_candidate_only`. Six cas franchise desktop/mobile × EN/FR/ES passent le contrôle title/meta description/og:description/canonical/og:url, sans modifier le contenu marketing. 24 cas articles, 36 sélections de succursale, 6 panier/checkout; les six tests de checkout conservent l'article valide et retirent la ligne périmée, `mutation=0`, réseau loopback seul. Le navigateur n'a soumis aucune commande ni aucun checkout.
+- Le nouveau contrôle structurel ne vaut pas approbation des claims SEO. Le propriétaire doit toujours approuver/rejeter « loyal customer base » et « digital-first ordering ecosystem » avant toute réécriture ou release.
+- PR #96 reste Draft et non fusionnée. P0 candidat [49259533026](https://github.com/takatakca/pppmtl/actions/runs/49259533026) SKIPPED, non preuve LIVE.
+- PR #97 documentation : commit précédent `a137afb44e17670407261dc4ea9e2841b1695fdc`, CI exacte [49260446717](https://github.com/takatakca/pppmtl/actions/runs/49260446717) SUCCESS 2/2; P0 docs [49260446640](https://github.com/takatakca/pppmtl/actions/runs/49260446640) SKIPPED, attendu.
+- P0 public attempt46 reste 10/10 GET200 mais runtime `ae555f...` ≠ main `97c65d2...`; catalogue attempt6 reste 173/174 avec Noël mobile-only. Runtime→main compare 20 commits / 7 docs-only paths; code app main/runtime identique dans ce compare. Le candidat #96 n'est pas publié.
+- Coolify fallback [49258045817](https://github.com/takatakca/pppmtl/actions/runs/49258045817) SKIPPED par son gate; aucun webhook POST et aucun 503 observé par ce workflow. Aucun déploiement/restart.
+- Production reste **0/6**. Aucun merge, release, commande, paiement, remboursement, impression, email, achat, reset, secret, DNS, logout ou écriture marchande.
+
+---
+
 ## PPP — cycle 9 handoff — 14 décembre 2026, 04:56–04:57 HNE
 
 
