@@ -1,3 +1,15 @@
+## PPP — exact live blocker proven, 14 December 2026, 08:24 HNE
+
+Current main `3f86496e5b45fa9e58a41ec31c0eed409b904ea8`; delta from 822 diagnostic commit is documentation-only (WORKLOG, AGENT_HANDOFF, Google Ads note). App release is still merged at e3681d5, candidate exact CI 49290239482 SUCCESS2/2 and browser 49290239504 SUCCESS72/72 local only. Fresh exact-main PR98 run [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) resolved 3f but both production hosts serve ae555f; both mobile catalogs still include Noël orderable 434.88; live browser 12/48 (7UP positive control 12/12; Clean Water/Cheesecake/Noël stale Add persists; mutation=0).
+
+Safe fallback config diagnostic [49294321379](https://github.com/takatakca/pppmtl/actions/runs/49294321379) SUCCESS output: `COOLIFY_FALLBACK_SWITCH=false_or_unset`, webhook secret missing, API-token secret missing; no values printed. Eight prior Coolify fallback deploy runs skipped. Native Coolify app state remains inaccessible (no connector/action or original browser context); cannot prove or rule out native app. README requires exactly one path; do not force fallback while native route unknown. This is hard external deployment/control blocker, not DNS/503.
+
+Public transport healthy (A 209.145.49.63, www CNAME apex, HTTP307→HTTPS, TLS1.3 Let's Encrypt YR2 SAN-valid to Jan24 2027, robots/sitemap/health 200). Main CI for app SHA e368 SUCCESS 2/2; current latest-main CI 49294376425 pending; PR98 companion 49294472933 PostgreSQL job success, web-quality queued. Candidate Android APK/AAB build and artifact upload success; candidate iOS still in progress; no store submission. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Production operating proofs 0/6. Full state/evidence: `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+
+Next: authorized hosting/repository operator chooses/configures one deployment route and supplies redacted native Coolify mapping, latest deployment logs/events, image SHA/digest/readiness and rollback snapshot. After release require exact main SHA on apex/www, mobile catalogue 173/173 without stale IDs and browser 48/48; separately collect six production proofs.
+
+---
+
 ## PPP — current main + Coolify diagnostic checkpoint — 14 December 2026, 08:16 HNE
 
 Current main SHA 82214f34a0491590fec4139082927f15d5aa9605 (one safe workflow-only commit after app release merge e3681d5). App release PR96 merged, exact candidate CI 2/2 and local browser QA72/72; main CI on e368 49291586664 SUCCESS2/2. Last exact public compare 49291803262 expected e368 and served old ae555f on both; catalog still includes Noël orderable $434.88; live browser 12/48. Do not claim deployed.
