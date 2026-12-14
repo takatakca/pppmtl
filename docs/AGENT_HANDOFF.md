@@ -1245,3 +1245,13 @@ Owner must decide shared footer / breakfast phone-only. Matt must verify Clover 
 - Marketplace destinations are filtered through `orderingChannelsForLocation()`; a location receives only explicitly configured URLs. Saint-Léonard currently has no configured marketplace URLs and must not inherit NDG's.
 - Unit tests cover NDG's configured channels and the absence of inherited channels for Saint-Léonard. Exact copy, implementation scope, QA matrix and remaining approvals: [Phase 2 note](agent-notes/2026-12-13-ppp-location-aware-order-entry.md).
 - Status: implementation committed on isolated branch; exact-head CI and interactive QA pending. Owner approval and redacted Coolify active revision/rollback evidence remain mandatory before release. No order/payment/refund/email/external send/purchase/secret/DNS/deploy/restart.
+
+
+## PPP — handoff 13 décembre 2026, 22:40 HNE — PR #91 CI correction
+
+- Main remains `7cc84e276b8323e09517a9ecbb91cae1c931620d`; isolated branch `fix/ppp-location-aware-order-entry-20261213`, PR #91 OPEN/DRAFT/UNMERGED.
+- Exact-head CI run `49206205490` on prior head `f3b055264409363fd03eedaf352934b67834768e`: server build and TypeScript succeeded; lint failed on Prettier in `src/components/home/hero.tsx`, `src/routes/order.tsx`, and a real conditional-hook violation because `useMemo` was below the early return. PostgreSQL schema and tenant-isolation job succeeded.
+- Corrected hero destructuring format (commit `039134d17cafaf27c74555a0adc06e9117378a4d`) and moved the order route's `useMemo` above the early return + corrected Prettier expression (commit `8c912c304ec575c5c94356463aa852d1cdaefaf2`). Main unchanged.
+- Follow-up CI lookup for corrected commit returned no run for `pull_request` or `push`; do not claim a green exact-head CI. Browser QA is not run; browser connector reports originating browser context unavailable.
+- Next: obtain CI on corrected branch head; then browser QA NDG direct ordering and Saint-Léonard/closed/coming-soon direct and item deep links, EN/FR/ES, desktop/mobile, location persistence. Then repeat catalog/API checks on final candidate. Owner approval and redacted Coolify active revision/rollback snapshot remain mandatory before merge/deploy. Six real operational gates remain open.
+- No email, external send, purchase, order, payment, refund, merchant write, secret/DNS, merge, deploy or restart. inntime.ca and Délices d'Aden untouched.
