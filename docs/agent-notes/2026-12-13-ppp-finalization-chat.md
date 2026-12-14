@@ -135,3 +135,13 @@ PPP possède déjà un menu plus large et multilingue, une commande directe pick
 - Métadonnées d'organisation/projets seulement : une seule organisation Supabase connectée, forfait `pro`; aucun projet distinct nommé PPP n'est listé.
 - Aucun `list_tables`, migration, SQL, lecture de données, création de projet, branche ou modification n'a été effectué. Le projet dashboard en région eu-west-1 n'a pas été inspecté au niveau données.
 - La règle de Matt est « Supabase gratuit seulement ». L'organisation Pro n'est donc pas une cible autorisée. Ne pas la solliciter davantage, ne pas créer de projet et ne pas engager de coût. Le contrôle DB/RLS/backup-restore reste non prouvé; obtenir un environnement gratuit autorisé ou un relevé PostgreSQL/Coolify read-only expurgé de l'opérateur.
+
+
+## Addendum — QA candidate #88 et état public après 22 h 11 HNE
+
+- [QA browser isolée](https://github.com/takatakca/pppmtl/actions/runs/49203632071), job 151366684692, sur candidat exact #88 `7c7ddeb67a328b00a54711225452eec24025d3c8` : **24/24 PASS**, quatre articles × EN/FR/ES × desktop/mobile. Chromium/Playwright, serveur candidat local, réseau loopback-only, requêtes externes bloquées. Dialogues hydratés, messages, sortie, Tab/Shift+Tab, Escape, URL, panier vide et témoin 7up inspecté sans clic. La locale provient d'une fixture/session synthétique : le sélecteur de langue et la locale au premier chargement ne sont pas testés. Candidat seulement, pas une preuve LIVE ni une certification d'accessibilité complète.
+- Tête PR #90 `33066825b43d5419df0d9b7f73059ea5fb15529d`; CI exacte [49203632114](https://github.com/takatakca/pppmtl/actions/runs/49203632114) SUCCESS 2/2, incluant PostgreSQL 16 et isolation tenant.
+- [Probe public le plus récent](https://github.com/takatakca/pppmtl/actions/runs/49203367808), job 151365850280, 22:11 HNE : 10/10 fixtures, 16/16 GET200 sur apex/www, 173/174 exact par hôte; Noël seul écart mobile/Clover. SHA servi stable `ae555f102112fd0a69e0fa07660c889e158552e5` et toujours différent de main `7cc84e276b8323e09517a9ecbb91cae1c931620d`.
+- PR #88 demeure OPEN/DRAFT/UNMERGED, non publiée. Publication conditionnée à l'approbation explicite de Matt et au snapshot Coolify/rollback expurgé. 0/6 preuves métier. QA production, sélecteur de langue, SHA exact et parité catalogue après publication restent à effectuer.
+- Supabase : seule organisation connectée au forfait Pro, aucun projet PPP distinct; métadonnées uniquement, aucune requête DB ni modification. Contrainte gratuite seulement respectée.
+- Le benchmark Pizza Pizza et l'observation actuelle du site PPP sont consignés dans l'addendum précédent. Aucune nouvelle modification applicative, aucun merge/deploy, commande, paiement, email ou envoi externe.
