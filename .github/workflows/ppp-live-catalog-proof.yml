@@ -1,0 +1,22 @@
+name: PPP live catalogue anonymous GET-only proof
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  catalogue-readonly:
+    if: github.head_ref == 'audit/ppp-live-catalog-parity-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test catalogue comparator with offline fixtures
+        run: python3 -m unittest discover -s scripts -p 'test_ppp_live_catalog_proof.py' -v
+      - name: Compare public Clover and mobile catalogues and GET deep links
+        run: python3 -u scripts/ppp_live_catalog_proof.py

@@ -1,3 +1,9 @@
+## PPP — catalogue acceptance probe (13 décembre 2026)
+
+Audit read-only séparé, priorité #88. Voir [procédure](agent-notes/2026-12-13-ppp-live-catalog-proof.md) et ticket #37. Tests/runner à vérifier; ne pas fusionner, ne pas déployer. La PR #88 reste intacte. 0/6 preuves métier.
+
+---
+
 ## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
 
 Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude
