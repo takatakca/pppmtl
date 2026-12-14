@@ -1,3 +1,22 @@
+## PPP — P0 successor finalization queue — 13 December 2026, 23:27 HNE
+
+- [x] Re-read canonical GitHub notes and latest Drive technical journal.
+- [x] Verify main `7cc84e276b8323e09517a9ecbb91cae1c931620d` and canonical candidate PR #92.
+- [x] Verify exact candidate CI 2/2 and combined acceptance: browser 78/78, 108/108 labels, 4/4 catalogue checks, 173/173 isolated parity.
+- [x] Run competitor check against Pizza Pizza official app/site; record only safe, identity/persistence-dependent feature gaps.
+- [x] Recheck production via anonymous GET-only runner: both hosts 16/16 GET HTTP 200; served SHA `ae555f102112fd0a69e0fa07660c889e158552e5`; catalogue 173/174, mobile-only `service-traiteur-noel` discrepancy. No publication.
+- [x] Record the successor checkpoint in Drive and GitHub documentation branch `docs/ppp-finalization-checkpoint-20261213-2325`.
+- [ ] **Matt / owner:** explicitly approve or decline publication of exact candidate SHA `5c3206dbd1df72c3c75a0d4749d833c7f88d71be`. No approval recorded yet.
+- [ ] **Coolify operator:** provide redacted read-only active image/revision/SHA, container readiness, volumes, backup and rollback snapshot for `r13hz1mmbi4eeoc6ssxbvxnv`. No restart/deploy required to provide evidence.
+- [ ] **After both release prerequisites:** authorized release only; then verify exact served SHA on apex + www, production catalogue 173/173, public browser behavior and rollback readiness.
+- [ ] **Production certification 0/6:** PostgreSQL migrations/RLS/runtime role + backup/restore; durable Clover order/payment; signed webhook/HMAC/idempotency/replay; authorized refund evidence; kitchen worker/outbox/printer exactly-once/recovery; existing redacted SMTP receipt-delivery proof.
+- [ ] **Owner/security lead P0:** decide repository restriction/classification and confidential-document exposure response. The repository tree was inspected by path metadata only; contents were not opened. No visibility/history/credential change was made.
+- [ ] **Future product improvements (deferred):** saved addresses, repeat order, future order and tracking only after durable identity/order/event infrastructure is certified.
+
+Keep PPP **NOT FINALIZED** until publication, fresh production proof and six operational gates are closed. Do not merge/deploy/restart or send email/customer communications in this checkpoint.
+
+---
+
 ## OOEUF NDG — tâches P0 ouvertes (13 décembre 2026, 16 h 07 HNE)
 
 - [x] Relecture des notes GitHub OOEUF et état `main` `9fc3c431329a32bbfb22d5232d475dbf0188150f`.
