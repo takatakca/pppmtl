@@ -51,9 +51,12 @@ jobs:
             if grep -q 'href="/privacy.html"' home.html; then ok "$host home HTTP $code has the footer link /privacy.html"; else ko "$host home HTTP $code has no /privacy.html link"; fi
             if grep -q "fonts.googleapis.com\|fonts.gstatic.com" home.html; then ko "$host home still references Google Fonts"; else ok "$host home has no Google Fonts reference"; fi
             found=0
-            for c in $(grep -o '/assets/[^"]*\.css' home.html | sort -u | head -5); do
-              get "https://$host$c" c.css >/dev/null
-              if grep -q "@font-face" c.css && grep -q "anton-latin-400" c.css; then found=1; echo "font-face found in $c"; fi
+            links=$(grep -oE '[^"'"'"' (]+\.css' home.html | sed 's#^https\?://[^/]*##' | grep '^/' | sort -u | head -8)
+            echo "stylesheets referenced: ${links:-none}"
+            for c in $links; do
+              code=$(get "https://$host$c" c.css)
+              echo "  $c HTTP $code, $(wc -c < c.css) bytes, font-face=$(grep -o '@font-face' c.css | wc -l), anton=$(grep -oi 'anton-latin-400[^)]*' c.css | head -1)"
+              if grep -q "@font-face" c.css && grep -qi "anton-latin-400" c.css; then found=1; fi
             done
             if [ "$found" = 1 ]; then ok "$host serves Anton from its own /assets"; else ko "$host self-hosted Anton not found in CSS"; fi
           done
