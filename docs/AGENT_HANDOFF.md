@@ -94,6 +94,7 @@ Détails : [réaudit PPP Saint-Léonard](agent-notes/2026-12-11-ppp-saint-leonar
 - Vérifié en production le 12 déc. vers 04 h 45 HNE (avant fusion) : sélecteur EN/FR/ES visible en haut et au pied de page, bulle « Help » en bas à droite vers /support, aucun lien Confidentialité au pied de page, aucune offre de bienvenue (aucun montant dans les notes).
 - Reste pour Matt : relire et approuver le texte, puis autoriser la fusion. Revue juridique formelle toujours ouverte (TASK_QUEUE P1 Loi 25). Polices Anton et Barlow désormais servies par le site (`@fontsource` 5.3.1, modèle BMBD) : plus aucun appel à Google Fonts; build local OK, aucune référence googleapis dans `.output`, typecheck OK. Suite recommandée sans décision de Matt : suggestions d'adresse et carte à la demande, enregistrement explicite des adresses avec retrait (modèle BMBD).
 
+- **Mise à jour du 14 décembre 2026, ~22 h 40 HNE (Claude, Écran 3) :** `main` `c7e740d` intégrée dans la branche par fusion, sans conflit ; date affichée de la politique corrigée au 14 décembre 2026 en FR/EN/ES (le texte a été précisé les 13 et 14 décembre par d'autres agents : ancres par langue, destinataires BMO et Twilio, données gardées par le navigateur, /data-deletion.html au plan du site). Reste : feu vert de Matt pour fusionner, puis contrôle en production des deux hôtes.
 ---
 
 ## PPP Saint-Léonard — relève actualisée (11 décembre 2026 — contrôle ~12 h 56 HNE)
