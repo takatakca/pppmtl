@@ -1,3 +1,57 @@
+## PPP — Angle D statut LIVE — 14 décembre 2026
+
+**NON FINALISÉ — NO-GO LIVE.** Main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`; source CI [49319083110](https://github.com/takatakca/pppmtl/actions/runs/49319083110) SUCCESS is not proof of production. GET-only #105 [49321482335](https://github.com/takatakca/pppmtl/actions/runs/49321482335) = 36/36 HTTP200 but both hosts still serve f370; main expects 9f1; deep/database fields absent. Browser proof #98 attempt3 = 48/48, mobile catalog 173 and Noel not orderable; separate public /menu still 174 entries with Noël $434.88 Add. Six production evidence gates = 0/6.
+
+PR #97/#98/#99/#85 remain OPEN/DRAFT/UNMERGED (PR #98 overall run failure from transport attempt1 despite browser attempt3 48/48). Issue #37 open, 276 comments; operator evidence at comment 7709759268 still shows f370 on apex/www. Coolify diagnostic fallback false/unset, fallback secrets missing, native App not exposed; deploy 49321783616 skipped. Main protected=false. Drive connector disabled/not available; no sync.
+
+Matt's next decision: confirm release target and the intended public treatment of Noël; authorize an operator-only read-only snapshot of existing native Coolify deployment state and rollback. No release/deploy/production write performed. Full detail: angle-D independent recheck note.
+## OOEUF NDG — statut 14 décembre 2026 — 02 h 04 HNE
+
+**NON FINALISÉ — apex/www et source `main` ne sont pas réconciliés; SHA LIVE OOEUF non vérifié.**
+
+- Main de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`. PR #43 merged à `e286613cc65871e35b99a457d80560435e9ace7a`. CI [49231981981](https://github.com/takatakca/pppmtl/actions/runs/49231981981) était PENDING; deploy workflow [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) SKIPPED. Branch `main` non protégée; rulesets `[]`.
+- Compare depuis le runtime précédemment prouvé `ae555f102112fd0a69e0fa07660c889e158552e5` : 18 commits ahead / 0 behind, sept fichiers Markdown seulement, aucun delta app/config/menu/migration. Le dernier probe 10/10 GET 200 (48892512200 attempt 31) concernait `pppmtl.com` et `www.pppmtl.com`, pas le domaine OOEUF.
+
+### Sites et source — divergence critique
+- Apex [ooeuf.ca](https://ooeuf.ca/) crawlé aujourd'hui : 193 articles / 17 catégories, CTA cueillette/livraison, Uber/DD, NDG + Saint-Léonard, heures affichées 11 h–23 h. Fiches locations titulées « Bin Molle & Bin Dure ». Rewards en préparation; points/inscription indisponibles; cartes-cadeaux sans achat online; aperçu app « contenu démo ».
+- [www.ooeuf.ca](https://www.ooeuf.ca/) crawlé il y a trois jours : site déjeuner Montréal-Nord + Saint-Léonard; locations 6241 boul. Léger H1G 6K8 et 5839 rue Jean-Talon E H1S 1M4; téléphone 514-458-4587 et WhatsApp 450-999-4999; aucun NDG/Somerled dans cette page.
+- Source main : `ooeuf.ca` est le domaine OOEUF; `resolveBrandId` retire `www.` et associe donc www et apex à la même marque. Source NDG : 6280 Av Somerled H3X 2B6, 16:00–03:00; BrandStorePage attend deux rails de marque + dix extras déjeuner à commander par téléphone. Route `/order` et registry `locations` contiennent encore PPP Pizzeria NDG. La sortie publique apex/www ne correspond pas clairement à la source; cause inconnue.
+- `/healthz` apex et www inaccessible au lecteur Web (non preuve d'outage); mapping, SHA, digest et logs Coolify non obtenus.
+
+### Canaux
+- Uber UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash `34525477` restent `live:false`; le test de garde les protège. DoorDash affiche « OOeuf n'est pas actif ». Uber affiche H4B 2V5 / 16:30–03:15 / Big Matt 12 $ / livraison non disponible avant adresse. Clover 6280 non certifié dynamiquement.
+- Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. Reset interdit (refus du 13 décembre, 11:07 HNE).
+
+Prochaine action : Matt arbitre le site OOEUF autorisé (menu, heures, points de vente, téléphone); opérateur fournit mapping/SHA/app en lecture seule; Matt confirme Clover et canaux dans portails. Ne rien publier ou activer avant ces preuves.
+
+---
+
+
+---
+## OOEUF NDG — contrôle courant 13 décembre 2026, 16 h 07 HNE
+
+**NON FINALISÉ.** Main `9fc3c431329a32bbfb22d5232d475dbf0188150f`; CI exacte [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2. Compare à la dernière révision servie `ae555f102112fd0a69e0fa07660c889e158552e5` : 2 commits, 0 behind, 7 documents seulement, aucun fichier app/config/menu/migration.
+
+Le runner anonyme [48892512200 attempt 31 / job 151239191942](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151239191942), collecte 16:07:53–16:07:55 HNE, obtient 10/10 GET HTTP 200 sur apex/www, même runtime SHA `ae555f10` sur les deux, mais attendu `9fc3c431`; échec du contrôle limité à deux comparaisons SHA (`MAIN_RELEASE_MATCHES_BOTH=False`, `failures=2`). Le code applicatif est identique par filiation docs-only; SHA exact du main non attesté. Coolify workflows SKIPPED, logs natifs manquants.
+
+Fiche OOEUF actuelle : Clover CTA, H3X 2B6 / 16–03, Big Matt 10 $, 10 déjeuners téléphone. Footer shared PPP links point to PPP Pizzeria, pas à OOEUF. Uber O'OEUFS EXPRESS NDG existe séparément mais H4B 2V5 / 16:30–03:15 / Big Matt 12 $ / Delivery unavailable sans adresse. Clover 6280 lecteur JS-only; DoorDash 34525477 / 27870472 non vérifiés. Uber et DD restent `live:false` avec test de garde.
+
+Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune lecture/écriture de cette passe. Matt a refusé le reset OOEUF à 11:07 HNE le 13 décembre; reset interdit. Six portes de production PPP encore 0/6. PR #88, problème catalogue Noël distinct, reste DRAFT/UNMERGED, CI 2/2.
+
+Détails : [audit OOEUF](agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+---
+## OOEUF NDG — relevé LIVE 12 décembre 2026 — 23 h 42 HNE (13 décembre 2026, 04:42 UTC)
+
+**CODE LIVE vérifié; commercial NON FINALISÉ.** `main` = `ae555f102112fd0a69e0fa07660c889e158552e5`. [CI exacte 49054987224](https://github.com/takatakca/pppmtl/actions/runs/49054987224) **SUCCESS 2/2**. [Preuve publique GET-only 48892512200 / attempt 25 / job 150924885930](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150924885930) : SHA attendu résolu dynamiquement, SHA identique servi sur apex et www; `/healthz`, `/orders`, `/support/order`, `/locations/saint-leonard` et `/marques/ooeuf` HTTP 200 sur les deux domaines (**10/10**). Marqueurs OOEUF, Big Matt et CTA Clover présents; zéro échec.
+
+Uber Eats UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash `34525477` restent `live:false`, avec test de garde. La page publique met Clover en CTA principal; dix déjeuners téléphone; footer global PPP Direct/Uber/DD/Skip ambigu. Décision owner (footer + déjeuners), validations Matt (Clover/Uber/DoorDash) et snapshot read-only Coolify encore requis.
+
+Drive : état courant du connecteur `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; commentaire #37 du 12 décembre 23:06 rapporte une synchronisation/read-back antérieure, non re-vérifiable depuis cette session. Main non protégée (`protected=false`, rulesets `[]`). Exploitation PPP : **0/6** preuves de production manquantes (DB/restore, Clover, webhook, refund, impression/recovery, SMTP).
+
+Détails : [audit OOEUF NDG](agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+---
 ## PPP Saint-Léonard — relevé (11 décembre 2026 — contrôle ~13 h 15 HNE)
 
 **NON FINALISÉ.** Main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`; CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2. Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED. Runner LIVE [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17) = 8/8 GET HTTP 200, SHA runtime `69cc436...`; compare au main = 5 commits docs-only / 0 behind / code applicatif inchangé. Exact SHA complet main non observé en production.

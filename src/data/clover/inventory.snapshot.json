@@ -3772,7 +3772,7 @@
    "description": "SERVICE TRAITEUR COMPLET 15 PERSONNE",
    "categoryIds": [],
    "modifierGroupIds": [],
-   "available": true
+   "available": false
   }
  ],
  "modifierGroups": [

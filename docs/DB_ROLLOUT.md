@@ -104,3 +104,29 @@ GRANT EXECUTE ON FUNCTION ppp.quarantine_expired_prints() TO ppp_app;
 A future migration that adds tables or functions must re-run the matching grants. Every query runs in `withPppTenantTransaction` with the tenant from `PPP_TENANT_ID` (default `pppmtl`). `src/lib/orders/__tests__/durable-orders.pg.test.ts` exercises the whole path as this role when `PPP_TEST_DATABASE_URL` is set.
 
 Manual review: `SELECT order_id, effect, state, attempts, last_error FROM ppp.fulfillment_outbox WHERE state = 'FAILED';` (run with `SELECT set_config('ppp.tenant_id','pppmtl',false);` first as `ppp_app`). A FAILED print means the ticket may or may not have printed: check the Clover order before reprinting by hand.
+
+
+## Operational read-only catalog preflight (12 December 2026)
+
+The catalog check in `db/ops/ppp-readonly-readiness.sql` is a **structural preflight**, not a production certificate. It starts a PostgreSQL `READ ONLY` transaction and queries **only** `pg_catalog` and `pg_policies`: schema/table existence, tenant RLS and FORCE RLS, tenant policy counts, the limited runtime role, and five expected order/payment/fulfillment function signatures. It never queries any customer order, payment, webhook payload, encrypted token or email.
+
+The operator must first identify the actual PPP PostgreSQL endpoint and use an already-authorized connection. Do not paste a connection string, password, service file, token or raw database output into chat or GitHub. From a trusted terminal where a **restricted, previously configured** psql connection is already available, run:
+
+```bash
+set -o pipefail
+psql -X -qAt -v ON_ERROR_STOP=1 -v app_role=ppp_app \
+  -f db/ops/ppp-readonly-readiness.sql |
+  node scripts/check-ppp-readonly-readiness.mjs
+```
+
+The validator fails closed if the four tables, their FORCE RLS and policy coverage, five functions or the role checks are absent. A passing output says `PPP_READONLY_SCHEMA_REPORT=PASS` and **explicitly** `PPP_PRODUCTION_CERTIFICATION=NOT_PROVED`. CI runs the same report as the synthetic `ppp_ci_role` on an ephemeral PostgreSQL 16 service, in addition to the existing tenant-isolation and concurrency tests. This tests the checker, **not** the real environment.
+
+**Evidence still separate and mandatory before going LIVE for customer payments:** actual PPP migration history and deployed runtime `DATABASE_URL` readiness; backup retention **and an already authorized successful restore test**; Clover merchant/payment reconciliation, real signed webhook idempotency and restart behavior, merchant refund, one physical kitchen print with recovery, and confirmed SMTP receipt delivery. This probe cannot certify any of those business events. No restore, webhook, payment, print, email, reset or secret entry should be triggered to generate evidence without its specific approval.
+
+### Runtime identity and permissions, catalog report v2
+
+Use the same command above with the documented PPP application login in a previously authorized connection. The login and effective role must both match the supplied application role. Reports omit the login name. The check uses a read-only transaction with a 10-second statement timeout and a 2-second lock timeout. Run this only against an identified PPP instance. No credentials or raw database output belong in a ticket.
+
+The v2 validator requires schema usage, usage of both identity sequences, SELECT/INSERT/UPDATE on the four expected tables, active forced RLS, and executable security-invoker functions. DELETE, TRUNCATE or TRIGGER on those tables fails the check. It compares the single ALL policy for each table with the PostgreSQL 16 representation of migrations 0001 and 0004. A different representation, custom policy or renamed sequence requires offline review. Do not change grants or policies solely to make the report pass. Earlier reports cannot satisfy v2.
+
+The result covers these catalog checks only. It cannot authenticate an instance, prove migration history, validate function bodies or demonstrate that application connections use the tested login. Capture a separate redacted record of the production deployment and a successful authorized restore. The existing business requirements above still apply.

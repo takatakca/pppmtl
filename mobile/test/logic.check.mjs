@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  checkoutTotals, defaultSelections, deliversTo, deliveryAddressLine, formatTime, groupMax, groupMin, isOpenAt,
+  canAddItemToCart, canQuickAdd, checkoutTotals, defaultSelections, deliversTo, deliveryAddressLine, formatTime, groupMax, groupMin, isOpenAt,
   missingGroups, money, postalCodeOf, searchItems, statusStep, toggleChoice, unitCents, validEmail, validPhone, randomHex,
 } from '../src/lib/logic.ts';
 
@@ -29,6 +29,19 @@ test('option rules', () => {
   assert.ok(Object.values(three).join(',').split(',').filter((v) => ['a', 'b', 'c'].includes(v)).length <= 2, 'max 2 extras');
   assert.equal(unitCents({ price: 12.99, modifierGroups: [size, extras] }, sel), 1299 + 400 + 150 + 100);
   assert.equal(unitCents({ price: null, modifierGroups: [] }, {}), null);
+});
+
+test('cart add guard accepts only items marked orderable by the loaded catalog', () => {
+  assert.equal(canAddItemToCart(undefined), false, 'missing catalog item is not addable');
+  assert.equal(canAddItemToCart({ orderable: false }), false, 'unavailable cached item is not addable');
+  assert.equal(canAddItemToCart({ orderable: true }), true, 'available positive control remains addable');
+});
+
+test('quick add refuses unavailable items and keeps the available positive control', () => {
+  assert.equal(canQuickAdd({ orderable: false, modifierGroups: [] }), false, 'stale items must never quick-add');
+  assert.equal(canQuickAdd({ orderable: true, modifierGroups: [] }), true, 'simple available items can quick-add');
+  assert.equal(canQuickAdd({ orderable: true, modifierGroups: [size] }), false, 'required options open the item sheet');
+  assert.equal(canQuickAdd({ orderable: true, modifierGroups: [extras] }), false, 'priced choices open the item sheet');
 });
 
 test('money, taxes and totals (Québec)', () => {

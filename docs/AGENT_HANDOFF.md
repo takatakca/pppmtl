@@ -1,3 +1,80 @@
+## GoogleAds — 14 décembre 2026, 18 h 50
+
+Docs seulement : `docs/agent-notes/2026-12-14c-googleads-relance-soir.md`. Campagne Saint-Léonard prête et en pause ; landing pages vérifiées. Blocage : compte Google Ads à créer par le propriétaire. — Claude
+
+---
+
+## PPP — Angle D recheck 14 décembre 2026 — NO-GO LIVE
+
+Main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`; CI [49319083110](https://github.com/takatakca/pppmtl/actions/runs/49319083110) green is source/ephemeral PostgreSQL CI only. Exact anonymous GET proof #105 [49321482335](https://github.com/takatakca/pppmtl/actions/runs/49321482335), 18 attempts × 2 hosts, HTTP 200 but both still serve runtime `f370132716fa21c76c6562586e5fc058877fc059`; `deep`/database absent; probe invalid; mutation=0/auth=0. Main contains new /healthz?deep=1 code but is not public runtime.
+
+PR #98 public hydrated attempt3 improves 48/48 and API mobile catalog 173, Noel non-orderable; however GET /menu still shows 174 and service traiteur Noel $434.88 + Add. PR #97/#98/#99/#85 remain open drafts; see angle-D note for per-head CI and exact compare results. #37 open, latest operator note still reports f370 on both hosts at 13:26 HNE. Coolify diagnostic shows fallback off/unset, fallback secrets absent, native app not exposed; deploy [49321783616](https://github.com/takatakca/pppmtl/actions/runs/49321783616) skipped. Production operations 0/6. Drive disabled by admin, no sync. Main protected=false.
+
+Next: Matt approves the candidate SHA / Noel public menu treatment and authorizes operator-only read-only snapshot of native Coolify mapping, deployed image/SHA, latest event/log, readiness/rollback. No promotion until owner/operator authorization. No email or production action.
+See `docs/agent-notes/2026-12-14-ppp-angle-d-independent-readonly-recheck.md`.
+## GoogleAds — 14 décembre 2026
+
+Docs seulement : `docs/agent-notes/2026-12-14-googleads-saint-leonard.md`. Campagne Saint-Léonard prête et importée en pause. Correction 09:05 : pas d'écart. NDG 11–23 suit les consignes du propriétaire (seul PPP NDG est à 16–03) ; voir `docs/agent-notes/2026-12-14b-googleads-correction.md`. — Claude
+
+---
+
+## OOEUF NDG — relève 14 décembre 2026 — 02 h 04 HNE
+
+**NON FINALISÉ — incohérence apex/www et source, SHA LIVE du domaine OOEUF inconnu.** Dépôt `takatakca/pppmtl`, HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI de ce HEAD [49231981981](https://github.com/takatakca/pppmtl/actions/runs/49231981981) était PENDING au contrôle. PR #43 est fusionnée à `e286613cc65871e35b99a457d80560435e9ace7a`. Dernier workflow Coolify sur ce HEAD [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) / job `151457813295` SKIPPED. SHA runtime OOEUF non prouvé.
+
+### Contradiction publique apex / www — P0
+- Apex [ooeuf.ca](https://ooeuf.ca/) crawlé aujourd'hui : 193 articles / 17 catégories, cueillette/livraison, Uber Eats/DoorDash, NDG + Saint-Léonard et heures affichées 11 h–23 h; fiches `/locations/*` titulées « Bin Molle & Bin Dure »; Rewards/points/inscription indisponibles, carte-cadeau sans achat en ligne, aperçu app marqué contenu démo.
+- [www.ooeuf.ca](https://www.ooeuf.ca/) est crawlé depuis trois jours et présente une ancienne vitrine déjeuner Montréal-Nord + Saint-Léonard : 6241 boul. Léger, H1G 6K8 et 5839 rue Jean-Talon E, H1S 1M4; téléphone +1 514-458-4587, WhatsApp +1 450-999-4999; ramassage Clover + livraison Uber/DoorDash. Aucun Somerled / NDG n'y est listé.
+- `src/config/brands.ts` associe `ooeuf.ca` à OOEUF et `resolveBrandId` retire le préfixe `www.` avant recherche du domaine : la source attend donc la même marque sur apex et www. Elle définit NDG 6280 Av Somerled H3X 2B6 / 16:00–03:00 et le menu de marque dédié (2 rails, 6 burgers, 6 hot-dogs/poutines, 10 extras déjeuner appel seulement). La route racine (`src/routes/index.tsx`) rend `BrandStorePage` pour ce domaine; public apex/www ne correspond pas à cette source dans les crawls examinés.
+- Source `src/routes/order.tsx` et registry `src/config/locations.ts` restent centrées sur PPP Pizzeria NDG, autre indice de routage partagé; `/order` apex OOEUF affiche 17 catégories généralistes et les pages `/locations/ndg` / `saint-leonard` ont le titre « Bin Molle & Bin Dure ». Cause exacte (runtime ancien, DNS/proxy, mapping Coolify ou autre) inconnue; ne rien changer à l'aveugle.
+
+### GitHub / LIVE
+- Main de base : `6e57d7bc9731f784998944eaf94e1c7755927d3f`. Compare depuis le dernier runtime prouvé `ae555f102112fd0a69e0fa07660c889e158552e5` : 18 commits ahead / 0 behind, 7 fichiers de documentation seulement; aucun delta app/config/menu/migration.
+- CI 49231981981 PENDING sur ce HEAD; dernier deploy workflow 49231987515 SKIPPED. Branch `main` non protégée (`protected=false`, rulesets `[]`). La dernière sonde runner connue 48892512200 attempt 31 / job 151239191942 a fait 10/10 GET 200 sur `pppmtl.com` et `www.pppmtl.com`, runtime `ae555f`; elle ne prouve rien sur `ooeuf.ca` et ne correspond pas au HEAD actuel.
+- `/healthz` de `ooeuf.ca` et `www.ooeuf.ca` inaccessible au lecteur Web; ce résultat n'est pas une preuve de panne. Aucun journal Coolify natif, SHA de conteneur ou digest fourni.
+
+### Marchands et garde-fous
+- Uber Eats UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash `34525477` restent `live:false` en source, test de garde présent. DoorDash 34525477 affiche « OOeuf n'est pas actif ». Uber O'OEUFS EXPRESS affiche H4B 2V5 / 16:30–03:15 / Big Matt 12 $ / Livraison non disponible avant saisie d'adresse; ne pas entrer d'adresse personnelle ni tester panier/pickup.
+- Clover 6280 : menu/modificateurs dynamiques non certifiés par le lecteur Web. Aucun achat, commande, paiement, modification marchand ou activation.
+- Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune lecture/écriture possible.
+
+### Actions externes exactes
+1. **Matt / owner** : confirmer quel contenu est la vitrine OOEUF autorisée; arbitrer adresse, heures, menu/prix NDG, présence/absence de Montréal-Nord, nom officiel des fiches et éventuelle ancienne marque déjeuner.
+2. **Opérateur Coolify/hébergement** : fournir un export expurgé, strictement read-only et horodaté du mapping `ooeuf.ca` + `www.ooeuf.ca`, ressource/app, image/digest/commit/conteneur actif, readiness, événements/logs. Alternative : GET `/healthz` autorisé sur les deux hôtes avec code HTTP, corps et SHA exact. Aucun restart/deploy/DNS.
+3. **Matt / Clover** : confirmer store 6280, menu et modificateurs publiés, prix Big Matt et rattachement OOEUF.
+4. **Matt / Uber Eats + DoorDash** : vérifier l'UUID et le store 34525477 dans les portails; DoorDash est affiché inactif, conserver `live:false` jusqu'à preuve et approbation distincte.
+5. **Workspace admin** : réactiver Google Drive; ensuite mettre à jour le journal OOEUF existant et faire read-back, sans doublon.
+
+Pas de correction code, PR, déploiement, redémarrage, secret, DNS, achat, commande, paiement, courriel ou reset. Reset refusé par Matt le 13 décembre 11:07 HNE — toujours interdit. Détail complet : `docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md`.
+
+
+---
+## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
+
+Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude
+
+---
+
+## PPP — 12 décembre 2026, 21 h 08 HNE — Contrôle des droits de la connexion
+
+Base de travail `b4739b348382f373aa20a86a5b08d054b58cb6c1`. [Contrôle public](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150877268420) réussi sur les deux hôtes. [Mesure complémentaire](https://github.com/takatakca/BMBD.CA/actions/runs/49054470031/job/150891028846) à 21 h 05–06 HNE, catalogue mobile 174 articles, 17 catégories, commande et carte annoncées actives, Interac désactivé. Flux Clover 503 sur le domaine nu et 200 sur www à sept secondes d'intervalle. Cause non déterminée.
+
+La version 2 du contrôle de métadonnées vérifie le rôle de la session et ses droits sur les objets utilisés par PPP. Le rapport exclut les données clients, le nom de connexion et les secrets. Voir [la procédure](DB_ROLLOUT.md). [PR 87](https://github.com/takatakca/pppmtl/pull/87), source SQL `e1c228b8a72b93c3ded5561dee42045420719e52`. [PostgreSQL 16 de test](https://github.com/takatakca/pppmtl/actions/runs/49054753371/job/150891977583) confirme les 4 tables, 5 fonctions et le rôle restreint. Les 7 tests du validateur et les 34 tests de persistance ont réussi. Le premier contrôle de formatage a signalé deux retours à la ligne, corrigés. CI finale et résultats suivants dans [le ticket 37](https://github.com/takatakca/pppmtl/issues/37). Les six preuves d'exploitation restent à obtenir de sources réelles autorisées. Aucun test de restauration, paiement, remboursement, envoi ou impression en production.
+
+Signé pour le journal technique — ChatGPT pour Taktak.
+
+## PPP — 12 décembre 2026 : diagnostic PostgreSQL non-mutant pour l'opérateur
+
+**Ne pas confondre preuve technique et attestation métier.** Les fichiers de ce dépôt fournissent désormais un contrôle **lecture seule de métadonnées** : `db/ops/ppp-readonly-readiness.sql`, `scripts/check-ppp-readonly-readiness.mjs` et ses tests. Le SQL ne lit que `pg_catalog`/`pg_policies` dans une transaction `READ ONLY` ; il vérifie les 4 tables PPP, RLS forcée et clauses des politiques tenant, 5 fonctions et les privilèges non-BYPASSRLS/non-SUPERUSER du rôle. La CI exécute ce contrôle comme `ppp_ci_role` sur PostgreSQL 16 **éphémère**. Voir le mode opérateur sûr dans `docs/DB_ROLLOUT.md`.
+
+- Statut public auparavant certifié : SHA `d74c00ab5cef257cd2d192489f2420eb656dfc99` sur `pppmtl.com` et `www.pppmtl.com` selon [sonde stricte 48892512200 tentative 9](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/9), 10/10 GET 200, CI [49012386076](https://github.com/takatakca/pppmtl/actions/runs/49012386076) PASS 2/2. Une nouvelle fusion **impose** un contrôle SHA LIVE à nouveau ; ne jamais inférer le déploiement de la seule CI.
+- **Production 0/6 non attestée :** (1) migrations/RLS/rôle de la vraie base + sauvegarde/restauration existante, (2) paiement/commande Clover durables, (3) webhook HMAC et idempotence/rejeu réels, (4) remboursement autorisé, (5) impression physique unique et recovery, (6) livraison SMTP réelle. Le préflight de catalogues ne vérifie aucun de ces événements externes.
+- Coolify `r13hz1mmbi4eeoc6ssxbvxnv` : le Browser connecté exige encore le contexte navigateur d'origine ; aucun accès opérateur natif n'est prouvé depuis ce chat. Ne pas toucher à des secrets, comptes, DNS, Clover ou données personnelles pour contourner cela.
+- **Prochaine étape :** relire le statut de [PR #86](https://github.com/takatakca/pppmtl/pull/86), la CI exacte du HEAD et la version publique ; puis utiliser le SQL **uniquement sur une connexion à la vraie base PPP préalablement autorisée**, expurger les preuves et distinguer le résultat structurel de la certification métier. Pour backup-restore, imprimante, remboursement et SMTP, recueillir des traces déjà existantes sans lancer d'événement payant ou d'envoi. Les arbitrages de prix/photos/canaux restent à Matt.
+- **Sûreté :** RESET INTERDIT sans oui explicite pour ce compte ; aucun mail, achat, déconnexion, code d'authentification, paiement, mot de passe, secret ou signature Matt. Signé dans le journal par ChatGPT GPT-6 pour TAKATAK, sans signature légale au nom de Matt.
+
+---
+
 ## PPP Saint-Léonard — revalidation LIVE (11 décembre 2026 — contrôle ~13 h 15 HNE)
 
 **NON FINALISÉ** — dernier main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`, CI [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2; fallback Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED, natif non attesté. Preuve runner [48720289924 attempt 17](https://github.com/takatakca/pppmtl/actions/runs/48720289924/attempts/17): apex/www 8/8 GET 200, /healthz status ok, SHA servi `69cc43609cc97f019706b49404b9c4889fc614f0`; compare runtime→main 5 commits docs-only / 0 behind, aucun delta applicatif. Le serveur sert le même code applicatif mais SHA Git complet ancien.

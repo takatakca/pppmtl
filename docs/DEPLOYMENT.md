@@ -1,3 +1,46 @@
+## PPP — Angle D release evidence — 14 décembre 2026
+
+**NO-GO LIVE.** Main `9f1b6d5c046d6e56387f2a853897f3706c01b54a` has CI [49319083110](https://github.com/takatakca/pppmtl/actions/runs/49319083110) SUCCESS, but no exact production promotion evidence. The latest deep-read-only probe #105 [49321482335](https://github.com/takatakca/pppmtl/actions/runs/49321482335) made 18 × GETs to apex/www; all 36 returned HTTP200 and all reported `f370132716fa21c76c6562586e5fc058877fc059`, not main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`. `deep` / database readiness fields absent; probe invalid; no mutation/auth.
+
+PR #98 current public hydrated attempt3 passed 48/48 and mobile catalog 173 with Noel not orderable; public SSR /menu still lists 174 products and Noël at $434.88 with Add. Thus partial live UI/catalog improvement on f370 is not full surface consistency or current-main proof.
+
+Deploy workflow latest [49321783616](https://github.com/takatakca/pppmtl/actions/runs/49321783616) SKIPPED. Diagnostic [49319083109](https://github.com/takatakca/pppmtl/actions/runs/49319083109): fallback switch false/unset; webhook and API token missing; native Coolify GitHub App not exposed to Actions. Do not enable the fallback or guess a deploy path. Require owner-approved target + operator read-only resource/mapping/branch/image SHA/digest/event/log/readiness/rollback snapshot first. No HTTP503 received in this pass.
+
+Six actual production attestations remain 0/6. Google Drive unavailable; nothing synced. Full recheck: `docs/agent-notes/2026-12-14-ppp-angle-d-independent-readonly-recheck.md`.
+
+## OOEUF NDG — publication / mapping domaine 14 décembre 2026 — 02 h 04 HNE
+
+- Main de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI `49231981981` PENDING; dernier deploy workflow [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) SKIPPED. Aucun deploy/restart ou accès Coolify natif.
+- Compare dernier runtime `ae555f102112fd0a69e0fa07660c889e158552e5` → main : 18 commits/0 behind, sept chemins documentaires seulement; aucun delta app. Sonde 10/10 GET 200 du 13 décembre concernait `pppmtl.com`/`www.pppmtl.com`, pas OOEUF.
+- Apex `ooeuf.ca` crawlé aujourd'hui : 193 articles / 17 catégories, NDG+SL, heures affichées 11–23, noms de location « Bin Molle & Bin Dure »; /order menu global; points Rewards non actifs, cartes-cadeaux sans achat online, app preview demo.
+- `www.ooeuf.ca` crawl daté de trois jours : page déjeuner Montréal-Nord+SL, 6241 Bd Léger H1G 6K8 et 5839 Jean-Talon E H1S 1M4; 514-458-4587 / WhatsApp 450-999-4999; aucun Somerled/NDG listé.
+- Source main mappe www et apex sur la même marque OOEUF (`resolveBrandId` retire www); source root BrandStorePage attend deux rails de menu marque + extras téléphoniques, NDG 16–03, alors `/order` et registry affichent encore PPP NDG. Public apex/www ne concorde pas clairement. Cause exacte et runtime SHA inconnus.
+- GET `/healthz` de l'apex et du www OOEUF inaccessible au lecteur Web; cette erreur de lecteur ne prouve pas l'indisponibilité. Opérateur doit fournir mapping + SHA/digest/logs redacted/read-only ou GET horodaté exact avant toute intervention.
+- Uber/DD OOEUF restent live:false; DoorDash 34525477 dit « OOeuf n'est pas actif ». Pas d'activation, d'adresse privée ou de panier.
+- Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. Aucun reset, email, achat, commande, paiement, merchant write, secret, DNS, deploy ou restart.
+
+
+---
+## OOEUF NDG — vérification de publication 13 décembre 2026, 16 h 07 HNE
+
+- `main` = `9fc3c431329a32bbfb22d5232d475dbf0188150f`; CI [49070587513](https://github.com/takatakca/pppmtl/actions/runs/49070587513) SUCCESS 2/2.
+- Preuve [job 151239191942 / run 48892512200 attempt 31](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151239191942) : 10/10 routes HTTP 200 sur apex/www à 16:07:53–16:07:55 HNE. `/healthz` renvoie `ae555f102112fd0a69e0fa07660c889e158552e5` sur les deux hôtes; main attendu `9fc3c431...`; hôtes égaux entre eux mais exact-main check false, deux erreurs SHA seulement.
+- Git compare ae555f→9fc3 est de 2 commits docs-only, aucun fichier app. La version applicative servie correspond donc au code applicatif actuel; **le SHA complet de main n'est pas servi**.
+- Déploiement Coolify runs `49117563526`, `49117914168`, `49118031604`, `49118188910` : SKIPPED. Runtime HTTP observé; native deployment state/events/logs non inspectés. Ne pas activer de fallback concurrent, ni redémarrer ou déployer manuellement.
+- Sonde anonyme GET-only, sans cookie/auth, contents read-only. Pas de POST, panier, achat, commande, paiement ou action marchande.
+- OOEUF route `/marques/ooeuf` HTTP 200 sur les deux domaines. Le CTA mène à Clover 6280 (web reader JS only); footer marketplace mène PPP Pizzeria plutôt qu'OOEUF. Uber direct OOEUFS EXPRESS listing a des différences d'adresse/heures/prix et requiert une adresse pour statuer sur delivery. Les deux liens OOEUF externes restent `live:false`.
+- Matt refuse le reset OOEUF (13 décembre 2026, 11:07 HNE). Aucun reset; cette règle est permanente dans la présente relève.
+
+---
+## OOEUF NDG — vérification de publication 12 décembre 2026 — 23 h 42 HNE (13 décembre 2026, 04:42 UTC)
+
+- Main exact : `ae555f102112fd0a69e0fa07660c889e158552e5`; CI [49054987224](https://github.com/takatakca/pppmtl/actions/runs/49054987224) SUCCESS 2/2.
+- Preuve runtime exacte : [run 48892512200 attempt 25 / job 150924885930](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150924885930). `git ls-remote` a résolu le main attendu; `/healthz` sur apex et www HTTP 200 avec le SHA exact; `/orders`, `/support/order`, `/locations/saint-leonard`, `/marques/ooeuf` HTTP 200 sur les deux domaines, 10/10. Marqueurs OOEUF/Big Matt/Clover présents, zéro échec.
+- Workflows Coolify `49055064479`, `49061335077` et `49061337471` : SKIPPED. La preuve HTTP établit la version publique réellement servie; elle ne fournit pas les événements/logs natifs Coolify ni l'image/conteneur actif de `r13hz1mmbi4eeoc6ssxbvxnv`. Opérateur : fournir le snapshot read-only expurgé; ne pas relancer ni redémarrer.
+- Sonde anonyme, GET-only, contents:read, checkout sans credentials persistants; aucune écriture marchand, cookie, authentification, POST, panier, checkout, commande ou paiement. Les SHA de release apex/www sont identiques; les hashes HTML diffèrent malgré leur taille identique, donc aucune identité octet pour octet du SSR n'est revendiquée.
+- Configuration OOEUF : Uber Eats UUID `6cbb374c-c3a2-5951-b88c-11142bd5121a` et DoorDash 34525477 restent masqués `live:false`. La page web publique expose Clover et le footer PPP partagé; décisions owner et preuves marchandes manquent. Production PPP demeure 0/6.
+
+---
 ## PPP Saint-Léonard — publication / health (11 décembre 2026 — contrôle ~13 h 15 HNE)
 
 - Main `9f1d13ee0dd2c5eec858c9514f2efdb0bc117601`; CI exacte [48845083102](https://github.com/takatakca/pppmtl/actions/runs/48845083102) SUCCESS 2/2. Workflow Coolify [48845187268](https://github.com/takatakca/pppmtl/actions/runs/48845187268) SKIPPED. Logs/events Coolify natifs et révision du conteneur non disponibles; aucune publication du dernier HEAD revendiquée.

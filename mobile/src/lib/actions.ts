@@ -2,7 +2,7 @@
 import { router } from 'expo-router';
 import { Linking } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
-import { defaultSelections, missingGroups } from './logic';
+import { canQuickAdd, defaultSelections } from './logic';
 import type { Item, Selections } from './types';
 import { colors } from './theme';
 
@@ -13,9 +13,7 @@ export function openItem(item: Item) {
 /** "+ Add": straight into the cart when nothing must be chosen, else the dish sheet. */
 export function quickAdd(item: Item, add: (itemId: string, q: number, s: Selections, n: string) => void) {
   const selections = defaultSelections(item.modifierGroups);
-  if (!item.orderable) return openItem(item);
-  if (item.modifierGroups.length && missingGroups(item.modifierGroups, selections).length) return openItem(item);
-  if (item.modifierGroups.some((g) => g.choices.some((c) => (c.priceDelta ?? 0) > 0))) return openItem(item);
+  if (!canQuickAdd(item)) return openItem(item);
   add(item.id, 1, selections, '');
 }
 

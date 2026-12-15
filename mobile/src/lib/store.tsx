@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { getLocales } from 'expo-localization';
 import { api } from './api';
 import { strings, type StringKey } from './i18n';
-import { keepKnownSelections, subtotalCents } from './logic';
+import { canAddItemToCart, keepKnownSelections, subtotalCents } from './logic';
 import { readJson, readSecret, writeJson, writeSecret, clearAll } from './storage';
 import type { Brand, CartLine, Catalog, Category, Item, Lang, OrderView, Receipt, Selections } from './types';
 
@@ -141,13 +141,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const tx = useCallback((text: { en: string; fr: string }) => (lang === 'en' ? text.en || text.fr : text.fr || text.en), [lang]);
 
   const addLine = useCallback((itemId: string, quantity: number, selections: Selections, notes: string) => {
+    if (!canAddItemToCart(index.items.get(itemId))) return;
     setCart((lines) => {
       const same = lines.find((l) => l.itemId === itemId && l.notes === notes && JSON.stringify(l.selections) === JSON.stringify(selections));
       if (same) return lines.map((l) => (l === same ? { ...l, quantity: Math.min(50, l.quantity + quantity) } : l));
       const lineId = `${itemId}:${Date.now().toString(36)}:${Math.random().toString(36).slice(2, 7)}`;
       return [...lines, { lineId, itemId, quantity, selections, notes }];
     });
-  }, []);
+  }, [index]);
   const updateLine = useCallback((lineId: string, patch: Partial<Omit<CartLine, 'lineId'>>) => {
     setCart((lines) => lines.map((l) => (l.lineId === lineId ? { ...l, ...patch, quantity: Math.max(1, Math.min(50, patch.quantity ?? l.quantity)) } : l)));
   }, []);
