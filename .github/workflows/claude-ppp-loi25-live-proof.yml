@@ -1,0 +1,61 @@
+name: PPP Loi 25 live proof (GET only)
+
+# Audit branch only, never merged. Anonymous GET requests against the public site.
+on:
+  push:
+    branches: [audit/claude-ppp-loi25-live-proof-20261215]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 300
+      - name: GET-only checks on pppmtl.com and www.pppmtl.com
+        shell: bash
+        run: |
+          set -uo pipefail
+          MERGE85=1879dba311b2e017ba7e862233d0cc989019c535
+          OFFICER="Pierre L$(printf '\xc3\xa9')vesque"
+          fail=0
+          ok()  { echo "PASS $*"; }
+          ko()  { echo "FAIL $*"; fail=1; }
+          get() { curl -sS --max-time 25 -A "pppmtl-loi25-proof/1.0" -o "$2" -w '%{http_code}' "$1"; }
+          for host in pppmtl.com www.pppmtl.com; do
+            echo "=== $host ($(date -u +%FT%TZ))"
+            code=$(get "https://$host/healthz" h.json)
+            sha=$(sed -n 's/.*"commit":"\([0-9a-f]\{40\}\)".*/\1/p' h.json)
+            echo "healthz HTTP $code commit=$sha"
+            if [ "$code" = 200 ] && git merge-base --is-ancestor "$MERGE85" "$sha" 2>/dev/null; then
+              ok "$host serves a commit that contains PR #85 ($MERGE85)"
+            else
+              ko "$host commit $sha does not contain PR #85"
+            fi
+            code=$(get "https://$host/privacy.html" p.html); n=$(grep -o "$OFFICER" p.html | wc -l)
+            if [ "$code" = 200 ] && [ "$n" -ge 3 ]; then ok "$host /privacy.html HTTP $code, officer named x$n"; else ko "$host /privacy.html HTTP $code, officer named x$n"; fi
+            for d in "14 d$(printf '\xc3\xa9')cembre 2026" "December 14, 2026" "14 de diciembre de 2026" 'id="es"'; do
+              if grep -q "$d" p.html; then ok "$host privacy contains: $d"; else ko "$host privacy missing: $d"; fi
+            done
+            code=$(get "https://$host/data-deletion.html" d.html); n=$(grep -o "$OFFICER" d.html | wc -l)
+            if [ "$code" = 200 ] && [ "$n" -ge 3 ] && grep -q 'id="es"' d.html; then ok "$host /data-deletion.html HTTP $code, officer x$n, ES section"; else ko "$host /data-deletion.html HTTP $code, officer x$n"; fi
+            code=$(get "https://$host/sitemap.xml" s.xml)
+            if grep -q "/privacy.html" s.xml && grep -q "/data-deletion.html" s.xml; then ok "$host sitemap HTTP $code lists /privacy.html and /data-deletion.html"; else ko "$host sitemap HTTP $code is missing a privacy page"; fi
+            code=$(get "https://$host/" home.html)
+            if grep -q 'href="/privacy.html"' home.html; then ok "$host home HTTP $code has the footer link /privacy.html"; else ko "$host home HTTP $code has no /privacy.html link"; fi
+            if grep -q "fonts.googleapis.com\|fonts.gstatic.com" home.html; then ko "$host home still references Google Fonts"; else ok "$host home has no Google Fonts reference"; fi
+            found=0
+            for c in $(grep -o '/assets/[^"]*\.css' home.html | sort -u | head -5); do
+              get "https://$host$c" c.css >/dev/null
+              if grep -q "@font-face" c.css && grep -q "anton-latin-400" c.css; then found=1; echo "font-face found in $c"; fi
+            done
+            if [ "$found" = 1 ]; then ok "$host serves Anton from its own /assets"; else ko "$host self-hosted Anton not found in CSS"; fi
+          done
+          if [ "$fail" = 0 ]; then echo "=== verdict: ALL PASS"; else echo "=== verdict: FAILURES"; fi
+          exit $fail
