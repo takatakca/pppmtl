@@ -7,6 +7,20 @@
 import { durableOrderStoreConfigured, pppDatabasePool } from "./database.server";
 import type { PppSqlPool } from "./postgres-transactions.server";
 
+export interface ProductionTableReadiness {
+  name: string;
+  present: boolean;
+  rlsActive: boolean;
+  canSelect: boolean;
+  canInsert: boolean;
+  canUpdate: boolean;
+  excessPrivileges: boolean;
+  rlsEnabled: boolean;
+  rlsForced: boolean;
+  policyCount: number;
+  tenantPolicyReady: boolean;
+}
+
 export interface ProductionDatabaseReadiness {
   configured: boolean;
   connected: boolean;
@@ -15,8 +29,23 @@ export interface ProductionDatabaseReadiness {
   schemaReady: boolean;
   tablesReady: boolean;
   functionsReady: boolean;
+  tables: ProductionTableReadiness[];
   ready: boolean;
   reason: "ok" | "not_configured" | "query_failed";
+}
+
+interface TableReadinessRow {
+  name: string;
+  present: boolean;
+  rls_active: boolean;
+  can_select: boolean;
+  can_insert: boolean;
+  can_update: boolean;
+  excess_privileges: boolean;
+  rls_enabled: boolean;
+  rls_forced: boolean;
+  policy_count: number;
+  tenant_policy_ready: boolean;
 }
 
 interface ReadinessRow {
@@ -25,6 +54,7 @@ interface ReadinessRow {
   privileges_ready: boolean;
   tables_ready: boolean;
   functions_ready: boolean;
+  tables_detail: TableReadinessRow[] | null;
 }
 
 const CACHE_MS = 60_000;
@@ -46,6 +76,11 @@ table_metadata AS (
     e.name,
     (c.oid IS NOT NULL) AS present,
     coalesce(row_security_active(c.oid), false) AS rls_active,
+    coalesce(has_table_privilege(c.oid, 'SELECT'), false) AS can_select,
+    coalesce(has_table_privilege(c.oid, 'INSERT'), false) AS can_insert,
+    coalesce(has_table_privilege(c.oid, 'UPDATE'), false) AS can_update,
+    coalesce(has_table_privilege(c.oid, 'DELETE,TRUNCATE,TRIGGER'), false)
+      AS excess_privileges,
     coalesce(
       has_table_privilege(c.oid, 'SELECT') AND
       has_table_privilege(c.oid, 'INSERT') AND
@@ -124,7 +159,25 @@ SELECT
     ))
     FROM expected_functions AS f
     LEFT JOIN pg_catalog.pg_proc AS p ON p.oid = to_regprocedure(f.signature)
-  ), false) AS functions_ready
+  ), false) AS functions_ready,
+  coalesce((
+    SELECT jsonb_agg(
+      jsonb_build_object(
+        'name', name,
+        'present', present,
+        'rls_active', rls_active,
+        'can_select', can_select,
+        'can_insert', can_insert,
+        'can_update', can_update,
+        'excess_privileges', excess_privileges,
+        'rls_enabled', rls_enabled,
+        'rls_forced', rls_forced,
+        'policy_count', policy_count,
+        'tenant_policy_ready', tenant_policy_ready
+      ) ORDER BY name
+    )
+    FROM table_metadata
+  ), '[]'::jsonb) AS tables_detail
 `;
 
 function failed(
@@ -139,6 +192,7 @@ function failed(
     schemaReady: false,
     tablesReady: false,
     functionsReady: false,
+    tables: [],
     ready: false,
     reason,
   };
@@ -166,6 +220,21 @@ export async function probeProductionDatabaseReadiness(
       schemaReady: row.schema_present === true,
       tablesReady: row.tables_ready === true,
       functionsReady: row.functions_ready === true,
+      tables: Array.isArray(row.tables_detail)
+        ? row.tables_detail.map((table) => ({
+            name: String(table.name),
+            present: table.present === true,
+            rlsActive: table.rls_active === true,
+            canSelect: table.can_select === true,
+            canInsert: table.can_insert === true,
+            canUpdate: table.can_update === true,
+            excessPrivileges: table.excess_privileges === true,
+            rlsEnabled: table.rls_enabled === true,
+            rlsForced: table.rls_forced === true,
+            policyCount: Number(table.policy_count) || 0,
+            tenantPolicyReady: table.tenant_policy_ready === true,
+          }))
+        : [],
       ready: false,
       reason: "query_failed",
     };

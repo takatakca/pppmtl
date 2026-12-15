@@ -31,6 +31,21 @@ describe("production database readiness", () => {
       privileges_ready: true,
       tables_ready: true,
       functions_ready: true,
+      tables_detail: [
+        {
+          name: "orders",
+          present: true,
+          rls_active: true,
+          can_select: true,
+          can_insert: true,
+          can_update: true,
+          excess_privileges: false,
+          rls_enabled: true,
+          rls_forced: true,
+          policy_count: 1,
+          tenant_policy_ready: true,
+        },
+      ],
     });
 
     await expect(probeProductionDatabaseReadiness(fixture.pool)).resolves.toEqual({
@@ -41,6 +56,21 @@ describe("production database readiness", () => {
       schemaReady: true,
       tablesReady: true,
       functionsReady: true,
+      tables: [
+        {
+          name: "orders",
+          present: true,
+          rlsActive: true,
+          canSelect: true,
+          canInsert: true,
+          canUpdate: true,
+          excessPrivileges: false,
+          rlsEnabled: true,
+          rlsForced: true,
+          policyCount: 1,
+          tenantPolicyReady: true,
+        },
+      ],
       ready: true,
       reason: "ok",
     });
