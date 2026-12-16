@@ -96,6 +96,28 @@ describe("fast food, late hours, dishes not in Clover yet", () => {
     expect(llmsTxt(brand)).not.toMatch(/clover.com|Hochelaga|pitalibanais\.pppmtl\.com/i);
   });
 
+  it("publishes Pi Pita NDG on the owner's 11 h–23 h (decision 2026-12-09) and leaves the shared NDG kitchen at 16 h–3 h", () => {
+    const pipita = BRANDS.find((b) => b.id === "pipita")!;
+    expect(pipita.kitchens.find((k) => k.kitchen === "ndg")?.hours).toEqual({
+      opens: "11:00",
+      closes: "23:00",
+    });
+    expect(pipita.kitchens.find((k) => k.kitchen === "st-leonard")?.hours).toBeUndefined();
+    expect(KITCHENS.ndg.hours).toEqual({ opens: "16:00", closes: "03:00" });
+    const ndgRestaurant = brandJsonLd(pipita)["@graph"].find(
+      (node) => node["@type"] === "Restaurant" && String(node["@id"]).endsWith("#ndg"),
+    );
+    expect(ndgRestaurant).toMatchObject({
+      openingHoursSpecification: [{ opens: "11:00", closes: "23:00" }],
+    });
+    const seo = brandSeo(pipita);
+    expect(seo.title).not.toMatch(/tard/);
+    expect(seo.title).toContain("jusqu’à 23 h");
+    expect(seo.description).toMatch(/ouvert tous les jours jusqu’à 23 h, à NDG/);
+    const ooeuf = BRANDS.find((b) => b.id === "ooeuf")!;
+    expect(brandSeo(ooeuf).title).toContain("ouvert tard");
+  });
+
   it("never claims 24-hour opening anywhere", () => {
     const never = /24\s*h\b|24\s*\/\s*7|24-7|24 heures|24 hours|jour et nuit|day and night/i;
     for (const b of BRANDS) {
