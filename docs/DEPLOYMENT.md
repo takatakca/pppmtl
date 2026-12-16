@@ -1,213 +1,12 @@
-## PPP release status — current main 14 December 2026, 08:29 HNE
+## PPP — Angle D release evidence — 14 décembre 2026
 
-Current main 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Exact main CI [49294376425](https://github.com/takatakca/pppmtl/actions/runs/49294376425) SUCCESS2/2, including ephemeral PostgreSQL schema/tenant tests. Application candidate native build [49290239492](https://github.com/takatakca/pppmtl/actions/runs/49290239492) SUCCESS3/3, Android APK/AAB and iOS simulator artifacts uploaded. PR96 app fix merged at e3681d5; local candidate browser 72/72.
+**NO-GO LIVE.** Main `9f1b6d5c046d6e56387f2a853897f3706c01b54a` has CI [49319083110](https://github.com/takatakca/pppmtl/actions/runs/49319083110) SUCCESS, but no exact production promotion evidence. The latest deep-read-only probe #105 [49321482335](https://github.com/takatakca/pppmtl/actions/runs/49321482335) made 18 × GETs to apex/www; all 36 returned HTTP200 and all reported `f370132716fa21c76c6562586e5fc058877fc059`, not main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`. `deep` / database readiness fields absent; probe invalid; no mutation/auth.
 
-Production exact check [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877): expected 3f86496, both /healthz endpoints serve ae555f, catalogues 174 include Noël orderable $434.88, hydrated live browser 12/48. DNS/TLS/HTTP/robots/sitemap healthy, no outage.
+PR #98 current public hydrated attempt3 passed 48/48 and mobile catalog 173 with Noel not orderable; public SSR /menu still lists 174 products and Noël at $434.88 with Add. Thus partial live UI/catalog improvement on f370 is not full surface consistency or current-main proof.
 
-Safe exact-main config diagnostic [49294375984](https://github.com/takatakca/pppmtl/actions/runs/49294375984): fallback switch false/unset, webhook secret missing, API token missing. Native Coolify GitHub App connection not exposed; no console, resource mapping, deployment events/logs, image digest or rollback snapshot. Do not activate fallback while native path unknown. Need authorized hosting operator to configure one approved route and provide redacted release evidence. Production proof 0/6; Drive admin-disabled.
+Deploy workflow latest [49321783616](https://github.com/takatakca/pppmtl/actions/runs/49321783616) SKIPPED. Diagnostic [49319083109](https://github.com/takatakca/pppmtl/actions/runs/49319083109): fallback switch false/unset; webhook and API token missing; native Coolify GitHub App not exposed to Actions. Do not enable the fallback or guess a deploy path. Require owner-approved target + operator read-only resource/mapping/branch/image SHA/digest/event/log/readiness/rollback snapshot first. No HTTP503 received in this pass.
 
----
-
-## PPP deployment — definitive current-head status, 14 December 2026, 08:27 HNE
-
-Current main SHA 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Main CI 49294376425 web job SUCCESS and PostgreSQL test suite steps all SUCCESS. Candidate native run 49290239492 SUCCESS including Android APK/AAB and iOS simulator artifacts; no store submit. PR98 CI 49294472933 SUCCESS2/2.
-
-Exact current-main public audit 49294472877 resolves expected 3f86496 but serves old ae555f on apex+www; mobile catalogue 174 includes Noël orderable at $434.88; live hydrated browser 12/48. DNS A/CNAME, HTTP redirects, TLS, health, robots and sitemap all valid. This is a stale release, not a public outage.
-
-Exact main diagnostic 49294375984 SUCCESS: fallback switch false/unset, webhook secret missing, API token missing, native Coolify status not available to Actions. Fallback cannot run. Native Coolify GitHub App is preferred by README but no native console/session, logs, resource mapping, image digest, deploy event or rollback is accessible here. Do not enable a duplicate fallback. An authorized hosting operator must supply a redacted native mapping/log/rollback or admin configure exactly one route externally. No secrets changed.
-
-Operational production proofs 0/6; Drive admin-disabled. Full evidence in docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md.
-
----
-
-## PPP — deployment state with exact configuration evidence — 14 December 2026, 08:24 HNE
-
-Current main 3f86496...; app fixes are already merged at e3681d5. Fresh exact-main live probe [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) expected 3f86496 but both /healthz responses return old ae555f; mobile catalogue 174 items includes Noël orderable $434.88; live browser 12/48. Basic DNS/TLS/HTTP health/robots/sitemap good; no 503.
-
-Fallback config diagnostic [49294321379](https://github.com/takatakca/pppmtl/actions/runs/49294321379) SUCCESS: fallback variable false/unset, webhook secret missing, API token secret missing. No secret values printed. Thus the GitHub Actions fallback is not configured. The native Coolify GitHub App connection is preferred by README but its dashboard, connection state, resource, deployment events/logs, image digest and rollback are not visible/available in this chat. Browser origin context absent, no Coolify plugin/action. Do not use alternative host or enable fallback blindly. Need an authorized hosting operator to establish a single deployment path and supply redacted evidence.
-
-Main CI at app release e368 SUCCESS2/2; current-main CI 49294376425 pending. PR98 CI 49294472933 PostgreSQL job SUCCESS; build job queued. Candidate Android APK/AAB artifact success; iOS package pending. Production business proofs 0/6; Drive admin-disabled. Full proof set in dated successor audit note.
-
----
-
-## PPP deployment checkpoint — 14 December 2026, 08:16 HNE
-
-Current main SHA 82214f34a0491590fec4139082927f15d5aa9605 (safe non-deployment diagnostic workflow added after app release merge e3681d5). Main app CI at e368 49291586664 SUCCESS2/2. Last exact live compare 49291803262 expected e368 but served ae555f on both; mobile catalog still includes Noël orderable $434.88; hydrated live browser 12/48. New current-main diagnostic run 49294321379, CI 49294321370 and exact main live probe 49294472877 are queued.
-
-Eight Coolify fallback jobs for e368 skipped. Fallback requires PPPMTL_DEPLOY_VIA_ACTIONS=true and two secrets. PR100 adds a diagnostic that checks presence only, prints no values and makes no deploy call. Native Coolify GitHub App is README preferred, but no dashboard/session/plugin/logs/resource mapping/rollback is available in this chat. Do not enable fallback unless native route proven inactive. DNS/TLS/HTTP/robots/sitemap healthy. Native mobile app JS tests green; iOS/Android packaging outstanding. Production proofs 0/6; Drive admin disabled. Full evidence in successor audit note.
-
----
-
-## PPP deployment post-merge reality — 14 December 2026, 08:07 HNE
-
-Main SHA e3681d5881a2e3fa691f45988eda38ff341c79b9; main CI 49291586664 SUCCESS 2/2. Production is still on ae555f: enhanced probe 49291803262 expected e368 but both hosts served ae555f; catalog 174 items includes Noël orderable $434.88; release exact/catalog checks 0/4; live browser 12/48. DNS A 209.145.49.63 both; www CNAME apex; HTTP 307 to HTTPS; HTTPS/health/robots/sitemap 200; Let's Encrypt YR2 TLS1.3 SAN-valid to Jan 24 2027. Eight fallback Coolify runs skipped. Workflow requires repository variable PPPMTL_DEPLOY_VIA_ACTIONS=true plus deploy webhook/API token secrets. No native Coolify connector/session, resource mapping, deploy event/logs or rollback snapshot available in this chat; do not trigger fallback blindly. No evidence of a successful production release. Operational proofs 0/6; Drive admin-disabled.
-
----
-
-## PPP post-merge deployment reality — 14 décembre 2026, 08 h 03 HNE
-
-- Main merge SHA `e3681d5881a2e3fa691f45988eda38ff341c79b9`; candidate exact CI 49290239482 SUCCESS 2/2; isolated browser 49290239504 SUCCESS 72/72 local-only.
-- Post-merge live proof run 49291261675 (executed 13:00:45Z) still shows health / both domains serving old `ae555f...`; mobile catalogue includes Noël; hydrated browser remains 12/48 with stale Add. The merge has not been published to the public runtime.
-- Public network/SEO baseline: A 209.145.49.63 on both hosts; www CNAME to apex; HTTP HEAD 307 to HTTPS; HTTPS root 200; health 200; robots 200; sitemap 200. TLS chain validates (Let's Encrypt YR2), exact host SAN and expiry Jan 24 2027. No HSTS header, CAA/DS/DNSKEY answer observed. NS1–NS4 mysecurecloudhost; MX mail.pppmtl.com. DNS is resolving externally; no public DNS outage evidence.
-- Main CI 49291586664: DB job SUCCESS; quality job queued. Native workflow 49291586617 in progress. Enhanced exact-main live probe run 49291803262 queued.
-- Coolify fallback run 49291452327 SKIPPED (prior main SHA); no native Coolify connector/browser context, deployment logs, active digest or rollback snapshot exposed in this chat. Do not assert deployment or invoke alternative hosting/fallback without the configured authorized route. Resource ID in older docs: `r13hz1mmbi4eeoc6ssxbvxnv`.
-- Operational production proofs 0/6; CI PostgreSQL ephemeral only. Google Drive admin-disabled.
-
-Full evidence: `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
-
----
-
-## PPP deployment post-merge checkpoint — 14 décembre 2026, 07 h 58 HNE
-
-Main merge SHA: `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Candidate exact CI [49290239482](https://github.com/takatakca/pppmtl/actions/runs/49290239482) SUCCESS 2/2; candidate local browser QA [49290239504](https://github.com/takatakca/pppmtl/actions/runs/49290239504) SUCCESS 72/72. Main exact CI [49291586664](https://github.com/takatakca/pppmtl/actions/runs/49291586664) and native [49291586617](https://github.com/takatakca/pppmtl/actions/runs/49291586617) were queued at this checkpoint. Do not infer deploy from merge or CI.
-
-Previous production probe on main before merge: both hosts 10/10 GET200 but runtime `ae555f102112fd0a69e0fa07660c889e158552e5`, not prior main; catalogue 173/174; live browser 12/48 stale controls. New PR #98 transport check `49291803262` queued; it compares live health SHA against dynamically resolved main and probes catalogue/DNS/TLS/robots/sitemap.
-
-Coolify fallback [49291452327](https://github.com/takatakca/pppmtl/actions/runs/49291452327) SKIPPED on prior main SHA; no native Coolify session/log/resource digest/snapshot/rollback available here. No evidence of successful deployment on `e3681d5...` yet. Production gates remain 0/6; CI PostgreSQL is ephemeral, not prod proof. Google Drive connector admin-disabled in this session. See `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
-
----
-
-## PPP production checkpoint — 14 décembre 2026, 07 h 52 HNE
-
-Latest main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; both production hosts still serve `ae555f102112fd0a69e0fa07660c889e158552e5` per P0 runner attempt47. Both health endpoints return 200/status ok; 10/10 GET checks succeed, but exact SHA check fails twice. Catalogue probe attempt7 is 173/174 with `service-traiteur-noel` as unexpected mobile offer; live hydrated check attempt2 is 12/48 and still exposes stale Add controls. No HTTP 503 observed.
-
-Candidate #96 latest HEAD `a0e4e3f741692fb39efe1d66f2605ed359e37159`; exact CI 49290239482 pending, integrated QA 49290239504 queued. Coolify fallback 49277148669 SKIPPED. Do not claim queued or skipped as deployment success. Native Coolify session/logs/active resource/digest/rollback are unavailable; resource ID in prior notes is `r13hz1mmbi4eeoc6ssxbvxnv`. Never send bearer token to chat or docs; do not enable fallback/duplicate trigger. No production change was attempted.
-
-Production business gates remain 0/6 (DB/RLS/restore, durable Clover checkout/payment, signed webhook replay, refund proof, exactly-once print/recovery, delivered SMTP trace). CI PostgreSQL is ephemeral and not production proof. DNS/TLS exact certificate chain, authoritative records, robots and sitemap remain unverified: this session's resolver could not resolve the host, while GitHub-hosted runner resolved the public routes successfully. See `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
-
----
-
-## PPP — deployment proof cycle 20 — 14 décembre 2026, 06:34 HNE
-
-PR #96 exact HEAD a823751 CI 2/2 (47 files, 355 tests pass/34 skipped), mobile Node logic guard tests pass; native store.addLine rejects absent/unorderable item. Native app workflow 49276668543 typecheck/unit tests success, Android/iOS bundle in progress; integrated browser 49276668599 in progress. Public mobile catalog on apex/www returns Noël orderable=true at $434.88 and checkout.onlineOrdering=true; health 2/2 runtime ae555f != main 97c65d2; browser 12/48 with stale UI, mutation=0. PR #98 CI 2/2, public catalog 0/2, browser 12/48. CI Clover Checkout NDG unconfigured only in test environment; live checkout enabled. Matt approval required; no merge/deploy; production 0/6.
-
----
-
-## PPP — deployment proof cycle 19 — 14 décembre 2026, 06:27 HNE
-
-Public mobile catalog GET on both hosts returns 174 items; clean-water/cheesecake absent; Noël present orderable=true at $434.88 and checkout.onlineOrdering=true. Health 2/2, runtime SHA ae555f differs from main 97c65d2. Hydrated browser 12/48: 7up 12/12, 36 stale links expose old ItemSheet; Clean Water Add $0.42, Cheesecake options/cross-sell Add $8.25, Noël Add $434.88; mutation=0. PR #96 exact candidate f23251a CI 2/2 (355 pass/34 skipped), QA 72/72 local-only. PR #98 CI 2/2, public catalog 0/2, live browser 12/48. CI-only Clover Checkout NDG unconfigured; LIVE checkout.onlineOrdering=true. Matt approval required; no merge/deploy. Main protected=false, production 0/6.
-
----
-
-## PPP — deployment proof cycle 18 — 14 décembre 2026, 06:26 HNE
-
-PR #96 exact HEAD f23251a CI 2/2 (47 files, 355 tests pass/34 skipped), integrated browser QA 72/72, 108 labels/0 gaps; mobile catalogue + mobile check/place stale-ID tests pass. PR #98 HEAD 7cf4f7d adds anonymous GET /api/mobile/v1/catalog to verify stale IDs absent and 7up present on apex/www; CI 49275361214 and live browser 49275360928 queued. Previous public proof /healthz 2/2, runtime ae555f differs from main 97c65d2; browser 12/48, stale links still show Add UI and Noel $434.88; mutation=0. Clover Checkout NDG unconfigured; Matt approval required for merge/deploy. Main protected=false; P0/Coolify skipped; production 0/6.
-
----
-
-## PPP — deployment proof cycle 17 — 14 décembre 2026, 06:23 HNE
-
-Runtime /healthz 2/2: apex/www serve ae555f102112fd0a69e0fa07660c889e158552e5 != main 97c65d2. Public hydrated browser 49272684527 FAILED 12/48: 7up 12/12; 36 stale links expose old ItemSheet; Clean Water Add $0.42, Cheesecake options/cross-sell Add $8.25, Noël Add $434.88; mutation=0. PR #96 prior exact candidate 795a871 CI 2/2 (353 tests pass/34 skipped), QA 72/72; current HEAD f23251a adds real mobile check/place tests with fail-closed spies and mobile catalog exclusion, CI pending. Clover Checkout NDG unconfigured; mobilePlace can return location_not_mapped first. Matt approval required before merge/deploy. Main protected=false; P0/Coolify skipped; production 0/6.
-
----
-
-## PPP — deployment proof cycle 16 — 14 décembre 2026, 06:16 HNE
-
-Public /healthz 2/2: apex/www serve ae555f102112fd0a69e0fa07660c889e158552e5, not main 97c65d2. Hydrated browser 49272684527 FAILED 12/48: 7up positive 12/12; 36 stale deep-link cases expose old ItemSheet. Clean Water 17 buttons/Add $0.42, Cheesecake 25 buttons/options/cross-sell Add $8.25, Noël 17 buttons/Add $434.88; mutation=0, credentials=0. Main snapshot has Clean Water=false, Cheesecake=false, Noël=true; ItemSheet main lacks availability guard; cart/server reject first two but Noël passes. PR #96 exact candidate 795a871 CI 2/2 (353 tests pass/34 skipped), QA 72/72 local-only. PR #98 d1cc93 CI 2/2, public test failed 12/48. PR #97 docs CI 2/2. Main protected=false; P0/Coolify workflows skipped; production 0/6. Matt approval required before merge/deploy.
-
----
-
-## PPP — deployment proof cycle 15 — 14 décembre 2026, 06:12 HNE
-
-Public hydrated browser proof 49264346536 FAILED 12/48: all 12 7up positives pass; 36 stale deep links still render old ItemSheet. Observed DOM: Clean Water 17 buttons, Add $0.42; Noël 17 buttons, Add $434.88; Cheesecake 26 buttons/options and Add cross-sells, $8.25; mutation=0, credentials=0. Main snapshot has Clean Water=false, Cheesecake=false, Noël=true; main ItemSheet does not gate availability. Cart/server guard the first two but Noël passes; candidate #96 adds exit-only ItemSheet and Noël=false. PR #96 current 795a871 CI 49272340673 SUCCESS 2/2 (353 pass/34 skipped), local QA prior head 72/72, exact current QA 49272340700 in progress. PR #98 current d1cc93 CI 49272684474 and live proof 49272684527 queued; script now reads /healthz SHA for apex/www. Main 97c65d2 protected=false, P0/Coolify workflows skipped, production 0/6. Matt approval required for merge/deploy; no order/payment/email/purchase/reset/logout/secret/DNS/merchant write.
-
----
-
-## PPP — preuve de release / cycle 13 — 14 décembre 2026
-
-- Main SHA `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; protected=false, rulesets [].
-- P0 [48892512200 attempt46](https://github.com/takatakca/pppmtl/actions/runs/48892512200), job 151549860389 : 10/10 GET200, apex/www servent `ae555f102112fd0a69e0fa07660c889e158552e5`, exact-main false, deux erreurs SHA, aucun déploiement.
-- Catalogue [49210563517 attempt6](https://github.com/takatakca/pppmtl/actions/runs/49210563517), job 151549863140 : 16/16 GET200; Clover 195/18/226; 173 vendables attendus; mobile 174/17; parité 173/174; Noël mobile-only. SHA runtime stable avant/après.
-- Deploy [49270948799](https://github.com/takatakca/pppmtl/actions/runs/49270948799) SKIPPED; pas de snapshot natif read-only Coolify; ne pas lancer de fallback, webhook POST, restart ou déploiement manuel.
-- PR #96 head f226c293 : CI 49271121612 SUCCESS 2/2; acceptation intégrée 49271121639 SUCCESS, 72/72 loopback-only. ItemSheet guard seulement dans le candidat.
-- PR #98 live browser 49264346536 FAILED 36/48; le site public expose encore les dialogues d'items non vendables (Add sur clean-water/Noël; sélecteur actif sur cheesecake), 12/12 7UP positifs; mutation=0.
-- PR #97 docs head f8f5c144 CI 49264638242 SUCCESS 2/2. PR #85 privacy head 436ff815 CI 49271008397 SUCCESS 2/2, draft, 8 ahead/41 behind main.
-- Production 0/6. Aucun merge/deploy/restart/commande/paiement/refund/print/email/achat/reset/logout.
-
-
-## PPP — deployment proof cycle 12 — 14 décembre 2026, 05:25 HNE
-
-PR #96 exact candidate bb7269f: CI 49263711642 SUCCESS 2/2, 352 tests pass/34 skipped, browser QA 49263711594 SUCCESS 72/72 local-only. PR #98 public browser run 49262138072 FAILED 12/48: all positive 7up cases pass; stale-item dialogs do not contain expected unavailable text; no mutations; Add presence remains undetermined. Diagnostic HEAD da15f4 logs actual dialog/button/Add/field state and blocks credentials; run 49264346536 and CI 49264346550 in progress.
-
-P0 attempt46 10/10 GET200 but runtime SHA ae555f differs from main 97c65d2; compare shows docs-only divergence. Catalogue attempt6 173/174 with Noël mobile-only. Coolify fallback 49264072240 SKIPPED by gate; no deploy POST or observed 503. Production 0/6.
-
----
-
-## PPP — deployment proof cycle 11 — 14 décembre 2026, 05:20 HNE
-
-PR #96 candidate bb7269f adds explicit source snapshot non-sellable assertions for Noël and all three retained stale deep links; exact CI/QA pending. PR #98 adds a separate 48-case anonymous live hydrated browser proof, GET/HEAD-only, with external hosts and mutations blocked; quality and PostgreSQL CI are green, browser run(s) still in progress. P0 attempt46 remains 10/10 GET200 but runtime SHA ae555f differs from main 97c65d2; runtime→main compare 20 commits/seven docs-only paths. Catalogue attempt6 remains 173/174 with Noël mobile-only. Coolify fallback 49262077379 SKIPPED, no deployment POST and no 503 observed by that workflow. Production 0/6.
-
----
-
-## PPP — release proof cycle 9 — QA candidate finale — 14 décembre 2026, 04:59:40 HNE
-
-PR #96 exact candidate `40bfd5d2126fcb571a15777477f0c572b0223872`: CI 49259533098 SUCCESS 2/2; browser QA 49259533019 SUCCESS 72/72, 108 hero labels / 0 gaps, six franchise metadata cases across desktop/mobile EN/FR/ES. Local-candidate-only, loopback network, mutation=0. This proves the candidate build and tests only, not publication.
-
-Production remains unchanged. P0 attempt46: 10/10 GET200, runtime ae555f not exact main 97c65d2. Runtime→main Git compare 20 commits / seven docs-only paths, no app source difference. Catalogue attempt6: 16/16 GET200, 173/174, service-traiteur-noel mobile-only. Coolify fallback 49258045817 SKIPPED by workflow gate; no deploy POST or restart. Production gates 0/6.
-
----
-
-## PPP — release proof cycle 9 — 14 décembre 2026, 04:56–04:57 HNE
-
-P0 attempt46: 10/10 anonymous GET200 apex/www, both serve ae555f102112fd0a69e0fa07660c889e158552e5 instead of expected main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; parity true, exact main false, two SHA-only failures, no deployment. Runtime→main compare: 20 commits, seven documentation-only paths, no application source diff. This explains the SHA difference at the Git source level but does not satisfy the strict exact-main release check.
-
-Catalogue attempt6: 16/16 GET200, Clover 195/18/226, expected 173 sellable, mobile174, exact173/174; service-traiteur-noel live false/mobile true on apex/www. Offline fixture tests 10/10 PASS. Deep links are HTML GET only, not hydrated browser proof.
-
-Candidate #96 new commit 40bfd5d2126fcb571a15777477f0c572b0223872: SEO meta/canonical structural browser assertions added; CI 49259533098 SUCCESS 2/2; integrated QA 49259533019 pending at checkpoint. P0 candidate 49259533026 SKIPPED. Candidate remains draft and not published.
-
-Deploy fallback 49258045817 SKIPPED by its workflow gate; no webhook POST was sent and no Coolify 503 was observed by this workflow. Do not manually deploy/restart. Production 0/6.
-
----
-
-## PPP — preuve de release / cycle 8 — 14 décembre 2026, 04:35–04:42 HNE
-
-- P0 [attempt45](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/45), job 151539575426, 09:39:52Z : 10/10 anonymous GET200 sur apex/www pour /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Les deux health responses servent `ae555f102112fd0a69e0fa07660c889e158552e5`; main attendu `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`. Host parity true, exact-main false, deux SHA failures, no deploy.
-- Compare runtime→main : 20 ahead/0 behind, sept chemins documentation seulement, aucun delta source applicatif; cela ne remplace pas l'égalité SHA exigée.
-- Catalogue [attempt5](https://github.com/takatakca/pppmtl/actions/runs/49210563517/attempts/5), job 151540155316, 09:40:58Z : 16/16 GET200; Clover 195/18/226, 173 offres vendables attendues; mobile 174/17; exact 173/174 sur apex et www. `service-traiteur-noel` absent Clover vendable mais offert mobile; deux erreurs unexpected_offer. Runtime SHA ae555f stable avant/après.
-- Main CI 49232512427 SUCCESS 2/2. PR #96 exact-head CI 49233774173 SUCCESS 2/2; browser QA 49233774239 72/72 local-only; candidate P0 49233774184 SKIPPED. PR #97 docs head au début du cycle a90fd CI 49253201391 SUCCESS 2/2; docs P0 49253201390 SKIPPED.
-- Ne pas exécuter fallback, déployer manuellement ou redémarrer. Attendre l'autorisation propriétaire sur SHA/rollback et le snapshot Coolify read-only de r13hz1mmbi4eeoc6ssxbvxnv. Production 0/6. Aucun merge/deploy/production write/merchant action/order/payment/refund/print/email/purchase/reset/logout.
-
-## PPP — preuve de release / cycle 7 — 14 décembre 2026, 04:10–04:16 HNE
-
-- [P0 attempt44](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/44), job 151524202474, 09:14:23Z: 10/10 anonymous GET200 on apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Both health responses report healthy and serve ae555f102112fd0a69e0fa07660c889e158552e5; expected current main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63. Host parity true; exact-main match false; two SHA-only failures. No deployment.
-- Runtime SHA→main compare: 20 ahead/0 behind, seven documentation paths only, no application-source delta. This is not an exact release SHA proof.
-- Main CI 49232512427 SUCCESS 2/2. PR #96 exact candidate CI 49233774173 SUCCESS 2/2 and local browser 49233774239 72/72; candidate P0 49233774184 SKIPPED. PR #97 docs head 94f7cca CI 49247835041 SUCCESS 2/2; docs P0 49247835098 SKIPPED.
-- Public menu still 17 categories/174 products; service traiteur NOEL $434.88 Add. Structured parity remains last proven 173/174 (49210563517 attempt4). NDG/SL public channel checks and exact addresses are in cycle 7 handoff.
-- Do not run deploy fallback, manually deploy or restart. Production gates remain 0/6. Require owner release/rollback approval and read-only Coolify active revision/image/rollback snapshot before any future deployment.
-- No merge, deployment, production mutation, merchant action, order, payment, refund, print, email, purchase, reset, logout or disconnect.
-
-## PPP — release proof / cycle 6 — 14 décembre 2026, 03:32–03:42 HNE
-
-- [P0 attempt43](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/43), job 151499699185: 10/10 anonymous GET200 across apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Both hosts serve `ae555f102112fd0a69e0fa07660c889e158552e5`; expected main is `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`. Host parity true; main release match false; exactly two SHA failures. No deployment.
-- Main CI 49232512427 SUCCESS 2/2. Fallback 49243649093 SKIPPED. PR #96 candidate CI 49233774173 SUCCESS 2/2 and browser 49233774239 SUCCESS 72/72 local-only; candidate P0 49233774184 SKIPPED. PR #97 docs CI on previous head 49244988605 SUCCESS 2/2; docs P0 49244988645 SKIPPED.
-- Public menu remains 17 categories / 174 products and still exposes `service traiteur NOEL` 434.88$ Add. Saint-Léonard public page says direct online ordering unavailable. The structured catalogue discrepancy remains last proven at 173/174 (run 49210563517 attempt4); fresh HTML confirms the visible Noël offer, not a new Clover count.
-- Do not run fallback, deploy manually or restart. Release remains blocked on Matt's explicit SHA/release/rollback authorization and a redacted Coolify operator snapshot. Do not send candidate SHA to production. Candidate preview P0 requires an owner-approved non-production preview and a distinct GET-only probe.
-- Production evidence remains 0/6; no read-only operator package supplied. No merge/deploy/restart/production mutation.
-
----
-
-## PPP — release evidence fleet pass — 14 décembre 2026, 02:45 EST
-
-- Strict P0 attempt42 [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/42): 10/10 anonymous GET200 on apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf; apex/www SHA equal; expected main 97c65d2, served ae555f102112fd0a69e0fa07660c889e158552e5; 2 SHA failures; no deployment.
-- PR #96 exact candidate 9b93a2a; CI 49233774173 success 2/2; browser 49233774239 72/72 loopback-only; candidate P0 49233774184 skipped. PR REST 29 files vs current main compare 23 paths (six doc-only paths).
-- Runtime→main compare +20 commits, 7 doc-only paths, no app source delta; exact release SHA mismatch still fails strict gate.
-- Public catalogue 49210563517 attempt4: 173/174; service-traiteur-noel mobile-only.
-- PR #97 docs-only CI 49237642446 success 2/2; P0 49237642353 skipped; keep draft.
-- Production 0/6; no Coolify snapshot or operator read-only proof. No merge/deploy/production change.
-- Pre-merge candidate P0 requires owner-approved non-production preview domain and exact candidate-SHA GET-only workflow; current public P0 script tests main SHA only.
-- Separate owner approval required for merge and deployment. Require exact runtime SHA, read-only active Coolify snapshot and known rollback before any deployment.
-
----
-
-## PPP Pizzeria — déploiement 14 décembre 2026, 02 h 24 HNE
-
-Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2, fallback latest [49234797226](https://github.com/takatakca/pppmtl/actions/runs/49234797226) SKIPPED. Runtime P0 [attempt41](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/41) répond 10/10 GET200, SHA apex/www `ae555f102112fd0a69e0fa07660c889e158552e5`, pas 97c65d2; uniquement deux échecs SHA. Catalogue #90 attempt4 : Noël absent Clover, présent mobile sur apex/www (173/174).
-
-PR #96 candidate HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`, mergeable Draft, CI 49233774173 SUCCESS 2/2 + navigateur 49233774239 72/72; preuve locale uniquement. Probe P0 candidat 49233774184 SKIPPED. Aucun log natif Coolify/image/rollback fourni; pas de deploy/restart. Toute publication nécessite autorisation Matt et rollback vérifiable.
-
-Détail : [note PPP de continuité](agent-notes/2026-12-14-ppp-continuation-0205.md).
-
----
+Six actual production attestations remain 0/6. Google Drive unavailable; nothing synced. Full recheck: `docs/agent-notes/2026-12-14-ppp-angle-d-independent-readonly-recheck.md`.
 
 ## OOEUF NDG — publication / mapping domaine 14 décembre 2026 — 02 h 04 HNE
 
@@ -708,3 +507,109 @@ Main ba114fe2a96bc693c7dd4dc7c587f814301ee7b9; strict PR #80 read-only GET run 4
 Current application main SHA `3dd745f3b813800a3e23fa98725b2e976d339e6d`; CI [48881065739](https://github.com/takatakca/pppmtl/actions/runs/48881065739) SUCCESS 2/2; Coolify workflow [48881201732](https://github.com/takatakca/pppmtl/actions/runs/48881201732) and later [48892628519](https://github.com/takatakca/pppmtl/actions/runs/48892628519) both SKIPPED. Strict anonymous public proof [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200) on current-main PR #82: dynamic expected SHA 3dd745f; apex/www /healthz each 200 and serve exact same SHA; /orders, /support/order, /locations/saint-leonard, /marques/ooeuf on both hosts 200; total 10/10. OOEUF, Big Matt, Clover markers true; APEX_WWW_SHA_MATCH, MAIN_RELEASE_MATCHES_BOTH true; no failures.
 
 PR #82 head 4c34c99 exact-head CI [48892512207](https://github.com/takatakca/pppmtl/actions/runs/48892512207) SUCCESS 2/2, DRAFT/UNMERGED. PR #80 CLOSED/UNMERGED superseded; no deployment is implied. Native Coolify snapshot/events/logs still needed for audit; do not manually deploy/restart.
+
+<!-- notes PR #101 (union append-only, résolution conflit 2026-12-16) -->
+# PPP — checkpoint déploiement angle C, 14 décembre 2026
+**NO-GO publication depuis cette passe.** Main `c7b0e57e6900cb9d60186d2e18b7bbec87a8164e`; CI exacte [49299355648](https://github.com/takatakca/pppmtl/actions/runs/49299355648) SUCCESS 2/2. Diagnostic [49299355553](https://github.com/takatakca/pppmtl/actions/runs/49299355553) SUCCESS; le workflow fallback est opt-in `PPPMTL_DEPLOY_VIA_ACTIONS == 'true'` avec deux secrets requis et impose la vérification du SHA; documentation interdit de l’exécuter en parallèle du Coolify GitHub App natif. L’état Coolify natif n’a pas été lu; aucun déploiement/restart/503 observé ici. Ne pas activer fallback tant que l’opérateur n’a pas fourni le snapshot natif/rollback. Décision Matt sur SHA + rollback obligatoire. Les résultats LIVE du commentaire [#37/7700871637](https://github.com/takatakca/pppmtl/issues/37#issuecomment-7700871637) sont historiques à 08:41 HNE et ne certifient pas le SHA main courant. Preuves opérationnelles : 0/6.
+
+<!-- notes PR #97 (union append-only, résolution conflit 2026-12-16) -->
+## PPP release status — current main 14 December 2026, 08:29 HNE
+Current main 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Exact main CI [49294376425](https://github.com/takatakca/pppmtl/actions/runs/49294376425) SUCCESS2/2, including ephemeral PostgreSQL schema/tenant tests. Application candidate native build [49290239492](https://github.com/takatakca/pppmtl/actions/runs/49290239492) SUCCESS3/3, Android APK/AAB and iOS simulator artifacts uploaded. PR96 app fix merged at e3681d5; local candidate browser 72/72.
+Production exact check [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877): expected 3f86496, both /healthz endpoints serve ae555f, catalogues 174 include Noël orderable $434.88, hydrated live browser 12/48. DNS/TLS/HTTP/robots/sitemap healthy, no outage.
+Safe exact-main config diagnostic [49294375984](https://github.com/takatakca/pppmtl/actions/runs/49294375984): fallback switch false/unset, webhook secret missing, API token missing. Native Coolify GitHub App connection not exposed; no console, resource mapping, deployment events/logs, image digest or rollback snapshot. Do not activate fallback while native path unknown. Need authorized hosting operator to configure one approved route and provide redacted release evidence. Production proof 0/6; Drive admin-disabled.
+## PPP deployment — definitive current-head status, 14 December 2026, 08:27 HNE
+Current main SHA 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Main CI 49294376425 web job SUCCESS and PostgreSQL test suite steps all SUCCESS. Candidate native run 49290239492 SUCCESS including Android APK/AAB and iOS simulator artifacts; no store submit. PR98 CI 49294472933 SUCCESS2/2.
+Exact current-main public audit 49294472877 resolves expected 3f86496 but serves old ae555f on apex+www; mobile catalogue 174 includes Noël orderable at $434.88; live hydrated browser 12/48. DNS A/CNAME, HTTP redirects, TLS, health, robots and sitemap all valid. This is a stale release, not a public outage.
+Exact main diagnostic 49294375984 SUCCESS: fallback switch false/unset, webhook secret missing, API token missing, native Coolify status not available to Actions. Fallback cannot run. Native Coolify GitHub App is preferred by README but no native console/session, logs, resource mapping, image digest, deploy event or rollback is accessible here. Do not enable a duplicate fallback. An authorized hosting operator must supply a redacted native mapping/log/rollback or admin configure exactly one route externally. No secrets changed.
+Operational production proofs 0/6; Drive admin-disabled. Full evidence in docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md.
+## PPP — deployment state with exact configuration evidence — 14 December 2026, 08:24 HNE
+Current main 3f86496...; app fixes are already merged at e3681d5. Fresh exact-main live probe [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) expected 3f86496 but both /healthz responses return old ae555f; mobile catalogue 174 items includes Noël orderable $434.88; live browser 12/48. Basic DNS/TLS/HTTP health/robots/sitemap good; no 503.
+Fallback config diagnostic [49294321379](https://github.com/takatakca/pppmtl/actions/runs/49294321379) SUCCESS: fallback variable false/unset, webhook secret missing, API token secret missing. No secret values printed. Thus the GitHub Actions fallback is not configured. The native Coolify GitHub App connection is preferred by README but its dashboard, connection state, resource, deployment events/logs, image digest and rollback are not visible/available in this chat. Browser origin context absent, no Coolify plugin/action. Do not use alternative host or enable fallback blindly. Need an authorized hosting operator to establish a single deployment path and supply redacted evidence.
+Main CI at app release e368 SUCCESS2/2; current-main CI 49294376425 pending. PR98 CI 49294472933 PostgreSQL job SUCCESS; build job queued. Candidate Android APK/AAB artifact success; iOS package pending. Production business proofs 0/6; Drive admin-disabled. Full proof set in dated successor audit note.
+## PPP deployment checkpoint — 14 December 2026, 08:16 HNE
+Current main SHA 82214f34a0491590fec4139082927f15d5aa9605 (safe non-deployment diagnostic workflow added after app release merge e3681d5). Main app CI at e368 49291586664 SUCCESS2/2. Last exact live compare 49291803262 expected e368 but served ae555f on both; mobile catalog still includes Noël orderable $434.88; hydrated live browser 12/48. New current-main diagnostic run 49294321379, CI 49294321370 and exact main live probe 49294472877 are queued.
+Eight Coolify fallback jobs for e368 skipped. Fallback requires PPPMTL_DEPLOY_VIA_ACTIONS=true and two secrets. PR100 adds a diagnostic that checks presence only, prints no values and makes no deploy call. Native Coolify GitHub App is README preferred, but no dashboard/session/plugin/logs/resource mapping/rollback is available in this chat. Do not enable fallback unless native route proven inactive. DNS/TLS/HTTP/robots/sitemap healthy. Native mobile app JS tests green; iOS/Android packaging outstanding. Production proofs 0/6; Drive admin disabled. Full evidence in successor audit note.
+## PPP deployment post-merge reality — 14 December 2026, 08:07 HNE
+Main SHA e3681d5881a2e3fa691f45988eda38ff341c79b9; main CI 49291586664 SUCCESS 2/2. Production is still on ae555f: enhanced probe 49291803262 expected e368 but both hosts served ae555f; catalog 174 items includes Noël orderable $434.88; release exact/catalog checks 0/4; live browser 12/48. DNS A 209.145.49.63 both; www CNAME apex; HTTP 307 to HTTPS; HTTPS/health/robots/sitemap 200; Let's Encrypt YR2 TLS1.3 SAN-valid to Jan 24 2027. Eight fallback Coolify runs skipped. Workflow requires repository variable PPPMTL_DEPLOY_VIA_ACTIONS=true plus deploy webhook/API token secrets. No native Coolify connector/session, resource mapping, deploy event/logs or rollback snapshot available in this chat; do not trigger fallback blindly. No evidence of a successful production release. Operational proofs 0/6; Drive admin-disabled.
+## PPP post-merge deployment reality — 14 décembre 2026, 08 h 03 HNE
+- Main merge SHA `e3681d5881a2e3fa691f45988eda38ff341c79b9`; candidate exact CI 49290239482 SUCCESS 2/2; isolated browser 49290239504 SUCCESS 72/72 local-only.
+- Post-merge live proof run 49291261675 (executed 13:00:45Z) still shows health / both domains serving old `ae555f...`; mobile catalogue includes Noël; hydrated browser remains 12/48 with stale Add. The merge has not been published to the public runtime.
+- Public network/SEO baseline: A 209.145.49.63 on both hosts; www CNAME to apex; HTTP HEAD 307 to HTTPS; HTTPS root 200; health 200; robots 200; sitemap 200. TLS chain validates (Let's Encrypt YR2), exact host SAN and expiry Jan 24 2027. No HSTS header, CAA/DS/DNSKEY answer observed. NS1–NS4 mysecurecloudhost; MX mail.pppmtl.com. DNS is resolving externally; no public DNS outage evidence.
+- Main CI 49291586664: DB job SUCCESS; quality job queued. Native workflow 49291586617 in progress. Enhanced exact-main live probe run 49291803262 queued.
+- Coolify fallback run 49291452327 SKIPPED (prior main SHA); no native Coolify connector/browser context, deployment logs, active digest or rollback snapshot exposed in this chat. Do not assert deployment or invoke alternative hosting/fallback without the configured authorized route. Resource ID in older docs: `r13hz1mmbi4eeoc6ssxbvxnv`.
+- Operational production proofs 0/6; CI PostgreSQL ephemeral only. Google Drive admin-disabled.
+Full evidence: `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+## PPP deployment post-merge checkpoint — 14 décembre 2026, 07 h 58 HNE
+Main merge SHA: `e3681d5881a2e3fa691f45988eda38ff341c79b9`. Candidate exact CI [49290239482](https://github.com/takatakca/pppmtl/actions/runs/49290239482) SUCCESS 2/2; candidate local browser QA [49290239504](https://github.com/takatakca/pppmtl/actions/runs/49290239504) SUCCESS 72/72. Main exact CI [49291586664](https://github.com/takatakca/pppmtl/actions/runs/49291586664) and native [49291586617](https://github.com/takatakca/pppmtl/actions/runs/49291586617) were queued at this checkpoint. Do not infer deploy from merge or CI.
+Previous production probe on main before merge: both hosts 10/10 GET200 but runtime `ae555f102112fd0a69e0fa07660c889e158552e5`, not prior main; catalogue 173/174; live browser 12/48 stale controls. New PR #98 transport check `49291803262` queued; it compares live health SHA against dynamically resolved main and probes catalogue/DNS/TLS/robots/sitemap.
+Coolify fallback [49291452327](https://github.com/takatakca/pppmtl/actions/runs/49291452327) SKIPPED on prior main SHA; no native Coolify session/log/resource digest/snapshot/rollback available here. No evidence of successful deployment on `e3681d5...` yet. Production gates remain 0/6; CI PostgreSQL is ephemeral, not prod proof. Google Drive connector admin-disabled in this session. See `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+## PPP production checkpoint — 14 décembre 2026, 07 h 52 HNE
+Latest main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; both production hosts still serve `ae555f102112fd0a69e0fa07660c889e158552e5` per P0 runner attempt47. Both health endpoints return 200/status ok; 10/10 GET checks succeed, but exact SHA check fails twice. Catalogue probe attempt7 is 173/174 with `service-traiteur-noel` as unexpected mobile offer; live hydrated check attempt2 is 12/48 and still exposes stale Add controls. No HTTP 503 observed.
+Candidate #96 latest HEAD `a0e4e3f741692fb39efe1d66f2605ed359e37159`; exact CI 49290239482 pending, integrated QA 49290239504 queued. Coolify fallback 49277148669 SKIPPED. Do not claim queued or skipped as deployment success. Native Coolify session/logs/active resource/digest/rollback are unavailable; resource ID in prior notes is `r13hz1mmbi4eeoc6ssxbvxnv`. Never send bearer token to chat or docs; do not enable fallback/duplicate trigger. No production change was attempted.
+Production business gates remain 0/6 (DB/RLS/restore, durable Clover checkout/payment, signed webhook replay, refund proof, exactly-once print/recovery, delivered SMTP trace). CI PostgreSQL is ephemeral and not production proof. DNS/TLS exact certificate chain, authoritative records, robots and sitemap remain unverified: this session's resolver could not resolve the host, while GitHub-hosted runner resolved the public routes successfully. See `docs/agent-notes/2026-12-14-ppp-successor-live-recheck-0745.md`.
+## PPP — deployment proof cycle 20 — 14 décembre 2026, 06:34 HNE
+PR #96 exact HEAD a823751 CI 2/2 (47 files, 355 tests pass/34 skipped), mobile Node logic guard tests pass; native store.addLine rejects absent/unorderable item. Native app workflow 49276668543 typecheck/unit tests success, Android/iOS bundle in progress; integrated browser 49276668599 in progress. Public mobile catalog on apex/www returns Noël orderable=true at $434.88 and checkout.onlineOrdering=true; health 2/2 runtime ae555f != main 97c65d2; browser 12/48 with stale UI, mutation=0. PR #98 CI 2/2, public catalog 0/2, browser 12/48. CI Clover Checkout NDG unconfigured only in test environment; live checkout enabled. Matt approval required; no merge/deploy; production 0/6.
+## PPP — deployment proof cycle 19 — 14 décembre 2026, 06:27 HNE
+Public mobile catalog GET on both hosts returns 174 items; clean-water/cheesecake absent; Noël present orderable=true at $434.88 and checkout.onlineOrdering=true. Health 2/2, runtime SHA ae555f differs from main 97c65d2. Hydrated browser 12/48: 7up 12/12, 36 stale links expose old ItemSheet; Clean Water Add $0.42, Cheesecake options/cross-sell Add $8.25, Noël Add $434.88; mutation=0. PR #96 exact candidate f23251a CI 2/2 (355 pass/34 skipped), QA 72/72 local-only. PR #98 CI 2/2, public catalog 0/2, live browser 12/48. CI-only Clover Checkout NDG unconfigured; LIVE checkout.onlineOrdering=true. Matt approval required; no merge/deploy. Main protected=false, production 0/6.
+## PPP — deployment proof cycle 18 — 14 décembre 2026, 06:26 HNE
+PR #96 exact HEAD f23251a CI 2/2 (47 files, 355 tests pass/34 skipped), integrated browser QA 72/72, 108 labels/0 gaps; mobile catalogue + mobile check/place stale-ID tests pass. PR #98 HEAD 7cf4f7d adds anonymous GET /api/mobile/v1/catalog to verify stale IDs absent and 7up present on apex/www; CI 49275361214 and live browser 49275360928 queued. Previous public proof /healthz 2/2, runtime ae555f differs from main 97c65d2; browser 12/48, stale links still show Add UI and Noel $434.88; mutation=0. Clover Checkout NDG unconfigured; Matt approval required for merge/deploy. Main protected=false; P0/Coolify skipped; production 0/6.
+## PPP — deployment proof cycle 17 — 14 décembre 2026, 06:23 HNE
+Runtime /healthz 2/2: apex/www serve ae555f102112fd0a69e0fa07660c889e158552e5 != main 97c65d2. Public hydrated browser 49272684527 FAILED 12/48: 7up 12/12; 36 stale links expose old ItemSheet; Clean Water Add $0.42, Cheesecake options/cross-sell Add $8.25, Noël Add $434.88; mutation=0. PR #96 prior exact candidate 795a871 CI 2/2 (353 tests pass/34 skipped), QA 72/72; current HEAD f23251a adds real mobile check/place tests with fail-closed spies and mobile catalog exclusion, CI pending. Clover Checkout NDG unconfigured; mobilePlace can return location_not_mapped first. Matt approval required before merge/deploy. Main protected=false; P0/Coolify skipped; production 0/6.
+## PPP — deployment proof cycle 16 — 14 décembre 2026, 06:16 HNE
+Public /healthz 2/2: apex/www serve ae555f102112fd0a69e0fa07660c889e158552e5, not main 97c65d2. Hydrated browser 49272684527 FAILED 12/48: 7up positive 12/12; 36 stale deep-link cases expose old ItemSheet. Clean Water 17 buttons/Add $0.42, Cheesecake 25 buttons/options/cross-sell Add $8.25, Noël 17 buttons/Add $434.88; mutation=0, credentials=0. Main snapshot has Clean Water=false, Cheesecake=false, Noël=true; ItemSheet main lacks availability guard; cart/server reject first two but Noël passes. PR #96 exact candidate 795a871 CI 2/2 (353 tests pass/34 skipped), QA 72/72 local-only. PR #98 d1cc93 CI 2/2, public test failed 12/48. PR #97 docs CI 2/2. Main protected=false; P0/Coolify workflows skipped; production 0/6. Matt approval required before merge/deploy.
+## PPP — deployment proof cycle 15 — 14 décembre 2026, 06:12 HNE
+Public hydrated browser proof 49264346536 FAILED 12/48: all 12 7up positives pass; 36 stale deep links still render old ItemSheet. Observed DOM: Clean Water 17 buttons, Add $0.42; Noël 17 buttons, Add $434.88; Cheesecake 26 buttons/options and Add cross-sells, $8.25; mutation=0, credentials=0. Main snapshot has Clean Water=false, Cheesecake=false, Noël=true; main ItemSheet does not gate availability. Cart/server guard the first two but Noël passes; candidate #96 adds exit-only ItemSheet and Noël=false. PR #96 current 795a871 CI 49272340673 SUCCESS 2/2 (353 pass/34 skipped), local QA prior head 72/72, exact current QA 49272340700 in progress. PR #98 current d1cc93 CI 49272684474 and live proof 49272684527 queued; script now reads /healthz SHA for apex/www. Main 97c65d2 protected=false, P0/Coolify workflows skipped, production 0/6. Matt approval required for merge/deploy; no order/payment/email/purchase/reset/logout/secret/DNS/merchant write.
+## PPP — preuve de release / cycle 13 — 14 décembre 2026
+- Main SHA `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; protected=false, rulesets [].
+- P0 [48892512200 attempt46](https://github.com/takatakca/pppmtl/actions/runs/48892512200), job 151549860389 : 10/10 GET200, apex/www servent `ae555f102112fd0a69e0fa07660c889e158552e5`, exact-main false, deux erreurs SHA, aucun déploiement.
+- Catalogue [49210563517 attempt6](https://github.com/takatakca/pppmtl/actions/runs/49210563517), job 151549863140 : 16/16 GET200; Clover 195/18/226; 173 vendables attendus; mobile 174/17; parité 173/174; Noël mobile-only. SHA runtime stable avant/après.
+- Deploy [49270948799](https://github.com/takatakca/pppmtl/actions/runs/49270948799) SKIPPED; pas de snapshot natif read-only Coolify; ne pas lancer de fallback, webhook POST, restart ou déploiement manuel.
+- PR #96 head f226c293 : CI 49271121612 SUCCESS 2/2; acceptation intégrée 49271121639 SUCCESS, 72/72 loopback-only. ItemSheet guard seulement dans le candidat.
+- PR #98 live browser 49264346536 FAILED 36/48; le site public expose encore les dialogues d'items non vendables (Add sur clean-water/Noël; sélecteur actif sur cheesecake), 12/12 7UP positifs; mutation=0.
+- PR #97 docs head f8f5c144 CI 49264638242 SUCCESS 2/2. PR #85 privacy head 436ff815 CI 49271008397 SUCCESS 2/2, draft, 8 ahead/41 behind main.
+- Production 0/6. Aucun merge/deploy/restart/commande/paiement/refund/print/email/achat/reset/logout.
+## PPP — deployment proof cycle 12 — 14 décembre 2026, 05:25 HNE
+PR #96 exact candidate bb7269f: CI 49263711642 SUCCESS 2/2, 352 tests pass/34 skipped, browser QA 49263711594 SUCCESS 72/72 local-only. PR #98 public browser run 49262138072 FAILED 12/48: all positive 7up cases pass; stale-item dialogs do not contain expected unavailable text; no mutations; Add presence remains undetermined. Diagnostic HEAD da15f4 logs actual dialog/button/Add/field state and blocks credentials; run 49264346536 and CI 49264346550 in progress.
+P0 attempt46 10/10 GET200 but runtime SHA ae555f differs from main 97c65d2; compare shows docs-only divergence. Catalogue attempt6 173/174 with Noël mobile-only. Coolify fallback 49264072240 SKIPPED by gate; no deploy POST or observed 503. Production 0/6.
+## PPP — deployment proof cycle 11 — 14 décembre 2026, 05:20 HNE
+PR #96 candidate bb7269f adds explicit source snapshot non-sellable assertions for Noël and all three retained stale deep links; exact CI/QA pending. PR #98 adds a separate 48-case anonymous live hydrated browser proof, GET/HEAD-only, with external hosts and mutations blocked; quality and PostgreSQL CI are green, browser run(s) still in progress. P0 attempt46 remains 10/10 GET200 but runtime SHA ae555f differs from main 97c65d2; runtime→main compare 20 commits/seven docs-only paths. Catalogue attempt6 remains 173/174 with Noël mobile-only. Coolify fallback 49262077379 SKIPPED, no deployment POST and no 503 observed by that workflow. Production 0/6.
+## PPP — release proof cycle 9 — QA candidate finale — 14 décembre 2026, 04:59:40 HNE
+PR #96 exact candidate `40bfd5d2126fcb571a15777477f0c572b0223872`: CI 49259533098 SUCCESS 2/2; browser QA 49259533019 SUCCESS 72/72, 108 hero labels / 0 gaps, six franchise metadata cases across desktop/mobile EN/FR/ES. Local-candidate-only, loopback network, mutation=0. This proves the candidate build and tests only, not publication.
+Production remains unchanged. P0 attempt46: 10/10 GET200, runtime ae555f not exact main 97c65d2. Runtime→main Git compare 20 commits / seven docs-only paths, no app source difference. Catalogue attempt6: 16/16 GET200, 173/174, service-traiteur-noel mobile-only. Coolify fallback 49258045817 SKIPPED by workflow gate; no deploy POST or restart. Production gates 0/6.
+## PPP — release proof cycle 9 — 14 décembre 2026, 04:56–04:57 HNE
+P0 attempt46: 10/10 anonymous GET200 apex/www, both serve ae555f102112fd0a69e0fa07660c889e158552e5 instead of expected main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; parity true, exact main false, two SHA-only failures, no deployment. Runtime→main compare: 20 commits, seven documentation-only paths, no application source diff. This explains the SHA difference at the Git source level but does not satisfy the strict exact-main release check.
+Catalogue attempt6: 16/16 GET200, Clover 195/18/226, expected 173 sellable, mobile174, exact173/174; service-traiteur-noel live false/mobile true on apex/www. Offline fixture tests 10/10 PASS. Deep links are HTML GET only, not hydrated browser proof.
+Candidate #96 new commit 40bfd5d2126fcb571a15777477f0c572b0223872: SEO meta/canonical structural browser assertions added; CI 49259533098 SUCCESS 2/2; integrated QA 49259533019 pending at checkpoint. P0 candidate 49259533026 SKIPPED. Candidate remains draft and not published.
+Deploy fallback 49258045817 SKIPPED by its workflow gate; no webhook POST was sent and no Coolify 503 was observed by this workflow. Do not manually deploy/restart. Production 0/6.
+## PPP — preuve de release / cycle 8 — 14 décembre 2026, 04:35–04:42 HNE
+- P0 [attempt45](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/45), job 151539575426, 09:39:52Z : 10/10 anonymous GET200 sur apex/www pour /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Les deux health responses servent `ae555f102112fd0a69e0fa07660c889e158552e5`; main attendu `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`. Host parity true, exact-main false, deux SHA failures, no deploy.
+- Compare runtime→main : 20 ahead/0 behind, sept chemins documentation seulement, aucun delta source applicatif; cela ne remplace pas l'égalité SHA exigée.
+- Catalogue [attempt5](https://github.com/takatakca/pppmtl/actions/runs/49210563517/attempts/5), job 151540155316, 09:40:58Z : 16/16 GET200; Clover 195/18/226, 173 offres vendables attendues; mobile 174/17; exact 173/174 sur apex et www. `service-traiteur-noel` absent Clover vendable mais offert mobile; deux erreurs unexpected_offer. Runtime SHA ae555f stable avant/après.
+- Main CI 49232512427 SUCCESS 2/2. PR #96 exact-head CI 49233774173 SUCCESS 2/2; browser QA 49233774239 72/72 local-only; candidate P0 49233774184 SKIPPED. PR #97 docs head au début du cycle a90fd CI 49253201391 SUCCESS 2/2; docs P0 49253201390 SKIPPED.
+- Ne pas exécuter fallback, déployer manuellement ou redémarrer. Attendre l'autorisation propriétaire sur SHA/rollback et le snapshot Coolify read-only de r13hz1mmbi4eeoc6ssxbvxnv. Production 0/6. Aucun merge/deploy/production write/merchant action/order/payment/refund/print/email/purchase/reset/logout.
+## PPP — preuve de release / cycle 7 — 14 décembre 2026, 04:10–04:16 HNE
+- [P0 attempt44](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/44), job 151524202474, 09:14:23Z: 10/10 anonymous GET200 on apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Both health responses report healthy and serve ae555f102112fd0a69e0fa07660c889e158552e5; expected current main 97c65d2e821c1a2b92012da0aa7b48d7afa78c63. Host parity true; exact-main match false; two SHA-only failures. No deployment.
+- Runtime SHA→main compare: 20 ahead/0 behind, seven documentation paths only, no application-source delta. This is not an exact release SHA proof.
+- Main CI 49232512427 SUCCESS 2/2. PR #96 exact candidate CI 49233774173 SUCCESS 2/2 and local browser 49233774239 72/72; candidate P0 49233774184 SKIPPED. PR #97 docs head 94f7cca CI 49247835041 SUCCESS 2/2; docs P0 49247835098 SKIPPED.
+- Public menu still 17 categories/174 products; service traiteur NOEL $434.88 Add. Structured parity remains last proven 173/174 (49210563517 attempt4). NDG/SL public channel checks and exact addresses are in cycle 7 handoff.
+- Do not run deploy fallback, manually deploy or restart. Production gates remain 0/6. Require owner release/rollback approval and read-only Coolify active revision/image/rollback snapshot before any future deployment.
+- No merge, deployment, production mutation, merchant action, order, payment, refund, print, email, purchase, reset, logout or disconnect.
+## PPP — release proof / cycle 6 — 14 décembre 2026, 03:32–03:42 HNE
+- [P0 attempt43](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/43), job 151499699185: 10/10 anonymous GET200 across apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf. Both hosts serve `ae555f102112fd0a69e0fa07660c889e158552e5`; expected main is `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`. Host parity true; main release match false; exactly two SHA failures. No deployment.
+- Main CI 49232512427 SUCCESS 2/2. Fallback 49243649093 SKIPPED. PR #96 candidate CI 49233774173 SUCCESS 2/2 and browser 49233774239 SUCCESS 72/72 local-only; candidate P0 49233774184 SKIPPED. PR #97 docs CI on previous head 49244988605 SUCCESS 2/2; docs P0 49244988645 SKIPPED.
+- Public menu remains 17 categories / 174 products and still exposes `service traiteur NOEL` 434.88$ Add. Saint-Léonard public page says direct online ordering unavailable. The structured catalogue discrepancy remains last proven at 173/174 (run 49210563517 attempt4); fresh HTML confirms the visible Noël offer, not a new Clover count.
+- Do not run fallback, deploy manually or restart. Release remains blocked on Matt's explicit SHA/release/rollback authorization and a redacted Coolify operator snapshot. Do not send candidate SHA to production. Candidate preview P0 requires an owner-approved non-production preview and a distinct GET-only probe.
+- Production evidence remains 0/6; no read-only operator package supplied. No merge/deploy/restart/production mutation.
+## PPP — release evidence fleet pass — 14 décembre 2026, 02:45 EST
+- Strict P0 attempt42 [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/42): 10/10 anonymous GET200 on apex/www for /healthz, /orders, /support/order, /locations/saint-leonard, /marques/ooeuf; apex/www SHA equal; expected main 97c65d2, served ae555f102112fd0a69e0fa07660c889e158552e5; 2 SHA failures; no deployment.
+- PR #96 exact candidate 9b93a2a; CI 49233774173 success 2/2; browser 49233774239 72/72 loopback-only; candidate P0 49233774184 skipped. PR REST 29 files vs current main compare 23 paths (six doc-only paths).
+- Runtime→main compare +20 commits, 7 doc-only paths, no app source delta; exact release SHA mismatch still fails strict gate.
+- Public catalogue 49210563517 attempt4: 173/174; service-traiteur-noel mobile-only.
+- PR #97 docs-only CI 49237642446 success 2/2; P0 49237642353 skipped; keep draft.
+- Production 0/6; no Coolify snapshot or operator read-only proof. No merge/deploy/production change.
+- Pre-merge candidate P0 requires owner-approved non-production preview domain and exact candidate-SHA GET-only workflow; current public P0 script tests main SHA only.
+- Separate owner approval required for merge and deployment. Require exact runtime SHA, read-only active Coolify snapshot and known rollback before any deployment.
+## PPP Pizzeria — déploiement 14 décembre 2026, 02 h 24 HNE
+Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2, fallback latest [49234797226](https://github.com/takatakca/pppmtl/actions/runs/49234797226) SKIPPED. Runtime P0 [attempt41](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/41) répond 10/10 GET200, SHA apex/www `ae555f102112fd0a69e0fa07660c889e158552e5`, pas 97c65d2; uniquement deux échecs SHA. Catalogue #90 attempt4 : Noël absent Clover, présent mobile sur apex/www (173/174).
+PR #96 candidate HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`, mergeable Draft, CI 49233774173 SUCCESS 2/2 + navigateur 49233774239 72/72; preuve locale uniquement. Probe P0 candidat 49233774184 SKIPPED. Aucun log natif Coolify/image/rollback fourni; pas de deploy/restart. Toute publication nécessite autorisation Matt et rollback vérifiable.
+Détail : [note PPP de continuité](agent-notes/2026-12-14-ppp-continuation-0205.md).
