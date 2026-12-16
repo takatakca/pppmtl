@@ -167,6 +167,17 @@ const SPANISH_OPTION_ALIASES: Record<string, string[]> = {
   gravy: ["salsa"],
 };
 
+/**
+ * Clover size choices at PPP are named in French only. These English spoken sizes map to the
+ * exact French choice label; they never invent a choice that the item does not offer.
+ */
+const ENGLISH_OPTION_ALIASES: Record<string, string[]> = {
+  petite: ["small"],
+  moyenne: ["medium"],
+  grande: ["large"],
+  "extra large": ["extra large"],
+};
+
 export function voiceOptionLabel(choice: ModifierChoice, lang: Lang): string {
   if (lang === "fr") return choice.labelFr;
   if (lang === "es") {
@@ -229,6 +240,7 @@ function optionEntries(item: MenuItem) {
             choice.labelFr,
             choice.labelEs ?? "",
             ...(SPANISH_OPTION_ALIASES[normalize(choice.labelEn)] ?? []),
+            ...(ENGLISH_OPTION_ALIASES[normalize(choice.labelFr)] ?? []),
           ]
             .map(normalize)
             .filter((label) => label.length >= 3),
@@ -367,7 +379,13 @@ export function interpretVoiceOrderCommand(
   for (const match of matches) {
     const previous = chosen.at(-1);
     if (previous && match.start < previous.end) {
-      if (match.item.id !== previous.item.id && match.start === previous.start) {
+      // Only equally specific names (same span) are ambiguous. A shorter alias such as
+      // "poutine" must not override the exact product name "poutine classique".
+      if (
+        match.item.id !== previous.item.id &&
+        match.start === previous.start &&
+        match.end === previous.end
+      ) {
         return { status: "ambiguous", candidates: [previous.item, match.item].slice(0, 5) };
       }
       if (
@@ -398,7 +416,8 @@ export function interpretVoiceOrderCommand(
       quantity: quantityFrom(
         index === 0 ? prefix : normalized.slice(chosen[index - 1]!.end, match.start),
       ),
-      optionMentions: optionMentions(match.item, segment),
+      // Options spoken before the first product ("deux grandes poutine classique") belong to it.
+      optionMentions: optionMentions(match.item, index === 0 ? `${prefix} ${segment}` : segment),
     });
   }
   return { status: "order", lines };

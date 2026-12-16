@@ -191,4 +191,89 @@ describe("PPP voice order intent", () => {
     const result = interpretVoiceOrderCommand("classic poutine with baconized", [poutine]);
     expect(result).toEqual({ status: "unmatched" });
   });
+
+  describe("real PPP catalogue shapes (French-only Clover sizes, shared aliases)", () => {
+    const sizedPoutine = {
+      ...poutine,
+      aliasesEn: ["poutine", "fries"],
+      aliasesFr: ["poutine", "frites"],
+      modifierGroups: [
+        {
+          id: "size",
+          labelEn: "Size",
+          labelFr: "Format",
+          required: true,
+          min: 1,
+          max: 1,
+          choices: [
+            { id: "petite", labelEn: "Petite", labelFr: "Petite", priceDelta: null },
+            { id: "moyenne", labelEn: "Moyenne", labelFr: "Moyenne", priceDelta: null },
+            { id: "grande", labelEn: "Grande", labelFr: "Grande", priceDelta: null },
+          ],
+        },
+      ],
+    } as unknown as MenuItem;
+    const fries = {
+      ...poutine,
+      id: "frites-maison",
+      nameEn: "House Fries",
+      nameFr: "Frites maison",
+      aliasesEn: ["poutine", "fries"],
+      aliasesFr: ["poutine", "frites"],
+      modifierGroups: [],
+    } as unknown as MenuItem;
+    const shish = {
+      ...fries,
+      id: "poutine-shish-taouk",
+      nameEn: "Poutine Shish Taouk",
+      nameFr: "Poutine Shish Taouk",
+    } as unknown as MenuItem;
+    const items = [sizedPoutine, fries, shish];
+
+    it("prefers the exact French product name over a shorter shared alias", () => {
+      const result = interpretVoiceOrderCommand("deux poutine classique", items);
+      expect(result.status).toBe("order");
+      if (result.status !== "order") return;
+      expect(result.lines.map((line) => [line.item.id, line.quantity])).toEqual([
+        ["poutine-classique", 2],
+      ]);
+    });
+
+    it("keeps a bare shared alias ambiguous", () => {
+      expect(interpretVoiceOrderCommand("poutine", items).status).toBe("ambiguous");
+    });
+
+    it("splits two exact products that share an alias", () => {
+      const result = interpretVoiceOrderCommand(
+        "one classic poutine and one poutine shish taouk",
+        items,
+      );
+      expect(result.status).toBe("order");
+      if (result.status !== "order") return;
+      expect(result.lines.map((line) => line.item.id)).toEqual([
+        "poutine-classique",
+        "poutine-shish-taouk",
+      ]);
+    });
+
+    it("maps English spoken sizes to the French-only size choice", () => {
+      const result = interpretVoiceOrderCommand("two classic poutine large", items);
+      expect(result.status).toBe("order");
+      if (result.status !== "order") return;
+      expect(result.lines[0]!.quantity).toBe(2);
+      expect(result.lines[0]!.optionMentions.map((option) => option.choiceId)).toEqual(["grande"]);
+    });
+
+    it("keeps an option spoken before the first product", () => {
+      const result = interpretVoiceOrderCommand("deux grande poutine classique", items);
+      expect(result.status).toBe("order");
+      if (result.status !== "order") return;
+      expect(result.lines[0]!.optionMentions.map((option) => option.choiceId)).toEqual(["grande"]);
+    });
+
+    it("does not offer a size the product lacks", () => {
+      const result = interpretVoiceOrderCommand("house fries large", items);
+      expect(result.status).toBe("unmatched");
+    });
+  });
 });
