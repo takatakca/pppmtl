@@ -643,3 +643,15 @@ Garder cette tâche ouverte. Voir [audit OOEUF](https://github.com/takatakca/ppp
 - [ ] **PR #82** : garder DRAFT/UNMERGED; current-main base 3dd745f, CI 48892512207 SUCCESS 2/2, strict probe 48892512200 SUCCESS 10/10; PR #80 fermée UNMERGED superseded.
 
 Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateur. [Note d'audit](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+<!-- notes PR #101 (union append-only, résolution conflit 2026-12-16) -->
+# PPP — prochaine file décisionnelle angle C (14 décembre 2026)
+**NON FINALISÉ.** Priorités sans décision implicite :
+1. Opérateur : snapshot Coolify strictement read-only/expurgé (ressource `r13hz1mmbi4eeoc6ssxbvxnv`, domaine↔app↔branche, SHA/image digest/container, readiness, events/logs, rollback). Ne pas activer le fallback tant que le mode natif n’est pas confirmé.
+2. Matt : approuver explicitement le SHA release et le rollback avant toute publication.
+3. Après une publication autorisée : GET exact SHA sur apex/www, catalogue 173/173 sans offre périmée, QA hydratée 48/48; ne pas dupliquer le rapport historique #37/7700871637 avant mise à jour.
+4. Opérateur données/commerce : réunir les six preuves préexistantes expurgées (PostgreSQL/RLS/backup-restore; Clover durable; webhook HMAC/idempotence; refund autorisé; print-once/recovery; SMTP delivered). Production demeure 0/6.
+5. Réconcilier PR #97 contre main c7b0, préserver historique, obtenir CI exact-head; ne pas merger PR97 actuelle diverged 109/28.
+6. Garder #98 en attente de réussite de l’audit LIVE; #99 Draft/non mergeable malgré CI verte; examiner les autres drafts individuellement, sans merge implicite.
+7. GitHub admin : protéger main/required checks. Workspace admin : rendre Drive disponible avant sync/read-back.
+Détails et preuves : [note angle C](agent-notes/2026-12-14-ppp-angle-c-notes-ci-queue.md).
