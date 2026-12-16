@@ -87,12 +87,14 @@ The runtime still imports `src/lib/orders/order-store.server.ts` with `ordersPer
 
 ## 2026-10-29 — Runtime wiring and the production role
 
-The runtime now uses PostgreSQL whenever `DATABASE_URL` is set (`src/lib/orders/database.server.ts`). Apply 0001 → 0003 as the admin user, then connect the site as a separate login role with exactly these grants (the same as CI's `ppp_ci_role`):
+The runtime now uses PostgreSQL whenever `DATABASE_URL` is set (`src/lib/orders/database.server.ts`). Apply 0001 → 0004 as the admin user, then connect the site as a separate login role with exactly these grants (the same as CI's `ppp_ci_role`):
 
 ```sql
 CREATE ROLE ppp_app LOGIN PASSWORD '<random>' NOSUPERUSER NOBYPASSRLS;
 GRANT USAGE ON SCHEMA ppp TO ppp_app;
 GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA ppp TO ppp_app;
+-- 0004: "ALL TABLES" only covers tables that exist when it runs; grant again after 0004.
+GRANT SELECT, INSERT, UPDATE ON ppp.integration_tokens TO ppp_app;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ppp TO ppp_app;
 GRANT EXECUTE ON FUNCTION ppp.create_order_once(text,text,text,text,jsonb,text) TO ppp_app;
 GRANT EXECUTE ON FUNCTION ppp.record_verified_clover_payment(text,text,text,text,text) TO ppp_app;
@@ -105,6 +107,20 @@ A future migration that adds tables or functions must re-run the matching grants
 
 Manual review: `SELECT order_id, effect, state, attempts, last_error FROM ppp.fulfillment_outbox WHERE state = 'FAILED';` (run with `SELECT set_config('ppp.tenant_id','pppmtl',false);` first as `ppp_app`). A FAILED print means the ticket may or may not have printed: check the Clover order before reprinting by hand.
 
+
+
+### 2026-12-15 — Production gap: migration 0004 was never applied
+
+`GET /healthz?deep=1` on pppmtl.com and www.pppmtl.com (runtime `a3fbf33`) returns 503 `degraded`: `tablesReady=false` because `ppp.integration_tokens` has `present=false`. The three other tables pass (forced RLS, one tenant policy, no excess privileges). This procedure previously said "Apply 0001 → 0003", so production never received `0004_ppp_integration_tokens.sql`. CI applies 0001 → 0004 before its grants, which is why CI is green.
+
+Operator steps (production database, authorized admin connection only; never paste credentials or raw output into chat or GitHub):
+
+1. Take and verify the usual backup first.
+2. `psql -X -v ON_ERROR_STOP=1 -f db/migrations/0004_ppp_integration_tokens.sql` as the migration/admin role. It is idempotent for the table (`CREATE TABLE IF NOT EXISTS`); the `CREATE POLICY` fails if the policy already exists, which then means 0004 was already applied.
+3. `GRANT SELECT, INSERT, UPDATE ON ppp.integration_tokens TO ppp_app;` (no DELETE, TRUNCATE or TRIGGER: the readiness check fails on excess privileges).
+4. Check with an anonymous `GET https://pppmtl.com/healthz?deep=1` and the same on `www`: `database.tablesReady=true`, and the `integration_tokens` entry shows `present`, `rlsForced`, `policyCount: 1` and `tenantPolicyReady` all true. The response is cached for 60 seconds.
+
+This only clears the structural catalog check. `productionCertification` stays `not_proved` until the six operational proofs exist.
 
 ## Operational read-only catalog preflight (12 December 2026)
 
