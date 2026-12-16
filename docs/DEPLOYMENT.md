@@ -614,3 +614,18 @@ Deploy fallback 49258045817 SKIPPED by its workflow gate; no webhook POST was se
 Main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`, CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2, fallback latest [49234797226](https://github.com/takatakca/pppmtl/actions/runs/49234797226) SKIPPED. Runtime P0 [attempt41](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/41) répond 10/10 GET200, SHA apex/www `ae555f102112fd0a69e0fa07660c889e158552e5`, pas 97c65d2; uniquement deux échecs SHA. Catalogue #90 attempt4 : Noël absent Clover, présent mobile sur apex/www (173/174).
 PR #96 candidate HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`, mergeable Draft, CI 49233774173 SUCCESS 2/2 + navigateur 49233774239 72/72; preuve locale uniquement. Probe P0 candidat 49233774184 SKIPPED. Aucun log natif Coolify/image/rollback fourni; pas de deploy/restart. Toute publication nécessite autorisation Matt et rollback vérifiable.
 Détail : [note PPP de continuité](agent-notes/2026-12-14-ppp-continuation-0205.md).
+
+<!-- notes PR #89 (union append-only, résolution conflit 2026-12-16) -->
+## PPP — contrôle de publication 13 décembre 2026, 21 h 05 HNE
+- Main `7cc84e276b8323e09517a9ecbb91cae1c931620d`; CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2.
+- [Probe GET-only](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151342048174), tentative 36, 21:05:39–21:05:41 HNE : 10/10 HTTP 200 sur apex/www; les deux /healthz servent `ae555f102112fd0a69e0fa07660c889e158552e5`, pas main. Deux erreurs SHA, aucun GET en échec.
+- PR #88 head `7c7ddeb67a328b00a54711225452eec24025d3c8`, CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2, OPEN/DRAFT/UNMERGED. Correctif source-only; pas publié. Déploiement [49172594068](https://github.com/takatakca/pppmtl/actions/runs/49172594068) SKIPPED.
+- L'API /api/public/clover-menu et /api/mobile/v1/catalog n'a pas été revalidée dans cette passe; dernier relevé direct 18:38 HNE, historique seulement. Web reader ne peut ouvrir les endpoints JSON; le conteneur n'a pas résolu les domaines.
+- Ne pas déclencher une seconde voie de déploiement. Les notes antérieures exigent l'accord explicite de Matt et un snapshot opérateur Coolify avant fusion/publication. Main reste non protégée.
+- Aucun déploiement/restart manuel ou fallback, aucune transaction ni mutation marchand.
+## PPP — état publication 2026-12-13 20:17 HNE
+- Main 7cc84e276b8323e09517a9ecbb91cae1c931620d; CI [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2.
+- Sonde [48892512200 / job 151324645200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151324645200) : 10/10 GET HTTP 200 sur apex/www; les deux servent ae555f102112fd0a69e0fa07660c889e158552e5; le main attendu est 7cc84e276b8323e09517a9ecbb91cae1c931620d. Échec strict = deux comparaisons SHA seulement; compare Git montre 3 commits docs-only, aucun code app différent.
+- PR #88 head 7c7ddeb67a328b00a54711225452eec24025d3c8, CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2; DRAFT/UNMERGED. Déploiement [49172594068](https://github.com/takatakca/pppmtl/actions/runs/49172594068) SKIPPED. Aucun événement/log natif Coolify ni image/container vérifié.
+- Aucune fusion, aucun déploiement manuel/fallback, aucun restart. Ne pas déclencher la fusion #88 tant que la cible native, le snapshot opérateur et l'image de repli ne sont pas établis et que Matt n'a pas approuvé la séquence. Main protected=false.
+- Vérification détaillée et six gates 0/6 : docs/agent-notes/2026-12-13-ppp-finalization-chat.md.
