@@ -111,6 +111,35 @@ describe("production database readiness", () => {
     });
     const result = await probeProductionDatabaseReadiness(fixture.pool);
     expect(result.ready).toBe(false);
-    expect(result.reason).toBe("query_failed");
+    expect(result.reason).toBe("checks_failed");
+  });
+
+  it.each([false, true])("reports missing tables even when tables_ready is %s", async (summary) => {
+    const fixture = fakePool({
+      schema_present: true,
+      role_restricted: true,
+      privileges_ready: true,
+      tables_ready: summary,
+      functions_ready: true,
+      tables_detail: [{ name: "integration_tokens", present: false }],
+    });
+    const result = await probeProductionDatabaseReadiness(fixture.pool);
+    expect(result).toMatchObject({
+      connected: true,
+      ready: false,
+      tablesReady: false,
+      reason: "missing_table",
+      tables: [{ name: "integration_tokens", present: false }],
+    });
+    expect(fixture.statements.at(-1)).toBe("COMMIT");
+    expect(fixture.released()).toBe(true);
+  });
+
+  it("keeps query_failed when the catalog returns no row", async () => {
+    const fixture = fakePool();
+    await expect(probeProductionDatabaseReadiness(fixture.pool)).resolves.toMatchObject({
+      ready: false,
+      reason: "query_failed",
+    });
   });
 });
