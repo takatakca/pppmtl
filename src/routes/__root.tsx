@@ -158,6 +158,7 @@ function pppHead() {
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
+      { name: "facebook-domain-verification", content: "pr8x4lw23ejnmuxmvhp0y8v1jdba45" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "PPP NDG" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
