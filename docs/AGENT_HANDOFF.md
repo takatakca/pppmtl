@@ -1,9 +1,23 @@
-# PPP — dernier handoff angle C (14 décembre 2026)
+## 16 décembre 2026 — diagnostic de disponibilité, ticket #37
 
-**NON FINALISÉ.** Handoff le plus récent : [note angle C](agent-notes/2026-12-14-ppp-angle-c-notes-ci-queue.md). Main vérifié `c7b0e57e6900cb9d60186d2e18b7bbec87a8164e`; CI exacte [49299355648](https://github.com/takatakca/pppmtl/actions/runs/49299355648) SUCCESS 2/2; diagnostic read-only [49299355553](https://github.com/takatakca/pppmtl/actions/runs/49299355553) SUCCESS. #97 diverged 109/28 et sans CI exact-head retrouvée; #98 CI verte mais navigateur LIVE [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) FAILURE; #99 CI [49274744070](https://github.com/takatakca/pppmtl/actions/runs/49274744070) SUCCESS mais Draft/non mergeable. Rapport LIVE du commentaire [#37/7700871637](https://github.com/takatakca/pppmtl/issues/37#issuecomment-7700871637) déjà couvert; ne pas relancer ses tests avant une publication autorisée. Drive désactivé dans cette session; aucune sync. Prochaine porte : snapshot Coolify strictement read-only, décision Matt sur SHA + rollback, puis seulement une publication approuvée et nouvelles sondes. Preuves prod 0/6. Aucun email/transaction/secret/deploy/restart.
+Sur les deux domaines, le contrôle approfondi du commit 053190fcea4f3292302681c4963038789e21e73a a renvoyé un état dégradé. La lecture du catalogue aboutit, mais la table integration_tokens est absente. La proposition distingue ce cas des erreurs SQL sans changer le seuil de disponibilité. 364 tests réussis et 35 ignorés localement. Vérifier Actions sur la branche avant revue.
+
+L’opérateur autorisé doit valider la sauvegarde et le retour arrière avant la migration 0004 et les droits minimaux du rôle applicatif. Après intervention, vérifier les quatre tables et les deux domaines. Les six preuves externes restent nécessaires. Aucune écriture de production.
+
+## GoogleAds — 14 décembre 2026, 18 h 50
+
+Docs seulement : `docs/agent-notes/2026-12-14c-googleads-relance-soir.md`. Campagne Saint-Léonard prête et en pause ; landing pages vérifiées. Blocage : compte Google Ads à créer par le propriétaire. — Claude
 
 ---
 
+## PPP — Angle D recheck 14 décembre 2026 — NO-GO LIVE
+
+Main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`; CI [49319083110](https://github.com/takatakca/pppmtl/actions/runs/49319083110) green is source/ephemeral PostgreSQL CI only. Exact anonymous GET proof #105 [49321482335](https://github.com/takatakca/pppmtl/actions/runs/49321482335), 18 attempts × 2 hosts, HTTP 200 but both still serve runtime `f370132716fa21c76c6562586e5fc058877fc059`; `deep`/database absent; probe invalid; mutation=0/auth=0. Main contains new /healthz?deep=1 code but is not public runtime.
+
+PR #98 public hydrated attempt3 improves 48/48 and API mobile catalog 173, Noel non-orderable; however GET /menu still shows 174 and service traiteur Noel $434.88 + Add. PR #97/#98/#99/#85 remain open drafts; see angle-D note for per-head CI and exact compare results. #37 open, latest operator note still reports f370 on both hosts at 13:26 HNE. Coolify diagnostic shows fallback off/unset, fallback secrets absent, native app not exposed; deploy [49321783616](https://github.com/takatakca/pppmtl/actions/runs/49321783616) skipped. Production operations 0/6. Drive disabled by admin, no sync. Main protected=false.
+
+Next: Matt approves the candidate SHA / Noel public menu treatment and authorizes operator-only read-only snapshot of native Coolify mapping, deployed image/SHA, latest event/log, readiness/rollback. No promotion until owner/operator authorization. No email or production action.
+See `docs/agent-notes/2026-12-14-ppp-angle-d-independent-readonly-recheck.md`.
 ## GoogleAds — 14 décembre 2026
 
 Docs seulement : `docs/agent-notes/2026-12-14-googleads-saint-leonard.md`. Campagne Saint-Léonard prête et importée en pause. Correction 09:05 : pas d'écart. NDG 11–23 suit les consignes du propriétaire (seul PPP NDG est à 16–03) ; voir `docs/agent-notes/2026-12-14b-googleads-correction.md`. — Claude
@@ -78,6 +92,17 @@ Détails : [réaudit PPP Saint-Léonard](agent-notes/2026-12-11-ppp-saint-leonar
 
 ---
 
+## PPP / Pizza Montréal — conformité Loi 25 de la politique publique (12 décembre 2026 — ~04 h 40 HNE)
+
+**Branche `claude/ppp-loi25-confidentialite-20261211`, [PR #85](https://github.com/takatakca/pppmtl/pull/85) en brouillon, CI [48957263543](https://github.com/takatakca/pppmtl/actions/runs/48957263543) SUCCESS 2/2. Aucune fusion, aucun déploiement, aucun courriel. Signé : Claude (Écran 3 · Chat), pour Taktak.**
+- Constat sur `main` `d937aae` : `public/privacy.html` ne nommait aucune personne responsable (directive de l'écosystème : Pierre Lévesque, déjà appliquée sur BMBD et takatak.ca), n'avait pas de version espagnole, n'était lié ni depuis le pied de page ni depuis le plan du site, et ne décrivait pas Photon, Nominatim, Google Maps, Google Fonts, les devis DoorDash/Uber ni l'adresse de livraison gardée dans le navigateur.
+- Correctif : `public/privacy.html` (FR/EN/ES, responsable nommé, divulgations vérifiées dans le code actuel, mention des traitements hors Québec et de la CAI), `public/data-deletion.html` (FR/EN/ES, responsable, effacement des données du navigateur), `src/components/layout/ppp-footer.tsx` (lien « Confidentialité / Privacy / Privacidad », clé `footer.privacy` déjà traduite), `src/routes/sitemap[.]xml.ts` (`/privacy.html`).
+- Vérifié en production le 12 déc. vers 04 h 45 HNE (avant fusion) : sélecteur EN/FR/ES visible en haut et au pied de page, bulle « Help » en bas à droite vers /support, aucun lien Confidentialité au pied de page, aucune offre de bienvenue (aucun montant dans les notes).
+- Reste pour Matt : relire et approuver le texte, puis autoriser la fusion. Revue juridique formelle toujours ouverte (TASK_QUEUE P1 Loi 25). Polices Anton et Barlow désormais servies par le site (`@fontsource` 5.3.1, modèle BMBD) : plus aucun appel à Google Fonts; build local OK, aucune référence googleapis dans `.output`, typecheck OK. Suite recommandée sans décision de Matt : suggestions d'adresse et carte à la demande, enregistrement explicite des adresses avec retrait (modèle BMBD).
+
+- **Mise à jour du 14 décembre 2026, ~22 h 40 HNE (Claude, Écran 3) :** `main` `c7e740d` intégrée dans la branche par fusion, sans conflit ; date affichée de la politique corrigée au 14 décembre 2026 en FR/EN/ES (le texte a été précisé les 13 et 14 décembre par d'autres agents : ancres par langue, destinataires BMO et Twilio, données gardées par le navigateur, /data-deletion.html au plan du site). Reste : feu vert de Matt pour fusionner, puis contrôle en production des deux hôtes.
+---
+
 ## PPP Saint-Léonard — relève actualisée (11 décembre 2026 — contrôle ~12 h 56 HNE)
 
 **Statut : NON FINALISÉ — runtime applicatif équivalent à main, déploiement dernier HEAD non prouvé, opérations production 0/6, Drive admin-disabled.**
@@ -92,6 +117,14 @@ Détails : [réaudit PPP Saint-Léonard](agent-notes/2026-12-11-ppp-saint-leonar
 Note complète : [audit PPP Saint-Léonard](agent-notes/2026-12-11-ppp-saint-leonard-recheck-1256.md).
 
 ---
+
+## 12 décembre 2026 — Pi Pita NDG : heures 11 h–23 h (décision de Matt)
+
+- Source : foodhubca `docs/INSTRUCTIONS-MATT.md` §15 « Décisions de la semaine à ne plus redemander », 2026-12-09 17:37 : « Pi Pita NDG 11 h–23 h, 6280 Somerled / 450-999-4999 ».
+- Avant : https://pppmtl.com/marques/pipita affichait NDG 16 h–3 h (heures de la cuisine partagée) ; le changement 11 h–23 h du 10 décembre (4271bf2) visait Pita Libanais, d'après son propre dépôt, pas Pi Pita.
+- Changement : `both()` accepte des heures propres à une marque ; Pi Pita NDG = 11:00–23:00 ; `brandSeo` écrit « ouvert jusqu'à 23 h » (jamais « ouvert tard ») quand les heures NDG d'une marque finissent avant minuit. La cuisine NDG partagée et les autres marques ne changent pas.
+- Preuves locales : `bun test src/lib/brand/` 25/25 (24/24 sans le changement), Prettier OK sur les 3 fichiers, `tsc` sans erreur dans les fichiers touchés (hors module vitest absent en local).
+- À faire après fusion : vérifier `/healthz` = SHA de main, puis titre, JSON-LD et heures NDG de /marques/pipita. L'annuaire Food Hub / on2go.ca montre encore Pi Pita NDG 16 h–3 h (même mécanisme que la PR brouillon foodhubca #348).
 
 ## 11 décembre 2026, 12 h 33 HNE — PPP Saint-Léonard : main CI verte, canaux réconciliés, 100 % bloqué
 
@@ -1280,3 +1313,7 @@ Main ba114fe2a96bc693c7dd4dc7c587f814301ee7b9; CI 48849900422 SUCCESS 2/2; Cooli
 Main 3dd745f3b813800a3e23fa98725b2e976d339e6d, CI 48881065739 SUCCESS 2/2; deploy Coolify 48881201732 / 48892628519 SKIPPED. PR #43 merged. Current strict proof [48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200) exact main 3dd745f served on both apex/www, 10/10 GET200 incl /marques/ooeuf; PR #82 exact CI [48892512207] SUCCESS 2/2, remains DRAFT/UNMERGED. PR #80 CLOSED/UNMERGED superseded. PR #79/#45 unrelated drafts.
 
 Owner must decide shared footer / breakfast phone-only. Matt must verify Clover 6280, Uber canonical address/hours/prices/catalogue/pickup-delivery for uuid 6cbb374c-c3a2-5951-b88c-11142bd5121a and exact DoorDash store ID/address/hours (34525477 vs unverified 27870472). Keep Uber/DD live:false. Coolify operator supplies native read-only snapshot. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, no sync; Workspace admin must enable. GitHub admin checks main protection (protected=false; rulesets none). No purchases, orders, payments, refunds, PII, emails, merchant write, deploy or restart.
+
+<!-- notes PR #101 (union append-only, résolution conflit 2026-12-16) -->
+# PPP — dernier handoff angle C (14 décembre 2026)
+**NON FINALISÉ.** Handoff le plus récent : [note angle C](agent-notes/2026-12-14-ppp-angle-c-notes-ci-queue.md). Main vérifié `c7b0e57e6900cb9d60186d2e18b7bbec87a8164e`; CI exacte [49299355648](https://github.com/takatakca/pppmtl/actions/runs/49299355648) SUCCESS 2/2; diagnostic read-only [49299355553](https://github.com/takatakca/pppmtl/actions/runs/49299355553) SUCCESS. #97 diverged 109/28 et sans CI exact-head retrouvée; #98 CI verte mais navigateur LIVE [49294472877](https://github.com/takatakca/pppmtl/actions/runs/49294472877) FAILURE; #99 CI [49274744070](https://github.com/takatakca/pppmtl/actions/runs/49274744070) SUCCESS mais Draft/non mergeable. Rapport LIVE du commentaire [#37/7700871637](https://github.com/takatakca/pppmtl/issues/37#issuecomment-7700871637) déjà couvert; ne pas relancer ses tests avant une publication autorisée. Drive désactivé dans cette session; aucune sync. Prochaine porte : snapshot Coolify strictement read-only, décision Matt sur SHA + rollback, puis seulement une publication approuvée et nouvelles sondes. Preuves prod 0/6. Aucun email/transaction/secret/deploy/restart.
