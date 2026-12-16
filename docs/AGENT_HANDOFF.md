@@ -1,3 +1,9 @@
+## 16 décembre 2026 — diagnostic de disponibilité, ticket #37
+
+Sur les deux domaines, le contrôle approfondi du commit 053190fcea4f3292302681c4963038789e21e73a a renvoyé un état dégradé. La lecture du catalogue aboutit, mais la table integration_tokens est absente. La proposition distingue ce cas des erreurs SQL sans changer le seuil de disponibilité. 364 tests réussis et 35 ignorés localement. Vérifier Actions sur la branche avant revue.
+
+L’opérateur autorisé doit valider la sauvegarde et le retour arrière avant la migration 0004 et les droits minimaux du rôle applicatif. Après intervention, vérifier les quatre tables et les deux domaines. Les six preuves externes restent nécessaires. Aucune écriture de production.
+
 ## GoogleAds — 14 décembre 2026, 18 h 50
 
 Docs seulement : `docs/agent-notes/2026-12-14c-googleads-relance-soir.md`. Campagne Saint-Léonard prête et en pause ; landing pages vérifiées. Blocage : compte Google Ads à créer par le propriétaire. — Claude

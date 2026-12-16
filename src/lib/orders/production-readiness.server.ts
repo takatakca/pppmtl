@@ -31,7 +31,7 @@ export interface ProductionDatabaseReadiness {
   functionsReady: boolean;
   tables: ProductionTableReadiness[];
   ready: boolean;
-  reason: "ok" | "not_configured" | "query_failed";
+  reason: "ok" | "not_configured" | "query_failed" | "missing_table" | "checks_failed";
 }
 
 interface TableReadinessRow {
@@ -236,7 +236,7 @@ export async function probeProductionDatabaseReadiness(
           }))
         : [],
       ready: false,
-      reason: "query_failed",
+      reason: "checks_failed",
     };
     value.ready =
       value.connected &&
@@ -245,7 +245,14 @@ export async function probeProductionDatabaseReadiness(
       value.schemaReady &&
       value.tablesReady &&
       value.functionsReady;
-    value.reason = value.ready ? "ok" : "query_failed";
+    // A completed catalog read can identify a missing migration. Keep SQL errors opaque.
+    if (value.tables.some((table) => !table.present)) {
+      value.tablesReady = false;
+      value.ready = false;
+      value.reason = "missing_table";
+    } else if (value.ready) {
+      value.reason = "ok";
+    }
     return value;
   } catch {
     try {
