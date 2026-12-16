@@ -27,7 +27,9 @@ import {
   missingClass,
 } from "@/components/checkout/styles";
 import { TipPicker } from "@/components/checkout/tip-picker";
-import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { usePPP, useSelectedLocation, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { useIsPPP } from "@/context/brand";
+import { canContinuePPPDirect } from "@/lib/ppp-checkout-location";
 import { placeOrder } from "@/lib/orders/orders.functions";
 import { useCustomerSession } from "@/lib/customer/session";
 import {
@@ -85,6 +87,54 @@ type Problem =
   "delivery_closed" | "address" | "outside" | "name" | "phone" | "email" | "email_needed";
 
 function CheckoutPage() {
+  const { selectedLocationId, locationId, openLocationSheet, t } = usePPP();
+  const isPPP = useIsPPP();
+  const selectedRestaurant = useSelectedRestaurantLocation();
+  if (canContinuePPPDirect(isPPP, selectedLocationId, locationId)) {
+    return <CheckoutForm />;
+  }
+
+  return (
+    <div className="min-h-dvh bg-background">
+      <PPPHeader />
+      <main className="mx-auto max-w-3xl px-4 pb-24 pt-24">
+        <h1 className="font-display text-4xl uppercase">
+          {t(
+            "Online ordering is not available here yet",
+            "La commande en ligne n’est pas encore offerte ici",
+            "Los pedidos en línea aún no están disponibles aquí",
+          )}
+        </h1>
+        <p className="mt-4 text-muted-foreground" role="status">
+          {t(
+            "Your basket has not been transferred to another restaurant. Choose its original kitchen or view the other locations.",
+            "Votre panier n’a pas été transféré à une autre succursale. Choisissez sa cuisine d’origine ou consultez les autres succursales.",
+            "Tu carrito no se ha transferido a otro restaurante. Elige su cocina original o consulta las otras sucursales.",
+          )}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={openLocationSheet}
+            className="bg-primary px-5 py-3 font-display text-lg uppercase text-primary-foreground focus-ppp"
+          >
+            {t("Choose another location", "Choisir une autre succursale", "Elegir otra sucursal")}
+          </button>
+          <Link
+            to="/locations"
+            className="border border-border px-5 py-3 font-display text-lg uppercase focus-ppp"
+          >
+            {t("View locations", "Voir les succursales", "Ver sucursales")}
+          </Link>
+        </div>
+      </main>
+      <PPPFooter pageLocation={selectedRestaurant} />
+      <LocationSheet />
+    </div>
+  );
+}
+
+function CheckoutForm() {
   const {
     cart,
     mode,

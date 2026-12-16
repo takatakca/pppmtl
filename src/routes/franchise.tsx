@@ -19,12 +19,13 @@ export const Route = createFileRoute("/franchise")({
       {
         name: "description",
         content:
-          "Explore franchising with PPP Pizzeria — a proven multi-location kitchen system, loyal customer base and digital-first ordering ecosystem.",
+          "Explore PPP Pizzeria franchise opportunities. Review the restaurant concept, current locations and ordering options available at each location.",
       },
       { property: "og:title", content: "Franchise With PPP Pizzeria" },
       {
         property: "og:description",
-        content: "The brand, the food, the customer experience and the digital system behind PPP.",
+        content:
+          "Discover the PPP Pizzeria restaurant concept, current locations and location-specific ordering options.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -39,58 +40,85 @@ const pillars = [
   {
     en: {
       t: "The brand",
-      d: "A distinct, red-forward identity people already recognize and crave.",
+      d: "A distinct red-forward identity across the PPP Pizzeria locations listed here.",
     },
-    fr: { t: "La marque", d: "Une identité rouge et distincte que les gens reconnaissent déjà." },
+    fr: {
+      t: "La marque",
+      d: "Une identité rouge et distincte dans les succursales PPP Pizzeria présentées ici.",
+    },
+    es: {
+      t: "La marca",
+      d: "Una identidad roja y distintiva en las sucursales PPP Pizzeria que se muestran aquí.",
+    },
   },
   {
     en: {
       t: "The food",
-      d: "Rotisserie chicken, pizza and poutine with a consistent, proven recipe system.",
+      d: "A menu featuring chicken, pizza and poutine; availability varies by location.",
     },
     fr: {
       t: "La nourriture",
-      d: "Poulet rôti, pizza et poutine avec un système de recettes éprouvé.",
+      d: "Un menu de poulet, pizza et poutine; la disponibilité varie selon la succursale.",
+    },
+    es: {
+      t: "La comida",
+      d: "Un menú de pollo, pizza y poutine; la disponibilidad varía según la sucursal.",
     },
   },
   {
     en: {
       t: "The customer experience",
-      d: "Fast pickup, reliable delivery and a store people come back to.",
+      d: "Pickup and delivery options depend on the location.",
     },
     fr: {
       t: "L'expérience client",
-      d: "Cueillette rapide, livraison fiable et un commerce où l'on revient.",
+      d: "Les options de cueillette et de livraison varient selon la succursale.",
+    },
+    es: {
+      t: "La experiencia del cliente",
+      d: "Las opciones de recogida y entrega dependen de la sucursal.",
     },
   },
   {
     en: {
       t: "The digital system",
-      d: "Direct ordering, search, loyalty and account tools built in-house.",
+      d: "Menu search and ordering by location. Loyalty and account services are not yet fully available.",
     },
     fr: {
       t: "Le système numérique",
-      d: "Commande directe, recherche, fidélité et compte bâtis à l'interne.",
+      d: "Recherche du menu et commande par succursale. Les services de fidélité et de compte ne sont pas encore pleinement disponibles.",
+    },
+    es: {
+      t: "El sistema digital",
+      d: "Búsqueda del menú y pedidos por sucursal. Los servicios de fidelización y cuenta aún no están plenamente disponibles.",
     },
   },
   {
     en: {
       t: "Support",
-      d: "Operational playbooks and a menu system built for multi-location consistency.",
+      d: "Restaurant and menu information for the locations listed on this site.",
     },
     fr: {
       t: "Soutien",
-      d: "Guides opérationnels et un système de menu pensé pour plusieurs emplacements.",
+      d: "Des renseignements sur le restaurant et le menu des succursales présentées sur ce site.",
+    },
+    es: {
+      t: "Asistencia",
+      d: "Información sobre el restaurante y el menú de las sucursales que aparecen en este sitio.",
     },
   },
   {
     en: {
       t: "Expansion",
-      d: "Already growing beyond a single neighbourhood, with more kitchens ahead.",
+      d: "See the locations listed as open, coming soon or part of the brand's history.",
     },
     fr: {
       t: "Expansion",
-      d: "Déjà en croissance au-delà d'un seul quartier, avec plus de cuisines à venir.",
+      d: "Consultez les succursales indiquées comme ouvertes, à venir ou faisant partie de l'historique de la marque.",
+    },
+    es: {
+      t: "Expansión",
+      d: "Consulta las sucursales indicadas como abiertas, próximas o parte de la historia de la marca.",
     },
   },
 ];
@@ -111,17 +139,18 @@ function FranchisePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/90 to-background/60" />
           <Reveal className="relative mx-auto max-w-[70rem] px-3 py-14 sm:px-6 sm:py-20">
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              {t("Franchise", "Franchise")}
+              {t("Franchise", "Franchise", "Franquicia")}
             </p>
             <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] sm:text-8xl">
-              {t("Bring PPP to", "Amenez PPP dans")}
+              {t("Bring PPP to", "Amenez PPP dans", "Lleva PPP a")}
               <br />
-              <span className="text-flame">{t("your city", "votre ville")}</span>
+              <span className="text-flame">{t("your city", "votre ville", "tu ciudad")}</span>
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
               {t(
-                "A proven kitchen model, a brand people already crave, and an ordering ecosystem built for growth.",
-                "Un modèle de cuisine éprouvé, une marque déjà désirée et un écosystème de commande bâti pour la croissance.",
+                "Explore PPP Pizzeria's restaurant concept, menu and the ordering options currently listed for each location.",
+                "Découvrez le concept de restaurant PPP Pizzeria, son menu et les options de commande actuellement indiquées pour chaque succursale.",
+                "Explora el concepto de restaurante PPP Pizzeria, su menú y las opciones de pedido que se indican actualmente para cada sucursal.",
               )}
             </p>
           </Reveal>
@@ -130,7 +159,7 @@ function FranchisePage() {
         <section className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6 lg:py-16">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {pillars.map((p, i) => {
-              const c = lang === "fr" ? p.fr : p.en;
+              const c = p[lang];
               return (
                 <Reveal key={c.t} delay={i * 60} className="border border-border bg-card p-5">
                   <Check className="h-4 w-4 text-primary" />
@@ -147,25 +176,30 @@ function FranchisePage() {
           <div className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6 lg:py-16">
             <Reveal>
               <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-                {t("Territory", "Territoire")}
+                {t("Territory", "Territoire", "Territorio")}
               </p>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
                 {t(
                   "Open, coming soon, and where we started",
                   "Ouvert, bientôt, et là où tout a commencé",
+                  "Abierto, próximamente y donde empezó todo",
                 )}
               </h2>
             </Reveal>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {[
-                { label: t("Open", "Ouvert"), rows: openLocations, dot: "bg-primary" },
                 {
-                  label: t("Coming soon", "Bientôt"),
+                  label: t("Open", "Ouvert", "Abierto"),
+                  rows: openLocations,
+                  dot: "bg-primary",
+                },
+                {
+                  label: t("Coming soon", "Bientôt", "Próximamente"),
                   rows: comingSoonLocations,
                   dot: "border border-primary bg-transparent",
                 },
                 {
-                  label: t("History", "Historique"),
+                  label: t("History", "Historique", "Historia"),
                   rows: pastLocations,
                   dot: "bg-muted-foreground/50",
                 },

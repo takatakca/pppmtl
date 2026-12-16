@@ -1,3 +1,18 @@
+## PPP — Angle D P0 decision queue — 14 décembre 2026
+
+- [x] Re-read canonical GitHub notes before evidence collection; confirmed main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`.
+- [x] Verify PR #97/#98/#99/#85 heads, exact check-runs and compare to current main; all remain OPEN/DRAFT/UNMERGED, details in angle-D audit note.
+- [x] Recheck issue #37 and latest operator evidence: open, 276 comments; runtime f370 still reported on apex/www at 13:26 HNE.
+- [x] Public GET-only evidence: #105 36/36 HTTP200 but exact SHA mismatch and deep fields absent; #98 attempt3 browser 48/48 and mobile catalog 173/Noël not orderable; public /menu still displays 174 and Noël $434.88 Add.
+- [ ] **Matt:** authorize/confirm whether `9f1b6d5c046d6e56387f2a853897f3706c01b54a` is the release target; decide how Noel should appear in the public SSR menu while non-orderable; approve privacy/legal content #85 and OIDC owner parameters #99 before any merge.
+- [ ] **Coolify operator:** redacted read-only snapshot of resource `r13hz1mmbi4eeoc6ssxbvxnv`: domain/branch, completed deployment, active commit/image/digest, events/logs, readiness and rollback. Confirm native release path. Do not activate Actions fallback in parallel.
+- [ ] After proof of authorized release promotion, run one existing GET-only SHA/deep-health check against both hosts. Then obtain the six production attestations: PostgreSQL backup/restore; durable Clover order/payment reconciliation; signed webhook replay/idempotence; authorized refund; physical print exactly-once/recovery; SMTP delivery. Current count 0/6.
+- [ ] Workspace admin restore Drive connector; current status DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no Drive sync claimed.
+- [ ] GitHub admin restore main branch protection (currently protected=false).
+
+No deployment, restart, DNS, merchant write, order, checkout, payment, refund, email or secret action is authorized by this checklist.
+See `docs/agent-notes/2026-12-14-ppp-angle-d-independent-readonly-recheck.md`.
+
 ## OOEUF NDG — file P0 14 décembre 2026 — 02 h 04 HNE
 
 - [x] HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI 49231981981 PENDING au contrôle; deploy 49231987515 SKIPPED.
@@ -628,3 +643,15 @@ Garder cette tâche ouverte. Voir [audit OOEUF](https://github.com/takatakca/ppp
 - [ ] **PR #82** : garder DRAFT/UNMERGED; current-main base 3dd745f, CI 48892512207 SUCCESS 2/2, strict probe 48892512200 SUCCESS 10/10; PR #80 fermée UNMERGED superseded.
 
 Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateur. [Note d'audit](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
+
+<!-- notes PR #101 (union append-only, résolution conflit 2026-12-16) -->
+# PPP — prochaine file décisionnelle angle C (14 décembre 2026)
+**NON FINALISÉ.** Priorités sans décision implicite :
+1. Opérateur : snapshot Coolify strictement read-only/expurgé (ressource `r13hz1mmbi4eeoc6ssxbvxnv`, domaine↔app↔branche, SHA/image digest/container, readiness, events/logs, rollback). Ne pas activer le fallback tant que le mode natif n’est pas confirmé.
+2. Matt : approuver explicitement le SHA release et le rollback avant toute publication.
+3. Après une publication autorisée : GET exact SHA sur apex/www, catalogue 173/173 sans offre périmée, QA hydratée 48/48; ne pas dupliquer le rapport historique #37/7700871637 avant mise à jour.
+4. Opérateur données/commerce : réunir les six preuves préexistantes expurgées (PostgreSQL/RLS/backup-restore; Clover durable; webhook HMAC/idempotence; refund autorisé; print-once/recovery; SMTP delivered). Production demeure 0/6.
+5. Réconcilier PR #97 contre main c7b0, préserver historique, obtenir CI exact-head; ne pas merger PR97 actuelle diverged 109/28.
+6. Garder #98 en attente de réussite de l’audit LIVE; #99 Draft/non mergeable malgré CI verte; examiner les autres drafts individuellement, sans merge implicite.
+7. GitHub admin : protéger main/required checks. Workspace admin : rendre Drive disponible avant sync/read-back.
+Détails et preuves : [note angle C](agent-notes/2026-12-14-ppp-angle-c-notes-ci-queue.md).
