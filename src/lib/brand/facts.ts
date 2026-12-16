@@ -163,12 +163,18 @@ export function brandSeo(brand: Brand): { title: string; description: string } {
   const ndg = place === "NDG";
   const lateAt = lateAtNdg(brand);
   const sl = KITCHENS["st-leonard"].hours;
+  // A brand whose own NDG hours end before midnight (Pi Pita, owner decision 2026-12-09):
+  // "ouvert jusqu'à 23 h", never "ouvert tard".
+  const ndgHours = ndg ? brandKitchen(brand, "ndg").hours : null;
+  const ndgUntil = !lateAt && ndgHours ? formatTime(ndgHours.closes, "fr") : null;
   // Only approved hours appear in titles: NDG hours are null until the owner confirms them.
   const late = lateAt
     ? "ouvert tard"
-    : !ndg && sl
-      ? `ouvert jusqu’à ${formatTime(sl.closes, "fr")}`
-      : null;
+    : ndgUntil
+      ? `ouvert jusqu’à ${ndgUntil}`
+      : !ndg && sl
+        ? `ouvert jusqu’à ${formatTime(sl.closes, "fr")}`
+        : null;
   const titles = [
     late && `${brand.name} : ${brand.titleHead} à ${place}, ${late} | Commander`,
     late && `${brand.name} : ${brand.titleHead} à ${place}, ${late}`,
@@ -179,11 +185,13 @@ export function brandSeo(brand: Brand): { title: string; description: string } {
 
   const lead = lateAt
     ? `${cap(brand.titleHead)} ouvert tard à NDG, jusqu’à ${formatTime(lateAt, "fr")}`
-    : ndg
-      ? `${cap(brand.titleHead)} à NDG (Montréal)`
-      : sl
-        ? `${cap(brand.titleHead)} ouvert tous les jours jusqu’à ${formatTime(sl.closes, "fr")}, à Saint-Léonard (Montréal)`
-        : `${cap(brand.titleHead)} à Saint-Léonard (Montréal)`;
+    : ndgUntil
+      ? `${cap(brand.titleHead)} ouvert tous les jours jusqu’à ${ndgUntil}, à NDG (Montréal)`
+      : ndg
+        ? `${cap(brand.titleHead)} à NDG (Montréal)`
+        : sl
+          ? `${cap(brand.titleHead)} ouvert tous les jours jusqu’à ${formatTime(sl.closes, "fr")}, à Saint-Léonard (Montréal)`
+          : `${cap(brand.titleHead)} à Saint-Léonard (Montréal)`;
   const order = ndg
     ? `Commandez en ligne, cueillette${hasDelivery(brand) ? " ou livraison" : ""}.`
     : hasDelivery(brand)

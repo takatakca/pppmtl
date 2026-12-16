@@ -1,54 +1,17 @@
-## Po Poulet — gate de validation après notes (14 Dec 2026)
+## PPP — Angle D P0 decision queue — 14 décembre 2026
 
-- [ ] Obtenir CI exacte du HEAD final de la branche PR #45 après les commits de notes; ne pas réutiliser #49245577481/#49234678053, qui concernent d’anciens HEAD.
-- [ ] Réconcilier la PR avec main : dernier compare lu 55 ahead / 28 behind, mergeable=false; aucun merge/rebase aveugle.
+- [x] Re-read canonical GitHub notes before evidence collection; confirmed main `9f1b6d5c046d6e56387f2a853897f3706c01b54a`.
+- [x] Verify PR #97/#98/#99/#85 heads, exact check-runs and compare to current main; all remain OPEN/DRAFT/UNMERGED, details in angle-D audit note.
+- [x] Recheck issue #37 and latest operator evidence: open, 276 comments; runtime f370 still reported on apex/www at 13:26 HNE.
+- [x] Public GET-only evidence: #105 36/36 HTTP200 but exact SHA mismatch and deep fields absent; #98 attempt3 browser 48/48 and mobile catalog 173/Noël not orderable; public /menu still displays 174 and Noël $434.88 Add.
+- [ ] **Matt:** authorize/confirm whether `9f1b6d5c046d6e56387f2a853897f3706c01b54a` is the release target; decide how Noel should appear in the public SSR menu while non-orderable; approve privacy/legal content #85 and OIDC owner parameters #99 before any merge.
+- [ ] **Coolify operator:** redacted read-only snapshot of resource `r13hz1mmbi4eeoc6ssxbvxnv`: domain/branch, completed deployment, active commit/image/digest, events/logs, readiness and rollback. Confirm native release path. Do not activate Actions fallback in parallel.
+- [ ] After proof of authorized release promotion, run one existing GET-only SHA/deep-health check against both hosts. Then obtain the six production attestations: PostgreSQL backup/restore; durable Clover order/payment reconciliation; signed webhook replay/idempotence; authorized refund; physical print exactly-once/recovery; SMTP delivery. Current count 0/6.
+- [ ] Workspace admin restore Drive connector; current status DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no Drive sync claimed.
+- [ ] GitHub admin restore main branch protection (currently protected=false).
 
-
-## Po Poulet — angle C next queue (14 Dec 2026; NON FINALISÉ)
-
-- [ ] Matt: maintain or explicitly change the owner scope “Saint-Léonard only”; NDG / Somerled may not be added without explicit approval.
-- [ ] Matt: confirm official daily hours (site/source 11:00–23:00; ON2GO indexed crawl 09:00–23:00; earlier 11 Dec snapshot 09:00–21:00).
-- [ ] Matt: identify the approved Uber storefront at 5839 (currently titled BIN MOLLE & BIN DURE, affiliation not proved) and the exact DoorDash ID for Po Poulet / Jean-Talon. Keep 34494017 live:false; 27982486 is forbidden; 32501399 belongs to Poulet Poulet, not a substitute.
-- [ ] Coolify operator: provide sanitized read-only host→resource/app, image digest, release, served SHA/container per popoulet.ca and www, readiness, deployment events/logs, timestamped GET /healthz and /api/release if exposed.
-- [ ] Engineering, only after owner scope decision: diagnose the public NDG /order default vs Po Poulet SL-only config; prepare a branch/preview fix and CI, no production write/deploy.
-- [ ] Merchant/ops: provide redacted evidence for production tenant/store mapping and use an authorized no-charge sandbox for any future order-flow acceptance. No live order/payment/refund.
-- [ ] Workspace admin: restore Google Drive; then update existing Po Poulet note and verify read-back. Current state DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false.
-- [ ] Before any merge: re-reconcile PR #45 against current main; current head is 44 ahead / 28 behind, base SHA stale, mergeable=false. No blind merge or rebase.
-
-Evidence and detail: [Po Poulet angle C note](agent-notes/2026-12-14-po-poulet-angle-c-notes-ci-queue.md).
-
-
-## Po Poulet — cycle 4 : nouvelle preuve publique et cohérence source (14 décembre 2026, 03 h 34 HNE)
-
-**P0 NON FINALISÉ — aucun changement applicatif ou marchand.** La relecture publique du 14 décembre confirme que le rendu apex reste incohérent avec le contrat de marque dans main : la page d'accueil affiche 193 articles, mentionne « Po Poulet NDG » et promet une commande directe depuis Somerled; `/order` affiche « Commander NDG » et 17 catégories, alors que le pied de page identifie Po Poulet Saint-Léonard au 5839 Jean-Talon; les fiches NDG et Saint-Léonard sont nommées « Bin Molle & Bin Dure ». Le lien Uber de Saint-Léonard mène bien à un storefront du même nom, à l'adresse du 5839, 11 h–23 h; le site indique « Livraison non disponible » et demande de saisir une adresse, ce qui n'a pas été fait. Aucun panier, checkout, adresse, commande ou paiement n'a été tenté.
-
-Source/test main (inchangés sur la branche) : Po Poulet est configuré Saint-Léonard seulement; le test refuse NDG/Somerled et DoorDash 27982486; DoorDash 34494017 demeure `live:false`. La divergence du site public demeure réelle; la cause de runtime/domaine n'est pas prouvée.
-
-- PR #45 : OPEN / DRAFT / UNMERGED; tête avant ce cycle `a21c4a6a29994024c768aa8356f294b1171e7bab`; main `97c65d2e821c1a2b92012da0aa7b48d7afa78c63`; compare 43 ahead / 0 behind, 10 chemins documentaires, aucun code/config/test/migration modifié.
-- CI exacte sur la tête avant ce cycle : [49245142970](https://github.com/takatakca/pppmtl/actions/runs/49245142970) COMPLETED SUCCESS 2/2. La CI du commit de contenu cycle 3 [49245113003](https://github.com/takatakca/pppmtl/actions/runs/49245113003) est également SUCCESS 2/2. Release proof de la PR [49245142917](https://github.com/takatakca/pppmtl/actions/runs/49245142917) SKIPPED par la condition de branche du workflow.
-- Les fallbacks Coolify main [49245249607](https://github.com/takatakca/pppmtl/actions/runs/49245249607) et [49245209172](https://github.com/takatakca/pppmtl/actions/runs/49245209172) sont SKIPPED. Ce statut n'atteste ni la réussite ni l'échec du déploiement natif Coolify.
-- Nouvelle tentative de lecture de `/healthz`, `www.popoulet.ca`, `www.popoulet.ca/healthz` et `/api/release` : indisponibles au lecteur Web, sans code HTTP d'origine ni SHA servi. Il ne s'agit pas d'une preuve d'outage. Aucun relevé opérateur Coolify.
-- Google Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; synchronisation impossible. La branche main demeure non protégée (`protected=false`); la lecture du endpoint branch-protection renvoie 403 « Resource not accessible by integration »; aucun changement de protection.
-
-**Décisions externes toujours requises :** Matt confirme le périmètre Po Poulet (SL seul ou NDG expressément autorisé), les heures officielles (site/source 11–23 vs snapshot ON2GO 09–21), le storefront Uber approuvé au 5839 et l'ID DoorDash Jean-Talon. L'opérateur Coolify fournit un relevé horodaté, expurgé et strictement read-only : hôte→app/ressource, image/digest, SHA/conteneur par hostname, release active, readiness, events/logs, GET /healthz apex/www. L'administrateur Workspace rétablit Drive pour synchroniser le document existant et confirmer par read-back. Aucun déploiement, redémarrage, DNS, secret, activation marchand, commande, paiement ou courriel.
-
-## Po Poulet — cycle 3 : intégrations et blocages administratifs (14 décembre 2026, 03 h 31 HNE)
-
-**P0 BLOQUÉ / NON FINALISÉ.** HEAD avant checkpoint : e2721ec10c28b5d40fc7530cf489e9be34045056; PR #45 OPEN/DRAFT/UNMERGED, base main 97c65d2. CI exacte visible 49244673929 PENDING; release probe GET-only 49244673939 SKIPPED. Drive re-découvert : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, aucune action Drive. Recherche intégrations : aucun connecteur Coolify. /healthz, www, /api/release non accessibles au lecteur Web, aucun HTTP status d'origine ni SHA runtime. GitHub branch protection API 403 Resource not accessible by integration, rulesets []. foodhubca#105 commentaire refusé 403 Commenting is disabled on issues with more than 2500 comments. Aucun achat, commande, paiement, email, modification marchand, DNS, secret, déploiement ou restart.
-
----
-
-## Po Poulet — cycle 2 : contrôle des parcours et des storefronts (14 décembre 2026, 03 h 28 HNE)
-
-**NON FINALISÉ.** /order relu aujourd'hui affiche « Commander NDG » et un menu 17 catégories alors que son pied de page affiche Po Poulet SL au 5839. Les pages NDG et Saint-Léonard sont titrées « Bin Molle & Bin Dure »; leurs liens Uber ouvrent les storefronts de cette marque (6280 Somerled / 5839 Jean-Talon), pas un listing identifié Po Poulet. NDG Uber affiche 16 h 30–03 h 15; SL Uber 11 h–23 h et livraison non disponible avant saisie d'adresse. Aucun test panier/checkout, aucune adresse client, aucune commande/paiement. Le propriétaire doit confirmer l'Uber store approuvé et l'ID DoorDash. Aucun SHA runtime/Coolify; ne pas modifier les canaux.
-
----
-
-## Po Poulet — cycle 1 de continuité (14 décembre 2026, 03 h 26 HNE)
-
-**P0 NON FINALISÉ.** PR #45 reste OPEN/DRAFT/UNMERGED, tête vérifiée 592b89af1f404d7cf9aa4d09986a927be10efcea; CI exacte PR 49234678053 SUCCESS 2/2 et CI main 49232512427 SUCCESS 2/2. Compare main→branche : 36 ahead / 0 behind, 10 fichiers documentation seulement. Lecture publique du jour : homepage Po Poulet Saint-Léonard affiche aussi Po Poulet NDG et commande directe Somerled; pages NDG et Saint-Léonard portent le nom Bin Molle & Bin Dure; SL indique commande téléphonique. Source/tests main exigent Po Poulet SL seulement, sans Somerled ni DoorDash 27982486. Aucun SHA LIVE ni preuve Coolify natif; /healthz, /api/release et www non lisibles par le lecteur Web (limite de lecture, pas preuve de panne). Fallbacks Coolify et release probe SKIPPED. Drive exact : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Le tableau de coordination foodhubca#105 refuse les nouveaux commentaires (HTTP 403 : plus de 2 500 commentaires). Aucun changement de production ou marchand, aucun email.
-
----
+No deployment, restart, DNS, merchant write, order, checkout, payment, refund, email or secret action is authorized by this checklist.
+See `docs/agent-notes/2026-12-14-ppp-angle-d-independent-readonly-recheck.md`.
 
 ## OOEUF NDG — file P0 14 décembre 2026 — 02 h 04 HNE
 
@@ -681,61 +644,274 @@ Garder cette tâche ouverte. Voir [audit OOEUF](https://github.com/takatakca/ppp
 
 Garder cette tâche ouverte jusqu'à preuve owner/marchand et snapshot opérateur. [Note d'audit](https://github.com/takatakca/pppmtl/blob/main/docs/agent-notes/2026-12-11-ooeuf-ndg-live-audit.md).
 
+<!-- notes PR #101 (union append-only, résolution conflit 2026-12-16) -->
+# PPP — prochaine file décisionnelle angle C (14 décembre 2026)
+**NON FINALISÉ.** Priorités sans décision implicite :
+1. Opérateur : snapshot Coolify strictement read-only/expurgé (ressource `r13hz1mmbi4eeoc6ssxbvxnv`, domaine↔app↔branche, SHA/image digest/container, readiness, events/logs, rollback). Ne pas activer le fallback tant que le mode natif n’est pas confirmé.
+2. Matt : approuver explicitement le SHA release et le rollback avant toute publication.
+3. Après une publication autorisée : GET exact SHA sur apex/www, catalogue 173/173 sans offre périmée, QA hydratée 48/48; ne pas dupliquer le rapport historique #37/7700871637 avant mise à jour.
+4. Opérateur données/commerce : réunir les six preuves préexistantes expurgées (PostgreSQL/RLS/backup-restore; Clover durable; webhook HMAC/idempotence; refund autorisé; print-once/recovery; SMTP delivered). Production demeure 0/6.
+5. Réconcilier PR #97 contre main c7b0, préserver historique, obtenir CI exact-head; ne pas merger PR97 actuelle diverged 109/28.
+6. Garder #98 en attente de réussite de l’audit LIVE; #99 Draft/non mergeable malgré CI verte; examiner les autres drafts individuellement, sans merge implicite.
+7. GitHub admin : protéger main/required checks. Workspace admin : rendre Drive disponible avant sync/read-back.
+Détails et preuves : [note angle C](agent-notes/2026-12-14-ppp-angle-c-notes-ci-queue.md).
 
-## Po Poulet — P0 exact outstanding queue, 14 December 2026
+<!-- notes PR #97 (union append-only, résolution conflit 2026-12-16) -->
+<!-- notes PR #97 (union append-only, résolution conflit 2026-12-16) -->
+## PPP P0 — after code validation — 14 December 2026, 08:29 HNE
+1. Code release candidate complete: main CI 49294376425 SUCCESS2/2, candidate native build 49290239492 SUCCESS3/3, candidate browser QA 49290239504 72/72 local-only.
+2. Production still old ae555f on apex/www; mobile catalog contains Noel as orderable $434.88; public hydrated browser 12/48. Run 49294472877 failed expected SHA/catalog/browser checks.
+3. Diagnostic 49294375984 proves fallback switch false/unset and two secrets missing. No native Coolify read-only console/log/resource/digest/rollback available. Obtain authorized operator to configure one path and supply redacted release evidence; do not enable fallback until native auto-deploy ruled out.
+4. After release require exact main SHA on apex+www, mobile catalog 173/173 with stale IDs absent and browser 48/48.
+5. Six production proofs remain 0/6: prod PG/RLS/backup+restore; durable Clover order/payment; signed webhook/replay; refund; exactly-once print/recovery; pre-existing delivered SMTP trace.
+6. Drive DISABLED_BY_ADMIN; sync/read-back impossible until Workspace admin re-enables it.
+## PPP P0 — remaining exact release gates, 14 December 2026, 08:27 HNE
+1. Current main 3f86496e5b45fa9e58a41ec31c0eed409b904ea8. Main CI 49294376425: web job SUCCESS and PostgreSQL test steps SUCCESS; PR98 CI 49294472933 SUCCESS2/2. App candidate native 49290239492 fully built Android APK/AAB + iOS simulator artifacts. These do not establish live release.
+2. Current exact public run 49294472877: both apex/www /healthz 200 but serve old ae555f; mobile 174 items still includes Noël orderable $434.88; live browser 12/48 (7UP only positive). Must deploy one approved path first, then exact SHA on both hosts, 173/173 catalogue, 48/48 browser.
+3. Exact main config diagnostic 49294375984 SUCCESS: fallback variable false/unset; webhook/API token secrets missing. No native Coolify connector/session. Authorized hosting operator to supply redacted Coolify app/branch/domain mapping, deployment event/logs, image digest, readiness and rollback snapshot; or admin provisions exactly one fallback method outside this chat. Do not enable both.
+4. Production proof 0/6: PostgreSQL prod/RLS/backup-restore; durable Clover order+payment; HMAC webhook/replay; refund; exactly-once kitchen printing/recovery; existing delivered SMTP trace. No order/payment/refund/email here.
+5. Drive still DISABLED_BY_ADMIN; Workspace admin must re-enable before sync.
+## PPP P0 — remaining hard gates, 14 December 2026, 08:24 HNE
+1. **Deployment gate:** PR96 fixes merged at e368; current main 3f864 is docs-only beyond diagnostic commit. Live run 49294472877 proves both hosts still serve ae555f, Noel remains orderable at $434.88, hydrated browser 12/48.
+2. Safe diagnostic 49294321379: fallback variable false/unset; webhook and API-token secrets missing. No secret values exposed. Native Coolify app not accessible to this session. Obtain authorized native Coolify resource mapping/branch/app/GitHub connection/Deployments/Events/Logs, image digest/commit, readiness and rollback snapshot; or an admin explicitly provisions one fallback method after ruling out native auto-deploy. Do not activate two paths.
+3. Once published, require /healthz exact current main SHA on apex+www, Clover/mobile parity 173/173, stale IDs Clean Water/Cheesecake/Noël absent, browser 48/48 and positive 7UP control. No Add on unavailable deep links.
+4. Complete six prod proofs: PG migrations/RLS/role/backup-restore; durable Clover payment/order; signed webhook/replay; refund; exactly-once printer worker/recovery; already-delivered SMTP trace (no email sent).
+5. Current main CI 49294376425 pending; PR98 CI 49294472933 PostgreSQL green, web job queued. Candidate Android APK/AAB success; candidate iOS pending. No store submission.
+6. Drive admin-disabled; Workspace admin must enable before mirror/read-back. No Drive write claimed.
+## PPP P0 — current next actions, 14 December 2026, 08:16 HNE
+1. Read Coolify config diagnostic 49294321379 (prints only boolean switch/secret presence, no values). Read current-main CI 49294321370 and post-822 live/transport+hydrated run 49294472877.
+2. Exact production remains last seen on ae555f while main is 82214f34a0491590fec4139082927f15d5aa9605. Eight Coolify fallback jobs against e368 skipped. Do not enable fallback until native auto-deploy is ruled out; get authorized read-only Coolify app/domain/repo/branch, events/logs, image digest, readiness and rollback.
+3. After one legitimate deployment, verify /healthz exact SHA both hosts, mobile stale IDs absent and 173/173 parity, hydrated browser 48/48 with no stale Add; keep 7UP positive control.
+4. Native build: JS/typecheck/unit green; Android/iOS packages still in progress/queued. No store submission.
+5. Six production proofs remain 0/6: DB/RLS/backup-restore, durable Clover order/payment, signed webhook/replay, refund, exactly-once print/recovery, pre-existing delivered SMTP trace.
+6. Drive admin-disabled, no sync possible until Workspace re-enables it.
+## PPP P0 — post-merge deployment gate — 14 December 2026, 08:07 HNE
+1. Main merge e3681d5881a2e3fa691f45988eda38ff341c79b9 and main CI 49291586664 SUCCESS 2/2. 2. Production still serves ae555f on apex/www; mobile 174 rows includes Noël orderable $434.88; exact probe 49291803262 release checks 0/4; browser 12/48. 3. Eight Coolify fallback runs on e368 are skipped; the workflow requires PPPMTL_DEPLOY_VIA_ACTIONS=true and deploy webhook/API token secrets. Obtain the authorized native Coolify resource mapping, events/logs, image SHA/digest and rollback snapshot. Do not enable duplicate deployment. 4. After one deployment, rerun exact health SHA, 173/173 catalog, and hydrated browser 48/48. 5. Production proofs remain 0/6: PostgreSQL/RLS/backup-restore, durable Clover, signed webhook/replay, refund, exactly-once print/recovery, existing delivered SMTP trace. 6. Google Drive remains admin-disabled.
+## PPP — P0 post-merge LIVE recovery — 14 décembre 2026, 08 h 03 HNE
+1. Read exact post-merge main CI [49291586664] and native build [49291586617]. DB job main has succeeded; quality/native steps continue.
+2. Read enhanced post-merge live audit [49291803262]: compare live /healthz commit to dynamically resolved main `e3681d5881a2e3fa691f45988eda38ff341c79b9`, verify stale IDs absent in mobile catalog, capture DNS/TLS/robots/sitemap. Both hosts were still `ae555f...` at 13:00 UTC post-merge.
+3. If runtime remains stale, establish Coolify native app/connection/deploy event/active image+digest and rollback via the authorized Coolify route; no Coolify plugin or native browser context exists in this chat, fallback skipped. Do not use alternate host or expose secrets.
+4. After release, rerun anonymous hydrated browser on both hosts: 48/48, stale-item dialogs exit-only, 7UP positive control, location switch/cart checkout stays fail-closed.
+5. Run catalogue/mobile/Clover parity 173/173, no Noël stale ID, no Add for unavailable items. Do not call live when catalog mismatch remains.
+6. Six business proofs remain 0/6: prod DB/RLS/backup+restore, durable Clover, signed webhook/replay, refund proof, exactly-once print/recovery, existing delivered SMTP trace.
+7. Google Drive is disabled by Workspace policy; no mirror write possible until admin enables it.
+## PPP — P0 post-merge verification — 14 décembre 2026, 07 h 58 HNE
+1. Read exact main CI [49291586664] and native job [49291586617]; do not use pre-merge CI as main proof.
+2. Read transport probe #98 [49291803262] and latest live hydrated run; confirm /healthz exact SHA `e3681d5881a2e3fa691f45988eda38ff341c79b9` on apex + www; verify DNS/TLS, redirects, robots/sitemap.
+3. Confirm mobile catalog has no Clean Water/Cheesecake/Noël stale IDs; Clover/mobile parity and all stale hydrated dialog controls pass; 7UP positive control remains Add-capable.
+4. If production SHA remains old, obtain operator Coolify snapshot/logs/mapping/readiness/rollback through the authorized native session; fallback 49291452327 and 49291306168 SKIPPED. Do not expose secrets or enable two deploy triggers.
+5. Complete six production proofs (DB/RLS/backup+restore, durable Clover, signed webhook/replay, refund proof, exactly-once print/recovery, pre-existing delivered SMTP trace). Current status 0/6.
+6. Workspace admin must restore Google Drive connector before read/write/read-back; current status admin-disabled.
+## PPP P0 — suite du contrôle LIVE, 14 décembre 2026, 07 h 52 HNE
+1. Terminer la CI exacte #96 HEAD `a0e4e3f741692fb39efe1d66f2605ed359e37159` (49290239482) et recette intégrée exact HEAD (49290239504); ne pas réutiliser les résultats verts d'un HEAD antérieur pour la nouvelle copie SEO.
+2. Utiliser la route Coolify réellement autorisée et disponible; fallback 49277148669 est SKIPPED, aucun snapshot/rollback natif fourni. N'exposer aucun secret et ne pas activer deux déclencheurs de déploiement.
+3. Après toute publication, exiger SHA exact de main sur `pppmtl.com` et `www.pppmtl.com`, /healthz status ok, catalogue Clover/mobile 173/173 sans Noël mobile-only, deep links stale exit-only / zéro CTA Add; relancer les probes GET/HEAD uniquement.
+4. Obtenir les 6 preuves d'exploitation de prod : PostgreSQL/RLS/backup-restore; commande et paiement Clover durables; webhook signé/replay; refund autorisé ou preuve sandbox; worker/outbox + impression exactly-once/recovery; preuve SMTP préexistante et expurgée (aucun envoi).
+5. Revalidation DNS/TLS/robots/sitemap depuis un réseau externe fonctionnel; curl local de cette session n'a pas résolu les domaines et ne permet aucune conclusion sur DNS public.
+6. Google Drive : réactivation Workspace admin nécessaire avant sync/read-back; actuel `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`.
+## PPP — file d'actions cycle 20 — 14 décembre 2026, 06:34 HNE
+- [x] PR #96 exact a823751 CI 2/2, 47 files/355 tests pass, Node mobile logic tests pass; native store addLine fail-closed.
+- [x] Native workflow npm ci/typecheck/unit tests success; iOS/Android bundle in progress.
+- [x] Public mobile catalog: 174 items, Noël orderable=true $434.88, checkout.onlineOrdering=true; health 2/2, runtime ae555f != main.
+- [x] Browser public 12/48; 36 stale links expose old UI; mutation=0.
+- [ ] Exact-head integrated browser and native bundle completion.
+- [ ] Matt decision for controlled merge/deploy; P0/Coolify gates; GitHub main protection.
+- [ ] Production 0/6.
+No merge/deploy, order/payment/refund, email, purchase, reset, logout, secret, DNS or merchant write.
+## PPP — file d'actions cycle 19 — 14 décembre 2026, 06:27 HNE
+- [x] GET public /api/mobile/v1/catalog apex/www: 174 items, Noël orderable=true $434.88, checkout.onlineOrdering=true; clean-water/cheesecake absents.
+- [x] /healthz 2/2, same served SHA ae555f... != main 97c65d2.
+- [x] Browser 12/48, 7up 12/12, 36 stale deep links expose old UI; mutation=0.
+- [x] PR #96 exact f23251a CI 2/2, 355 tests pass/34 skipped, QA 72/72, mobile catalog/check/place tests pass.
+- [x] PR #98 7cf4f7d CI 2/2; mobile catalogue LIVE test fails 0/2 as Noël remains orderable.
+- [ ] Matt decision for controlled merge/deploy; P0/Coolify read-only gates; GitHub main protection.
+- [ ] Production 0/6.
+No merge/deploy, order/payment/refund, email, purchase, reset, logout, secret, DNS or merchant write.
+## PPP — file d'actions cycle 18 — 14 décembre 2026, 06:26 HNE
+- [x] PR #96 exact HEAD f23251a CI 2/2, 355 pass/34 skipped, browser QA 72/72, 108 labels/0 gaps; mobile catalogue and mobile check/place tests pass.
+- [x] Runtime /healthz 2/2: apex/www ae555f102112fd0a69e0fa07660c889e158552e5 != main 97c65d2; public browser 12/48, stale links still expose controls.
+- [x] PR #98 GET-only mobile catalogue endpoint check added; runs 49275361214 + 49275360928 queued.
+- [ ] Read exact public mobile catalog results for apex/www and new 48-case browser run.
+- [ ] Matt approval for controlled merge/deploy; Clover Checkout NDG config; operator Coolify read-only; GitHub main protection.
+- [ ] Production 0/6.
+No merge/deploy, order/payment/refund, email, purchase, reset, logout, secret, DNS or merchant write.
+## PPP — file d'actions cycle 17 — 14 décembre 2026, 06:23 HNE
+- [x] Runtime /healthz 2/2 : apex/www = ae555f102112fd0a69e0fa07660c889e158552e5; main = 97c65d2.
+- [x] Public browser 49272684527 : 12/48; 7up 12/12; 36 stale links expose UI; Clean Water Add $0.42, Cheesecake options/Add $8.25, Noël Add $434.88; mutation=0.
+- [x] PR #96 candidate 795a871 CI 2/2, 353 pass/34 skipped, browser 72/72; new HEAD f23251a adds mobile check/place + mobile catalogue tests, CI pending.
+- [x] PR #98 CI 2/2; public live browser 12/48 with runtime SHA.
+- [ ] Read exact-head CI/QA for PR #96 f23251a.
+- [ ] Matt decision for controlled merge/deploy; Clover Checkout NDG config; operator Coolify read-only; GitHub branch protection.
+- [ ] Production 0/6.
+No merge/deploy, order/payment/refund, email, purchase, reset, logout, secret, DNS or merchant write.
+## PPP — file d'actions cycle 16 — 14 décembre 2026, 06:16 HNE
+- [x] Runtime /healthz exact : apex/www = ae555f102112fd0a69e0fa07660c889e158552e5; main = 97c65d2e821c1a2b92012da0aa7b48d7afa78c63.
+- [x] Public browser 49272684527 : 12/48; 7up 12/12; 36 stale links expose UI; Clean Water 17 buttons/Add $0.42, Cheesecake 25 buttons/options/Add cross-sells $8.25, Noël 17 buttons/Add $434.88; mutation=0.
+- [x] PR #96 795a871 CI 2/2, 353 pass/34 skipped; QA 72/72; actual data/cart/UI/server tests.
+- [x] PR #98 d1cc93 CI 2/2; public live test 12/48 with health 2/2.
+- [x] PR #97 docs CI 49273026770 SUCCESS 2/2.
+- [ ] Matt decision on controlled merge/release; operator Coolify read-only proof; GitHub main protection.
+- [ ] Production 0/6.
+No merge/deploy, order/payment/refund, email, purchase, reset, logout, secret, DNS or merchant write.
+## PPP — file d'actions cycle 15 — 14 décembre 2026, 06:12 HNE
+- [x] Preuve LIVE navigateur 49264346536 : 12/48; 36 stale items présentent encore l'ancien ItemSheet; Clean Water/Add 0,42 $, Noël/Add 434,88 $, Cheesecake options/Add cross-sells 8,25 $; 7up 12/12; mutation=0.
+- [x] Analyse data/cart/server : main snapshot Clean Water et Cheesecake false, Noël true; ItemSheet main sans garde; cart/server refusent les deux premiers, Noël passe le garde main.
+- [x] PR #96 HEAD 795a871 CI 49272340673 SUCCESS 2/2, 353 pass / 34 skipped; tests actual getItem→cart→UI→server ajoutés; QA exact HEAD 49272340700 en cours, QA précédent 72/72.
+- [x] PR #98 HEAD d1cc93 : ajout fast-fail et GET /healthz apex/www; CI 49272684474 et live browser 49272684527 queued.
+- [ ] Lire les SHA /healthz et finir la recette publique sur HEAD courant.
+- [ ] Décision Matt sur fusion/publication contrôlée; opérateur Coolify read-only; admin GitHub protection main.
+- [ ] Production 0/6.
+Aucun merge/deploy, commande/paiement/refund, email, achat, reset, logout, secret, DNS ou écriture marchande.
+## PPP — actions après cycle 13 — 14 décembre 2026
+- [ ] **Matt / owner — release :** autoriser explicitement le SHA exact de publication et le plan rollback, séparément.
+- [ ] **Matt / owner — Noël :** masquer l'offre mobile jusqu'à mapping Clover vendable, ou approuver item/catégorie/prix/modificateurs exacts; catalogue live reste 173/174.
+- [ ] **Matt / owner — faits commerciaux :** confirmer claims SEO franchise, adresses, prix, heures, canaux et IDs des succursales (NDG H3X/H4B Uber, Big Matt 10/12 $, DoorDash SL).
+- [ ] **Coolify operator :** snapshot horodaté/expurgé/read-only de r13hz1mmbi4eeoc6ssxbvxnv (revision/image digest/container/readiness/events/rollback) et preuves historiques PostgreSQL/RLS/backup-restore/Clover/webhook/refund/print/SMTP.
+- [ ] **GitHub admin :** protéger main et required checks (protected=false, rulesets []).
+- [ ] **PR #96 :** conserver DRAFT/UNMERGED jusqu'à autorisation; CI 49271121612 SUCCESS 2/2, browser acceptance 49271121639 72/72 local-only. Ne pas présenter comme production.
+- [ ] **PR #98 :** conserver le diagnostic live 36/48 FAILED comme preuve; ne pas modifier les attentes. Attendre le déploiement autorisé du garde ItemSheet puis refaire la QA publique.
+- [ ] **PR #85 Loi 25 :** faire approuver FR/EN/ES et la promesse de suppression 30 jours; revue juridique; synchroniser la branche (8 ahead/41 behind) à main avant fusion, avec résolution contrôlée du chevauchement WORKLOG/AGENT_HANDOFF.
+- [ ] **PR #97 :** cycle 13 ajouté sur la branche documentaire existante; garder DRAFT/UNMERGED.
+- [ ] **Drive :** les journaux PPP et global sont accessibles après le 429 transitoire; append-only et read-back requis.
+- [ ] **Production gates 0/6 :** PostgreSQL/RLS/backup-restore; Clover durable; webhook signé/idempotent; refund autorisé historique; print exactly-once/recovery; SMTP accepted→delivered.
+## PPP — file d'actions cycle 12 — 14 décembre 2026, 05:25 HNE
+- [x] PR #96 exact-head CI 49263711642 SUCCESS 2/2; 46 test files / 352 tests pass (4/34 skipped); browser QA 72/72, 108 labels / 0 gaps, local only.
+- [x] PR #98 live browser initial run 49262138072 = 12/48; 7up passes 12/12; 36 stale item dialogs missing expected unavailable text; mutation=0; Add presence not yet counted.
+- [x] PR #98 diagnostic update da15f4 logs actual dialog/buttons/Add/fields and blocks credentials; new live run 49264346536 + CI 49264346550 in progress.
+- [x] P0 attempt46 10/10 GET200 but SHA != main; catalogue attempt6 173/174, Noël mobile-only.
+- [x] PR #97 docs CI 49263951933 SUCCESS 2/2.
+- [ ] Await diagnostic browser result and decide whether the live dialog still exposes Add.
+- [ ] Owner/operator approvals and production proof gates remain 0/6.
+No merge/deploy, order/payment/refund, email, purchase, reset, secret, DNS, logout or merchant write.
+## PPP — file d'actions cycle 11 — 14 décembre 2026, 05:20 HNE
+- [x] PR #96 : assertions snapshot non vendable pour Noël et trois deep links historiques; nouveau HEAD bb7269f; CI/QA exact-head en cours.
+- [x] PR #98 : preuve navigateur LIVE hydratée 48 cas, GET/HEAD only, aucune commande; qualité et PostgreSQL CI success, browser run(s) en cours.
+- [x] P0 attempt46 : 10/10 GET200, SHA runtime != main.
+- [x] Catalogue attempt6 : 16/16 GET200, 173/174, Noël mobile-only.
+- [ ] Résultat final exact des jobs live browser PR #98.
+- [ ] Décisions propriétaire (Noël, SEO, faits succursales, SHA/rollback), dossier Coolify read-only, protection main.
+- [ ] Production 0/6.
+Aucun merge/deploy, commande/paiement/refund, email, achat, reset, secret, DNS, logout ou écriture marchande.
+## PPP — file d'actions cycle 9 — résultat final — 14 décembre 2026, 04:59:40 HNE
+- [x] PR #96 SEO metadata structure checks added; exact CI 49259533098 SUCCESS 2/2.
+- [x] Browser QA exact-head 49259533019 SUCCESS 72/72; 108 hero labels / 0 gaps; desktop/mobile EN/FR/ES; loopback-only; mutation=0.
+- [x] P0 attempt46 10/10 GET200; runtime SHA mismatch only (two hosts serve ae555f, expected main 97c65d2).
+- [x] Catalogue attempt6 16/16 GET200; fixture tests 10/10; 173/174; Noël mobile-only.
+- [x] Runtime→main compare 20 commits / 7 docs-only files; no application source delta.
+- [ ] Matt / owner: Noël mapping decision, franchise SEO claims approval, store facts, exact release SHA + rollback authorization.
+- [ ] Coolify operator: redacted read-only active release/rollback + existing DB/RLS/backup/restore/outbox/webhook/print/SMTP proof.
+- [ ] GitHub admin: protect main and required checks.
+- [ ] Production 0/6 remains open.
+No merge, deploy, restart, order, payment, refund, email, purchase, reset, secret, DNS, logout or merchant write.
+## PPP — file d'actions cycle 9 — 14 décembre 2026, 04:56–04:57 HNE
+- [x] PR #96 : meta description / OG / canonical / og:url structure added to the six franchise browser cases; commit 40bfd5d; CI 49259533098 SUCCESS 2/2; browser QA 49259533019 pending at checkpoint.
+- [x] P0 attempt46 : 10/10 GET200 apex/www; both serve ae555f, not main 97c65d2; two SHA-only errors; no deploy.
+- [x] Catalogue attempt6 : 16/16 GET200; 10 offline fixture tests pass; 173/174; service-traiteur-noel absent Clover vendable but present mobile on both hosts.
+- [x] Compare runtime→main : 20 commits, 7 doc-only files, no app/source diff; strict exact SHA gate still fails.
+- [ ] Await exact-head browser QA #96 49259533019, record result.
+- [ ] Matt: Noël mapping, franchise SEO claims, branch facts, release SHA + rollback authorization.
+- [ ] Coolify operator: redacted read-only active release/rollback and existing DB/RLS/backup/restore/outbox/webhook/print/SMTP evidence.
+- [ ] GitHub admin: protect main and required checks.
+- [ ] Production evidence remains 0/6.
+No merge, deploy, restart, email, purchase, order, payment, refund, print, reset, secret, DNS, logout or merchant write.
+## PPP — actions après cycle 8 — 14 décembre 2026
+- [ ] **Matt / owner — Noël catalogue:** décider de masquer service-traiteur-noel du mobile jusqu'à un mapping Clover vendable, ou approuver item/catégorie/prix/modificateurs exacts. Sonde attempt5 confirme live_offer=false et mobile_offer=true sur apex/www; parité 173/174.
+- [ ] **Matt / owner — franchise SEO:** approuver/rejeter « loyal customer base » et « digital-first ordering ecosystem » avant toute modification ou assertion SSR/meta/OG.
+- [ ] **Matt / owner — identité des succursales:** confirmer NDG H3X 2B6 vs Uber H4B 2V5, Big Matt 10 $ site vs 12 $ Uber, heures/canaux/store IDs et l'ID DoorDash 33598081 de Saint-Léonard. Aucun test de commande ou adresse client.
+- [ ] **Matt / owner — release:** autoriser explicitement le SHA de publication et le plan de rollback séparément de la revue du code.
+- [ ] **Coolify operator:** snapshot expurgé strictement read-only pour r13hz1mmbi4eeoc6ssxbvxnv (revision/image digest/container/readiness/events/rollback), plus preuves historiques DB migration/RLS/ppp_app, backup/restore, outbox/worker, webhook, printer ACK/recovery et SMTP.
+- [ ] **Production 0/6:** PostgreSQL/RLS/backup-restore; Clover order/payment durable; webhook signé/idempotent/anti-rejeu; refund autorisé historique; print exactly-once/recovery; SMTP accepted→delivered.
+- [ ] **GitHub admin:** protéger main et required checks; branch API protected=false, rulesets [], détails branch-protection 403.
+- [ ] **Candidate #96:** revue formelle exacte du HEAD 9b93a2a; CI 2/2 + navigateur 72/72 local-only ne valent pas preuve production; P0 candidat SKIPPED.
+- [ ] **Docs PR #97:** conserver DRAFT/UNMERGED; cycle 8 ajouté sur la branche existante seulement; vérifier la CI exacte du nouveau HEAD et garder le P0 docs SKIPPED comme attendu.
+- [ ] **Drive:** append-only dans le journal PPP et le journal global; ne pas modifier la fiche maître historique ni Catalogue v3 historique.
+## PPP — actions après cycle 7 — 14 décembre 2026
+- [ ] **Matt / owner — Noël catalogue:** decide hide service-traiteur-noel from mobile until sellable Clover mapping exists, or approve exact item/category/price/modifiers. Public page still shows $434.88 Add; structured parity last measured 173/174.
+- [ ] **Matt / owner — franchise SEO:** approve/reject “loyal customer base” and “digital-first ordering ecosystem”; only then add SSR/meta/OG assertions.
+- [ ] **Matt / owner — store identity:** confirm NDG official postal code (site H3X 2B6 vs Uber H4B 2V5), hours, price/channel IDs; confirm whether SL DoorDash ID 33598081 is still valid and whether it should be listed. Current SL location page shows Uber link only and “Online ordering unavailable here”; linked Uber listing says delivery unavailable and shows Pickup selector. No address or order test.
+- [ ] **Matt / owner — release:** approve exact main SHA and rollback plan separately from code review/merge.
+- [ ] **Coolify operator:** redacted read-only snapshot for resource r13hz1mmbi4eeoc6ssxbvxnv: active revision/image digest/container, readiness, events/logs, rollback; DB migration ledger/RLS/ppp_app; backup and prior isolated restore proof; outbox/worker; webhook status/signature without secret; printer ACK/recovery; historical SMTP delivery logs.
+- [ ] **Production 0/6:** PostgreSQL/RLS/backup-restore; durable Clover order/payment; signed/idempotent/anti-replay webhook; authorized historical refund; exactly-once kitchen print/recovery; SMTP accepted→delivered evidence.
+- [ ] **GitHub admin:** protect main and require checks; branch API reports protected=false, rulesets [], detailed protection API 403.
+- [ ] **Candidate #96:** review exact SHA 9b93a2a; CI 2/2 + local QA 72/72 are not production proof; candidate P0 skipped; owner review remains absent.
+- [ ] **Docs PR #97:** keep DRAFT/UNMERGED; current head 94f7cca; CI 49247835041 SUCCESS 2/2; P0 docs skipped.
+- [ ] **Drive:** append-only updates completed in PPP continuation journal and global live journal; leave stale master fiche and catalogue master unchanged until owner approves refresh.
+Maintain **HOLD / NO-GO**. No merge, deployment, transaction, merchant write, email, purchase, reset, logout or disconnect.
+## PPP — file d'actions / cycle 6 — 14 décembre 2026, 03:32–03:42 HNE
+- [x] Sonde P0 anonyme tentative 43 [run 48892512200](https://github.com/takatakca/pppmtl/actions/runs/48892512200/attempts/43), job 151499699185 : 10/10 GET200 sur apex/www; les deux servent `ae555f102112fd0a69e0fa07660c889e158552e5` au lieu de main `97c65d2...`; deux échecs SHA seulement, aucun déploiement.
+- [x] Relecture publique [menu](https://pppmtl.com/menu) : 17 catégories / 174 produits; `service traiteur NOEL` 434,88 $ encore visible avec CTA Add.
+- [x] Relecture publique [Saint-Léonard](https://pppmtl.com/locations/saint-leonard) : ouvert 11 h–23 h, Uber Eats lié, commande directe en ligne indisponible.
+- [x] Vérifier PR #96 et PR #97 : les deux restent Draft / unmerged; PR #96 CI + QA locale 72/72, PR #97 docs CI 49244988605 SUCCESS 2/2 et P0 docs 49244988645 SKIPPED.
+- [ ] **Matt / owner — catalogue :** décider de masquer `service-traiteur-noel` du mobile ou approuver mapping Clover vendable exact; aucun changement avant décision.
+- [ ] **Matt / owner — SEO :** approuver/rejeter « loyal customer base » et « digital-first ordering ecosystem »; test SSR/meta/OG après décision.
+- [ ] **Matt / owner — release :** confirmer prix/photos/heures/canaux/store IDs et autoriser explicitement SHA + rollback.
+- [ ] **Opérateur Coolify :** snapshot read-only expurgé resource `r13hz1mmbi4eeoc6ssxbvxnv`, image/digest/container/readiness/events/rollback et preuves DB/RLS/backup/restore/outbox/webhook/print/SMTP préexistantes.
+- [ ] **Production 0/6 :** DB/RLS/backup-restore; Clover durable; webhook HMAC/idempotence; refund historique autorisé; impression exactly-once/recovery; SMTP accepted→delivered existant.
+- [ ] **GitHub admin :** protéger `main` et required checks; aucun changement effectué.
+- [x] **Drive journal :** document PPP et fiche maître lus avec succès dans cette session; journal à compléter en append-only puis read-back.
+Garder **HOLD / NON FINALISÉ**. Aucun merge, deploy, order, payment, refund, email, purchase, reset, secret, DNS ou merchant write.
+## PPP — file d'actions, état cycle 2 — 14 décembre 2026, 03:25 HNE
+- [x] Vérifier main exact `97c65d2e821c1a2b92012da0aa7b48d7afa78c63` + CI 49232512427: SUCCESS 2/2.
+- [x] Lire les logs exact-head PR #96: CI 49233774173 SUCCESS 2/2; QA locale 49233774239 SUCCESS 72/72 / 108 labels / 0 gaps / mutation=0.
+- [x] Lire le probe catalogue public 49210563517 attempt4: 195 Clover / 173 attendus / 174 mobile; Noël mobile-only; 173/174 sur les deux hôtes.
+- [x] Publier et relire note/canonical handoff/queue pour cycle 2; PR documentaire #97 exact HEAD `82a815e`, CI 49243562734 SUCCESS 2/2; P0 docs SKIPPED.
+- [ ] **Owner:** décider retrait temporaire de `service-traiteur-noel` mobile ou mapping Clover vendable exact (catégorie, prix, modificateurs). Ne pas changer sans approbation.
+- [ ] **Owner:** valider/rejeter les promesses SEO franchise signalées au commentaire #96/7691295056; ajouter assertion SSR meta + OG après décision. Aucun texte marketing sans approbation.
+- [ ] **Matt/owner:** fournir confirmation heures, prix, photos, canaux, store IDs et autoriser explicitement un SHA release/rollback avant toute fusion/publication.
+- [ ] **Coolify operator:** fournir un snapshot read-only expurgé de la ressource `r13hz1mmbi4eeoc6ssxbvxnv` (revision/image/digest/container/readiness/events/rollback et preuves DB/RLS/backup/outbox/webhook/printer/SMTP). Aucun accès opérateur ou artefact livré dans cette passe.
+- [ ] **Production readiness: 0/6:** PostgreSQL/RLS/backup-restore; Clover durable/Hosted Checkout; webhook signé HMAC/replay; refund autorisé historique; impression exactly-once/recovery; preuve SMTP accepted→delivered existante. Seulement des preuves préexistantes anonymisées/read-only sont recevables.
+- [ ] **Workspace admin:** Google Drive actuel `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; activer le connecteur puis copier/relire les notes. Aucune sync effectuée.
+- [ ] **GitHub admin:** GET branch protection renvoie 403 `Resource not accessible by integration`; les notes disent main non protégée mais état protection impossible à relire via intégration. Mettre main + required checks sous protection.
+- [ ] **Release gate:** P0 main attempt42 10/10 GET200 mais runtime `ae555f...` != main `97c65d2...`; fallback 49234797226 SKIPPED; pas de snapshot Coolify. Aucun déploiement sans autorisation et SHA/rollback prouvés.
+- [ ] **Guardrails:** aucun merge, deploy, production write, email, achat, commande, paiement, refund, print, reset, secret, DNS, merchant action ou PII.
+## PPP — actions après fleet pass 14 décembre 2026
+- [ ] **Owner — PR #96 review:** review exact SHA 9b93a2a91e051cff6f44335ff7c929648665abeb; reconcile PR REST 29-file diff vs current-main compare 23 paths (six doc-only paths); no merge until explicit authorization.
+- [ ] **P0 candidate preview:** existing production P0 checks current main only. Owner/operator to supply approved non-production preview hostname for exact-SHA candidate GET-only proof; do not retarget production script to candidate SHA.
+- [ ] **P0 production release:** latest attempt42 10/10 GET200 but serves ae555f vs expected 97c65d2; no deployment. Need exact runtime SHA and redacted Coolify active revision/image/container/rollback snapshot after separate approval.
+- [ ] **Catalogue arbitration:** 173/174 public parity; service-traiteur-noel mobile-only. Owner chooses remove until Clover mapping exists or approve exact Clover sellable item/category/price/modifiers.
+- [ ] **Franchise SEO:** owner approve/reject “loyal customer base” and “digital-first ordering ecosystem”; add SSR meta/OG assertions; no rewrite before approval.
+- [ ] **Commercial confirmations:** per-location hours, online order modes, delivery store IDs, prices and approved menu/combos.
+- [ ] **Production gates 0/6:** PostgreSQL/RLS/backup-restore; durable Clover order/payment; signed/idempotent webhook; historical authorized refund; kitchen exactly-once/recovery; SMTP delivered receipt. Evidence list in PPP continuation note.
+- [ ] **GitHub admin:** verify/protect main and required checks (protected=false; rulesets []; detailed protection API 403).
+- [ ] **Competitor actions:** NDG review-volume/late-night differentiation; Saint-Léonard direct-order gap; transparent bundles; no changes until owner approves.
+- [ ] **Drive:** current document accessible in this session; stale disabled status corrected in this note.
+- [ ] **Guardrail:** no merge, deploy, production write, email, external message, purchase, reset, disconnect, merchant operation, or inntime.ca touch.
+## PPP Pizzeria — queue 14 décembre 2026, 02 h 24 HNE
+- [x] PR #96 synchronisée sans rebase destructif à main `97c65d2`, exact HEAD `9b93a2a91e051cff6f44335ff7c929648665abeb`; compare 6 ahead / 0 behind, mergeable=true, Draft/unmerged.
+- [x] CI exacte #96 [49233774173](https://github.com/takatakca/pppmtl/actions/runs/49233774173) SUCCESS 2/2 (46 test files PASS / 4 skip; 351 tests PASS / 34 skip; PostgreSQL CI éphémère 34 PASS).
+- [x] QA navigateur exacte #96 [49233774239](https://github.com/takatakca/pppmtl/actions/runs/49233774239) SUCCESS 72/72, 108 hero labels / 0 gaps, locales EN/FR/ES desktop/mobile, 6 checkout mutation=0.
+- [x] Revue candidate: commentaire #96/7691295056 demande validation propriétaire/SSR test sur méta-description SEO restante.
+- [ ] Matt/owner : approuver formulation SEO franchise; confirmer Poutine 7,56/9,00 $, cheesecake entier 60/66,58 $, quatre photos, heures et IDs/canaux. Revue et autorisation explicite du SHA release avant toute fusion/publication.
+- [ ] Obtenir une nouvelle preuve P0 LIVE après toute publication autorisée; actuelle attempt41 10/10 GET200, mais runtime ae555f ≠ main 97c65d2.
+- [ ] Résoudre le désaccord catalogue public : Clover 195 / expected 173, mobile 174; `service-traiteur-noel` absent Clover vendable mais encore mobile sur les deux hôtes; parité 173/174. Correction testée en candidat, pas LIVE.
+- [ ] Opérateur Coolify : pack read-only expurgé (revision/image/digest/conteneur/readiness/events/rollback, DB migrations/RLS/role, backup restore, outbox/worker, webhook, printer, SMTP) resource r13hz1mmbi4eeoc6ssxbvxnv.
+- [ ] Production 0/6 : preuve préexistante PostgreSQL/RLS/backup-restore; Clover durable; HMAC/replay; refund autorisé; impression exactly-once/recovery; reçu SMTP delivered.
+- [ ] Workspace admin: Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; réactiver, puis copier et relire les notes.
+- [ ] GitHub admin: main protected=false; activer règles/checks requis.
+Détail : [note de reprise](agent-notes/2026-12-14-ppp-continuation-0205.md). Aucun merge, deploy, restart, reset, email, achat, commande, paiement, refund ou action marchande.
 
-- [ ] Matt / owner: confirm Po Poulet is Saint-Léonard-only; decide whether the public 6280 Somerled / NDG page is an unauthorized cross-brand listing or an approved second kitchen.
-- [ ] Matt / owner: confirm whether Uber storefront “BIN MOLLE & BIN DURE (Saint-Léonard)” is the approved Po Poulet storefront. If not, provide exact approved Uber store URL/ID. Keep marketplace claims unverified until then.
-- [ ] Matt / owner: confirm daily hours (Po Poulet code/site says 11 h–23 h; ON2GO 11-Dec snapshot says 9 h–21 h).
-- [ ] Matt / owner: confirm exact approved DoorDash ID. Current Po Poulet source holds 34494017 live:false; 27982486 is explicitly forbidden; 32501399 is separate Poulet Poulet.
-- [ ] Coolify operator: redacted, strictly read-only domain-to-native-app/resource map for popoulet.ca + www, image/digest/served SHA per host, release, health/readiness, last relevant logs/events; timestamped GET /healthz if available. No secrets/customer data; no DNS/deploy/restart.
-- [ ] Workspace admin: restore Google Drive; current state DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Only then update existing Po Poulet Drive note and verify read-back.
-- [ ] CI: validate the synchronized Po Poulet documentation branch HEAD with its own exact PR CI before claiming green.
-- [ ] Merchant E2E: separately authorize only a genuine sandbox/no-charge test; no live order/payment in this mandate.
-
-P0 remains open; do not publish Po Poulet direct-order or marketplace claims until the public host/store mapping is reconciled.
-
-
-## Po Poulet — preuve finale du HEAD documentaire, 14 décembre 2026, 02 h 08 HNE
-
-- Main contrôlé: 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; exact main CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2.
-- Branche Po Poulet avant cette entrée: 1fc75279ab061ef77c02ac1905d100dfe3970289. Exact PR CI [49233552334](https://github.com/takatakca/pppmtl/actions/runs/49233552334) **SUCCESS 2/2**; TypeScript/lint/tests/Nitro build et PostgreSQL schema/tenant isolation réussis, y compris la vérification catalogue sur transaction READ ONLY.
-- Le merge commit de synchronisation a main comme premier parent et l'ancien historique Po Poulet comme second parent. Compare direct après cette synchronisation: 34 ahead / 0 behind, merge-base current main, dix chemins seulement, tous documentation/notes. Aucun code app, config, test ou migration modifié.
-- PR #45 est OPEN/DRAFT/UNMERGED, base rafraîchie sur main, changed_files=10, mergeable=true au dernier relevé. Ne pas fusionner: la preuve publique révèle un P0 de routage/domaine et des décisions propriétaire/opérateur manquantes.
-- Main CI est verte; les fallbacks Coolify 49232644769, 49232567793 et 49232644769 SKIPPED (run 49232644769 est le fallback sur SHA main actuel; 49232567793 et 49232644769 observés ensemble dans la vérification). Aucun de ces SKIPPED n'atteste le Coolify natif.
-- Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun read/write/sync Drive.
-- P0 public: popoulet.ca expose NDG/Somerled et Commander NDG, tout en affichant Po Poulet Saint-Léonard; la fiche locale s'intitule Bin Molle & Bin Dure et le lien Uber ouvre un storefront sous ce nom. Current main source/test Po Poulet = Saint-Léonard seulement, no NDG direct order; store DoorDash 34494017 live:false, 27982486 excluded. Ne modifier aucun canal ni code avant l'accord écrit Matt et le rapport opérateur.
-- Exact owner/operator actions sont dans docs/agent-notes/2026-12-14-po-poulet-public-routing-p0.md: Matt confirme les magasins autorisés, les heures et l'ID/URL exact Uber/DD; opérateur Coolify fournit mapping apex/www, app/ressource native, image/digest/SHA servi, health/readiness et logs/events en lecture seule; administrateur Workspace rétablit Drive.
-- Aucun achat/commande/paiement/remboursement, panier/checkout, écriture marchand, changement source/heure/listing, DNS/secret, déploiement/redémarrage, partage de données personnelles ou courriel.
-
-**Statut: P0 NON FINALISÉ; CI/documentation validées, runtime/identité marchand non certifiés.**
-
-
-## Po Poulet — exact latest documentation HEAD CI, rechecked 14 December 2026
-
-- Documentation branch HEAD at this checkpoint: 4f42e70186ebec88f8cc30c19954d5d98af6e87f. Exact PR run [49234024922](https://github.com/takatakca/pppmtl/actions/runs/49234024922) **COMPLETED SUCCESS 2/2**.
-- Both jobs succeeded: Typecheck, lint, tests and Nitro server build; PostgreSQL schema and tenant isolation. The database job also passed catalog readiness using only SELECT in a READ ONLY transaction, tenant isolation, atomic payments, fenced worker leases, and durable-order/courier database tests.
-- Exact current main remains 97c65d2e821c1a2b92012da0aa7b48d7afa78c63; main CI [49232512427](https://github.com/takatakca/pppmtl/actions/runs/49232512427) SUCCESS 2/2.
-- Branch's current direct comparison to main: 35 ahead / 0 behind, 10 documentation-only paths. PR #45 remains OPEN/DRAFT/UNMERGED, base current main, changed_files=10, mergeable=true. No code or production release claim.
-- Public P0 remains unresolved: homepage says Po Poulet Saint-Léonard and simultaneously shows Po Poulet NDG / direct Somerled ordering; /order says Commander NDG; local Saint-Léonard page is labelled Bin Molle & Bin Dure and links to an Uber storefront with that name. Current source/test is Saint-Léonard-only and has no direct ordering; exact host runtime SHA is not exposed to the web reader.
-- Public reader cannot retrieve popoulet.ca/healthz, www.popoulet.ca or www.popoulet.ca/healthz. Operator must supply the sanitized read-only host/app/image/digest/served SHA/readiness/log evidence.
-- Matt must confirm location scope, real daily hours, approved Uber storefront identity and exact DoorDash ID. Workspace Drive remains DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no sync.
-- No purchase, cart/checkout, order, payment, refund, merchant write, deployment/restart, DNS/secret change, personal-data sharing or email.
-
-**P0 — NON FINALISÉ; CI et documentation validées, runtime et autorisations métier non certifiés.**
-## Po Poulet — file P0, cycle 3 accès externes (14 décembre 2026, 03 h 31 HNE)
-
-- [x] Drive re-vérifié : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun outil Drive.
-- [x] Aucun connecteur Coolify découvert; aucune lecture de panneau natif.
-- [x] Tentatives GET navigateur : popoulet.ca/healthz, www.popoulet.ca, www.popoulet.ca/healthz, popoulet.ca/api/release non accessibles par le lecteur; aucun status origine ni SHA.
-- [x] Branch protection API refusée 403 Resource not accessible by integration; rulesets [].
-- [x] Coordination foodhubca#105 impossible : 403 Commenting is disabled on issues with more than 2500 comments.
-- [ ] Workspace admin : rendre Google Drive disponible, puis mettre à jour le document existant Po Poulet et faire read-back.
-- [ ] Opérateur Coolify : transmettre l'export redacted / read-only hôte→app/resource, image/digest, SHA conteneur par hostname, release, readiness, events/logs et GET /healthz horodaté.
-- [ ] Matt : confirmer scope Saint-Léonard vs NDG, heures 09–21 ou 11–23, compte Uber et ID DoorDash Jean-Talon. Garder tout canal non prouvé inactif.
-- [ ] PR #45 : attendre la CI terminale du nouveau HEAD et conserver OPEN/DRAFT/UNMERGED jusqu'aux décisions et preuves. Aucun deploy, reset, achat, commande, paiement, email, DNS ou secret.
-
-Maintenir P0 NON FINALISÉ.
-
----
-
+<!-- notes PR #89 (union append-only, résolution conflit 2026-12-16) -->
+## PPP — actions prioritaires après contrôle 21 h 05 HNE
+- [x] Relire les notes GitHub/Drive et reprendre le checkpoint existant, sans reset.
+- [x] Vérifier main `7cc84e276b8323e09517a9ecbb91cae1c931620d` et CI exacte [49164287741](https://github.com/takatakca/pppmtl/actions/runs/49164287741) SUCCESS 2/2.
+- [x] Relire PR #88, son diff, son CI [49172501027](https://github.com/takatakca/pppmtl/actions/runs/49172501027) SUCCESS 2/2 et sa divergence main (7 ahead/1 behind; main-only = quatre documents).
+- [x] Rejouer la sonde GET-only [48892512200 attempt36/job151342048174](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/151342048174) : 10/10 GET 200, SHA ae555f10 sur les deux hôtes, SHA attendu main 7cc84e27; deux échecs SHA seulement.
+- [x] Mettre à jour et relire le journal technique Drive; analyser Pizza Pizza.
+- [ ] **Matt / propriétaire** : autoriser explicitement le périmètre PR #88, la fusion, la publication Coolify et les conditions de retour arrière. Aucun merge/deploy avant cet accord.
+- [ ] **Opérateur Coolify** : snapshot strictement read-only/expurgé pour `r13hz1mmbi4eeoc6ssxbvxnv` : SHA/image/conteneur/readiness/events/logs, migrations/RLS, backup+restore, worker/outbox, webhook sans secret, imprimante, SMTP.
+- [ ] **Après autorisation seulement** : intégrer #88 seule; vérifier l'arbre testé, CI 2/2 sur le nouveau main, déploiement natif terminé au SHA exact, deux domaines et 10/10 GET; revalider flux Clover/mobile et liens profonds FR/EN/ES.
+- [ ] Refaire la lecture directe `/api/public/clover-menu` et `/api/mobile/v1/catalog` (les endpoints n'ont pas pu être lus dans cette passe).
+- [ ] Fermer séparément les six preuves métier de production; aucun email ne peut être envoyé dans ce mandat, seulement consulter des traces existantes expurgées ou sink non délivrant.
+## PPP — tâches P0 ouvertes au 2026-12-13 20:17 HNE
+- [x] Relire notes GitHub (AGENTS/WORKLOG/AGENT_HANDOFF/PROJECT_STATUS/TASK_QUEUE/DEPLOYMENT/DECISIONS + issue #37) et notes Drive (fiche maître + journal technique).
+- [x] Vérifier main 7cc84e27 et CI 49164287741 SUCCESS 2/2.
+- [x] Rejouer la sonde anonyme GET-only : 10/10 HTTP 200; consigner que les deux seuls échecs sont le SHA servi ae555f10 différent du main 7cc84e27.
+- [x] Revoir PR #88 : DRAFT, CI 2/2, fix des liens périmés et disponibilité Noël; non publiée.
+- [x] Analyser Pizza Pizza et enregistrer les pistes de différenciation.
+- [ ] Matt : revue/autorisation explicite de PR #88 et de la séquence de fusion/publication/retour arrière.
+- [ ] Opérateur Coolify : snapshot read-only expurgé pour r13hz1mmbi4eeoc6ssxbvxnv : image/SHA/container/readiness/Deployment/Events/Logs, migrations/RLS, backup+restore, worker/outbox, statut webhook sans secret, imprimante, preuve SMTP.
+- [ ] Après approbation + snapshot : intégrer PR #88 seule; vérifier CI exacte 2/2, arbre testé, déploiement natif terminé au SHA complet; ne pas activer un fallback concurrent.
+- [ ] Après publication : deux domaines, 10/10 GET, SHA exact identique; vérifier /menu et /api/public/clover-menu et /api/mobile/v1/catalog, 173/173 conformes si le flux n'a pas changé; tester les deep links clean-water, cheesecake-chocolat-chips, service-traiteur-noel en FR/EN/ES sans ajout/commande; vérifier 7UP disponible sans commander.
+- [ ] Fermer les 6 preuves métier : PostgreSQL/RLS/backup-restore; Clover durable; webhook HMAC/idempotence; refund autorisé/rapproché; worker/outbox/print-once/recovery; SMTP livré+reçu via preuve préexistante ou sink non délivrant.
+- [ ] PR #85 privacy/Loi 25 : revue propriétaire et juridique; PR #79 voice : intégration et QA micro/mobile/accessibilité si confirmée dans le périmètre.
+Interdits respectés : aucun courriel, achat, commande, paiement, remboursement, mutation Clover, reset, déconnexion, secret/DNS, restart ou déploiement effectué.

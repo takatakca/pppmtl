@@ -10,6 +10,7 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { openLocations, restaurantLocations, type LocationLifecycle } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { Locations72Section } from "@/components/locations/locations-72-section";
 
 const neighborhoods = new Intl.ListFormat("en-CA").format(openLocations.map((l) => l.neighborhood));
 const description = neighborhoods
@@ -70,6 +71,7 @@ function LocationsPage() {
           status="closed"
           badgeClass="border-border text-muted-foreground"
         />
+        <Locations72Section />
       </main>
       <PPPFooter />
       <MobileOrderBar />

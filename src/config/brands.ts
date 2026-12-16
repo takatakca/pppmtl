@@ -211,12 +211,20 @@ const both = (
   ndg: OrderLink[],
   stLeonard: OrderLink[],
   google: { ndg?: string; stLeonard?: string } = {},
+  /** A brand's own kitchen hours, only when the owner set them apart from the shared hours. */
+  hours: { ndg?: Kitchen["hours"]; stLeonard?: Kitchen["hours"] } = {},
 ): Brand["kitchens"] => [
-  { kitchen: "ndg", orderLinks: ndg, ...(google.ndg ? { googleCid: google.ndg } : {}) },
+  {
+    kitchen: "ndg",
+    orderLinks: ndg,
+    ...(google.ndg ? { googleCid: google.ndg } : {}),
+    ...(hours.ndg !== undefined ? { hours: hours.ndg } : {}),
+  },
   {
     kitchen: "st-leonard",
     orderLinks: stLeonard,
     ...(google.stLeonard ? { googleCid: google.stLeonard } : {}),
+    ...(hours.stLeonard !== undefined ? { hours: hours.stLeonard } : {}),
   },
 ];
 
@@ -654,6 +662,10 @@ export const BRANDS: Brand[] = [
         { platform: "doordash", store: "33598679", live: false, note: "inactive" },
       ],
       { ndg: "2408837339277880870" },
+      // Owner decision 2026-12-09 17:37 (foodhubca docs/INSTRUCTIONS-MATT.md §15):
+      // « Pi Pita NDG 11 h–23 h, 6280 Somerled / 450-999-4999 ».
+      // The shared NDG kitchen keeps 16 h–3 h for the other brands.
+      { ndg: { opens: "11:00", closes: "23:00" } },
     ),
     phone: null,
     email: null,

@@ -46,6 +46,19 @@ export function defaultSelections(groups: ModifierGroup[]): Selections {
 export function missingGroups(groups: ModifierGroup[], selections: Selections): ModifierGroup[] {
   return groups.filter((g) => new Set(chosenIds(selections, g.id)).size < groupMin(g));
 }
+/** Cart mutations accept only items currently marked orderable by the loaded catalogue. */
+export function canAddItemToCart(item: Pick<Item, 'orderable'> | undefined): boolean {
+  return item?.orderable === true;
+}
+/** Whether an item can be added immediately without opening its modifier sheet. */
+export function canQuickAdd(item: Pick<Item, 'orderable' | 'modifierGroups'>): boolean {
+  if (!canAddItemToCart(item)) return false;
+  const selections = defaultSelections(item.modifierGroups);
+  if (item.modifierGroups.length && missingGroups(item.modifierGroups, selections).length) return false;
+  return !item.modifierGroups.some((group) =>
+    group.choices.some((choice) => (choice.priceDelta ?? 0) > 0),
+  );
+}
 export function optionsTotal(groups: ModifierGroup[], selections: Selections): number {
   let cents = 0;
   for (const group of groups) {
