@@ -4,11 +4,12 @@ Sur les deux domaines, le contrôle approfondi du commit 053190fcea4f3292302681c
 
 L’opérateur autorisé doit valider la sauvegarde et le retour arrière avant la migration 0004 et les droits minimaux du rôle applicatif. Après intervention, vérifier les quatre tables et les deux domaines. Les six preuves externes restent nécessaires. Aucune écriture de production.
 
-## GoogleAds — 14 décembre 2026, 18 h 50
+## GoogleAds — état compact (remplace les notes du 13 et 14 déc.) — 17 décembre 2026, 02 h HNE
 
-Docs seulement : `docs/agent-notes/2026-12-14c-googleads-relance-soir.md`. Campagne Saint-Léonard prête et en pause ; landing pages vérifiées. Blocage : compte Google Ads à créer par le propriétaire. — Claude
-
----
+- **Fait vérifié (17 déc.)** : pppmtl.com/locations/saint-leonard, ooeuf.ca, pipita.ca et ocrepe.ca affichent 5839 Rue Jean-Talon E, 11 h–23 h, (450) 999-4999 (plus aucun 514-458-4587). pipita.ca affiche Pi Pita NDG 11 h–23 h (décision du 2026-12-09, aussi dans PR #84). CSV Ads Editor inchangé (sha256 959ba7f136b5…) : campagne Search en pause, 71 mots-clés, 22 négatifs, 4 annonces. Aucun courriel Google Ads depuis le 13 déc.
+- **Reste — Matt seulement** : créer le compte Google Ads sous takatak.ca@gmail.com (carte + offre de crédit nouvel annonceur), importer le CSV Drive « campagne-saint-leonard-editor (2026-12-14 9h, en pause, OCRÊPE actif) » dans Google Ads Editor, entrer le budget, garder en pause jusqu'à l'acceptation du code promo.
+- **Question ouverte** : heures NDG des marques autres que PPP (16–03) et Pi Pita (11–23), à confirmer avant toute campagne NDG.
+- Détails historiques : docs/agent-notes/2026-12-1[34]*-googleads-*.md et 2026-12-17-googleads-etat-compact.md.
 
 ## PPP — Angle D recheck 14 décembre 2026 — NO-GO LIVE
 
@@ -18,12 +19,6 @@ PR #98 public hydrated attempt3 improves 48/48 and API mobile catalog 173, Noel 
 
 Next: Matt approves the candidate SHA / Noel public menu treatment and authorizes operator-only read-only snapshot of native Coolify mapping, deployed image/SHA, latest event/log, readiness/rollback. No promotion until owner/operator authorization. No email or production action.
 See `docs/agent-notes/2026-12-14-ppp-angle-d-independent-readonly-recheck.md`.
-## GoogleAds — 14 décembre 2026
-
-Docs seulement : `docs/agent-notes/2026-12-14-googleads-saint-leonard.md`. Campagne Saint-Léonard prête et importée en pause. Correction 09:05 : pas d'écart. NDG 11–23 suit les consignes du propriétaire (seul PPP NDG est à 16–03) ; voir `docs/agent-notes/2026-12-14b-googleads-correction.md`. — Claude
-
----
-
 ## OOEUF NDG — relève 14 décembre 2026 — 02 h 04 HNE
 
 **NON FINALISÉ — incohérence apex/www et source, SHA LIVE du domaine OOEUF inconnu.** Dépôt `takatakca/pppmtl`, HEAD de base `6e57d7bc9731f784998944eaf94e1c7755927d3f`; CI de ce HEAD [49231981981](https://github.com/takatakca/pppmtl/actions/runs/49231981981) était PENDING au contrôle. PR #43 est fusionnée à `e286613cc65871e35b99a457d80560435e9ace7a`. Dernier workflow Coolify sur ce HEAD [49231987515](https://github.com/takatakca/pppmtl/actions/runs/49231987515) / job `151457813295` SKIPPED. SHA runtime OOEUF non prouvé.
@@ -55,12 +50,6 @@ Pas de correction code, PR, déploiement, redémarrage, secret, DNS, achat, comm
 
 
 ---
-## GoogleAds — 13 décembre 2026 — campagne Saint-Léonard
-
-Docs seulement. Voir `docs/agent-notes/2026-12-13-googleads-saint-leonard.md` : campagne alignée sur 11:00–23:00 et (450) 999-4999, vérifiée en ligne ; reste la création du compte Google Ads par le propriétaire. Aucun changement de code. — Claude
-
----
-
 ## PPP — 12 décembre 2026, 21 h 08 HNE — Contrôle des droits de la connexion
 
 Base de travail `b4739b348382f373aa20a86a5b08d054b58cb6c1`. [Contrôle public](https://github.com/takatakca/pppmtl/actions/runs/48892512200/job/150877268420) réussi sur les deux hôtes. [Mesure complémentaire](https://github.com/takatakca/BMBD.CA/actions/runs/49054470031/job/150891028846) à 21 h 05–06 HNE, catalogue mobile 174 articles, 17 catégories, commande et carte annoncées actives, Interac désactivé. Flux Clover 503 sur le domaine nu et 200 sur www à sept secondes d'intervalle. Cause non déterminée.
