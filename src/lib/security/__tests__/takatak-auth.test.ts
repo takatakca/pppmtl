@@ -154,6 +154,22 @@ describe("Sign in with TAKATAK", () => {
     expect(res.headers.get("location")).toBe("/checkout?signin=unavailable");
   });
 
+  it("fails closed for non-HTTPS or credentialed TAKATAK issuer overrides", () => {
+    configure();
+    for (const issuer of [
+      "http://takatak.test/auth/v1",
+      "https://user:pass@takatak.test/auth/v1",
+      "https://takatak.test/auth/v1?query=1",
+      "https://takatak.test/auth/v1#fragment",
+    ]) {
+      vi.stubEnv("TAKATAK_AUTH_ISSUER", issuer);
+      expect(takatakAuthConfigured()).toBe(false);
+      const res = startTakatakSignIn(new Request(`${SITE}/auth/takatak/start`));
+      expect(res.headers.get("location")).toBe("/checkout?signin=unavailable");
+      expect(setCookies(res).has("ppp_takatak_flow")).toBe(false);
+    }
+  });
+
   it("sends the customer to takatak.ca with PKCE (S256), state and nonce", async () => {
     configure();
     const { location, flowCookie } = await start("/checkout");
@@ -202,6 +218,108 @@ describe("Sign in with TAKATAK", () => {
     });
     // The flow cookie is cleared.
     expect(setCookies(res).get("ppp_takatak_flow")).toBe("");
+  });
+
+  it("does not follow a redirect from the authorization token endpoint", async () => {
+    configure();
+    const { location, flowCookie } = await start();
+    const calls: Array<{ url: string; init: RequestInit | undefined }> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+        const target = String(url);
+        calls.push({ url: target, init });
+        if (target === `${ISSUER}/oauth/token`) {
+          return new Response(null, {
+            status: 302,
+            headers: { Location: "https://attacker.example/token" },
+          });
+        }
+        return new Response("not found", { status: 404 });
+      }),
+    );
+    const res = await callback(
+      { code: "one-time-code", state: location.searchParams.get("state")! },
+      flowCookie,
+    );
+    expect(res.headers.get("location")).toBe("/checkout?signin=failed");
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.init).toMatchObject({ redirect: "error", cache: "no-store" });
+    expect(setCookies(res).has(SESSION_COOKIE)).toBe(false);
+  });
+
+  it("does not follow a redirect from the JWKS endpoint", async () => {
+    configure();
+    const { location, flowCookie } = await start();
+    const nonce = location.searchParams.get("nonce")!;
+    const calls: Array<{ url: string; init: RequestInit | undefined }> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+        const target = String(url);
+        calls.push({ url: target, init });
+        if (target === `${ISSUER}/oauth/token`) {
+          return Response.json({
+            access_token: "at",
+            token_type: "bearer",
+            id_token: await idToken({ nonce }),
+          });
+        }
+        if (target === `${ISSUER}/.well-known/jwks.json`) {
+          return new Response(null, {
+            status: 302,
+            headers: { Location: "https://attacker.example/jwks" },
+          });
+        }
+        return new Response("not found", { status: 404 });
+      }),
+    );
+    const res = await callback(
+      { code: "one-time-code", state: location.searchParams.get("state")! },
+      flowCookie,
+    );
+    expect(res.headers.get("location")).toBe("/checkout?signin=failed");
+    const jwksCall = calls.find((call) => call.url === `${ISSUER}/.well-known/jwks.json`);
+    expect(jwksCall?.init).toMatchObject({ redirect: "manual", cache: "no-store" });
+    expect(calls.some((call) => call.url.startsWith("https://attacker.example/"))).toBe(false);
+    expect(setCookies(res).has(SESSION_COOKIE)).toBe(false);
+  });
+
+  it("does not follow a userinfo redirect or forward its bearer token to another origin", async () => {
+    configure();
+    const { location, flowCookie } = await start();
+    const nonce = location.searchParams.get("nonce")!;
+    const calls: Array<{ url: string; init: RequestInit | undefined }> = [];
+    const token = await idToken({ nonce, email: null, name: null });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+        const target = String(url);
+        calls.push({ url: target, init });
+        if (target === `${ISSUER}/oauth/token`) {
+          return Response.json({ access_token: "at", token_type: "bearer", id_token: token });
+        }
+        if (target === `${ISSUER}/.well-known/jwks.json`) {
+          return Response.json({ keys: [jwk] });
+        }
+        if (target === `${ISSUER}/oauth/userinfo`) {
+          return new Response(null, {
+            status: 302,
+            headers: { Location: "https://attacker.example/userinfo" },
+          });
+        }
+        return new Response("not found", { status: 404 });
+      }),
+    );
+    const res = await callback(
+      { code: "one-time-code", state: location.searchParams.get("state")! },
+      flowCookie,
+    );
+    expect(res.headers.get("location")).toBe("/checkout?signin=signed_in");
+    const userinfoCall = calls.find((call) => call.url === `${ISSUER}/oauth/userinfo`);
+    expect(userinfoCall?.init).toMatchObject({ redirect: "error", cache: "no-store" });
+    expect(calls.some((call) => call.url.startsWith("https://attacker.example/"))).toBe(false);
+    expect(setCookies(res).has(SESSION_COOKIE)).toBe(true);
   });
 
   it("refuses a wrong state, a replayed nonce, a forged signature or another app's token", async () => {

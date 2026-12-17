@@ -50,8 +50,23 @@ type SessionState = TakatakCustomer & { exp: number };
 
 const env = (k: string) => process.env[k]?.trim() || undefined;
 
+function configuredTakatakIssuer(): string | null {
+  const raw = env("TAKATAK_AUTH_ISSUER") ?? DEFAULT_TAKATAK_ISSUER;
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
+      return null;
+    }
+    return url.toString().replace(/\/+$/, "");
+  } catch {
+    return null;
+  }
+}
+
 export function takatakIssuer(): string {
-  return (env("TAKATAK_AUTH_ISSUER") ?? DEFAULT_TAKATAK_ISSUER).replace(/\/+$/, "");
+  const issuer = configuredTakatakIssuer();
+  if (!issuer) throw new Error("TAKATAK_AUTH_ISSUER must be a clean HTTPS URL");
+  return issuer;
 }
 
 function siteUrl(): string {
@@ -72,7 +87,10 @@ function cookieKey(): string | null {
 
 export function takatakAuthConfigured(): boolean {
   return Boolean(
-    env("TAKATAK_OAUTH_CLIENT_ID") && env("TAKATAK_OAUTH_CLIENT_SECRET") && cookieKey(),
+    configuredTakatakIssuer() &&
+    env("TAKATAK_OAUTH_CLIENT_ID") &&
+    env("TAKATAK_OAUTH_CLIENT_SECRET") &&
+    cookieKey(),
   );
 }
 
@@ -129,7 +147,10 @@ let jwksCache: { at: number; keys: JSONWebKeySet } | null = null;
 async function takatakKeys(): Promise<JSONWebKeySet> {
   if (jwksCache && Date.now() - jwksCache.at < 10 * 60_000) return jwksCache.keys;
   const res = await fetch(`${takatakIssuer()}/.well-known/jwks.json`, {
+    headers: { Accept: "application/json" },
     signal: AbortSignal.timeout(TIMEOUT_MS),
+    redirect: "manual",
+    cache: "no-store",
   });
   if (!res.ok) throw new Error(`TAKATAK keys HTTP ${res.status}`);
   const keys = (await res.json()) as JSONWebKeySet;
@@ -195,6 +216,8 @@ export async function finishTakatakSignIn(request: Request): Promise<Response> {
         code_verifier: flow.verifier,
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
+      redirect: "error",
+      cache: "no-store",
     });
     const tokens = (await res.json().catch(() => null)) as Record<string, unknown> | null;
     const idToken = typeof tokens?.["id_token"] === "string" ? tokens["id_token"] : null;
@@ -215,6 +238,8 @@ export async function finishTakatakSignIn(request: Request): Promise<Response> {
       const info = await fetch(`${takatakIssuer()}/oauth/userinfo`, {
         headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json" },
         signal: AbortSignal.timeout(TIMEOUT_MS),
+        redirect: "error",
+        cache: "no-store",
       })
         .then((r) => (r.ok ? (r.json() as Promise<Record<string, unknown>>) : null))
         .catch(() => null);
