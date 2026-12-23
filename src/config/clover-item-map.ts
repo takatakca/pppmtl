@@ -433,3 +433,14 @@ export const cloverItemMap: CloverSlot[] = [
     cloverName: "service traiteur NOEL",
   },
 ];
+
+/**
+ * Owner order 2026-12-23: the Christmas catering package stays sellable on pppmtl.com even though
+ * Clover files it in no category and flags it unavailable. This explicit override is the single
+ * source for the menu overlay, live-inventory normalisation and checkout pricing — the snapshot
+ * itself is never falsified (it keeps categoryIds: [] and available: false).
+ */
+export const OWNER_SELLABLE_OVERRIDE = {
+  site: "service-traiteur-noel",
+  clover: "7X4NWSHNHSJTM",
+} as const;

@@ -13,6 +13,7 @@
  *   - an item Clover marks unavailable (86'd) stays, flagged `available: false`;
  *   - money is in cents; a Clover group with no maximum allows every option.
  */
+import { OWNER_SELLABLE_OVERRIDE } from "../../../../config/clover-item-map";
 
 export interface CloverModifier {
   /** Clover modifier id when known (the API gives it; older exports do not). */
@@ -122,9 +123,11 @@ export function normalizeCloverInventory(
     const priceType = str(row["priceType"] || "FIXED").toUpperCase();
     if (priceType !== "FIXED") continue;
     const cats = asArray(row["categories"]).map(asRecord);
-    if (!cats.length || cats.some((c) => INTERNAL_CATEGORY.test(str(c["name"])))) continue;
+    if (cats.some((c) => INTERNAL_CATEGORY.test(str(c["name"])))) continue;
     const categoryIds = cats.map((c) => str(c["id"])).filter((cid) => visibleCategory.has(cid));
-    if (!categoryIds.length) continue;
+    // Owner override: keep the Christmas catering item in the live inventory even with no
+    // Clover category, otherwise checkout pricing cannot find it (menu_changed, 2026-12-23).
+    if (!categoryIds.length && id !== OWNER_SELLABLE_OVERRIDE.clover) continue;
     const description = str(row["description"]).trim();
     items.push({
       id,

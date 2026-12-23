@@ -6,7 +6,7 @@
 import snapshotJson from "./inventory.snapshot.json";
 import { cloverPhotoIds } from "./photos.generated";
 import { poutineTranslations } from "./poutine-copy";
-import { cloverItemMap } from "@/config/clover-item-map";
+import { cloverItemMap, OWNER_SELLABLE_OVERRIDE } from "@/config/clover-item-map";
 import type { GeneratedItem, ModifierGroup } from "@/data/catalog-types";
 import type { CloverInventory, CloverItem } from "@/lib/integration/providers/clover/catalog";
 import { siteGroupsFor } from "@/lib/integration/providers/clover/site-groups";
@@ -61,8 +61,7 @@ export function withClover<T extends GeneratedItem>(item: T): T & CloverMenuFiel
     image: cloverPhotoUrl(clover.id) ?? item.image,
     modifierGroups: siteModifierGroups(clover.id),
     cloverItemId: clover.id,
-    // Owner order 2026-12-23: restore the Christmas catering package on pppmtl.com.
-    // Clover snapshot has no sellable category for it, but the site category is Family Combos.
-    isAvailable: item.id === "service-traiteur-noel" ? true : clover.available,
+    // Owner override (config/clover-item-map.ts): Christmas catering stays sellable.
+    isAvailable: item.id === OWNER_SELLABLE_OVERRIDE.site ? true : clover.available,
   };
 }
