@@ -31,7 +31,7 @@ const messages = [
 describe("Order links to retained menu items", () => {
   it.each(messages)("shows a single exit for unavailable items in %s", (locale, notice, back) => {
     lang = locale;
-    for (const id of ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"]) {
+    for (const id of ["clean-water", "cheesecake-chocolat-chips"]) {
       const item = menuRepository.getItem(id)!;
       // Exercise the real retained deep-link item, not a test-only forced unavailable copy.
       expect(item.isAvailable, id).toBe(false);

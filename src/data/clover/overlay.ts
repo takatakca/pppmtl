@@ -61,6 +61,8 @@ export function withClover<T extends GeneratedItem>(item: T): T & CloverMenuFiel
     image: cloverPhotoUrl(clover.id) ?? item.image,
     modifierGroups: siteModifierGroups(clover.id),
     cloverItemId: clover.id,
-    isAvailable: clover.available,
+    // Owner order 2026-12-23: restore the Christmas catering package on pppmtl.com.
+    // Clover snapshot has no sellable category for it, but the site category is Family Combos.
+    isAvailable: item.id === "service-traiteur-noel" ? true : clover.available,
   };
 }

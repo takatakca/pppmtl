@@ -29,7 +29,7 @@ describe("MontrealHub app catalog", () => {
 
   it("excludes retained unavailable deep links from the mobile catalog", () => {
     const ids = new Set(catalog.items.map((item) => item.id));
-    for (const id of ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"]) {
+    for (const id of ["clean-water", "cheesecake-chocolat-chips"]) {
       expect(ids.has(id), id).toBe(false);
     }
     expect(ids.has("7up")).toBe(true);
