@@ -16,6 +16,7 @@ import { checkSelections, chosenOptions, type LineSelections } from "@/lib/modif
 import type { CloverTaxRate } from "@/lib/pricing";
 import type { CloverInventory } from "./catalog";
 import { siteGroupsFor } from "./site-groups";
+import { OWNER_SELLABLE_OVERRIDE } from "@/config/clover-item-map";
 
 /* ----------------------------------------------------------- pricing */
 
@@ -67,7 +68,10 @@ export function priceCloverCart(
     const item = cloverId ? items.get(cloverId) : undefined;
     if (!item)
       return { ok: false, code: "menu_changed", detail: `no Clover item for ${line.siteItemId}` };
-    if (!item.available) return { ok: false, code: "item_unavailable", detail: item.name };
+    // Owner override: Christmas catering is sellable despite Clover's unavailable flag;
+    // its price still comes from the (live) Clover inventory row above.
+    if (!item.available && line.siteItemId !== OWNER_SELLABLE_OVERRIDE.site)
+      return { ok: false, code: "item_unavailable", detail: item.name };
     if (!Number.isSafeInteger(line.quantity) || line.quantity < 1 || line.quantity > MAX_QTY) {
       return { ok: false, code: "menu_changed", detail: `quantity ${line.quantity}` };
     }

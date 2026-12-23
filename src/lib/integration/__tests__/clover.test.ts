@@ -468,6 +468,56 @@ describe("cart -> Clover Hosted Checkout", () => {
     expect(out).toMatchObject({ ok: false, code: "item_unavailable" });
   });
 
+  it("prices the owner-override Christmas package to a Clover checkout session (434.88 + taxes = 500.00)", () => {
+    // Live Clover row as Matt hit it 2026-12-23: no category, available=false.
+    // Normalisation must keep it and pricing must accept it, or checkout dies menu_changed.
+    const live = normalizeCloverInventory(
+      {
+        categories: [],
+        modifierGroups: [],
+        items: [
+          {
+            id: "7X4NWSHNHSJTM",
+            name: "service traiteur NOEL",
+            price: 43488,
+            priceType: "FIXED",
+            available: false,
+            categories: { elements: [] },
+            modifierGroups: { elements: [] },
+          },
+        ],
+      },
+      { source: "test-live-noel" },
+    );
+    expect(live.items).toHaveLength(1);
+    expect(live.items[0]).toMatchObject({ available: false, categoryIds: [] });
+    const priced = priceCloverCart(
+      [{ siteItemId: "service-traiteur-noel", quantity: 1, notes: "", selections: {} }],
+      live,
+      cloverSlotFor,
+    );
+    expect(priced.ok).toBe(true);
+    if (!priced.ok) return;
+    expect(priced.subtotal).toBe(43488);
+    expect(taxesFor(priced.subtotal, QUEBEC_TAX_RATES)).toBe(6512);
+    expect(priced.subtotal + taxesFor(priced.subtotal, QUEBEC_TAX_RATES)).toBe(50000);
+    const body = buildHostedCheckoutRequest({
+      lines: priced.lines,
+      customer: { name: "Matt", phone: null, email: null },
+      taxRates: QUEBEC_TAX_RATES,
+      urls: {
+        success: "https://pppmtl.com/orders/ord_1?paid=1",
+        failure: "https://pppmtl.com/checkout?payment=failed",
+        cancel: "https://pppmtl.com/checkout?payment=cancelled",
+      },
+    });
+    expect(body.shoppingCart.lineItems[0]).toMatchObject({
+      name: "service traiteur NOEL",
+      price: 43488,
+      unitQty: 1,
+    });
+  });
+
   it("builds Clover's checkout body: one line per cart line, options in the note, taxes, return links", () => {
     const priced = priceCloverCart(
       [{ siteItemId: PITA, quantity: 1, notes: "sans oignon", selections: pitaCombo() }],
