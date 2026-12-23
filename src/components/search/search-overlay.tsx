@@ -3,7 +3,8 @@ import { Mic, MicOff, Search, X, Loader2, ArrowRight } from "lucide-react";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import { usePPP } from "@/context/ppp-store";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
-import { categories } from "@/data/menu";
+import { categories, type MenuItem } from "@/data/menu";
+import { ItemSheet } from "@/components/order/item-sheet";
 import { highlightParts, localizedDescription, localizedName, searchMenu } from "@/lib/search";
 import { track } from "@/lib/analytics";
 
@@ -45,6 +46,7 @@ export function SearchOverlay() {
     t,
   } = usePPP();
   const [query, setQuery] = useState("");
+  const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const voice = useVoiceSearch(lang, (text) => {
@@ -81,7 +83,17 @@ export function SearchOverlay() {
   const results = useMemo(() => searchMenu(query, { lang, locationId }), [query, lang, locationId]);
   const hasQuery = query.trim().length > 0;
 
-  if (!searchOpen) return null;
+  // A result tap opens the item sheet (options, quantity, add to order).
+  // The sheet must survive closing the search overlay behind it.
+  if (!searchOpen) {
+    return (
+      <ItemSheet
+        item={selectedItem}
+        onClose={() => setSelectedItem(null)}
+        onSelectItem={setSelectedItem}
+      />
+    );
+  }
 
   const voiceLabel =
     voice.status === "listening"
@@ -280,9 +292,10 @@ export function SearchOverlay() {
                     {results.categories.map((c) => (
                       <button
                         key={c.id}
-                        onClick={() =>
-                          track("search_category_selected", { categoryId: c.id, query })
-                        }
+                        onClick={() => {
+                          track("search_category_selected", { categoryId: c.id, query });
+                          setQuery(localizedName(c, lang));
+                        }}
                         className="border border border-primary/60 bg-card px-4 py-2 text-sm font-semibold focus-ppp"
                       >
                         <Highlighted label={localizedName(c, lang)} terms={results.terms} />
@@ -308,6 +321,8 @@ export function SearchOverlay() {
                           onClick={() => {
                             addRecentSearch(query);
                             track("search_product_selected", { itemId: item.id, query });
+                            setSelectedItem(item);
+                            closeSearch();
                           }}
                           className="press-tap card-lift group flex w-full items-center gap-3 border border-border bg-card p-2 text-left transition-colors hover:border-primary focus-ppp"
                         >
