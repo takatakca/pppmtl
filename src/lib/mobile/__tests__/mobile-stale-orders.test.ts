@@ -3,7 +3,7 @@ import * as orderService from "@/lib/orders/order-service";
 import { menuRepository } from "@/lib/menu-repository";
 import { mobileCheck, mobilePlace } from "@/lib/mobile/mobile-orders.server";
 
-const staleIds = ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"] as const;
+const staleIds = ["clean-water", "cheesecake-chocolat-chips"] as const;
 
 function requestFor(itemId: string) {
   return {

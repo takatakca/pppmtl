@@ -185,7 +185,7 @@ describe("pre-launch checkout catalog isolation and bounded input", () => {
   });
 
   it("rejects the three retained Clover deep links before creating any order", () => {
-    for (const id of ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"]) {
+    for (const id of ["clean-water", "cheesecake-chocolat-chips"]) {
       const product = menuRepository.getItem(id);
       if (!product || product.locationIds.length === 0) {
         throw new Error(`Expected retained Clover product and location for ${id}`);

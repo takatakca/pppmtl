@@ -5,26 +5,25 @@ import { cloverItemForSite } from "@/data/clover/overlay";
 
 describe("PPP mobile catalogue and website parity", () => {
   const catalog = mobileCatalog("https://pppmtl.com", { onlineOrdering: false, interac: false });
-  it("keeps the catering listing and its copy without selling it outside the public menu", () => {
+  it("restores the Christmas catering package in the public menu", () => {
     const id = "service-traiteur-noel";
     const row = cloverItemForSite(id)!;
     const item = menuRepository.getItem(id)!;
     expect(item.cloverItemId).toBe(row.id);
     expect(item.price).toBe(row.price / 100);
-    // Live Clover exposes no sellable category for this retained holiday listing.
-    // Pin both source facts so a future snapshot cannot silently re-enable mobile Add.
+    // Clover snapshot still has no sellable category; owner order 2026-12-23 restores it on the site.
     expect(row.available).toBe(false);
     expect(row.categoryIds).toEqual([]);
-    expect(item.isAvailable).toBe(false);
+    expect(item.isAvailable).toBe(true);
+    expect(item.categoryId).toBe("cat-family-combos");
+    expect(item.price).toBe(434.88);
     expect(item.nameEs?.trim()).toBeTruthy();
     expect(item.descriptionEs?.trim()).toBeTruthy();
-    const offered = row.available && row.categoryIds.length > 0;
-    expect(item.isAvailable).toBe(offered);
-    expect(menuRepository.getItems(null).some((dish) => dish.id === id)).toBe(offered);
-    expect(catalog.items.some((dish) => dish.id === id)).toBe(offered);
+    expect(menuRepository.getItems(null).filter((dish) => dish.id === id)).toHaveLength(1);
+    expect(catalog.items.filter((dish) => dish.id === id)).toHaveLength(1);
   });
   it("keeps retained stale deep links out of the mobile sellable catalogue", () => {
-    for (const id of ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"]) {
+    for (const id of ["clean-water", "cheesecake-chocolat-chips"]) {
       const row = cloverItemForSite(id)!;
       const item = menuRepository.getItem(id)!;
       expect(row.available, id).toBe(false);
@@ -44,7 +43,7 @@ describe("PPP mobile catalogue and website parity", () => {
       expect(dish.description.es).toBe(item.descriptionEs);
       expect(dish.search).toContain(item.nameEs!.toLowerCase());
       expect(dish.price).toEqual(clover.price / 100);
-      expect(dish.orderable).toBe(clover.available);
+      expect(dish.orderable).toBe(dish.id === "service-traiteur-noel" ? true : clover.available);
       expect(dish.modifierGroups).toEqual(item.modifierGroups);
     }
   });
