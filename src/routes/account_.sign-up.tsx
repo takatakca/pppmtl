@@ -16,6 +16,7 @@ import {
   usernameError,
 } from "@/lib/customer/validation";
 import { canonicalUrl } from "@/config/site";
+import { accountShowsRewards } from "@/config/programs";
 
 export const Route = createFileRoute("/account_/sign-up")({
   head: () => ({
@@ -23,13 +24,17 @@ export const Route = createFileRoute("/account_/sign-up")({
       { title: "Create your PPP account | PPP Pizzeria NDG" },
       {
         name: "description",
-        content:
-          "Create a PPP account to order faster, save favourites, reorder past meals and keep your rewards at PPP Pizzeria Montreal in Notre-Dame-de-Grâce.",
+        // Points are named only when a PPP account really carries them (`src/config/programs.ts`).
+        content: accountShowsRewards()
+          ? "Create a PPP account to order faster, save favourites, reorder past meals and keep your rewards at PPP Pizzeria Montreal in Notre-Dame-de-Grâce."
+          : "Create a PPP account to order faster, save favourites and reorder past meals at PPP Pizzeria Montreal in Notre-Dame-de-Grâce.",
       },
       { property: "og:title", content: "Create your PPP account" },
       {
         property: "og:description",
-        content: "Order faster, save favourites and keep your PPP rewards.",
+        content: accountShowsRewards()
+          ? "Order faster, save favourites and keep your PPP rewards."
+          : "Order faster and save favourites.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -141,10 +146,17 @@ function SignUpPage() {
           <span className="text-flame">{t("PPP account", "compte PPP")}</span>
         </>
       }
-      intro={t(
-        "Order faster, save favourites, reorder past meals, keep your rewards, save delivery addresses and get member offers.",
-        "Commandez plus vite, enregistrez vos favoris, recommandez vos repas, conservez vos points, sauvegardez vos adresses et recevez les offres membres.",
-      )}
+      intro={
+        accountShowsRewards()
+          ? t(
+              "Order faster, save favourites, reorder past meals, keep your rewards, save delivery addresses and get member offers.",
+              "Commandez plus vite, enregistrez vos favoris, recommandez vos repas, conservez vos points, sauvegardez vos adresses et recevez les offres membres.",
+            )
+          : t(
+              "Order faster, save favourites, reorder past meals, save delivery addresses and get member offers.",
+              "Commandez plus vite, enregistrez vos favoris, recommandez vos repas, sauvegardez vos adresses et recevez les offres membres.",
+            )
+      }
     >
       {GOOGLE_SIGN_IN_ENABLED && (
         <>

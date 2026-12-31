@@ -5,6 +5,7 @@
  */
 import { createServerFn } from "@tanstack/react-start";
 import type { CapabilityStatus, IntegrationProviderId } from "./core/contracts";
+import type { ProgramReadiness } from "@/lib/programs/types";
 
 export interface IntegrationSnapshot {
   generatedAt: string;
@@ -35,6 +36,8 @@ export interface IntegrationSnapshot {
     ingressPath: string;
     pilotLocationId: string | null;
   };
+  /** PPP Rewards and gift cards: the site's switch and this server's Clover merchant. Read-only. */
+  programs: ProgramReadiness;
 }
 
 export const getIntegrationSnapshot = createServerFn({ method: "GET" }).handler(
@@ -48,6 +51,7 @@ export const getIntegrationSnapshot = createServerFn({ method: "GET" }).handler(
     const { locationIntegrationMappings, firstConnectionMapping } =
       await import("@/config/integration-locations");
     const { FOODHUB_WEBSITE_ORDER_INGRESS } = await import("./providers/foodhub/bridge");
+    const { currentProgramReadiness } = await import("@/lib/programs/merchant-lock.server");
 
     const pilot = firstConnectionMapping();
     return {
@@ -80,6 +84,7 @@ export const getIntegrationSnapshot = createServerFn({ method: "GET" }).handler(
         message:
           "Owner-controlled Food Hub is the intended engine. Orders and menu sync stay offline until signed tenant/store mapping, server-side pricing, durable reconciliation and operator QA are verified.",
       },
+      programs: await currentProgramReadiness(),
     };
   },
 );

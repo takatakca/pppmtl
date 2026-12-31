@@ -17,6 +17,10 @@
 import { pppBusiness } from "@/config/business";
 import { orderingChannels } from "@/config/external-presence";
 import { comingSoonLocations, openLocations, restaurantLocations } from "@/config/locations";
+import { programState } from "@/config/programs";
+
+// The loyalty fact follows the one switch in src/config/programs.ts; when active it only points to the page.
+const rewardsActive = programState("rewards").active;
 
 export type KnowledgeTopic =
   "menu" | "locations" | "ordering" | "delivery" | "support" | "account" | "loyalty" | "franchise";
@@ -182,10 +186,16 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "loyalty-status",
     topic: "loyalty",
-    en: "PPP rewards are being built. No points are being counted yet, so nothing is being lost while you wait.",
-    fr: "Les récompenses PPP sont en préparation. Aucun point n'est comptabilisé pour l'instant, vous ne perdez donc rien.",
-    es: "Las recompensas PPP están en preparación. Todavía no se acumulan puntos, así que no pierdes nada mientras tanto.",
-    href: "/account",
+    en: rewardsActive
+      ? "PPP Rewards is active. The rewards page explains how it works."
+      : "PPP rewards are being built. No points are being counted yet, so nothing is being lost while you wait.",
+    fr: rewardsActive
+      ? "Les récompenses PPP sont actives. La page des récompenses explique leur fonctionnement."
+      : "Les récompenses PPP sont en préparation. Aucun point n'est comptabilisé pour l'instant, vous ne perdez donc rien.",
+    es: rewardsActive
+      ? "PPP Rewards está activo. La página de recompensas explica cómo funciona."
+      : "Las recompensas PPP están en preparación. Todavía no se acumulan puntos, así que no pierdes nada mientras tanto.",
+    href: rewardsActive ? "/rewards" : "/account",
     keywords: ["rewards", "points", "recompenses", "recompensas", "loyalty", "fidelite"],
     confidence: "confirmed",
   },

@@ -7,32 +7,43 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { canonicalUrl } from "@/config/site";
+import { inLanguage, programState } from "@/config/programs";
+import { ProgramDetails } from "@/components/programs/program-details";
 
 export const Route = createFileRoute("/rewards")({
-  head: () => ({
-    meta: [
-      { title: "PPP Rewards | PPP Pizzeria Montréal" },
-      {
-        name: "description",
-        content:
-          "Learn about PPP Rewards. The loyalty program is being prepared and points are not active yet. Browse the real PPP menu and current offers.",
-      },
-      { property: "og:title", content: "PPP Rewards | PPP Pizzeria" },
-      {
-        property: "og:description",
-        content: "PPP Rewards is being prepared; points and sign-up are not active yet.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/rewards") },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/rewards") }],
-  }),
+  head: () => {
+    // Search engines read the same truth as the page: the owner's approved wording once the program is
+    // active, the plain "not active yet" description until then.
+    const program = programState("rewards");
+    return {
+      meta: [
+        { title: "PPP Rewards | PPP Pizzeria Montréal" },
+        {
+          name: "description",
+          content: program.active
+            ? program.content.intro.en
+            : "Learn about PPP Rewards. The loyalty program is being prepared and points are not active yet. Browse the real PPP menu and current offers.",
+        },
+        { property: "og:title", content: "PPP Rewards | PPP Pizzeria" },
+        {
+          property: "og:description",
+          content: program.active
+            ? program.content.intro.en
+            : "PPP Rewards is being prepared; points and sign-up are not active yet.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/rewards") },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/rewards") }],
+    };
+  },
   component: RewardsPage,
 });
 
 function RewardsPage() {
   const { t } = usePPP();
+  const program = programState("rewards");
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
@@ -40,20 +51,40 @@ function RewardsPage() {
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <section className="max-w-4xl border border-border bg-card p-6 sm:p-10">
           <p className="font-display text-xs uppercase tracking-[0.3em] text-accent">PPP Rewards</p>
-          <h1 className="mt-3 font-display text-5xl uppercase leading-[0.9] sm:text-7xl">
-            {t(
-              "Rewards are on the way",
-              "Les récompenses s'en viennent",
-              "Las recompensas vienen pronto",
-            )}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            {t(
-              "PPP's loyalty program is being prepared. Points are not being earned or tracked yet, and rewards registration is not available. We will explain the program here once it is ready.",
-              "Le programme de fidélité PPP est en préparation. Aucun point n'est accumulé ni comptabilisé pour l'instant, et l'inscription aux récompenses n'est pas disponible. Nous présenterons le programme ici lorsqu'il sera prêt.",
-              "El programa de fidelidad PPP está en preparación. Todavía no se acumulan ni registran puntos, y la inscripción no está disponible. Aquí explicaremos el programa cuando esté listo.",
-            )}
-          </p>
+          {program.active ? (
+            <>
+              <h1 className="mt-3 font-display text-5xl uppercase leading-[0.9] sm:text-7xl">
+                {t(
+                  "How PPP Rewards works",
+                  "Comment fonctionnent les récompenses PPP",
+                  "Cómo funcionan las recompensas PPP",
+                )}
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
+                {inLanguage(program.content.intro, t)}
+              </p>
+              <div className="mt-7">
+                <ProgramDetails content={program.content} />
+              </div>
+            </>
+          ) : (
+            <>
+              <h1 className="mt-3 font-display text-5xl uppercase leading-[0.9] sm:text-7xl">
+                {t(
+                  "Rewards are on the way",
+                  "Les récompenses s'en viennent",
+                  "Las recompensas vienen pronto",
+                )}
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
+                {t(
+                  "PPP's loyalty program is being prepared. Points are not being earned or tracked yet, and rewards registration is not available. We will explain the program here once it is ready.",
+                  "Le programme de fidélité PPP est en préparation. Aucun point n'est accumulé ni comptabilisé pour l'instant, et l'inscription aux récompenses n'est pas disponible. Nous présenterons le programme ici lorsqu'il sera prêt.",
+                  "El programa de fidelidad PPP está en preparación. Todavía no se acumulan ni registran puntos, y la inscripción no está disponible. Aquí explicaremos el programa cuando esté listo.",
+                )}
+              </p>
+            </>
+          )}
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               to="/menu"

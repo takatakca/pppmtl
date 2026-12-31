@@ -7,6 +7,7 @@ import { MarketingPreferencesPanel } from "@/components/account/marketing-prefer
 import { usePPP } from "@/context/ppp-store";
 import { useCustomerSession } from "@/lib/customer/session";
 import { pppBusiness } from "@/config/business";
+import { programState } from "@/config/programs";
 import type { RestaurantCustomer } from "@/lib/customer/types";
 import type { OrderView } from "@/lib/orders/orders.functions";
 import { menuRepository } from "@/lib/menu-repository";
@@ -16,6 +17,8 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
   const { t, tr, favourites, savedAddresses, removeFavourite, removeSavedAddress, reorderToCart } =
     usePPP();
   const { signOut } = useCustomerSession();
+  // No points balance is shown here until the signed balance bridge exists (`src/config/programs.ts`).
+  const rewards = programState("rewards");
   const name = customer.preferredName ?? customer.firstName ?? customer.username ?? "";
   const { orders, retry } = useOrderHistory(customer.id ?? null, customer.phone ?? null);
 
@@ -78,11 +81,17 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
         <div className="mt-3 flex items-center gap-4 border border-dashed border-border p-4">
           <Star className="h-8 w-8 shrink-0 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">
-            {t(
-              "No points yet. Order directly from PPP to start earning.",
-              "Aucun point pour l'instant. Commandez directement chez PPP pour en gagner.",
-              "Aún no hay puntos. Pide directamente en PPP para empezar a acumular.",
-            )}
+            {rewards.active
+              ? t(
+                  "PPP Rewards is active. Your points are not shown in this account yet; the rewards page explains how the program works.",
+                  "Les récompenses PPP sont actives. Vos points ne sont pas encore affichés dans ce compte; la page des récompenses explique le fonctionnement du programme.",
+                  "PPP Rewards está activo. Tus puntos todavía no se muestran en esta cuenta; la página de recompensas explica cómo funciona el programa.",
+                )
+              : t(
+                  "PPP Rewards is not active yet. No points are being earned or tracked.",
+                  "Les récompenses PPP ne sont pas encore actives. Aucun point n'est accumulé ni comptabilisé.",
+                  "PPP Rewards aún no está activo. Todavía no se acumulan ni registran puntos.",
+                )}
           </p>
         </div>
       </section>

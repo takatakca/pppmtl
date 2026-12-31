@@ -7,6 +7,31 @@ import {
   type IntegrationSnapshot,
 } from "@/lib/integration/integrations.functions";
 import { integrationRoadmap, providerPlans } from "@/config/integration-readiness";
+import type { ProgramId, ProgramOffReason } from "@/config/programs";
+import type { MerchantLock } from "@/lib/programs/types";
+
+/** Plain words for the read-only rewards and gift-card readiness lines. */
+const MERCHANT_LOCK_TEXT: Record<MerchantLock, string> = {
+  on2go:
+    "This server's Clover merchant is On2GO.CA, the only merchant approved for PPP Rewards and gift cards.",
+  dormant:
+    "STOP: this server's Clover merchant is the dormant On2GO.ca merchant, which must never be used. Keep both programs off.",
+  other:
+    "This server's Clover merchant is not On2GO.CA. PPP Rewards and gift cards are approved for On2GO.CA only: keep both programs off.",
+  not_set: "No Clover merchant is set on this server (CLOVER_MERCHANT_ID). Keep both programs off.",
+};
+
+const PROGRAM_LABEL: Record<ProgramId, string> = {
+  rewards: "PPP Rewards",
+  giftCards: "PPP gift cards",
+};
+
+const PROGRAM_OFF_TEXT: Record<ProgramOffReason, string> = {
+  switched_off: "Off: the owner has not switched it on.",
+  wrong_merchant: "Off: the program is not set to On2GO.CA.",
+  missing_approval: "Off: the owner's written approval is missing or incomplete.",
+  incomplete_content: "Off: the customer wording is missing in English, French or Spanish.",
+};
 
 export const Route = createFileRoute("/admin/integrations")({
   head: () => ({
@@ -109,6 +134,66 @@ function IntegrationsAdmin() {
               </div>
             </div>
           </section>
+
+          {/* An older server build has no `programs` in its snapshot: show nothing rather than fail. */}
+          {snapshot.programs && (
+            <section
+              className="mt-2 border border-border bg-card p-5"
+              aria-label="Rewards and gift cards readiness"
+            >
+              <div className="flex items-start gap-3">
+                <StatusIcon available={snapshot.programs.serverOnApprovedMerchant} />
+                <div>
+                  <h2 className="font-display text-2xl uppercase leading-none">
+                    Rewards & gift cards — {snapshot.programs.merchantLabel} only
+                  </h2>
+                  <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+                    {MERCHANT_LOCK_TEXT[snapshot.programs.merchantLock]}
+                  </p>
+                  {snapshot.programs.merchantLock === "on2go" &&
+                    snapshot.programs.cloverEnvironment === "sandbox" && (
+                      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+                        Clover is in sandbox (test) mode on this server: keep both programs off
+                        until it runs on the production merchant.
+                      </p>
+                    )}
+                  <ul className="mt-3 space-y-2">
+                    {snapshot.programs.programs.map((program) => (
+                      <li key={program.id} className="flex items-start gap-2 text-sm">
+                        <StatusIcon available={program.active} />
+                        <span>
+                          <span className="uppercase tracking-wide">
+                            {PROGRAM_LABEL[program.id]}
+                          </span>{" "}
+                          <code className="text-xs">{program.publicPath}</code>
+                          <span className="block text-xs text-muted-foreground">
+                            {program.active
+                              ? "On: the public page shows the owner's approved wording."
+                              : PROGRAM_OFF_TEXT[program.reason ?? "switched_off"]}
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                    <li className="flex items-start gap-2 text-sm">
+                      <StatusIcon available={snapshot.programs.accountShowsRewards} />
+                      <span>
+                        <span className="uppercase tracking-wide">Points in a PPP account</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {snapshot.programs.accountShowsRewards
+                            ? "On."
+                            : "Off: needs the TAKATAK sign-in and the signed balance bridge. No page promises points in an account."}
+                        </span>
+                      </span>
+                    </li>
+                  </ul>
+                  <p className="mt-3 text-xs font-semibold text-destructive">
+                    Read-only. This screen cannot switch a program on, award points, issue or redeem
+                    a card, or take a payment.
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
 
           <section className="mt-2 grid gap-2 lg:grid-cols-2">
             {snapshot.providers.map((p) => (

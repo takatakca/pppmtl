@@ -1,3 +1,14 @@
+## PPP Rewards et cartes-cadeaux — état compact (31 décembre 2026, KLEAN) — marchand Clover On2GO.CA seulement
+
+Ordre du propriétaire du 31 déc. : récompenses et cartes-cadeaux pour le marchand Clover On2GO.CA et aucun autre ; aucun paiement. Ce bloc remplace tout autre état sur ce sujet ; le détail est dans `docs/integrations/rewards-gift-cards.md`.
+
+- **Fait vérifié (lu sur le site le 31 déc., 10 h 22 à 10 h 48 HNE)** : `pppmtl.com/healthz` sert `0c62d87f` = `main`. `/rewards` dit « Rewards are on the way », aucun point accumulé. `/gift-cards` est un aperçu, sans paiement ni carte. **Les deux programmes ne sont PAS en service.** Le service de cartes-cadeaux REW4RD n'est pas publié : `rew4rd.on2go.ca` n'a aucun enregistrement DNS. LOY4LTY n'a pas été examiné (hors de cette voie).
+- **Écarts lus en ligne** : `/account` affiche « Keep your points » et « buy and send one any time » ; le bouton « Order direct with PPP » affiche « earn points ». Ces trois phrases contredisent `/rewards` et `/gift-cards`. Corrigées dans la PR brouillon, donc pas encore en production.
+- **Dans la PR brouillon (branche `claude/ppp-rewards-giftcards-on2go-20261231`)** : un seul interrupteur, `src/config/programs.ts`, éteint pour les deux programmes ; toutes les pages le lisent ; l'écran interne `/admin/integrations` compare en lecture seule le marchand Clover du serveur à On2GO.CA (empreintes, aucun identifiant dans le dépôt). Aucun changement visible sur `/rewards`, `/gift-cards`, l'accueil et la FAQ (comparé dans un navigateur, main contre branche).
+- **Reste — Matt seulement** : publier et faire approuver REW4RD puis l'installer sur On2GO.CA seulement ; fermer les conditions de LOY4LTY ; approuver les règles et le texte client en français, anglais et espagnol ; faire lui-même l'essai au comptoir (c'est un paiement) ; fusionner (une fusion sur `main` publie en production).
+- **Prochaine étape exacte** : décision de Matt sur la PR brouillon. Pour allumer un programme ensuite : remplir `approval` et `live` et mettre `enabled: true` dans `src/config/programs.ts`, dans un seul changement relu.
+- **Blocages** : aucun côté code. Aucun paiement, achat, rachat, secret, fusion ni déploiement n'a été fait.
+
 ## 16 décembre 2026 — diagnostic de disponibilité, ticket #37
 
 Sur les deux domaines, le contrôle approfondi du commit 053190fcea4f3292302681c4963038789e21e73a a renvoyé un état dégradé. La lecture du catalogue aboutit, mais la table integration_tokens est absente. La proposition distingue ce cas des erreurs SQL sans changer le seuil de disponibilité. 364 tests réussis et 35 ignorés localement. Vérifier Actions sur la branche avant revue.
