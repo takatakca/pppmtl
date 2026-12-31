@@ -1,4 +1,4 @@
-## PPP Rewards et cartes-cadeaux — état compact (31 décembre 2026, 13 h 25 HNE, KLEAN) — marchand Clover On2GO.CA seulement
+## PPP Rewards et cartes-cadeaux — état compact (31 décembre 2026, 13 h 20 HNE, KLEAN) — marchand Clover On2GO.CA seulement
 
 Ordres du propriétaire du 31 déc. : marchand Clover On2GO.CA et aucun autre ; aucun paiement ; depuis 13 h 06, code PPPMTL visible seulement (pas d'analyse de serveur ni de Coolify, pas de tests de finalisation) ; la PR #119 reste un brouillon non fusionné jusqu'à la décision de Matt ; aucun programme allumé. Ce bloc remplace tout autre état sur ce sujet ; le détail est dans le paquet, `docs/integrations/rewards-gift-cards.md`.
 
