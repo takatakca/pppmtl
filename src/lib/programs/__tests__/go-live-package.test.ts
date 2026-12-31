@@ -1,0 +1,232 @@
+import { readFileSync } from "node:fs";
+import ts from "typescript";
+import { describe, expect, it } from "vitest";
+import { programDefinitions } from "@/config/programs";
+import { classifyMerchant } from "../merchant-lock.server";
+
+/**
+ * The go-live package (docs/integrations/rewards-gift-cards.md) is a checklist with a score. These tests
+ * recount it from its own rows and from the code, so the score cannot drift from the checklist, every open
+ * row keeps a step, and the file cannot call a program on while the switch says it is off.
+ */
+const fromRoot = (path: string) => new URL(`../../../../${path}`, import.meta.url);
+const doc = readFileSync(fromRoot("docs/integrations/rewards-gift-cards.md"), "utf8");
+
+type Status = "READY" | "PARTIAL" | "MISSING";
+
+interface ChecklistRow {
+  id: string;
+  item: string;
+  status: Status;
+  /** The fraction as written, for a partial row: "18/43". */
+  fraction: string;
+  /** 1 for ready, 0 for missing, the stated fraction for partial. */
+  weight: number;
+  detail: string;
+  owner: string;
+  where: string;
+}
+
+const cellsOf = (line: string): string[] =>
+  line
+    .split("|")
+    .slice(1, -1)
+    .map((cell) => cell.trim());
+
+function readStatus(text: string): Pick<ChecklistRow, "status" | "fraction" | "weight"> {
+  if (text === "READY") return { status: "READY", fraction: "", weight: 1 };
+  if (text === "MISSING") return { status: "MISSING", fraction: "", weight: 0 };
+  const partial = /^PARTIAL ((\d+)\/(\d+))$/.exec(text);
+  if (!partial) throw new Error(`Unknown status "${text}"`);
+  return {
+    status: "PARTIAL",
+    fraction: partial[1] ?? "",
+    weight: Number(partial[2]) / Number(partial[3]),
+  };
+}
+
+const rows: ChecklistRow[] = doc
+  .split("\n")
+  .filter((line) => /^\| P\d+ \|/.test(line))
+  .map((line) => {
+    const cells = cellsOf(line);
+    const [id = "", item = "", status = "", detail = "", owner = "", where = ""] = cells;
+    if (cells.length !== 6) throw new Error(`Row ${id} needs 6 cells, found ${cells.length}`);
+    return { id, item, detail, owner, where, ...readStatus(status) };
+  });
+
+/** The text of one numbered section, up to the next heading of the same level. */
+function section(title: RegExp): string {
+  const lines = doc.split("\n");
+  const start = lines.findIndex((line) => title.test(line));
+  if (start < 0) throw new Error(`Section ${String(title)} not found`);
+  const rest = lines.slice(start + 1);
+  const end = rest.findIndex((line) => line.startsWith("## "));
+  return (end < 0 ? rest : rest.slice(0, end)).join("\n");
+}
+
+/** One captured value from a line of the count. */
+function stated(text: string, line: RegExp): string {
+  const found = line.exec(text);
+  if (!found) throw new Error(`${String(line)} not found`);
+  return found[1] ?? "";
+}
+
+const percent = (share: number) => (share * 100).toFixed(1);
+const ids = (list: ChecklistRow[]) => list.map((row) => row.id).join(", ");
+
+const ready = rows.filter((row) => row.status === "READY");
+const partial = rows.filter((row) => row.status === "PARTIAL");
+const missing = rows.filter((row) => row.status === "MISSING");
+const score = rows.reduce((sum, row) => sum + row.weight, 0) / rows.length;
+
+describe("go-live package: the checklist", () => {
+  it("numbers the rows from 1 with no gap and no repeat", () => {
+    const numbers = rows.map((row) => Number(row.id.slice(1))).sort((a, b) => a - b);
+    expect(numbers.length).toBeGreaterThan(0);
+    expect(numbers).toEqual(numbers.map((_, index) => index + 1));
+  });
+
+  it("gives every row its evidence or gap, an owner and a place", () => {
+    for (const row of rows) {
+      expect(row.item, row.id).not.toBe("");
+      expect(row.detail, row.id).not.toBe("");
+      expect(row.where, row.id).not.toBe("");
+      if (row.status !== "READY") expect(row.owner, row.id).toMatch(/[A-Za-z]/);
+      if (row.status === "PARTIAL") {
+        expect(row.weight, row.id).toBeGreaterThan(0);
+        expect(row.weight, row.id).toBeLessThan(1);
+      }
+    }
+  });
+});
+
+describe("go-live package: the count", () => {
+  const count = section(/^## \d+\. The count$/);
+
+  it("adds up to the stated totals", () => {
+    expect(stated(count, /^Items required: (\d+)$/m)).toBe(String(rows.length));
+    expect(stated(count, /^Ready: (\d+) \(/m)).toBe(String(ready.length));
+    expect(stated(count, /^Ready: \d+ \(([^)]*)\)$/m)).toBe(ids(ready));
+    expect(stated(count, /^Partial: (\d+) \(/m)).toBe(String(partial.length));
+    for (const row of partial) expect(count).toContain(`${row.id} counts ${row.fraction}`);
+    expect(stated(count, /^Missing: (\d+)$/m)).toBe(String(missing.length));
+  });
+
+  it("states the percentage the rows give, and no more", () => {
+    expect(stated(count, /^Score: .* = ([\d.]+) %$/m)).toBe(percent(score));
+    expect(stated(count, /^Strict score[^\n]* = ([\d.]+) %$/m)).toBe(
+      percent(ready.length / rows.length),
+    );
+    expect(stated(doc, /^\*\*Verdict: [^\n]*: ([\d.]+) %\.\*\*$/m)).toBe(percent(score));
+    expect(doc).toContain(`${ready.length} of ${rows.length} code items are built and proven`);
+  });
+
+  it("counts as on main only the ready rows that live there", () => {
+    const onMain = ready.filter((row) => row.where.startsWith("`main`"));
+    expect(stated(count, /^Already on main: (\d+) \(/m)).toBe(String(onMain.length));
+    expect(stated(count, /^Already on main: \d+ \(([^)]*)\)/m)).toBe(ids(onMain));
+    expect(stated(count, /^Already on main:[^\n]* = ([\d.]+) %$/m)).toBe(
+      percent(onMain.length / rows.length),
+    );
+  });
+});
+
+describe("go-live package: Spanish on the program pages", () => {
+  /** Every `t(English, French, Spanish?)` call of a file. Spanish is the optional third text. */
+  function sentences(path: string): { all: number; withSpanish: number } {
+    const source = ts.createSourceFile(
+      path,
+      readFileSync(fromRoot(path), "utf8"),
+      ts.ScriptTarget.ES2022,
+      true,
+      ts.ScriptKind.TSX,
+    );
+    const found = { all: 0, withSpanish: 0 };
+    const visit = (node: ts.Node): void => {
+      const isT =
+        ts.isCallExpression(node) &&
+        ts.isIdentifier(node.expression) &&
+        node.expression.text === "t";
+      if (isT) {
+        found.all += 1;
+        if (node.arguments.length >= 3) found.withSpanish += 1;
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+    return found;
+  }
+
+  const table = section(/^## \d+\. Partly done$/);
+  const files = Array.from(table.matchAll(/^\| `(src\/[^`]+)` \| (\d+) \| (\d+) \|$/gm)).map(
+    ([, path = "", all = "", withSpanish = ""]) => ({ path, all, withSpanish }),
+  );
+
+  it("counts the sentences the code really has", () => {
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      const real = sentences(file.path);
+      expect(`${file.path}: ${file.withSpanish} of ${file.all}`).toBe(
+        `${file.path}: ${real.withSpanish} of ${real.all}`,
+      );
+    }
+  });
+
+  it("gives the partial row the fraction of that count", () => {
+    const all = files.reduce((sum, file) => sum + Number(file.all), 0);
+    const withSpanish = files.reduce((sum, file) => sum + Number(file.withSpanish), 0);
+    expect(table).toContain(`| All | ${all} | ${withSpanish} |`);
+    const row = rows.find((candidate) => /English, French and Spanish/.test(candidate.item));
+    expect(row?.status === "READY" ? `${all}/${all}` : row?.fraction).toBe(`${withSpanish}/${all}`);
+  });
+});
+
+describe("go-live package: the ordered steps", () => {
+  const steps = section(/^## \d+\. Ordered steps$/)
+    .split("\n")
+    .filter((line) => /^\| \d+ \|/.test(line))
+    .map((line) => {
+      const [step = "", who = "", what = "", unblocks = "", verified = ""] = cellsOf(line);
+      return { step: Number(step), who, what, unblocks, verified };
+    });
+
+  it("numbers the steps in order, each with a doer and a way to verify it", () => {
+    expect(steps.length).toBeGreaterThan(0);
+    expect(steps.map((entry) => entry.step)).toEqual(steps.map((_, index) => index + 1));
+    for (const entry of steps) {
+      expect(entry.who, `step ${entry.step}`).not.toBe("");
+      expect(entry.what, `step ${entry.step}`).not.toBe("");
+      expect(entry.verified, `step ${entry.step}`).not.toBe("");
+    }
+  });
+
+  it("closes every row that is not ready, and only such rows", () => {
+    const open = rows.filter((row) => row.status !== "READY").map((row) => row.id);
+    const closed = Array.from(
+      new Set(steps.flatMap((entry) => entry.unblocks.match(/\bP\d+\b/g) ?? [])),
+    );
+    expect(closed.filter((id) => !open.includes(id))).toEqual([]);
+    expect(open.filter((id) => !closed.includes(id))).toEqual([]);
+  });
+});
+
+describe("go-live package: what it may claim", () => {
+  const isReady = (item: RegExp) => rows.find((row) => item.test(row.item))?.status === "READY";
+
+  it("calls a program switched on only when the switch is on", () => {
+    const giftCardsOn = isReady(/^Gift cards switched on/);
+    const rewardsOn = isReady(/^Rewards switched on/);
+    expect(giftCardsOn).toBe(programDefinitions.giftCards.enabled);
+    expect(rewardsOn).toBe(programDefinitions.rewards.enabled);
+    expect(doc).toContain(`Programs on: ${Number(giftCardsOn) + Number(rewardsOn)} of 2`);
+  });
+
+  it("names no Clover merchant id", () => {
+    const idShaped = /\b[A-Za-z0-9]{13}\b/g;
+    // The pattern does catch an id: an invented one, in the shape of a Clover merchant id.
+    expect("merchant INVENTEDID123 here".match(idShaped)).toEqual(["INVENTEDID123"]);
+    const tokens = Array.from(new Set(doc.match(idShaped) ?? []));
+    for (const token of tokens) expect(classifyMerchant(token), token).toBe("other");
+  });
+});
