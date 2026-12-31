@@ -1,8 +1,13 @@
 import { readFileSync } from "node:fs";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { programDefinitions } from "@/config/programs";
+import {
+  ACCOUNT_REWARDS_CONNECTED,
+  DIRECT_ORDERS_EARN_POINTS,
+  programDefinitions,
+} from "@/config/programs";
 import { classifyMerchant } from "../merchant-lock.server";
+import { inventory } from "./statement-inventory";
 
 /**
  * The go-live package (docs/integrations/rewards-gift-cards.md) is a checklist with a score. These tests
@@ -18,10 +23,11 @@ interface ChecklistRow {
   id: string;
   item: string;
   status: Status;
-  /** The fraction as written, for a partial row: "18/43". */
+  /** The fraction as written, for a partial row: "18/48". */
   fraction: string;
-  /** 1 for ready, 0 for missing, the stated fraction for partial. */
-  weight: number;
+  /** What the row counts for: 1/1 when ready, 0/1 when missing, the stated fraction when partial. */
+  done: number;
+  outOf: number;
   detail: string;
   owner: string;
   where: string;
@@ -33,15 +39,16 @@ const cellsOf = (line: string): string[] =>
     .slice(1, -1)
     .map((cell) => cell.trim());
 
-function readStatus(text: string): Pick<ChecklistRow, "status" | "fraction" | "weight"> {
-  if (text === "READY") return { status: "READY", fraction: "", weight: 1 };
-  if (text === "MISSING") return { status: "MISSING", fraction: "", weight: 0 };
+function readStatus(text: string): Pick<ChecklistRow, "status" | "fraction" | "done" | "outOf"> {
+  if (text === "READY") return { status: "READY", fraction: "", done: 1, outOf: 1 };
+  if (text === "MISSING") return { status: "MISSING", fraction: "", done: 0, outOf: 1 };
   const partial = /^PARTIAL ((\d+)\/(\d+))$/.exec(text);
   if (!partial) throw new Error(`Unknown status "${text}"`);
   return {
     status: "PARTIAL",
     fraction: partial[1] ?? "",
-    weight: Number(partial[2]) / Number(partial[3]),
+    done: Number(partial[2]),
+    outOf: Number(partial[3]),
   };
 }
 
@@ -65,20 +72,41 @@ function section(title: RegExp): string {
   return (end < 0 ? rest : rest.slice(0, end)).join("\n");
 }
 
-/** One captured value from a line of the count. */
+/** One captured value from a line of the file. */
 function stated(text: string, line: RegExp): string {
   const found = line.exec(text);
   if (!found) throw new Error(`${String(line)} not found`);
   return found[1] ?? "";
 }
 
-const percent = (share: number) => (share * 100).toFixed(1);
+/**
+ * A share as a percentage with one decimal, from whole numbers only, so an exact half always rounds up and
+ * the figure does not depend on how a fraction happens to be stored.
+ */
+function percent(done: number, outOf: number): string {
+  const tenths = Math.floor((2000 * done + outOf) / (2 * outOf));
+  return `${Math.floor(tenths / 10)}.${tenths % 10}`;
+}
+
+/** The rows added up as one fraction: what is done, out of what. */
+function total(list: ChecklistRow[]): { done: number; outOf: number } {
+  return list.reduce(
+    (sum, row) => ({
+      done: sum.done * row.outOf + row.done * sum.outOf,
+      outOf: sum.outOf * row.outOf,
+    }),
+    { done: 0, outOf: 1 },
+  );
+}
+
 const ids = (list: ChecklistRow[]) => list.map((row) => row.id).join(", ");
 
 const ready = rows.filter((row) => row.status === "READY");
 const partial = rows.filter((row) => row.status === "PARTIAL");
 const missing = rows.filter((row) => row.status === "MISSING");
-const score = rows.reduce((sum, row) => sum + row.weight, 0) / rows.length;
+const done = total(rows);
+const score = percent(done.done, done.outOf * rows.length);
+const found = inventory();
 
 describe("go-live package: the checklist", () => {
   it("numbers the rows from 1 with no gap and no repeat", () => {
@@ -94,8 +122,8 @@ describe("go-live package: the checklist", () => {
       expect(row.where, row.id).not.toBe("");
       if (row.status !== "READY") expect(row.owner, row.id).toMatch(/[A-Za-z]/);
       if (row.status === "PARTIAL") {
-        expect(row.weight, row.id).toBeGreaterThan(0);
-        expect(row.weight, row.id).toBeLessThan(1);
+        expect(row.done, row.id).toBeGreaterThan(0);
+        expect(row.done, row.id).toBeLessThan(row.outOf);
       }
     }
   });
@@ -114,12 +142,18 @@ describe("go-live package: the count", () => {
   });
 
   it("states the percentage the rows give, and no more", () => {
-    expect(stated(count, /^Score: .* = ([\d.]+) %$/m)).toBe(percent(score));
+    expect(stated(count, /^Score: .* = ([\d.]+) %$/m)).toBe(score);
     expect(stated(count, /^Strict score[^\n]* = ([\d.]+) %$/m)).toBe(
-      percent(ready.length / rows.length),
+      percent(ready.length, rows.length),
     );
-    expect(stated(doc, /^\*\*Verdict: [^\n]*: ([\d.]+) %\.\*\*$/m)).toBe(percent(score));
+    expect(stated(doc, /^\*\*Verdict: [^\n]*: ([\d.]+) %\.\*\*$/m)).toBe(score);
     expect(doc).toContain(`${ready.length} of ${rows.length} code items are built and proven`);
+  });
+
+  it("rounds an exact half up, the same way every time", () => {
+    expect(percent(41875, 100000)).toBe("41.9");
+    expect(percent(3, 10)).toBe("30.0");
+    expect(percent(0, 10)).toBe("0.0");
   });
 
   it("counts as on main only the ready rows that live there", () => {
@@ -127,8 +161,52 @@ describe("go-live package: the count", () => {
     expect(stated(count, /^Already on main: (\d+) \(/m)).toBe(String(onMain.length));
     expect(stated(count, /^Already on main: \d+ \(([^)]*)\)/m)).toBe(ids(onMain));
     expect(stated(count, /^Already on main:[^\n]* = ([\d.]+) %$/m)).toBe(
-      percent(onMain.length / rows.length),
+      percent(onMain.length, rows.length),
     );
+  });
+});
+
+describe("go-live package: every file that names the programs", () => {
+  const table = section(/^## \d+\. Every file that names the programs$/);
+  const files = (kind: string) => stated(table, new RegExp(`^\\| ${kind} \\| (\\d+) \\|$`, "m"));
+
+  it("counts the files the guard counts", () => {
+    expect(files("Reads the switch, shown to customers")).toBe(
+      String(found.customerReaders.length),
+    );
+    expect(files("Reads the switch, internal")).toBe(String(found.internalReaders.length));
+    expect(files("Names a program page or links to it, nothing more")).toBe(
+      String(found.reviewed.label.length),
+    );
+    expect(files("Says where to ask, or lists the topics of a page")).toBe(
+      String(found.reviewed.routing.length),
+    );
+    expect(files("Says the service is not available")).toBe(
+      String(found.reviewed["not-active"].length),
+    );
+    expect(files("Code comment only, or the word in another sense")).toBe(
+      String(found.reviewed.comment.length),
+    );
+    expect(files("Makes a statement that does not follow the switch")).toBe(
+      String(found.reviewed.outside.length),
+    );
+  });
+
+  it("gives the number of customer files that read the switch", () => {
+    expect(doc).toContain(
+      `${found.customerReaders.length} files shown to customers that read the switch`,
+    );
+  });
+
+  it("names each file whose statement does not follow the switch", () => {
+    for (const name of found.reviewed.outside) expect(table).toContain(`\`src/${name}\``);
+  });
+
+  it("gives the partial row the share of files that follow the switch", () => {
+    const follow = found.customerReaders.length;
+    const all = follow + found.reviewed.outside.length;
+    const row = rows.find((candidate) => /follows the switch/.test(candidate.item));
+    expect(row?.status === "READY" ? `${all}/${all}` : row?.fraction).toBe(`${follow}/${all}`);
   });
 });
 
@@ -142,26 +220,35 @@ describe("go-live package: Spanish on the program pages", () => {
       true,
       ts.ScriptKind.TSX,
     );
-    const found = { all: 0, withSpanish: 0 };
+    const counted = { all: 0, withSpanish: 0 };
     const visit = (node: ts.Node): void => {
       const isT =
         ts.isCallExpression(node) &&
         ts.isIdentifier(node.expression) &&
         node.expression.text === "t";
       if (isT) {
-        found.all += 1;
-        if (node.arguments.length >= 3) found.withSpanish += 1;
+        counted.all += 1;
+        if (node.arguments.length >= 3) counted.withSpanish += 1;
       }
       ts.forEachChild(node, visit);
     };
     visit(source);
-    return found;
+    return counted;
   }
 
   const table = section(/^## \d+\. Partly done$/);
   const files = Array.from(table.matchAll(/^\| `(src\/[^`]+)` \| (\d+) \| (\d+) \|$/gm)).map(
     ([, path = "", all = "", withSpanish = ""]) => ({ path, all, withSpanish }),
   );
+
+  it("counts every file that exists only for the two programs", () => {
+    // By name: the two program pages, the two home blocks and the shared details component.
+    const programOnly = [...found.customerReaders, ...found.reviewed.outside]
+      .filter((name) => /(rewards|gift-card)[^/]*\.tsx$|^components\/programs\//.test(name))
+      .map((name) => `src/${name}`)
+      .sort();
+    expect(files.map((file) => file.path).sort()).toEqual(programOnly);
+  });
 
   it("counts the sentences the code really has", () => {
     expect(files.length).toBeGreaterThan(0);
@@ -220,6 +307,38 @@ describe("go-live package: what it may claim", () => {
     expect(giftCardsOn).toBe(programDefinitions.giftCards.enabled);
     expect(rewardsOn).toBe(programDefinitions.rewards.enabled);
     expect(doc).toContain(`Programs on: ${Number(giftCardsOn) + Number(rewardsOn)} of 2`);
+  });
+
+  it("quotes sentences the two program pages really have", () => {
+    const quoted = [
+      ["routes/rewards.tsx", "Rewards are on the way"],
+      ["routes/gift-cards.tsx", "Preview only. No payment is collected and no gift card is sent."],
+    ] as const;
+    for (const [page, sentence] of quoted) {
+      expect(doc).toContain(`"${sentence}"`);
+      expect(found.textOf(page), page).toContain(sentence);
+    }
+  });
+
+  it("says a wording is missing only while the switch holds none", () => {
+    const isMissing = (item: RegExp) =>
+      rows.find((row) => item.test(row.item))?.status === "MISSING";
+    const holdsNone = (id: "giftCards" | "rewards") =>
+      programDefinitions[id].approval === null && programDefinitions[id].live === null;
+    expect(isMissing(/^Gift-card wording/)).toBe(holdsNone("giftCards"));
+    expect(isMissing(/^Rewards wording/)).toBe(holdsNone("rewards"));
+  });
+
+  it("says the three conditions are all false only while they are", () => {
+    const conditions: boolean[] = [
+      programDefinitions.rewards.enabled,
+      programDefinitions.giftCards.enabled,
+      ACCOUNT_REWARDS_CONNECTED,
+      DIRECT_ORDERS_EARN_POINTS,
+    ];
+    expect(doc.includes("Three separate conditions, all false today")).toBe(
+      conditions.every((on) => !on),
+    );
   });
 
   it("names no Clover merchant id", () => {
