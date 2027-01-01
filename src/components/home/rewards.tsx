@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Gift, Smartphone, Star } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
 import { Reveal, usePrefersReducedMotion } from "@/components/motion/reveal";
+import { inLanguage, programState } from "@/config/programs";
 
 /** Animated tier dial: purely decorative, never a fake points balance. */
 function TierDial() {
@@ -55,6 +56,9 @@ function TierDial() {
 /** Membership-pass loyalty block — QSR, not SaaS pricing cards. */
 export function Rewards() {
   const { t, openOrderSheet } = usePPP();
+  // One switch for both programs (`src/config/programs.ts`). Off = the plain "not active yet" wording below.
+  const rewards = programState("rewards");
+  const giftCards = programState("giftCards");
 
   return (
     <section id="rewards" className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
@@ -71,16 +75,20 @@ export function Rewards() {
                 <br />
                 {t("rewards", "récompenses", "recompensas")}
                 <br />
-                {t("are coming.", "s'en viennent.", "llegan pronto.")}
+                {rewards.active
+                  ? t("are here.", "sont là.", "ya están aquí.")
+                  : t("are coming.", "s'en viennent.", "llegan pronto.")}
               </h2>
             </div>
           </div>
           <p className="mt-4 max-w-md text-sm text-primary-foreground">
-            {t(
-              "PPP Rewards is in preparation. Points are not being earned or tracked yet, and registration is not available.",
-              "Les récompenses PPP sont en préparation. Aucun point n'est actuellement accumulé ou comptabilisé et l'inscription n'est pas disponible.",
-              "PPP Rewards está en preparación. Todavía no se acumulan ni registran puntos y la inscripción no está disponible.",
-            )}
+            {rewards.active
+              ? inLanguage(rewards.content.intro, t)
+              : t(
+                  "PPP Rewards is in preparation. Points are not being earned or tracked yet, and registration is not available.",
+                  "Les récompenses PPP sont en préparation. Aucun point n'est actuellement accumulé ou comptabilisé et l'inscription n'est pas disponible.",
+                  "PPP Rewards está en preparación. Todavía no se acumulan ni registran puntos y la inscripción no está disponible.",
+                )}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <a
@@ -106,10 +114,16 @@ export function Rewards() {
               {t("Gift cards", "Cartes-cadeaux")}
             </h3>
             <p className="mt-2 text-sm text-muted-foreground">
-              {t(
-                "Preview PPP gift cards; online purchase is not available yet.",
-                "Découvrez les cartes-cadeaux PPP; l'achat en ligne n'est pas encore disponible.",
-              )}
+              {giftCards.active
+                ? t(
+                    "PPP gift cards are available. See how to get one.",
+                    "Les cartes-cadeaux PPP sont offertes. Voyez comment en obtenir une.",
+                    "Las tarjetas de regalo PPP están disponibles. Mira cómo conseguir una.",
+                  )
+                : t(
+                    "Preview PPP gift cards; online purchase is not available yet.",
+                    "Découvrez les cartes-cadeaux PPP; l'achat en ligne n'est pas encore disponible.",
+                  )}
             </p>
             <Link
               to="/gift-cards"

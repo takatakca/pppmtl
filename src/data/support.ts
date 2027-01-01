@@ -11,6 +11,12 @@
 
 import { orderingChannels } from "@/config/external-presence";
 import { comingSoonLocations, pastLocations, restaurantLocations } from "@/config/locations";
+import { programState } from "@/config/programs";
+
+// PPP Rewards and gift cards answers follow the one switch in src/config/programs.ts. While a program is
+// active these answers only point to its page: the rules live there, in the owner's approved wording.
+const rewardsActive = programState("rewards").active;
+const giftCardsActive = programState("giftCards").active;
 
 export type FaqCategory =
   | "ordering"
@@ -246,8 +252,12 @@ export const faqEntries: FaqEntry[] = [
     category: "account",
     questionEn: "Can I earn rewards as a guest?",
     questionFr: "Puis-je accumuler des récompenses en tant qu'invité?",
-    answerEn: "No. PPP does not currently issue or track loyalty points.",
-    answerFr: "Non. PPP n’attribue et ne comptabilise aucun point de fidélité pour le moment.",
+    answerEn: rewardsActive
+      ? "The PPP Rewards page explains who earns points and how."
+      : "No. PPP does not currently issue or track loyalty points.",
+    answerFr: rewardsActive
+      ? "La page des récompenses PPP explique qui accumule des points et comment."
+      : "Non. PPP n’attribue et ne comptabilise aucun point de fidélité pour le moment.",
     tags: ["rewards", "loyalty", "points", "guest"],
   },
   {
@@ -255,10 +265,12 @@ export const faqEntries: FaqEntry[] = [
     category: "gift-cards",
     questionEn: "How do gift cards work?",
     questionFr: "Comment fonctionnent les cartes-cadeaux?",
-    answerEn:
-      "Call your restaurant to check gift card availability and terms. This site does not sell or issue cards.",
-    answerFr:
-      "Appelez le restaurant pour connaître la disponibilité et les conditions des cartes-cadeaux. Le site ne vend et ne délivre aucune carte.",
+    answerEn: giftCardsActive
+      ? "The gift cards page explains how PPP gift cards work. This site does not sell or issue cards."
+      : "Call your restaurant to check gift card availability and terms. This site does not sell or issue cards.",
+    answerFr: giftCardsActive
+      ? "La page des cartes-cadeaux explique le fonctionnement des cartes-cadeaux PPP. Le site ne vend et ne délivre aucune carte."
+      : "Appelez le restaurant pour connaître la disponibilité et les conditions des cartes-cadeaux. Le site ne vend et ne délivre aucune carte.",
     tags: ["gift card", "gift certificate"],
   },
   {

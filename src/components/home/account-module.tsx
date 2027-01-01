@@ -4,6 +4,7 @@ import { usePPP } from "@/context/ppp-store";
 import { Reveal } from "@/components/motion/reveal";
 import { GoogleButton } from "@/components/auth/google-button";
 import { backendEnabled } from "@/lib/customer/repositories";
+import { accountShowsRewards } from "@/config/programs";
 
 /** Homepage entry point into the PPP customer account (create / sign in). */
 export function AccountModule() {
@@ -16,7 +17,10 @@ export function AccountModule() {
     { icon: Zap, label: t("Order faster", "Commandez plus vite") },
     { icon: Heart, label: t("Save favourites", "Favoris enregistrés") },
     { icon: Clock, label: t("Reorder in one tap", "Recommandez en 1 touche") },
-    { icon: Star, label: t("Keep your rewards", "Conservez vos points") },
+    // Promised only when a PPP account really carries points (`src/config/programs.ts`).
+    ...(accountShowsRewards()
+      ? [{ icon: Star, label: t("Keep your rewards", "Conservez vos points") }]
+      : []),
     { icon: MapPin, label: t("Saved addresses", "Adresses enregistrées") },
     { icon: UserPlus, label: t("Member offers", "Offres membres") },
   ];

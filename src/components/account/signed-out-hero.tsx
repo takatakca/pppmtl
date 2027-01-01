@@ -4,6 +4,7 @@ import { GoogleButton } from "@/components/auth/google-button";
 import { GOOGLE_SIGN_IN_ENABLED } from "@/config/auth-flags";
 import { usePPP } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
+import { accountShowsRewards, programState } from "@/config/programs";
 
 /**
  * Anonymous visitor state of /account. Loyalty-first, never guilt-trips the
@@ -12,6 +13,9 @@ import { pppBusiness } from "@/config/business";
  */
 export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolean }) {
   const { t } = usePPP();
+  // Points and gift cards follow the one switch in `src/config/programs.ts`: no promise while they are off.
+  const pointsInAccount = accountShowsRewards();
+  const giftCards = programState("giftCards");
 
   const perks = [
     {
@@ -22,14 +26,18 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
         "Votre dernière commande, prête à repartir.",
       ),
     },
-    {
-      icon: Star,
-      title: t("Keep your points", "Conservez vos points"),
-      body: t(
-        "Rewards follow your account, not your device.",
-        "Les points suivent votre compte, pas l'appareil.",
-      ),
-    },
+    ...(pointsInAccount
+      ? [
+          {
+            icon: Star,
+            title: t("Keep your points", "Conservez vos points"),
+            body: t(
+              "Rewards follow your account, not your device.",
+              "Les points suivent votre compte, pas l'appareil.",
+            ),
+          },
+        ]
+      : []),
     {
       icon: Heart,
       title: t("Saved favourites", "Favoris enregistrés"),
@@ -102,7 +110,9 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
         </div>
       </section>
 
-      <div className="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+      <div
+        className={`mt-2 grid gap-2 sm:grid-cols-2 ${perks.length === 4 ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}
+      >
         {perks.map((p) => (
           <section key={p.title} className="food-pop press-tap border border-border bg-card p-5">
             <p.icon className="h-5 w-5 text-primary" />
@@ -125,10 +135,15 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
       <section className="mt-2 flex items-start gap-3 border border-border bg-card p-5">
         <Gift className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
         <p className="text-sm text-muted-foreground">
-          {t(
-            "Gift cards don't need an account either — buy and send one any time.",
-            "Les cartes-cadeaux ne nécessitent pas de compte — achetez-en une quand vous voulez.",
-          )}{" "}
+          {giftCards.active
+            ? t(
+                "PPP gift cards don't need an account. See how they work.",
+                "Les cartes-cadeaux PPP ne nécessitent pas de compte. Voyez comment elles fonctionnent.",
+              )
+            : t(
+                "Gift cards are not sold on this site yet. Ask the restaurant about current options.",
+                "Les cartes-cadeaux ne sont pas encore vendues sur ce site. Renseignez-vous auprès du restaurant sur les options actuelles.",
+              )}{" "}
           <Link to="/gift-cards" className="text-accent underline focus-ppp">
             {t("PPP gift cards", "Cartes-cadeaux PPP")}
           </Link>

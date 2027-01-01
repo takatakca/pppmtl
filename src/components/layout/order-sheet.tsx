@@ -11,6 +11,7 @@ import { trackExternalOrder } from "@/lib/analytics";
 import { locationLabel } from "@/lib/location-hours";
 import { startOrder } from "@/lib/order";
 import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
+import { directOrdersEarnPoints } from "@/config/programs";
 
 function LocalOptions({ restaurant }: { restaurant: RestaurantLocation }) {
   const { closeOrderSheet, openLocationSheet, t, lang } = usePPP();
@@ -203,7 +204,10 @@ export function OrderSheet({ pageLocation }: { pageLocation?: RestaurantLocation
                 {t("Order direct with PPP", "Commander direct avec PPP")}
               </span>
               <span className="mt-1 block text-xs uppercase tracking-widest text-primary-foreground/80">
-                {t("Best price · earn points", "Meilleur prix · gagnez des points")}
+                {/* "Earn points" only once the owner approved it for orders on this site. */}
+                {directOrdersEarnPoints()
+                  ? t("Best price · earn points", "Meilleur prix · gagnez des points")
+                  : t("Best price", "Meilleur prix")}
               </span>
             </span>
             <Sparkles className="h-5 w-5 shrink-0 text-primary-foreground" />

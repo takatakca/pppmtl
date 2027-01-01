@@ -7,6 +7,7 @@ import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { pppBusiness } from "@/config/business";
+import { accountShowsRewards } from "@/config/programs";
 
 /**
  * Split auth experience: food/lifestyle panel on desktop, compact focused
@@ -30,7 +31,8 @@ export function AuthShell({
     t("Order faster", "Commandez plus vite"),
     t("Save your favourites", "Enregistrez vos favoris"),
     t("Reorder past meals", "Recommandez vos repas"),
-    t("Keep your rewards", "Conservez vos points"),
+    // Named only when a PPP account really carries points (`src/config/programs.ts`).
+    ...(accountShowsRewards() ? [t("Keep your rewards", "Conservez vos points")] : []),
     t("Save delivery addresses", "Enregistrez vos adresses"),
     t("Get member offers", "Recevez les offres membres"),
   ];

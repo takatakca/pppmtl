@@ -11,26 +11,36 @@ import { usePPP } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
 import { PPPLogo } from "@/components/brand/ppp-logo";
+import { inLanguage, programState } from "@/config/programs";
+import { ProgramDetails } from "@/components/programs/program-details";
 
 export const Route = createFileRoute("/gift-cards")({
-  head: () => ({
-    meta: [
-      { title: "PPP Gift Cards | Notre-Dame-de-Grâce, Montréal" },
-      {
-        name: "description",
-        content:
-          "Preview PPP Pizzeria NDG gift cards. Online checkout is not yet available; contact the restaurant to confirm current purchase and redemption options.",
-      },
-      { property: "og:title", content: "PPP Gift Cards | NDG Montréal" },
-      {
-        property: "og:description",
-        content: "PPP Pizzeria gift-card preview and restaurant purchase information.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/gift-cards") }],
-  }),
+  head: () => {
+    // Same truth for search engines as for visitors: the owner's approved wording once gift cards are
+    // active, the "preview only" description until then.
+    const program = programState("giftCards");
+    return {
+      meta: [
+        { title: "PPP Gift Cards | Notre-Dame-de-Grâce, Montréal" },
+        {
+          name: "description",
+          content: program.active
+            ? program.content.intro.en
+            : "Preview PPP Pizzeria NDG gift cards. Online checkout is not yet available; contact the restaurant to confirm current purchase and redemption options.",
+        },
+        { property: "og:title", content: "PPP Gift Cards | NDG Montréal" },
+        {
+          property: "og:description",
+          content: program.active
+            ? program.content.intro.en
+            : "PPP Pizzeria gift-card preview and restaurant purchase information.",
+        },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/gift-cards") }],
+    };
+  },
   component: GiftCards,
 });
 
@@ -38,6 +48,8 @@ const AMOUNTS = [25, 50, 75, 100, 150];
 
 function GiftCards() {
   const { t } = usePPP();
+  // The site never sells, issues or redeems a card in either state: the form below stays a preview.
+  const program = programState("giftCards");
   const [amount, setAmount] = useState(50);
   const [custom, setCustom] = useState("");
   const [to, setTo] = useState("");
@@ -60,10 +72,12 @@ function GiftCards() {
               {t("Give the whole kitchen", "Offrez toute la cuisine")}
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-              {t(
-                "Discover PPP Pizzeria gift cards. Online purchase and delivery are not active yet; ask our team about current options.",
-                "Découvrez les cartes-cadeaux PPP Pizzeria. L’achat et l’envoi en ligne ne sont pas encore actifs; renseignez-vous auprès de notre équipe.",
-              )}
+              {program.active
+                ? inLanguage(program.content.intro, t)
+                : t(
+                    "Discover PPP Pizzeria gift cards. Online purchase and delivery are not active yet; ask our team about current options.",
+                    "Découvrez les cartes-cadeaux PPP Pizzeria. L’achat et l’envoi en ligne ne sont pas encore actifs; renseignez-vous auprès de notre équipe.",
+                  )}
             </p>
           </div>
         </section>
@@ -108,40 +122,46 @@ function GiftCards() {
               </p>
             )}
 
-            <ul className="mt-4 grid gap-2 sm:grid-cols-3">
-              {[
-                {
-                  Icon: Mail,
-                  title: t("Digital delivery pending", "Envoi numérique à venir"),
-                  body: t(
-                    "No card is sent from this preview.",
-                    "Aucune carte n'est envoyée depuis cet aperçu.",
-                  ),
-                },
-                {
-                  Icon: Store,
-                  title: t("Ask the restaurant", "Informez-vous au restaurant"),
-                  body: t(
-                    "Confirm purchase and redemption with our team.",
-                    "Confirmez l'achat et l'utilisation avec notre équipe.",
-                  ),
-                },
-                {
-                  Icon: Check,
-                  title: t("Check card terms", "Vérifiez les conditions"),
-                  body: t(
-                    "Ask about validity and remaining balance.",
-                    "Renseignez-vous sur la validité et le solde.",
-                  ),
-                },
-              ].map((f) => (
-                <li key={f.title} className="border border-border bg-card p-3">
-                  <f.Icon className="h-4 w-4 text-primary" />
-                  <p className="mt-1.5 font-display text-sm uppercase leading-none">{f.title}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{f.body}</p>
-                </li>
-              ))}
-            </ul>
+            {program.active ? (
+              <div className="mt-4 border border-border bg-card p-4 sm:p-6">
+                <ProgramDetails content={program.content} />
+              </div>
+            ) : (
+              <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+                {[
+                  {
+                    Icon: Mail,
+                    title: t("Digital delivery pending", "Envoi numérique à venir"),
+                    body: t(
+                      "No card is sent from this preview.",
+                      "Aucune carte n'est envoyée depuis cet aperçu.",
+                    ),
+                  },
+                  {
+                    Icon: Store,
+                    title: t("Ask the restaurant", "Informez-vous au restaurant"),
+                    body: t(
+                      "Confirm purchase and redemption with our team.",
+                      "Confirmez l'achat et l'utilisation avec notre équipe.",
+                    ),
+                  },
+                  {
+                    Icon: Check,
+                    title: t("Check card terms", "Vérifiez les conditions"),
+                    body: t(
+                      "Ask about validity and remaining balance.",
+                      "Renseignez-vous sur la validité et le solde.",
+                    ),
+                  },
+                ].map((f) => (
+                  <li key={f.title} className="border border-border bg-card p-3">
+                    <f.Icon className="h-4 w-4 text-primary" />
+                    <p className="mt-1.5 font-display text-sm uppercase leading-none">{f.title}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{f.body}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           {/* Non-transactional gift-card preview. No card is issued or charged here. */}
