@@ -1,19 +1,67 @@
 import { describe, expect, it } from "vitest";
-import { INTERNAL_READERS, inventory, namedOutsideSrc } from "./statement-inventory";
+import { READER_FINGERPRINTS, REVIEWED_TEXTS } from "./reviewed-texts";
+import {
+  INTERNAL_READERS,
+  PROGRAM_WORDS,
+  REVIEWED,
+  inventory,
+  namedOutsideSrc,
+} from "./statement-inventory";
 
 /**
  * A guard wider than the list of promises in src/config/program-claims.test.ts: every file that names PPP
- * Rewards or PPP gift cards either reads the switch or was read by a person and sorted. A new mention in a new
- * file fails here until someone looks at it.
+ * Rewards or PPP gift cards either reads the switch or was read line by line and sorted, and every text that
+ * names them is pinned. A new mention, in a new file or in a file already read, fails here until someone
+ * looks at it.
  */
 const found = inventory();
 
-describe("every file that names the programs is accounted for", () => {
-  it("reads the source tree", () => {
-    expect(found.files).toBeGreaterThan(150);
+describe("the words that name the programs", () => {
+  it.each([
+    [
+      "English",
+      "rewards, reward, loyalty, loyal, gift card, gift-cards, giftCards, gift certificate",
+    ],
+    [
+      "English",
+      "e-gift, voucher, store credit, cashback, cash back, punch card, stamp cards, perks, points",
+    ],
+    [
+      "French",
+      "récompenses, recompense, fidélité, fidelite, fidélisation, carte-cadeau, cartes cadeaux",
+    ],
+    ["French", "chèque-cadeau, certificat-cadeau, bon cadeau, points"],
+    [
+      "Spanish",
+      "recompensas, premios, fidelidad, fidelización, lealtad, tarjeta de regalo, puntos",
+    ],
+    ["Spanish", "tarjetas regalo, certificado de regalo, cheque regalo"],
+    ["the two apps", "LOY4LTY, REW4RD"],
+  ])("catches every %s wording", (_language, list) => {
+    for (const wording of list.split(", ")) expect(PROGRAM_WORDS.test(wording), wording).toBe(true);
   });
 
-  it("leaves no file unsorted: it reads the switch, or a person has read it", () => {
+  it("leaves ordinary words alone", () => {
+    const ordinary = [
+      "entry points",
+      "a point on the map",
+      "breakpoints",
+      "disappoints",
+      "cadeau",
+      "regalo",
+      "a gift",
+      "award-winning",
+    ];
+    for (const wording of ordinary) expect(PROGRAM_WORDS.test(wording), wording).toBe(false);
+  });
+});
+
+describe("every file that names the programs is accounted for", () => {
+  it("reads the source tree: code, data, notes and styles", () => {
+    expect(found.files).toBeGreaterThan(300);
+  });
+
+  it("leaves no file unsorted: it reads the switch, or it has been read and sorted", () => {
     expect(found.unsorted).toEqual([]);
   });
 
@@ -45,6 +93,37 @@ describe("every file that names the programs is accounted for", () => {
 
   it("finds neither program named in the mobile app or in the static files", () => {
     expect(namedOutsideSrc()).toEqual([]);
+  });
+});
+
+describe("every text that names the programs is pinned", () => {
+  it("in each file that does not read the switch: the exact texts that were read", () => {
+    expect(Object.keys(REVIEWED_TEXTS).sort()).toEqual(Object.keys(REVIEWED).sort());
+    for (const name of Object.keys(REVIEWED)) {
+      expect(found.namingTextsOf(name), name).toEqual(REVIEWED_TEXTS[name]);
+    }
+  });
+
+  it("in each file that reads the switch: a fingerprint of those texts", () => {
+    const readers = [...found.customerReaders, ...found.internalReaders].sort();
+    expect(Object.keys(READER_FINGERPRINTS).sort()).toEqual(readers);
+    for (const name of readers) {
+      // On a mismatch: read the texts that name the programs in this file, check each one still follows
+      // the switch, then pin the fingerprint printed here.
+      expect(`${name} ${found.fingerprintOf(name)}`).toBe(`${name} ${READER_FINGERPRINTS[name]}`);
+    }
+  });
+
+  it("a comment-only file holds no text that names the programs", () => {
+    for (const name of found.reviewed.comment) expect(found.namingTextsOf(name), name).toEqual([]);
+  });
+
+  it("a label names a page or links to it: five words at most, never a sentence", () => {
+    for (const name of found.reviewed.label) {
+      for (const text of found.namingTextsOf(name)) {
+        expect(text.split(" ").length, `${name}: ${text}`).toBeLessThanOrEqual(5);
+      }
+    }
   });
 });
 

@@ -7,6 +7,7 @@ import {
   programDefinitions,
 } from "@/config/programs";
 import { classifyMerchant } from "../merchant-lock.server";
+import { findPromises } from "./promise-gating";
 import { inventory } from "./statement-inventory";
 
 /**
@@ -168,6 +169,8 @@ describe("go-live package: the count", () => {
 
 describe("go-live package: every file that names the programs", () => {
   const table = section(/^## \d+\. Every file that names the programs$/);
+  /** The same text as one line, so a sentence is found wherever the file breaks its lines. */
+  const prose = table.replace(/\s+/g, " ");
   const files = (kind: string) => stated(table, new RegExp(`^\\| ${kind} \\| (\\d+) \\|$`, "m"));
 
   it("counts the files the guard counts", () => {
@@ -198,6 +201,25 @@ describe("go-live package: every file that names the programs", () => {
     );
   });
 
+  it("gives the number of files whose texts are pinned", () => {
+    const reviewed = Object.values(found.reviewed).flat().length;
+    const readers = found.customerReaders.length + found.internalReaders.length;
+    expect(prose).toContain(`In the ${reviewed} files that do not read the switch`);
+    expect(prose).toContain(`In the ${readers} that read it`);
+  });
+
+  it("gives the number of promises and how many sit behind the switch", () => {
+    const promised = findPromises();
+    const promising = new Set(promised.map((entry) => entry.file)).size;
+    const behind = promised.filter((entry) => entry.gated).length;
+    const questions = promised.filter((entry) => !entry.gated && entry.question).length;
+    expect(behind + questions).toBe(promised.length);
+    expect(prose).toContain(
+      `${promised.length} such texts in ${promising} files: ${behind} sit behind the switch`,
+    );
+    expect(prose).toContain(`the other ${questions} are the question`);
+  });
+
   it("names each file whose statement does not follow the switch", () => {
     for (const name of found.reviewed.outside) expect(table).toContain(`\`src/${name}\``);
   });
@@ -210,9 +232,53 @@ describe("go-live package: every file that names the programs", () => {
   });
 });
 
-describe("go-live package: Spanish on the program pages", () => {
-  /** Every `t(English, French, Spanish?)` call of a file. Spanish is the optional third text. */
-  function sentences(path: string): { all: number; withSpanish: number } {
+describe("go-live package: three languages on the program pages", () => {
+  /** The restaurant's own name, written as it is in every language. Not a label to translate. */
+  const NAMES = ["PPP Pizzeria", "PPP Pizzeria · NDG"];
+  const TEXT_ATTRIBUTES = ["aria-label", "placeholder", "title", "alt", "label"];
+
+  /** A text a reader would read: two words or more, or one Capitalised word. Not a path, a key or a class. */
+  const readsLikeText = (text: string) =>
+    /[A-Za-zÀ-ÿ]{2,}\s+[A-Za-zÀ-ÿ|]/.test(text) || /^[A-ZÀ-Ý][a-zà-ÿ]+$/.test(text);
+
+  /** Is this node inside the translation helper, a class list, a style or a text attribute? */
+  function isCountedElsewhere(node: ts.Node): boolean {
+    for (let parent = node.parent; parent !== undefined; parent = parent.parent) {
+      const called =
+        ts.isCallExpression(parent) && ts.isIdentifier(parent.expression)
+          ? parent.expression.text
+          : "";
+      if (called === "t" || called === "cn") return true;
+      if (ts.isJsxAttribute(parent)) {
+        const name = parent.name.getText();
+        if (name === "className" || name === "style" || TEXT_ATTRIBUTES.includes(name)) return true;
+      }
+    }
+    return false;
+  }
+
+  /** Is this node inside the page's `head`, the texts given to search engines and link previews? */
+  function isInHead(node: ts.Node): boolean {
+    for (let parent = node.parent; parent !== undefined; parent = parent.parent) {
+      if (ts.isPropertyAssignment(parent) && parent.name.getText() === "head") return true;
+    }
+    return false;
+  }
+
+  interface Shown {
+    all: number;
+    withSpanish: number;
+    /** Written outside the helper and shown on the page: English only. */
+    labels: string[];
+    /** Written outside the helper, in the page's `head`: English only, for search engines. */
+    search: string[];
+  }
+
+  /**
+   * What a program file shows: the sentences passed to `t(English, French, Spanish?)`, where Spanish is the
+   * optional third text, and every text written outside it, which exists in English only.
+   */
+  function shown(path: string): Shown {
     const source = ts.createSourceFile(
       path,
       readFileSync(fromRoot(path), "utf8"),
@@ -220,8 +286,13 @@ describe("go-live package: Spanish on the program pages", () => {
       true,
       ts.ScriptKind.TSX,
     );
-    const counted = { all: 0, withSpanish: 0 };
+    const counted: Shown = { all: 0, withSpanish: 0, labels: [], search: [] };
+    const keep = (text: string) => {
+      const label = text.replace(/\s+/g, " ").trim();
+      if (/[A-Za-zÀ-ÿ]{2,}/.test(label) && !NAMES.includes(label)) counted.labels.push(label);
+    };
     const visit = (node: ts.Node): void => {
+      if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) return;
       const isT =
         ts.isCallExpression(node) &&
         ts.isIdentifier(node.expression) &&
@@ -230,6 +301,23 @@ describe("go-live package: Spanish on the program pages", () => {
         counted.all += 1;
         if (node.arguments.length >= 3) counted.withSpanish += 1;
       }
+      if (ts.isJsxText(node)) keep(node.text);
+      const isTextAttribute =
+        ts.isJsxAttribute(node) &&
+        TEXT_ATTRIBUTES.includes(node.name.getText()) &&
+        node.initializer !== undefined &&
+        ts.isStringLiteral(node.initializer);
+      if (isTextAttribute) keep(node.initializer.text);
+      // A text in plain code: a string the page shows through an expression, or gives to search engines.
+      const isString =
+        ts.isStringLiteralLike(node) ||
+        ts.isTemplateHead(node) ||
+        ts.isTemplateMiddle(node) ||
+        ts.isTemplateTail(node);
+      if (isString && readsLikeText(node.text.trim()) && !isCountedElsewhere(node)) {
+        if (isInHead(node)) counted.search.push(node.text.replace(/\s+/g, " ").trim());
+        else keep(node.text);
+      }
       ts.forEachChild(node, visit);
     };
     visit(source);
@@ -237,9 +325,15 @@ describe("go-live package: Spanish on the program pages", () => {
   }
 
   const table = section(/^## \d+\. Partly done$/);
-  const files = Array.from(table.matchAll(/^\| `(src\/[^`]+)` \| (\d+) \| (\d+) \|$/gm)).map(
-    ([, path = "", all = "", withSpanish = ""]) => ({ path, all, withSpanish }),
-  );
+  const prose = table.replace(/\s+/g, " ");
+  const files = Array.from(
+    table.matchAll(/^\| `(src\/[^`]+)` \| (\d+) \| (\d+) \| (\d+) \|$/gm),
+  ).map(([, path = "", all = "", withSpanish = "", labels = ""]) => ({
+    path,
+    all,
+    withSpanish,
+    labels,
+  }));
 
   it("counts every file that exists only for the two programs", () => {
     // By name: the two program pages, the two home blocks and the shared details component.
@@ -250,22 +344,56 @@ describe("go-live package: Spanish on the program pages", () => {
     expect(files.map((file) => file.path).sort()).toEqual(programOnly);
   });
 
-  it("counts the sentences the code really has", () => {
+  it("counts the sentences and the English-only labels the code really has", () => {
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
-      const real = sentences(file.path);
-      expect(`${file.path}: ${file.withSpanish} of ${file.all}`).toBe(
-        `${file.path}: ${real.withSpanish} of ${real.all}`,
+      const real = shown(file.path);
+      expect(`${file.path}: ${file.withSpanish} of ${file.all}, ${file.labels} labels`).toBe(
+        `${file.path}: ${real.withSpanish} of ${real.all}, ${real.labels.length} labels`,
       );
+      for (const label of real.labels) expect(table, file.path).toContain(`"${label}"`);
     }
   });
 
+  const sum = (pick: (file: (typeof files)[number]) => string) =>
+    files.reduce((running, file) => running + Number(pick(file)), 0);
+  const isLanguageRow = (row: ChecklistRow) => /English, French and Spanish/.test(row.item);
+
   it("gives the partial row the fraction of that count", () => {
-    const all = files.reduce((sum, file) => sum + Number(file.all), 0);
-    const withSpanish = files.reduce((sum, file) => sum + Number(file.withSpanish), 0);
-    expect(table).toContain(`| All | ${all} | ${withSpanish} |`);
-    const row = rows.find((candidate) => /English, French and Spanish/.test(candidate.item));
-    expect(row?.status === "READY" ? `${all}/${all}` : row?.fraction).toBe(`${withSpanish}/${all}`);
+    const all = sum((file) => file.all);
+    const withSpanish = sum((file) => file.withSpanish);
+    const labels = sum((file) => file.labels);
+    expect(table).toContain(`| All | ${all} | ${withSpanish} | ${labels} |`);
+    const row = rows.find(isLanguageRow);
+    const texts = all + labels;
+    expect(row?.status === "READY" ? `${texts}/${texts}` : row?.fraction).toBe(
+      `${withSpanish}/${texts}`,
+    );
+  });
+
+  it("says how many texts for search engines the count leaves out, and what they would change", () => {
+    const pages = files
+      .map((file) => ({ path: file.path, search: shown(file.path).search }))
+      .filter((file) => file.search.length > 0);
+    // Only the two pages have a `head`; the three components have none.
+    expect(pages.map((file) => file.path).sort()).toEqual([
+      "src/routes/gift-cards.tsx",
+      "src/routes/rewards.tsx",
+    ]);
+    const perPage = pages[0]?.search.length ?? 0;
+    for (const page of pages) expect(page.search.length, page.path).toBe(perPage);
+    const left = perPage * pages.length;
+    expect(prose).toContain(`${perPage} texts per page and ${left} in all`);
+
+    // The score if they were counted: the same rows, the language row over the wider number of texts.
+    const withSpanish = sum((file) => file.withSpanish);
+    const texts = sum((file) => file.all) + sum((file) => file.labels) + left;
+    const wider = total(
+      rows.map((row) => (isLanguageRow(row) ? { ...row, done: withSpanish, outOf: texts } : row)),
+    );
+    expect(prose).toContain(
+      `P5 would be ${withSpanish} of ${texts} and the score ${percent(wider.done, wider.outOf * rows.length)} %`,
+    );
   });
 });
 

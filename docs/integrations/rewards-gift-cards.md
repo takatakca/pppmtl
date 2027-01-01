@@ -1,10 +1,10 @@
 # PPP Rewards and PPP gift cards — Clover / PPP integration package (PPPMTL code)
 
 What this repository's code holds, and still lacks, to present PPP Rewards and PPP gift cards as live for
-**one Clover merchant, On2GO.CA, and no other**. Written on 2026-12-31 from the code re-read that day
-(section 12).
+**one Clover merchant, On2GO.CA, and no other**. Written on 2026-12-31 and checked a second time on
+2027-01-01 by the same agent, KLEAN, each time from the code itself (section 12).
 
-**Verdict: both programs are off in the code. 3 of 10 code items are built and proven and 2 are partly done: 41.9 %.**
+**Verdict: both programs are off in the code. 3 of 10 code items are built and proven and 2 are partly done: 41.7 %.**
 Only 1 of the 10 is on `main` today. The rest of the built code waits in draft PR #119 for Matt's decision.
 Nothing here was paid, bought, redeemed, merged, deployed or switched on.
 
@@ -49,10 +49,25 @@ commit was `0c62d87f`, which is `main`.
 
 ## 3. Every file that names the programs
 
-A person read every file under `src/` that names PPP Rewards or PPP gift cards, in any of the three languages,
-and sorted it. `src/lib/programs/__tests__/statement-inventory.test.ts` holds the list: a new mention in a new
-file fails that test until someone reads it. The mobile app (`mobile/`) and the static files (`public/`) name
-neither program, and the same test keeps it so.
+Every file under `src/` that names PPP Rewards or PPP gift cards, in any of the three languages, was read line
+by line and sorted: by the agent KLEAN on 2026-12-31, and a second time on 2027-01-01 from the code again
+rather than from the first list. No one but the agent has checked that reading.
+`src/lib/programs/__tests__/statement-inventory.test.ts` holds the list and keeps it true:
+
+- It reads every text file of `src/`: code, data, notes and styles. The mobile app (`mobile/`) and the static
+  files (`public/`) name neither program, and the test keeps it so.
+- Its vocabulary is wider than the words the site uses today: loyalty schemes and gift certificates too, in
+  English, French and Spanish.
+- A new mention in a new file fails until someone reads that file.
+- In the 20 files that do not read the switch, every text that names the programs is pinned word for word
+  (`reviewed-texts.ts`). In the 17 that read it, a fingerprint of those texts is pinned. A sentence added or
+  reworded in either kind fails until someone reads it again.
+- Statement by statement, `promise-gating.test.ts` looks for the wordings of a promise (keep, earn, get,
+  collect or redeem points or rewards; buy, send or order a gift card) in the three languages, and fails
+  unless each one sits in the branch of a condition on the switch taken only when the switch says yes. Today
+  it finds 22 such texts in 7 files: 20 sit behind the switch, and the other 2 are the question of a help
+  entry whose answer follows the switch. A promise worded another way is not seen by this check: the pinned
+  texts above are what stops it.
 
 | What the file does | Files |
 | --- | --- |
@@ -95,24 +110,41 @@ draft PR, not on `main`.
 
 | ID | Required item | Status | What is done and what is not | Owner of the next action | Where it lives |
 | --- | --- | --- | --- | --- | --- |
-| P3 | Every statement about points or gift cards follows the switch, in both states | PARTIAL 13/16 | 13 files shown to customers read the switch, and the three false statements of `main` are gone: `src/config/program-claims.test.ts`, 8 tests, and `program-surfaces.test.tsx`, 26 tests. 3 more files make a statement that does not follow it: the home gift-card tile and two search descriptions (section 3) | Matt rules on the three statements; an agent then makes them follow the switch | draft PR #119: the 13 files of section 2. On `main` and in the PR: `gift-card-block.tsx`, `__root.tsx`, `account.tsx` |
-| P5 | Every sentence of the program pages exists in English, French and Spanish | PARTIAL 18/48 | Counted below. `/rewards` and the program details are complete. 30 sentences are in English and French only: all 22 of `/gift-cards`, all 5 of the home gift-card tile and 3 of the home rewards block. A Spanish visitor reads them in English. This is customer wording, so the Spanish text needs the owner's yes | Matt says yes; an agent writes the Spanish from the English and French already published | `src/routes/gift-cards.tsx`, `src/components/home/gift-card-block.tsx`, `src/components/home/rewards.tsx` |
+| P3 | Every statement about points or gift cards follows the switch, in both states | PARTIAL 13/16 | 13 files shown to customers read the switch, and the three false statements of `main` are gone: `src/config/program-claims.test.ts`, 8 tests, and `program-surfaces.test.tsx`, 26 tests. In those files every promise sits behind a condition on the switch, statement by statement: `promise-gating.test.ts`. 3 more files make a statement that does not follow it: the home gift-card tile and two search descriptions (section 3) | Matt rules on the three statements; an agent then makes them follow the switch | draft PR #119: the 13 files of section 2. On `main` and in the PR: `gift-card-block.tsx`, `__root.tsx`, `account.tsx` |
+| P5 | Every sentence and label of the program pages exists in English, French and Spanish | PARTIAL 18/51 | Counted below: 51 texts, 18 in the three languages. 30 sentences are in English and French only: all 22 of `/gift-cards`, all 5 of the home gift-card tile and 3 of the home rewards block; a Spanish visitor reads them in English. 3 labels are written in English only, outside the translation helper. This is customer wording, so the missing text needs the owner's yes | Matt says yes; an agent writes the missing text from the English and French already published | `src/routes/gift-cards.tsx`, `src/components/home/gift-card-block.tsx`, `src/components/home/rewards.tsx`, `src/routes/rewards.tsx` |
 
-P5 counts every `t(English, French, Spanish)` call in the five files that exist only for the two programs, at
-the head of the draft PR. Spanish is the optional third text; without it the page shows the English.
+P5 counts, in the five files that exist only for the two programs, every `t(English, French, Spanish)` call
+and every text the page shows that is written outside that helper. Spanish is the optional third text of a
+call; without it the page shows the English. A text written outside the helper is shown in English to everyone.
 
-| File | Sentences | With Spanish |
-| --- | --- | --- |
-| `src/routes/rewards.tsx` | 5 | 5 |
-| `src/routes/gift-cards.tsx` | 22 | 0 |
-| `src/components/home/rewards.tsx` | 14 | 11 |
-| `src/components/home/gift-card-block.tsx` | 5 | 0 |
-| `src/components/programs/program-details.tsx` | 2 | 2 |
-| All | 48 | 18 |
+| File | Sentences | With Spanish | English-only labels |
+| --- | --- | --- | --- |
+| `src/routes/rewards.tsx` | 5 | 5 | 1 |
+| `src/routes/gift-cards.tsx` | 22 | 0 | 0 |
+| `src/components/home/rewards.tsx` | 14 | 11 | 2 |
+| `src/components/home/gift-card-block.tsx` | 5 | 0 | 0 |
+| `src/components/programs/program-details.tsx` | 2 | 2 | 0 |
+| All | 48 | 18 | 3 |
+
+The three labels: "PPP Rewards" above the title of `/rewards`, "PPP Rewards" above the title of the home rewards
+block, and "Member" on the dial of that block. The same label on the account screen goes through the helper, as
+"Points PPP" in French and "Recompensas PPP" in Spanish, so these two count as untranslated; whether the name
+stays in English is the owner's call. The restaurant's own name on the card drawings, "PPP Pizzeria", is not
+counted.
+
+The program's name is not written the same way everywhere: French says "Points PPP" on the account screen and
+"récompenses PPP" on the program pages, and several Spanish sentences keep "PPP Rewards" as a name. That wording
+is the owner's to settle with P9. Nothing was changed.
 
 Not in this count: the signed-out account screen, the sign-in and sign-up screens and the home account block
 are in English and French only as a whole, and the order sheet in part. Their sentences about the programs
 follow the switch, but that gap is wider than the two programs.
+
+Also not in this count: the texts each program page gives to search engines and link previews. The title and
+the descriptions, 4 texts per page and 8 in all, are in English only; once a program is on, the description
+becomes the owner's introduction, in English. None of the 36 route files of this site that set such texts sets
+them by language (read on 2027-01-01), so this gap too is wider than the two programs. Counted with the rest,
+P5 would be 18 of 59 and the score 41.2 %.
 
 ## 6. Missing
 
@@ -134,9 +166,9 @@ fraction, a missing row counts 0. Rows are counted, not hours.
 ```text
 Items required: 10
 Ready: 3 (P1, P2, P4)
-Partial: 2 (P3 counts 13/16, P5 counts 18/48)
+Partial: 2 (P3 counts 13/16, P5 counts 18/51)
 Missing: 5
-Score: (3 + 13/16 + 18/48) / 10 = 4.1875 / 10 = 41.9 %
+Score: (3 + 13/16 + 18/51) / 10 = 4.1654 / 10 = 41.7 %
 Strict score, a partial row counting 0: 3 / 10 = 30.0 %
 Already on main: 1 (P1) = 1 / 10 = 10.0 %
 Programs on: 0 of 2
@@ -144,14 +176,17 @@ Programs on: 0 of 2
 
 Three things the number does not say:
 
-- It went down. The first count, at 13:20, gave 44.2 %: it had P3 as ready and P5 at 18 of 43. A file-by-file
-  read of the code then found the three statements of section 3, so P3 is partial, and a fifth program file
-  with 5 sentences and no Spanish, so P5 is 18 of 48. The exact figure is 41.875 %.
+- It went down twice. The first count, on 2026-12-31 at 13:20, gave 44.2 %: it had P3 as ready and P5 at 18
+  of 43. A file-by-file read then found the three statements of section 3 and a fifth program file, which gave
+  41.9 %. The second check, on 2027-01-01, found three labels written in English only, so P5 is 18 of 51.
+  The exact figure is 41.654 %. The same check found the 8 search texts of section 5; they are set apart
+  there, with the score they would give.
 - Built is not merged. Two of the three ready rows are in a draft PR. On `main`, 1 row of 10 is ready.
 - It counts this repository's code only (section 1). It is not the share of the whole launch.
 
-`src/lib/programs/__tests__/go-live-package.test.ts` recounts the rows, the files of section 3, the Spanish
-sentences and the steps, and fails if this file and the code disagree.
+`src/lib/programs/__tests__/go-live-package.test.ts` recounts the rows, the files and the promises of section
+3, the sentences, labels and search texts of section 5 and the steps, and fails if this file and the code
+disagree.
 
 ## 8. Ordered steps
 
@@ -162,7 +197,7 @@ Matt and can start any time.
 | --- | --- | --- | --- | --- |
 | 1 | Matt | Decides on draft PR #119. It stays a draft, unmerged, until he does | P6 | The PR shows merged; `main` contains `src/config/programs.ts`; CI is green on `main` |
 | 2 | Matt, then an agent | Matt rules on each of the three statements of section 3: keep it as it is, or make it follow the switch. An agent then hides the tile or drops the program words while the program is off, and records the ones Matt keeps. No wording is added | P3 | `statement-inventory.test.ts` lists no statement left without a ruling, and section 3 says the same |
-| 3 | Matt, then an agent | Matt says yes to Spanish for the 30 gift-card sentences. An agent writes it from the English and French already published, and Matt approves the text | P5 | The Spanish table of section 5 reads 48 of 48, and `go-live-package.test.ts` recounts it |
+| 3 | Matt, then an agent | Matt says yes to Spanish for the 30 gift-card sentences, and to French and Spanish for the 3 labels, or rules that the program's name stays in English. An agent writes the text from the English and French already published, and Matt approves it | P5 | The table of section 5 reads 51 of 51, and `go-live-package.test.ts` recounts it |
 | 4 | Matt | Gives the gift-card wording in three languages and his written yes (section 9) | P7 | The form is filled; the approval names who, the day and where the written yes is kept |
 | 5 | An agent, then Matt | One reviewed change turns gift cards on (section 10). Only once Matt says the cards run at the On2GO.CA register | P8 | `bun run test` is green with the pinned tests updated; `/admin/integrations` shows PPP gift cards as "On" |
 | 6 | Matt | Gives the rewards wording in three languages and his written yes (section 9) | P9 | The form is filled; the approval names who, the day and where the written yes is kept |
@@ -228,11 +263,11 @@ repository. The result appears only on the internal screen `/admin/integrations`
 gift cards — On2GO.CA only"; it never calls Clover and never returns the id. The header of that file gives the
 command to compute a fingerprint if the owner ever changes the approved merchant.
 
-## 12. Sources read on 2026-12-31
+## 12. Sources read on 2026-12-31 and again on 2027-01-01
 
 | Source | Version |
 | --- | --- |
-| takatakca/pppmtl, the code of draft PR #119, including every file under `src/` that names the programs | branch `claude/ppp-rewards-giftcards-on2go-20261231` |
+| takatakca/pppmtl, the code of draft PR #119: every text file under `src/`, `public/` and `mobile/`, and line by line every file that names the programs | branch `claude/ppp-rewards-giftcards-on2go-20261231` |
 | takatakca/pppmtl, `main` | `0c62d87f0ed8b2980a62be2c0803d06f228a01a8` |
 | `docs/IDENTITY_INTEGRATION.md`, `docs/TASK_QUEUE.md` | same branch |
 | Not read, by order: LOY4LTY, FoodHub, BesoinAvocat, INNTIME | — |
