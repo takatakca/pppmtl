@@ -8,7 +8,11 @@ import { Route as SignUpRoute } from "@/routes/account_.sign-up";
 import { Rewards as HomeRewards } from "@/components/home/rewards";
 import { AccountModule } from "@/components/home/account-module";
 import { SignedOutHero } from "@/components/account/signed-out-hero";
+import { AuthShell } from "@/components/account/auth-shell";
+import { MemberDashboard } from "@/components/account/member-dashboard";
+import { GiftCardBlock } from "@/components/home/gift-card-block";
 import { IdentityGate } from "@/components/auth/identity-gate";
+import type { RestaurantCustomer } from "@/lib/customer/types";
 
 /**
  * Every customer-facing statement about PPP Rewards and gift cards, rendered with the switch OFF and with it
@@ -57,7 +61,20 @@ vi.mock("@/context/ppp-store", () => ({
     t: (...choices: Array<string | undefined>) => choices[locale.index] ?? choices[0],
     tr: (key: string) => key,
     openOrderSheet: () => undefined,
+    // What the sign-in screen and the signed-in account read besides the texts.
+    lang: ["en", "fr", "es"][locale.index],
+    locationId: null,
+    favourites: [],
+    savedAddresses: [],
+    removeFavourite: () => undefined,
+    removeSavedAddress: () => undefined,
+    reorderToCart: () => undefined,
   }),
+}));
+// The signed-in account only needs a way to sign out here.
+vi.mock("@/lib/customer/session", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/customer/session")>()),
+  useCustomerSession: () => ({ signOut: () => undefined }),
 }));
 
 const LOCALES = [
@@ -71,6 +88,23 @@ const words = (label: string) => ({
   fr: `${label} (fixture, français)`,
   es: `${label} (fixture, español)`,
 });
+
+/** A signed-in customer with no order, no favourite and no saved address. */
+const member = {
+  id: "customer-fixture",
+  preferredName: "Fixture",
+  firstName: null,
+  username: null,
+  phone: null,
+} as unknown as RestaurantCustomer;
+
+/** The frame of the sign-in and sign-up screens, with its list of what an account gives. */
+const signInScreen = () =>
+  renderToStaticMarkup(
+    <AuthShell eyebrow="Account" title="Sign in">
+      <p>form</p>
+    </AuthShell>,
+  );
 
 function activeFixture(id: ProgramId): ResolvedProgram {
   return {
@@ -210,6 +244,65 @@ describe("switch OFF: every page says the programs are not active", () => {
     },
   );
 
+  it.each(LOCALES)(
+    "sign-in screen lists no points among what an account gives, locale %i (%s)",
+    (index) => {
+      locale.index = index;
+      const html = signInScreen();
+      // This screen has no Spanish: a Spanish visitor reads the English.
+      expect(html).toContain(index === 1 ? "Commandez plus vite" : "Order faster");
+      expect(html).not.toMatch(POINTS_PROMISE);
+    },
+  );
+
+  it.each([
+    [
+      0,
+      "PPP Rewards is not active yet. No points are being earned or tracked.",
+      "Gift-card purchases are not available online yet.",
+    ],
+    [
+      1,
+      "Les récompenses PPP ne sont pas encore actives.",
+      "L’achat des cartes-cadeaux en ligne n’est pas encore disponible.",
+    ],
+    [
+      2,
+      "PPP Rewards aún no está activo. Todavía no se acumulan ni registran puntos.",
+      "La compra de tarjetas de regalo en línea aún no está disponible.",
+    ],
+  ] as const)(
+    "signed-in account shows no points and sells no card, locale %i",
+    (index, rewards, giftCards) => {
+      locale.index = index;
+      const html = renderToStaticMarkup(<MemberDashboard customer={member} />);
+      expect(html).toContain(rewards);
+      expect(html).toContain(giftCards);
+      expect(html).not.toMatch(POINTS_PROMISE);
+      expect(html).not.toMatch(CARD_SALE_PROMISE);
+    },
+  );
+
+  it.each([
+    [
+      0,
+      "Order faster, save favourites, reorder past meals, save delivery addresses and get member offers.",
+    ],
+    [
+      1,
+      "Commandez plus vite, enregistrez vos favoris, recommandez vos repas, sauvegardez vos adresses et recevez les offres membres.",
+    ],
+  ] as const)(
+    "sign-up page names no rewards in what an account gives, locale %i",
+    async (index, intro) => {
+      locale.index = index;
+      const html = await page(SignUpRoute);
+      expect(html).toContain(intro);
+      expect(html).not.toMatch(POINTS_PROMISE);
+      expect(html).not.toMatch(/keep your rewards|conservez vos points/i);
+    },
+  );
+
   it("checkout sign-in step, homepage account block and sign-up page promise no points", () => {
     expect(renderToStaticMarkup(<IdentityGate />)).not.toMatch(POINTS_PROMISE);
     expect(renderToStaticMarkup(<IdentityGate />)).toContain("Sign in or check out as a guest.");
@@ -284,6 +377,25 @@ describe("switch ON (test fixture): pages show the owner's wording and nothing e
     expect(html).not.toMatch(/are coming\.|not being earned|not available yet/);
   });
 
+  it.each([
+    [0, "PPP Rewards is active. Your points are not shown in this account yet"],
+    [1, "Les récompenses PPP sont actives. Vos points ne sont pas encore affichés dans ce compte"],
+    [2, "PPP Rewards está activo. Tus puntos todavía no se muestran en esta cuenta"],
+  ] as const)(
+    "signed-in account says the program runs and still shows no balance, locale %i",
+    (index, running) => {
+      locale.index = index;
+      const html = renderToStaticMarkup(<MemberDashboard customer={member} />);
+      expect(html).toContain(running);
+      expect(html).not.toMatch(/not active yet|pas encore actives|aún no está activo/);
+      expect(html).not.toMatch(POINTS_PROMISE);
+      // Buying a card online is a separate feature: the account still says it is not available.
+      expect(html).toMatch(
+        /Gift-card purchases are not available online yet|cartes-cadeaux en ligne n’est pas encore disponible|tarjetas de regalo en línea aún no está disponible/,
+      );
+    },
+  );
+
   it("still promises no points in an account: that needs the balance bridge, not just the program", () => {
     const visitor = renderToStaticMarkup(<SignedOutHero accountsAvailable={false} />);
     expect(visitor).toContain("PPP gift cards don&#x27;t need an account. See how they work.");
@@ -291,10 +403,11 @@ describe("switch ON (test fixture): pages show the owner's wording and nothing e
     expect(visitor).not.toMatch(CARD_SALE_PROMISE);
     expect(renderToStaticMarkup(<IdentityGate />)).not.toMatch(POINTS_PROMISE);
     expect(renderToStaticMarkup(<AccountModule />)).not.toMatch(POINTS_PROMISE);
+    expect(signInScreen()).not.toMatch(POINTS_PROMISE);
     expect(description(SignUpRoute).name).not.toMatch(/rewards/i);
   });
 
-  it("names points in an account only once accounts really carry them", () => {
+  it("names points in an account only once accounts really carry them", async () => {
     programs.pointsInAccount = true;
     const visitor = renderToStaticMarkup(<SignedOutHero accountsAvailable />);
     expect(visitor).toContain("Keep your points");
@@ -302,9 +415,14 @@ describe("switch ON (test fixture): pages show the owner's wording and nothing e
     expect(visitor).toContain("xl:grid-cols-4");
     expect(renderToStaticMarkup(<IdentityGate />)).toContain("Get your PPP points.");
     expect(renderToStaticMarkup(<AccountModule />)).toContain("Keep your rewards");
+    expect(signInScreen()).toContain("Keep your rewards");
     expect(description(SignUpRoute).og).toBe(
       "Order faster, save favourites and keep your PPP rewards.",
     );
+    expect(await page(SignUpRoute)).toContain("reorder past meals, keep your rewards, save");
+    locale.index = 1;
+    expect(signInScreen()).toContain("Conservez vos points");
+    expect(await page(SignUpRoute)).toContain("recommandez vos repas, conservez vos points,");
   });
 });
 
@@ -329,5 +447,23 @@ describe("the two programs are switched independently", () => {
     const home = renderToStaticMarkup(<HomeRewards />);
     expect(home).toContain("are coming.");
     expect(home).toContain("PPP gift cards are available");
+  });
+});
+
+/**
+ * One statement does not follow the switch yet: the gift-card tile of the home page. It is pinned as it is.
+ * Whether it stays, or is hidden while gift cards are off, is the owner's ruling (the package, section 3);
+ * change this test together with that ruling.
+ */
+describe("the home gift-card tile says the same whatever the switch says", () => {
+  it.each(LOCALES)("gift cards off and on, locale %i (%s)", (index) => {
+    locale.index = index;
+    const off = renderToStaticMarkup(<GiftCardBlock />);
+    programs.giftCards = activeFixture("giftCards");
+    const on = renderToStaticMarkup(<GiftCardBlock />);
+    expect(on).toBe(off);
+    // The tile has no Spanish: a Spanish visitor reads the English.
+    expect(off).toContain(index === 1 ? "Offrez PPP." : "Give PPP.");
+    expect(off).toContain('href="/gift-cards"');
   });
 });

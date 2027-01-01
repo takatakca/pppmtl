@@ -68,6 +68,8 @@ rather than from the first list. No one but the agent has checked that reading.
   it finds 22 such texts in 7 files: 20 sit behind the switch, and the other 2 are the question of a help
   entry whose answer follows the switch. A promise worded another way is not seen by this check: the pinned
   texts above are what stops it.
+- Each of the 13 customer files that read the switch is rendered, or loaded, by a test that sets the switch
+  off and on. A fourteenth fails until a test does the same for it.
 
 | What the file does | Files |
 | --- | --- |
@@ -110,7 +112,7 @@ draft PR, not on `main`.
 
 | ID | Required item | Status | What is done and what is not | Owner of the next action | Where it lives |
 | --- | --- | --- | --- | --- | --- |
-| P3 | Every statement about points or gift cards follows the switch, in both states | PARTIAL 13/16 | 13 files shown to customers read the switch, and the three false statements of `main` are gone: `src/config/program-claims.test.ts`, 8 tests, and `program-surfaces.test.tsx`, 26 tests. In those files every promise sits behind a condition on the switch, statement by statement: `promise-gating.test.ts`. 3 more files make a statement that does not follow it: the home gift-card tile and two search descriptions (section 3) | Matt rules on the three statements; an agent then makes them follow the switch | draft PR #119: the 13 files of section 2. On `main` and in the PR: `gift-card-block.tsx`, `__root.tsx`, `account.tsx` |
+| P3 | Every statement about points or gift cards follows the switch, in both states | PARTIAL 13/16 | 13 files shown to customers read the switch, and the three false statements of `main` are gone: `src/config/program-claims.test.ts`, 8 tests. Each of the 13 is rendered or loaded with the switch off and on, in the languages it has: `program-surfaces.test.tsx`, 40 tests, `order-sheet-points.test.tsx`, 4 tests, and `program-answers.test.ts`, 7 tests. In those files every promise sits behind a condition on the switch, statement by statement: `promise-gating.test.ts`. 3 more files make a statement that does not follow it: the home gift-card tile and two search descriptions (section 3) | Matt rules on the three statements; an agent then makes them follow the switch | draft PR #119: the 13 files of section 2. On `main` and in the PR: `gift-card-block.tsx`, `__root.tsx`, `account.tsx` |
 | P5 | Every sentence and label of the program pages exists in English, French and Spanish | PARTIAL 18/51 | Counted below: 51 texts, 18 in the three languages. 30 sentences are in English and French only: all 22 of `/gift-cards`, all 5 of the home gift-card tile and 3 of the home rewards block; a Spanish visitor reads them in English. 3 labels are written in English only, outside the translation helper. This is customer wording, so the missing text needs the owner's yes | Matt says yes; an agent writes the missing text from the English and French already published | `src/routes/gift-cards.tsx`, `src/components/home/gift-card-block.tsx`, `src/components/home/rewards.tsx`, `src/routes/rewards.tsx` |
 
 P5 counts, in the five files that exist only for the two programs, every `t(English, French, Spanish)` call
@@ -136,9 +138,9 @@ The program's name is not written the same way everywhere: French says "Points P
 "récompenses PPP" on the program pages, and several Spanish sentences keep "PPP Rewards" as a name. That wording
 is the owner's to settle with P9. Nothing was changed.
 
-Not in this count: the signed-out account screen, the sign-in and sign-up screens and the home account block
-are in English and French only as a whole, and the order sheet in part. Their sentences about the programs
-follow the switch, but that gap is wider than the two programs.
+Not in this count: the signed-out account screen, the sign-in and sign-up screens, the checkout sign-in step,
+the home account block and the support answers are in English and French only as a whole, and the order sheet
+in part. Their sentences about the programs follow the switch, but that gap is wider than the two programs.
 
 Also not in this count: the texts each program page gives to search engines and link previews. The title and
 the descriptions, 4 texts per page and 8 in all, are in English only; once a program is on, the description

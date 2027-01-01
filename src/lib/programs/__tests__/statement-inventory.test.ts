@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { READER_FINGERPRINTS, REVIEWED_TEXTS } from "./reviewed-texts";
 import {
@@ -85,6 +86,33 @@ describe("every file that names the programs is accounted for", () => {
       "routes/gift-cards.tsx",
       "routes/rewards.tsx",
     ]);
+  });
+
+  it("has a test load each of them with the switch set both ways", () => {
+    // The three files that set the switch off and on, then render a surface or load an answer.
+    const bothWays = [
+      "program-surfaces.test.tsx",
+      "order-sheet-points.test.tsx",
+      "program-answers.test.ts",
+    ]
+      .map((name) =>
+        readFileSync(
+          new URL(`../../../components/programs/__tests__/${name}`, import.meta.url),
+          "utf8",
+        ),
+      )
+      .join("\n");
+    /** Shown only inside the two program pages, which those tests render. */
+    const THROUGH: Record<string, string> = {
+      "components/programs/program-details.tsx": "routes/rewards.tsx",
+    };
+    const unloaded = found.customerReaders.filter((name) => {
+      const loaded = (THROUGH[name] ?? name).replace(/\.tsx?$/, "").replace(/\/index$/, "");
+      return (
+        !bothWays.includes(`from "@/${loaded}"`) && !bothWays.includes(`import("@/${loaded}")`)
+      );
+    });
+    expect(unloaded).toEqual([]);
   });
 
   it("knows the internal files that read it", () => {
