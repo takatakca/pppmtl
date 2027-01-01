@@ -75,6 +75,9 @@ rather than from the first list. No one but the agent has checked that reading.
   way is not seen by this check: the pins above, which hold every text with its state, are what stops it.
 - Each of the 13 customer files that read the switch is rendered, or loaded, by a test that sets the switch
   off and on. A fourteenth fails until a test does the same for it.
+- Those tests also hold the pins against what is really rendered. Every surface is rendered in each
+  combination of the switch's answers and in the three languages: no text shows in a state other than the one
+  it is pinned under, and every state shows something of its own.
 
 | What the file does | Files |
 | --- | --- |
@@ -123,13 +126,13 @@ draft PR, not on `main`.
 | --- | --- | --- | --- | --- | --- |
 | P1 | While a program is off, its page says it is not active, and sells and awards nothing | READY | `main` `0c62d87f`: `/rewards` says "Rewards are on the way" and that points are not being earned or tracked; `/gift-cards` says "Preview only. No payment is collected and no gift card is sent." Not proven by the code: the off page of `/gift-cards` sends the visitor to the restaurant for gift cards, which is true only if the restaurant handles them at the counter today (section 3) | — | `main`: `src/routes/rewards.tsx`, `src/routes/gift-cards.tsx` |
 | P2 | One switch for both programs: off, bound to On2GO.CA, fail-closed | READY | `src/config/programs.test.ts`, 35 tests. CI run 52994652704 on the code commit `f98571f5` and run 53016081030 on `82e563f7`: 0 failed | waits for P6 | draft PR #119: `src/config/programs.ts` |
-| P4 | Read-only check that the server's Clover merchant is On2GO.CA | READY | `merchant-lock.test.ts`, 11 tests. Salted fingerprints: no merchant id in this repository. Same CI runs | waits for P6 | draft PR #119: `src/lib/programs/merchant-lock.server.ts`, `src/routes/admin.integrations.tsx` |
+| P4 | Read-only check that the server's Clover merchant is On2GO.CA | READY | `merchant-lock.test.ts`, 17 tests. Salted fingerprints: no merchant id in this repository. Same CI runs | waits for P6 | draft PR #119: `src/lib/programs/merchant-lock.server.ts`, `src/routes/admin.integrations.tsx` |
 
 ## 5. Partly done
 
 | ID | Required item | Status | What is done and what is not | Owner of the next action | Where it lives |
 | --- | --- | --- | --- | --- | --- |
-| P3 | Every statement about points or gift cards follows the switch, in both states | PARTIAL 13/16 | 13 files shown to customers read the switch, and the three false statements of `main` are gone: `src/config/program-claims.test.ts`, 8 tests. Each of the 13 is rendered or loaded with the switch off and on, in the languages it has: `program-surfaces.test.tsx`, 41 tests, `order-sheet-points.test.tsx`, 4 tests, and `program-answers.test.ts`, 7 tests. In those files every promise sits behind a condition on the switch, statement by statement: `promise-gating.test.ts`. 3 more files make a statement that does not follow it: the home gift-card tile and two search descriptions (section 3) | Matt rules on the three statements; an agent then makes them follow the switch | draft PR #119: the 13 files of section 2. On `main` and in the PR: `gift-card-block.tsx`, `__root.tsx`, `account.tsx` |
+| P3 | Every statement about points or gift cards follows the switch, in both states | PARTIAL 13/16 | 13 files shown to customers read the switch, and the three false statements of `main` are gone: `src/config/program-claims.test.ts`, 8 tests. Each of the 13 is rendered or loaded with the switch off and on, in the languages it has, and its pinned texts are checked against what is rendered in every combination of the switch's answers: `program-surfaces.test.tsx`, 60 tests, `order-sheet-points.test.tsx`, 5 tests, and `program-answers.test.ts`, 9 tests. In those files every promise sits behind a condition on the switch, statement by statement: `promise-gating.test.ts`. 3 more files make a statement that does not follow it: the home gift-card tile and two search descriptions (section 3) | Matt rules on the three statements; an agent then makes them follow the switch | draft PR #119: the 13 files of section 2. On `main` and in the PR: `gift-card-block.tsx`, `__root.tsx`, `account.tsx` |
 | P5 | Every sentence and label of the program pages exists in English, French and Spanish | PARTIAL 18/51 | Counted below: 51 texts, 18 in the three languages. 30 sentences are in English and French only: all 22 of `/gift-cards`, all 5 of the home gift-card tile and 3 of the home rewards block; a Spanish visitor reads them in English. 3 labels are written in English only, outside the translation helper. This is customer wording, so the missing text needs the owner's yes | Matt says yes; an agent writes the missing text from the English and French already published | `src/routes/gift-cards.tsx`, `src/components/home/gift-card-block.tsx`, `src/components/home/rewards.tsx`, `src/routes/rewards.tsx` |
 
 P5 counts, in the five files that exist only for the two programs, every `t(English, French, Spanish)` call
@@ -218,11 +221,11 @@ Matt and can start any time.
 | --- | --- | --- | --- | --- |
 | 1 | Matt | Decides on draft PR #119. It stays a draft, unmerged, until he does | P6 | The PR shows merged; `main` contains `src/config/programs.ts`; CI is green on `main` |
 | 2 | Matt, then an agent | Matt rules on each of the three statements of section 3: keep it as it is, or make it follow the switch. An agent then hides the tile or drops the program words while the program is off, and records the ones Matt keeps. No wording is added | P3 | `statement-inventory.test.ts` lists no statement left without a ruling, and section 3 says the same |
-| 3 | Matt, then an agent | Matt says yes to Spanish for the 30 gift-card sentences, and to French and Spanish for the 3 labels, or rules that the program's name stays in English. An agent writes the text from the English and French already published, and Matt approves it | P5 | The table of section 5 reads 51 of 51, and `go-live-package.test.ts` recounts it |
+| 3 | Matt, then an agent | Matt says yes to Spanish for the 30 gift-card sentences, and to French and Spanish for the 3 labels, or rules that the program's name stays in English. An agent writes the text from the English and French already published, and Matt approves it | P5 | The table of section 5 reads 51 of 51, section 13 lists nothing, and `go-live-package.test.ts` recounts both |
 | 4 | Matt | Gives the gift-card wording in three languages and his written yes (section 9) | P7 | The form is filled; the approval names who, the day and where the written yes is kept |
-| 5 | An agent, then Matt | One reviewed change turns gift cards on (section 10). Only once Matt says the cards run at the On2GO.CA register | P8 | `bun run test` is green with the pinned tests updated; `/admin/integrations` shows PPP gift cards as "On" |
+| 5 | An agent, then Matt | One reviewed change turns gift cards on (section 10). Only once Matt says the cards run at the On2GO.CA register | P8 | `bun run test` is green with the pinned tests updated; `/admin/integrations` says the server's Clover merchant is On2GO.CA and shows PPP gift cards as "On" |
 | 6 | Matt | Gives the rewards wording in three languages and his written yes (section 9) | P9 | The form is filled; the approval names who, the day and where the written yes is kept |
-| 7 | An agent, then Matt | One reviewed change turns rewards on (section 10). Only once Matt says points run at the On2GO.CA register | P10 | `bun run test` is green with the pinned tests updated; `/admin/integrations` shows PPP Rewards as "On" |
+| 7 | An agent, then Matt | One reviewed change turns rewards on (section 10). Only once Matt says points run at the On2GO.CA register | P10 | `bun run test` is green with the pinned tests updated; `/admin/integrations` says the server's Clover merchant is On2GO.CA and shows PPP Rewards as "On" |
 
 ## 9. Wording: what the owner writes
 
@@ -283,6 +286,11 @@ used. Both ids come from the owner's own deployment notes. No merchant id is wri
 repository. The result appears only on the internal screen `/admin/integrations`, in the section "Rewards &
 gift cards — On2GO.CA only"; it never calls Clover and never returns the id. The header of that file gives the
 command to compute a fingerprint if the owner ever changes the approved merchant.
+
+The check informs; it does not decide. The switch never reads it: the switch knows the merchant by its label
+only, so a program switched on shows as active whatever merchant the server is wired to. Whoever switches a
+program on reads that screen first (steps 5 and 7), and it tells to keep both programs off for every merchant
+but On2GO.CA. `merchant-lock.test.ts`, 17 tests, keeps these sentences and this limit true.
 
 ## 12. Sources read on 2026-12-31 and again on 2027-01-01
 

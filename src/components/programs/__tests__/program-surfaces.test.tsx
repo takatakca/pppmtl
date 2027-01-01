@@ -13,6 +13,7 @@ import { MemberDashboard } from "@/components/account/member-dashboard";
 import { GiftCardBlock } from "@/components/home/gift-card-block";
 import { IdentityGate } from "@/components/auth/identity-gate";
 import type { RestaurantCustomer } from "@/lib/customer/types";
+import { READER_STATEMENTS } from "@/lib/programs/__tests__/reviewed-texts";
 
 /**
  * Every customer-facing statement about PPP Rewards and gift cards, rendered with the switch OFF and with it
@@ -482,4 +483,140 @@ describe("the home gift-card tile says the same whatever the switch says", () =>
     expect(off).toContain(index === 1 ? "Offrez PPP." : "Give PPP.");
     expect(off).toContain('href="/gift-cards"');
   });
+});
+
+/**
+ * The pins of `reviewed-texts.ts` say under which state the code shows each text; they are read from the
+ * code's own conditions. Here every surface is really rendered, in the eight combinations of the three
+ * answers of the switch and in the three languages, and no text may show in a state other than its own.
+ */
+describe("every pinned text shows in its own state and in no other", () => {
+  /** A text as React writes it in markup. */
+  const inMarkup = (text: string) =>
+    text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#x27;");
+
+  /** The texts a page gives to search engines and link previews, written like markup. */
+  const headOf = (route: { options: { head?: unknown } }) => {
+    const head = (
+      route.options.head as () => { meta: Array<Record<string, string | undefined>> }
+    )();
+    return head.meta
+      .flatMap((entry) => [entry["title"], entry["content"]])
+      .filter((text): text is string => typeof text === "string")
+      .map(inMarkup)
+      .join("\n");
+  };
+
+  /** Everything each file shows: its markup and, for a page, the texts of its `head`. */
+  const SURFACES: Record<string, () => string | Promise<string>> = {
+    "components/account/auth-shell.tsx": signInScreen,
+    "components/account/member-dashboard.tsx": () =>
+      renderToStaticMarkup(<MemberDashboard customer={member} />),
+    "components/account/signed-out-hero.tsx": () =>
+      renderToStaticMarkup(<SignedOutHero accountsAvailable />),
+    "components/auth/identity-gate.tsx": () => renderToStaticMarkup(<IdentityGate />),
+    "components/home/account-module.tsx": () => renderToStaticMarkup(<AccountModule />),
+    "components/home/rewards.tsx": () => renderToStaticMarkup(<HomeRewards />),
+    "routes/account_.sign-up.tsx": async () => (await page(SignUpRoute)) + headOf(SignUpRoute),
+    "routes/gift-cards.tsx": async () => (await page(GiftCardsRoute)) + headOf(GiftCardsRoute),
+    "routes/rewards.tsx": async () => (await page(RewardsRoute)) + headOf(RewardsRoute),
+  };
+  /** Files whose own tests set their state: the order sheet, and the two data files loaded afresh. */
+  const ELSEWHERE = ["components/layout/order-sheet.tsx", "data/support.ts", "knowledge/index.ts"];
+
+  interface Answers {
+    rewards: boolean;
+    giftCards: boolean;
+    account: boolean;
+  }
+  const COMBINATIONS: Answers[] = [false, true].flatMap((rewards) =>
+    [false, true].flatMap((giftCards) =>
+      [false, true].map((account) => ({ rewards, giftCards, account })),
+    ),
+  );
+  /** Does a state hold under these answers? Null: the switch is not asked ("always", "code"). */
+  const holds = (state: string, answers: Answers): boolean | null => {
+    if (state === "rewards on") return answers.rewards;
+    if (state === "rewards off") return !answers.rewards;
+    if (state === "gift cards on") return answers.giftCards;
+    if (state === "gift cards off") return !answers.giftCards;
+    if (state === "points in account") return answers.account;
+    if (state === "no points in account") return !answers.account;
+    return null;
+  };
+  const set = (answers: Answers, index: number) => {
+    locale.index = index;
+    programs.rewards = answers.rewards ? activeFixture("rewards") : null;
+    programs.giftCards = answers.giftCards ? activeFixture("giftCards") : null;
+    programs.pointsInAccount = answers.account;
+  };
+  const named = (answers: Answers) =>
+    `rewards ${answers.rewards ? "on" : "off"}, gift cards ${answers.giftCards ? "on" : "off"}, ` +
+    `points in account ${answers.account ? "yes" : "no"}`;
+
+  it("covers every file the switch decides something in", () => {
+    const decided = Object.entries(READER_STATEMENTS)
+      .filter(([, byState]) =>
+        Object.keys(byState).some((state) => !["always", "code"].includes(state)),
+      )
+      .map(([name]) => name);
+    const covered = [...Object.keys(SURFACES), ...ELSEWHERE];
+    expect(decided.filter((name) => !covered.includes(name))).toEqual([]);
+  });
+
+  it.each(Object.keys(SURFACES))(
+    "%s: nothing shows in a state that is not its own",
+    async (name) => {
+      const byState = READER_STATEMENTS[name] ?? {};
+      const shownElsewhere: string[] = [];
+      for (const [index] of LOCALES) {
+        for (const answers of COMBINATIONS) {
+          set(answers, index);
+          const markup = await SURFACES[name]!();
+          // A short text can be the start of a longer one that does show: leave those to their own tests.
+          const showing = Object.entries(byState)
+            .filter(([state]) => holds(state, answers) !== false)
+            .flatMap(([, texts]) => texts);
+          for (const [state, texts] of Object.entries(byState)) {
+            if (holds(state, answers) !== false) continue;
+            for (const text of texts) {
+              const partOfAnother = showing.some((other) => other.includes(text));
+              if (!partOfAnother && markup.includes(inMarkup(text))) {
+                shownElsewhere.push(
+                  `${named(answers)}, locale ${index}: "${text}" (pinned: ${state})`,
+                );
+              }
+            }
+          }
+        }
+      }
+      expect(shownElsewhere).toEqual([]);
+    },
+  );
+
+  it.each(Object.keys(SURFACES))(
+    "%s: each state that holds shows one of its texts",
+    async (name) => {
+      const byState = READER_STATEMENTS[name] ?? {};
+      const silent: string[] = [];
+      for (const [index] of LOCALES) {
+        for (const answers of COMBINATIONS) {
+          set(answers, index);
+          const markup = await SURFACES[name]!();
+          for (const [state, texts] of Object.entries(byState)) {
+            if (holds(state, answers) !== true) continue;
+            if (!texts.some((text) => markup.includes(inMarkup(text)))) {
+              silent.push(`${named(answers)}, locale ${index}: nothing of "${state}" shows`);
+            }
+          }
+        }
+      }
+      expect(silent).toEqual([]);
+    },
+  );
 });

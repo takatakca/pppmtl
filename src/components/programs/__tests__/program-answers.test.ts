@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProgramId, ResolvedProgram } from "@/config/programs";
+import { READER_STATEMENTS } from "@/lib/programs/__tests__/reviewed-texts";
 
 /**
  * The support answers and the assistant's knowledge read the switch once, when their file is loaded. Here each
@@ -45,9 +46,58 @@ async function told() {
   return { rewards: answer("rewards-guest"), giftCards: answer("gift-cards-how"), loyalty };
 }
 
+/** Every text a freshly loaded file holds, whatever its shape. */
+function textsOf(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(textsOf);
+  if (value !== null && typeof value === "object") return Object.values(value).flatMap(textsOf);
+  return [];
+}
+
 beforeEach(() => {
   on.rewards = false;
   on.giftCards = false;
+});
+
+describe("every pinned text of the two files is there in its own state and in no other", () => {
+  const FILES = {
+    "data/support.ts": () => import("@/data/support"),
+    "knowledge/index.ts": () => import("@/knowledge"),
+  } as const;
+  const holds = (state: string): boolean | null => {
+    if (state === "rewards on") return on.rewards;
+    if (state === "rewards off") return !on.rewards;
+    if (state === "gift cards on") return on.giftCards;
+    if (state === "gift cards off") return !on.giftCards;
+    return null;
+  };
+
+  it.each(Object.keys(FILES) as Array<keyof typeof FILES>)("%s", async (name) => {
+    const byState = READER_STATEMENTS[name] ?? {};
+    const conditional = Object.keys(byState).filter((state) => !["always", "code"].includes(state));
+    expect(conditional.length).toBeGreaterThanOrEqual(2);
+    for (const rewards of [false, true]) {
+      for (const giftCards of [false, true]) {
+        on.rewards = rewards;
+        on.giftCards = giftCards;
+        vi.resetModules();
+        const held = textsOf(await FILES[name]());
+        for (const state of conditional) {
+          const pinned = byState[state] ?? [];
+          const found = pinned.filter((text) => held.includes(text));
+          const where = `${state}, with rewards ${rewards} and gift cards ${giftCards}`;
+          // In its own state every text of the list is there. In the other state none is, a path set
+          // aside: another entry may link to the same page, and the link has its own test below.
+          if (holds(state)) expect(found, where).toEqual(pinned);
+          else
+            expect(
+              found.filter((text) => !text.startsWith("/")),
+              where,
+            ).toEqual([]);
+        }
+      }
+    }
+  });
 });
 
 describe("support answers and the assistant's knowledge follow the switch", () => {

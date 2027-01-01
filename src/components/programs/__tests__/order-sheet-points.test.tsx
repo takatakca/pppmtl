@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { OrderSheet } from "@/components/layout/order-sheet";
+import { READER_STATEMENTS } from "@/lib/programs/__tests__/reviewed-texts";
 
 /**
  * The direct-order button of the order sheet, rendered with the third condition of the switch false and true:
@@ -67,6 +68,30 @@ describe("order sheet: the direct-order button", () => {
       expect(html).not.toMatch(/earn points|gagnez des points|puntos/i);
     },
   );
+
+  it("shows each pinned text in its own state and in no other, in three languages", () => {
+    const byState = READER_STATEMENTS["components/layout/order-sheet.tsx"] ?? {};
+    const YES = "direct orders earn points";
+    const NO = "direct orders earn no points";
+    expect(Object.keys(byState).sort()).toEqual([NO, YES]);
+    for (const index of [0, 1, 2]) {
+      for (const earns of [false, true]) {
+        state.locale = index;
+        state.directOrdersEarn = earns;
+        const html = renderToStaticMarkup(<OrderSheet />);
+        const own = byState[earns ? YES : NO] ?? [];
+        const other = byState[earns ? NO : YES] ?? [];
+        expect(
+          own.some((text) => html.includes(text)),
+          `locale ${index}, earns ${earns}`,
+        ).toBe(true);
+        // "Best price" is the start of "Best price · earn points": only a text of its own is looked for.
+        for (const text of other.filter((text) => !own.some((shown) => shown.includes(text)))) {
+          expect(html, `locale ${index}, earns ${earns}`).not.toContain(text);
+        }
+      }
+    }
+  });
 
   it("names points only once the owner approved them for orders placed on this site", () => {
     state.directOrdersEarn = true;

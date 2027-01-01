@@ -100,3 +100,62 @@ describe("programReadiness", () => {
     expect(JSON.stringify(on(DORMANT_ID, "production"))).not.toContain(DORMANT_ID);
   });
 });
+
+/**
+ * The internal screen turns each answer of the check into a sentence for the person who runs the server. The
+ * sentences are read from the screen's own file: it loads its data in the browser, so it is not rendered here.
+ */
+describe("the internal screen's words for each answer of the check", () => {
+  const screen = readFileSync(
+    new URL("../../../routes/admin.integrations.tsx", import.meta.url),
+    "utf8",
+  ).replace(/\s+/g, " ");
+  const said = (answer: string) => new RegExp(`\\b${answer}: "([^"]+)"`).exec(screen)?.[1] ?? "";
+
+  it("tells to keep both programs off for every merchant but the approved one", () => {
+    for (const answer of ["dormant", "other", "not_set"]) {
+      expect(said(answer), answer).toMatch(/keep both programs off\.$/i);
+    }
+    expect(said("dormant")).toMatch(/^STOP: /);
+  });
+
+  it("calls only the approved merchant approved, and does not tell to switch anything on", () => {
+    expect(said("on2go")).toBe(
+      "This server's Clover merchant is On2GO.CA, the only merchant approved for PPP Rewards and gift cards.",
+    );
+    expect(screen).not.toMatch(/switch (it|them|both programs|the programs?) on\b/i);
+  });
+
+  it("warns that the test mode of Clover is not the register", () => {
+    expect(screen).toContain('snapshot.programs.merchantLock === "on2go" &&');
+    expect(screen).toContain(
+      "Clover is in sandbox (test) mode on this server: keep both programs off until it runs on the production merchant.",
+    );
+  });
+
+  it("says that the screen changes nothing", () => {
+    expect(screen).toContain(
+      "Read-only. This screen cannot switch a program on, award points, issue or redeem a card, or take a payment.",
+    );
+  });
+});
+
+/**
+ * The check informs; it does not decide. The switch of `src/config/programs.ts` never reads it, so a program
+ * switched on shows as active whatever merchant the server is wired to. The package says so (section 11);
+ * if the switch ever reads the check, that sentence must change with it.
+ */
+describe("who reads the merchant check", () => {
+  const read = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
+
+  it("is not read by the switch", () => {
+    expect(read("config/programs.ts")).not.toMatch(/^import .*merchant-lock/m);
+    expect(read("config/programs.ts")).not.toContain("import(");
+  });
+
+  it("is loaded by the internal screen's server function, on the server only", () => {
+    expect(read("lib/integration/integrations.functions.ts")).toContain(
+      'await import("@/lib/programs/merchant-lock.server")',
+    );
+  });
+});
