@@ -99,6 +99,11 @@ Whether each one is true today is the owner's to say: the home tile is true if P
 counter now. No wording was changed. To make one follow the switch, the tile is hidden, or the program words
 are dropped from the description, while the program is off. That adds no wording; it needs Matt's yes.
 
+The same question holds for texts that do follow the switch and show while gift cards are off. `/gift-cards`
+tells the visitor to "Confirm purchase and redemption with our team." and to "Ask about validity and remaining
+balance.", and the help answer says "Call your restaurant to check gift card availability and terms." They are
+true if the restaurant handles gift cards at the counter today. Only the owner knows; they are `main`'s wording.
+
 In the 13 files that read the switch, the 42 texts that show whatever it says were read one by one on
 2027-01-01. They are page titles, section and category names, the link to the gift-card page, the questions of
 two help entries, the privacy answer ("where applicable, track rewards") and the notices that no card is sold
@@ -116,7 +121,7 @@ draft PR, not on `main`.
 
 | ID | Required item | Status | Evidence | Owner of the next action | Where it lives |
 | --- | --- | --- | --- | --- | --- |
-| P1 | The two program pages tell the truth while a program is off | READY | `main` `0c62d87f`: `/rewards` says "Rewards are on the way" and that points are not being earned or tracked; `/gift-cards` says "Preview only. No payment is collected and no gift card is sent." | — | `main`: `src/routes/rewards.tsx`, `src/routes/gift-cards.tsx` |
+| P1 | While a program is off, its page says it is not active, and sells and awards nothing | READY | `main` `0c62d87f`: `/rewards` says "Rewards are on the way" and that points are not being earned or tracked; `/gift-cards` says "Preview only. No payment is collected and no gift card is sent." Not proven by the code: the off page of `/gift-cards` sends the visitor to the restaurant for gift cards, which is true only if the restaurant handles them at the counter today (section 3) | — | `main`: `src/routes/rewards.tsx`, `src/routes/gift-cards.tsx` |
 | P2 | One switch for both programs: off, bound to On2GO.CA, fail-closed | READY | `src/config/programs.test.ts`, 35 tests. CI run 52994652704 on the code commit `f98571f5` and run 53016081030 on `82e563f7`: 0 failed | waits for P6 | draft PR #119: `src/config/programs.ts` |
 | P4 | Read-only check that the server's Clover merchant is On2GO.CA | READY | `merchant-lock.test.ts`, 11 tests. Salted fingerprints: no merchant id in this repository. Same CI runs | waits for P6 | draft PR #119: `src/lib/programs/merchant-lock.server.ts`, `src/routes/admin.integrations.tsx` |
 
@@ -139,6 +144,8 @@ call; without it the page shows the English. A text written outside the helper i
 | `src/components/home/gift-card-block.tsx` | 5 | 0 | 0 |
 | `src/components/programs/program-details.tsx` | 2 | 2 | 0 |
 | All | 48 | 18 | 3 |
+
+The 30 sentences and the 3 labels are listed word for word in section 13.
 
 The three labels: "PPP Rewards" above the title of `/rewards`, "PPP Rewards" above the title of the home rewards
 block, and "Member" on the dial of that block. The same label on the account screen goes through the helper, as
@@ -198,9 +205,9 @@ Three things the number does not say:
 - Built is not merged. Two of the three ready rows are in a draft PR. On `main`, 1 row of 10 is ready.
 - It counts this repository's code only (section 1). It is not the share of the whole launch.
 
-`src/lib/programs/__tests__/go-live-package.test.ts` recounts the rows, the files and the promises of section
-3, the sentences, labels and search texts of section 5 and the steps, and fails if this file and the code
-disagree.
+`src/lib/programs/__tests__/go-live-package.test.ts` recounts the rows, the files, the statements and the
+promises of section 3, the sentences, labels and search texts of section 5, the list of section 13 and the
+steps, and fails if this file and the code disagree.
 
 ## 8. Ordered steps
 
@@ -285,3 +292,63 @@ command to compute a fingerprint if the owner ever changes the approved merchant
 | takatakca/pppmtl, `main` | `0c62d87f0ed8b2980a62be2c0803d06f228a01a8` |
 | `docs/IDENTITY_INTEGRATION.md`, `docs/TASK_QUEUE.md` | same branch |
 | Not read, by order: LOY4LTY, FoodHub, BesoinAvocat, INNTIME | — |
+
+## 13. The texts that wait for a translation
+
+P5 in full: the 30 sentences that have no Spanish, as the code has them, and the 3 labels written in English
+only. Nothing here is a proposal: the English and the French are the site's own words. The Spanish, and the
+French and Spanish of the labels, are written only after Matt's yes (step 3 of section 8), and he approves
+them. `go-live-package.test.ts` fails if this list and the code differ.
+
+### `src/routes/gift-cards.tsx`: 22 sentences without Spanish
+
+| English | French |
+| --- | --- |
+| PPP gift cards | Cartes-cadeaux PPP |
+| Give the whole kitchen | Offrez toute la cuisine |
+| Discover PPP Pizzeria gift cards. Online purchase and delivery are not active yet; ask our team about current options. | Découvrez les cartes-cadeaux PPP Pizzeria. L’achat et l’envoi en ligne ne sont pas encore actifs; renseignez-vous auprès de notre équipe. |
+| Gift card value | Valeur de la carte |
+| `For ${to}` | `Pour ${to}` |
+| `From ${from}` | `De ${from}` |
+| Digital delivery pending | Envoi numérique à venir |
+| No card is sent from this preview. | Aucune carte n'est envoyée depuis cet aperçu. |
+| Ask the restaurant | Informez-vous au restaurant |
+| Confirm purchase and redemption with our team. | Confirmez l'achat et l'utilisation avec notre équipe. |
+| Check card terms | Vérifiez les conditions |
+| Ask about validity and remaining balance. | Renseignez-vous sur la validité et le solde. |
+| Preview a gift card | Aperçu d’une carte-cadeau |
+| Preview only. No payment is collected and no gift card is sent. Please contact PPP to confirm available gift cards. | Aperçu seulement. Aucun paiement n’est perçu et aucune carte n’est envoyée. Communiquez avec PPP pour confirmer les cartes disponibles. |
+| Amount | Montant |
+| Other | Autre |
+| Custom amount | Montant personnalisé |
+| Recipient name | Nom du destinataire |
+| From | De |
+| Message | Message |
+| Call PPP for availability | Appeler PPP pour la disponibilité |
+| No online purchase is submitted. Call the restaurant to confirm the options and terms. | Aucun achat en ligne n'est envoyé. Appelez le restaurant pour confirmer les options et les conditions. |
+
+### `src/components/home/rewards.tsx`: 3 sentences without Spanish
+
+| English | French |
+| --- | --- |
+| Gift cards | Cartes-cadeaux |
+| Preview PPP gift cards; online purchase is not available yet. | Découvrez les cartes-cadeaux PPP; l'achat en ligne n'est pas encore disponible. |
+| View gift cards | Voir les cartes-cadeaux |
+
+### `src/components/home/gift-card-block.tsx`: 5 sentences without Spanish
+
+| English | French |
+| --- | --- |
+| PPP gift cards | Cartes-cadeaux PPP |
+| Give PPP. | Offrez PPP. |
+| Chicken, pizza and poutine on Somerled — the easiest gift in NDG. | Poulet, pizza et poutine sur Somerled — le cadeau le plus simple dans NDG. |
+| Gift cards | Cartes-cadeaux |
+| Gift card | Carte-cadeau |
+
+### Labels written in English only: 3
+
+| Label | File |
+| --- | --- |
+| PPP Rewards | `src/routes/rewards.tsx` |
+| Member | `src/components/home/rewards.tsx` |
+| PPP Rewards | `src/components/home/rewards.tsx` |

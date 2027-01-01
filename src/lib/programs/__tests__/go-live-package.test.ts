@@ -286,6 +286,8 @@ describe("go-live package: three languages on the program pages", () => {
     labels: string[];
     /** Written outside the helper, in the page's `head`: English only, for search engines. */
     search: string[];
+    /** The sentences without Spanish: their English and their French, as the code has them. */
+    waiting: string[][];
   }
 
   /**
@@ -300,7 +302,10 @@ describe("go-live package: three languages on the program pages", () => {
       true,
       ts.ScriptKind.TSX,
     );
-    const counted: Shown = { all: 0, withSpanish: 0, labels: [], search: [] };
+    const counted: Shown = { all: 0, withSpanish: 0, labels: [], search: [], waiting: [] };
+    /** A text of the helper as written: the string, or the template with its placeholders. */
+    const written = (text: ts.Expression) =>
+      (ts.isStringLiteralLike(text) ? text.text : text.getText(source)).replace(/\s+/g, " ").trim();
     const keep = (text: string) => {
       const label = text.replace(/\s+/g, " ").trim();
       if (/[A-Za-zÀ-ÿ]{2,}/.test(label) && !NAMES.includes(label)) counted.labels.push(label);
@@ -314,6 +319,7 @@ describe("go-live package: three languages on the program pages", () => {
       if (isT) {
         counted.all += 1;
         if (node.arguments.length >= 3) counted.withSpanish += 1;
+        else counted.waiting.push(node.arguments.map(written));
       }
       if (ts.isJsxText(node)) keep(node.text);
       const isTextAttribute =
@@ -383,6 +389,45 @@ describe("go-live package: three languages on the program pages", () => {
     expect(row?.status === "READY" ? `${texts}/${texts}` : row?.fraction).toBe(
       `${withSpanish}/${texts}`,
     );
+  });
+
+  describe("the list of texts that wait for a translation", () => {
+    const list = section(/^## \d+\. The texts that wait for a translation$/);
+    /** The rows of the table under one `###` heading of that section. */
+    const rowsUnder = (heading: string): string[][] => {
+      const lines = list.split("\n");
+      const start = lines.findIndex((line) => line.startsWith(heading));
+      if (start < 0) return [];
+      const rest = lines.slice(start + 1);
+      const end = rest.findIndex((line) => line.startsWith("### "));
+      return (end < 0 ? rest : rest.slice(0, end))
+        .filter((line) => line.startsWith("| ") && !/^\| (---|English|Label) /.test(line))
+        .map((line) => line.replace(/^\| /, "").replace(/ \|$/, "").split(" | "));
+    };
+
+    it("gives every sentence without Spanish word for word, file by file", () => {
+      for (const file of files) {
+        const real = shown(file.path).waiting;
+        const heading = `### \`${file.path}\`: ${real.length} sentences without Spanish`;
+        // A file with nothing waiting has no table; any other has its sentences, in the order of the code.
+        expect(rowsUnder(heading), file.path).toEqual(real);
+      }
+    });
+
+    it("gives every label written in English only, with its file", () => {
+      const real = files.flatMap((file) =>
+        shown(file.path).labels.map((label) => [label, `\`${file.path}\``]),
+      );
+      expect(rowsUnder(`### Labels written in English only: ${real.length}`)).toEqual(real);
+    });
+
+    it("adds up to the numbers of the partial row", () => {
+      const waiting = files.reduce((running, file) => running + shown(file.path).waiting.length, 0);
+      expect(waiting).toBe(sum((file) => file.all) - sum((file) => file.withSpanish));
+      expect(list.replace(/\s+/g, " ")).toContain(
+        `the ${waiting} sentences that have no Spanish, as the code has them, and the ${sum((file) => file.labels)} labels written in English only`,
+      );
+    });
   });
 
   it("says how many texts for search engines the count leaves out, and what they would change", () => {
@@ -457,6 +502,9 @@ describe("go-live package: what it may claim", () => {
       ["routes/gift-cards.tsx", "Preview only. No payment is collected and no gift card is sent."],
       ["data/support.ts", "where applicable, track rewards"],
       ["components/account/member-dashboard.tsx", "Your rewards progress"],
+      ["routes/gift-cards.tsx", "Confirm purchase and redemption with our team."],
+      ["routes/gift-cards.tsx", "Ask about validity and remaining balance."],
+      ["data/support.ts", "Call your restaurant to check gift card availability and terms."],
     ] as const;
     const flat = doc.replace(/\s+/g, " ");
     for (const [page, sentence] of quoted) {
