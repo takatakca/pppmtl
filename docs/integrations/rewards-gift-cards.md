@@ -1,8 +1,8 @@
 # PPP Rewards and PPP gift cards — Clover / PPP integration package (PPPMTL code)
 
 What this repository's code holds, and still lacks, to present PPP Rewards and PPP gift cards as live for
-**one Clover merchant, On2GO.CA, and no other**. Written on 2026-12-31 and checked a second time on
-2027-01-01 by the same agent, KLEAN, each time from the code itself (section 12).
+**one Clover merchant, On2GO.CA, and no other**. Written on 2026-12-31 and checked twice more on 2027-01-01,
+in the morning and in the evening, by the same agent, KLEAN, each time from the code itself (section 12).
 
 **Verdict: both programs are off in the code. 3 of 10 code items are built and proven and 2 are partly done: 41.7 %.**
 Only 1 of the 10 is on `main` today. The rest of the built code waits in draft PR #119 for Matt's decision.
@@ -51,7 +51,8 @@ commit was `0c62d87f`, which is `main`.
 
 Every file under `src/` that names PPP Rewards or PPP gift cards, in any of the three languages, was read line
 by line and sorted: by the agent KLEAN on 2026-12-31, and a second time on 2027-01-01 from the code again
-rather than from the first list. No one but the agent has checked that reading.
+rather than from the first list. That evening the files that read the switch were read a third time,
+statement by statement, with the state in which each text shows. No one but the agent has checked that reading.
 `src/lib/programs/__tests__/statement-inventory.test.ts` holds the list and keeps it true:
 
 - It reads every text file of `src/`: code, data, notes and styles. The mobile app (`mobile/`) and the static
@@ -204,7 +205,8 @@ Three things the number does not say:
   of 43. A file-by-file read then found the three statements of section 3 and a fifth program file, which gave
   41.9 %. The second check, on 2027-01-01, found three labels written in English only, so P5 is 18 of 51.
   The exact figure is 41.654 %. The same check found the 8 search texts of section 5; they are set apart
-  there, with the score they would give.
+  there, with the score they would give. The third pass, that evening, changed no count. It found that P1
+  claimed more than the code proves, and the row now says only what is proven (section 4).
 - Built is not merged. Two of the three ready rows are in a draft PR. On `main`, 1 row of 10 is ready.
 - It counts this repository's code only (section 1). It is not the share of the whole launch.
 
