@@ -303,6 +303,17 @@ describe("switch OFF: every page says the programs are not active", () => {
     },
   );
 
+  it("checkout sign-in step and homepage account block promise no points in French either", () => {
+    locale.index = 1;
+    const gate = renderToStaticMarkup(<IdentityGate />);
+    expect(gate).toContain("Connectez-vous ou commandez sans compte.");
+    expect(gate).not.toMatch(POINTS_PROMISE);
+    expect(gate).not.toMatch(/gagner des récompenses/);
+    const account = renderToStaticMarkup(<AccountModule />);
+    expect(account).toContain("Adresses enregistrées");
+    expect(account).not.toMatch(POINTS_PROMISE);
+  });
+
   it("checkout sign-in step, homepage account block and sign-up page promise no points", () => {
     expect(renderToStaticMarkup(<IdentityGate />)).not.toMatch(POINTS_PROMISE);
     expect(renderToStaticMarkup(<IdentityGate />)).toContain("Sign in or check out as a guest.");
@@ -421,6 +432,11 @@ describe("switch ON (test fixture): pages show the owner's wording and nothing e
     );
     expect(await page(SignUpRoute)).toContain("reorder past meals, keep your rewards, save");
     locale.index = 1;
+    expect(renderToStaticMarkup(<SignedOutHero accountsAvailable />)).toContain(
+      "Conservez vos points",
+    );
+    expect(renderToStaticMarkup(<IdentityGate />)).toContain("Obtenez vos points PPP.");
+    expect(renderToStaticMarkup(<AccountModule />)).toContain("Conservez vos points");
     expect(signInScreen()).toContain("Conservez vos points");
     expect(await page(SignUpRoute)).toContain("recommandez vos repas, conservez vos points,");
   });
