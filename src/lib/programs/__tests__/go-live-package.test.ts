@@ -9,6 +9,7 @@ import {
 import { classifyMerchant } from "../merchant-lock.server";
 import { findPromises } from "./promise-gating";
 import { inventory } from "./statement-inventory";
+import { answerOf, statementsIn } from "./switch-conditions";
 
 /**
  * The go-live package (docs/integrations/rewards-gift-cards.md) is a checklist with a score. These tests
@@ -206,6 +207,19 @@ describe("go-live package: every file that names the programs", () => {
     const readers = found.customerReaders.length + found.internalReaders.length;
     expect(prose).toContain(`In the ${reviewed} files that do not read the switch`);
     expect(prose).toContain(`In the ${readers} that read it`);
+  });
+
+  it("gives the number of texts the switch decides in the customer files, by what it must answer", () => {
+    const counted = { yes: 0, no: 0, always: 0, code: 0 };
+    for (const name of found.customerReaders) {
+      const byState = statementsIn({ name, text: found.textOf(name) });
+      for (const [state, texts] of Object.entries(byState))
+        counted[answerOf(state)] += texts.length;
+    }
+    const all = counted.yes + counted.no + counted.always + counted.code;
+    expect(prose).toContain(
+      `the ${found.customerReaders.length} customer files hold ${all} such texts: ${counted.yes} show only when the switch says yes, ${counted.no} only when it says no, ${counted.always} whatever it says, and ${counted.code} are names only the code reads`,
+    );
   });
 
   it("gives the number of promises and how many sit behind the switch", () => {
@@ -437,13 +451,16 @@ describe("go-live package: what it may claim", () => {
     expect(doc).toContain(`Programs on: ${Number(giftCardsOn) + Number(rewardsOn)} of 2`);
   });
 
-  it("quotes sentences the two program pages really have", () => {
+  it("quotes sentences the code really has", () => {
     const quoted = [
       ["routes/rewards.tsx", "Rewards are on the way"],
       ["routes/gift-cards.tsx", "Preview only. No payment is collected and no gift card is sent."],
+      ["data/support.ts", "where applicable, track rewards"],
+      ["components/account/member-dashboard.tsx", "Your rewards progress"],
     ] as const;
+    const flat = doc.replace(/\s+/g, " ");
     for (const [page, sentence] of quoted) {
-      expect(doc).toContain(`"${sentence}"`);
+      expect(flat).toContain(`"${sentence}"`);
       expect(found.textOf(page), page).toContain(sentence);
     }
   });

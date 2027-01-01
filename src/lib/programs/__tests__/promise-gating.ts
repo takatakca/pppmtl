@@ -1,26 +1,46 @@
-import ts from "typescript";
 import { SWITCH_FILE, codeFiles, type SourceFile } from "./statement-inventory";
+import { ACCOUNT, DIRECT, conditionsOf } from "./switch-conditions";
+import ts from "typescript";
 
 /**
  * Statement by statement, not file by file: finds every text that promises points, rewards or the sale of a
- * gift card, and says whether it sits in the branch of a condition on the switch that is taken only when the
- * switch says yes. The guard test next to this file and the package test both use it.
+ * gift card, and says which questions to the switch stand in front of it. The guard test next to this file
+ * and the package test both use it.
  */
 
-/** A benefit the site may promise only once a program really runs. English, French and Spanish. */
-export const PROMISES = [
+/** Points or rewards a customer would get. English, French and Spanish. */
+export const POINTS_PROMISES = [
   /\b(keep|earn|earns|earning|get|collect|redeem)\b[^.?!]{0,40}\b(points|rewards)\b/i,
   /\b(points|rewards)\b[^.?!]{0,30}\bfollow your account\b/i,
   /\bpoints on every\b/i,
   /\b(conservez|gagnez|gagner|obtenez|accumulez|accumuler|accumule|cumulez|échangez)\b[^.?!]{0,40}\b(points|récompenses)\b/i,
   /\bpoints suivent votre compte\b/i,
   /\b(conserva|conserve|gana|ganar|obtén|obtenga|acumula|acumule|canjea|canjee)\b[^.?!]{0,40}\b(puntos|recompensas)\b/i,
+];
+
+/** The sale of a gift card. English, French and Spanish. */
+export const CARD_PROMISES = [
   /\b(buy|send|purchase|order)\b[^.?!]{0,40}\bgift[ -]?cards?\b/i,
   /\bgift[ -]?cards?\b[^.?!]{0,60}\b(buy|send)\b/i,
   /\b(achetez|acheter|envoyez|envoyer|offrez)\b[^.?!]{0,40}\bcartes?[ -]cadeaux?\b/i,
   // "compra una tarjeta" is an offer; "la compra de tarjetas ... no está disponible" is not.
   /\b(comprar|compre|compra (una|tu|tus)|envía|enviar|regala)\b[^.?!]{0,40}\btarjetas? de regalo\b/i,
 ];
+
+/** A benefit the site may promise only once a program really runs. */
+export const PROMISES = [...POINTS_PROMISES, ...CARD_PROMISES];
+
+export type PromiseKind = "points" | "card";
+
+/**
+ * The questions to the switch that may stand in front of each kind of promise. Points need the rewards
+ * program, or the owner's yes that an account shows them or that an order on this site earns them. The sale
+ * of a card needs the gift-card program: a "yes" about rewards does not allow it.
+ */
+export const RIGHT_QUESTIONS: Record<PromiseKind, string[]> = {
+  points: ["rewards", ACCOUNT, DIRECT],
+  card: ["giftCards"],
+};
 
 /**
  * Texts that match a promise pattern and promise nothing: the question of a help entry whose answer follows
@@ -36,71 +56,19 @@ export const QUESTIONS: Record<string, string[]> = {
 export interface PromiseText {
   file: string;
   text: string;
-  /** In the branch taken only when the switch says yes. */
+  /** What it promises: points, the sale of a card, or both. */
+  kinds: PromiseKind[];
+  /** The questions to the switch answered "yes" in front of it, outermost first. */
+  asks: string[];
+  /** In a branch taken only when the switch says yes. */
   gated: boolean;
   /** A pinned question: it asks, it does not promise. */
   question: boolean;
 }
 
-/** Names a file gives to what the switch says: `const x = accountShowsRewards()` and the like. */
-function switchNames(file: SourceFile): { flags: Set<string>; programs: Set<string> } {
-  const names = (pattern: RegExp) =>
-    new Set(Array.from(file.text.matchAll(pattern)).map((match) => match[1] ?? ""));
-  return {
-    flags: names(
-      /const (\w+) = (?:accountShowsRewards\(\)|directOrdersEarnPoints\(\)|programState\([^)]*\)\.active)/g,
-    ),
-    programs: names(/const (\w+) = programState\([^)]*\);/g),
-  };
-}
-
-/** Every promise of one file, with whether the switch stands in front of it. */
+/** Every promise of one file, with the questions to the switch that stand in front of it. */
 export function promisesIn(file: SourceFile): PromiseText[] {
-  const source = ts.createSourceFile(
-    file.name,
-    file.text,
-    ts.ScriptTarget.ES2022,
-    true,
-    file.name.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
-  );
-  const { flags, programs } = switchNames(file);
-
-  /** Does this condition ask the switch, and nothing weaker? */
-  const asksSwitch = (condition: ts.Expression): boolean => {
-    const text = condition
-      .getText(source)
-      .replace(/^\((.*)\)$/s, "$1")
-      .trim();
-    if (/^(accountShowsRewards|directOrdersEarnPoints)\(\)$/.test(text)) return true;
-    if (/^programState\([^)]*\)\.active$/.test(text)) return true;
-    const program = /^(\w+)\.active$/.exec(text);
-    if (program) return programs.has(program[1] ?? "");
-    return flags.has(text);
-  };
-  const saysNo = (condition: ts.Expression): boolean =>
-    ts.isPrefixUnaryExpression(condition) &&
-    condition.operator === ts.SyntaxKind.ExclamationToken &&
-    asksSwitch(condition.operand);
-
-  const gated = (node: ts.Node): boolean => {
-    for (let child = node; child.parent !== undefined; child = child.parent) {
-      const parent = child.parent;
-      if (ts.isConditionalExpression(parent)) {
-        if (child === parent.whenTrue && asksSwitch(parent.condition)) return true;
-        if (child === parent.whenFalse && saysNo(parent.condition)) return true;
-      }
-      const isAnd =
-        ts.isBinaryExpression(parent) &&
-        parent.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken;
-      if (isAnd && child === parent.right && asksSwitch(parent.left)) return true;
-      if (ts.isIfStatement(parent)) {
-        if (child === parent.thenStatement && asksSwitch(parent.expression)) return true;
-        if (child === parent.elseStatement && saysNo(parent.expression)) return true;
-      }
-    }
-    return false;
-  };
-
+  const { source, on } = conditionsOf(file);
   const found: PromiseText[] = [];
   const visit = (node: ts.Node): void => {
     if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) return;
@@ -112,9 +80,15 @@ export function promisesIn(file: SourceFile): PromiseText[] {
       ts.isTemplateTail(node);
     if (isText) {
       const text = node.text.replace(/\s+/g, " ").trim();
-      if (PROMISES.some((promise) => promise.test(text))) {
+      const kinds: PromiseKind[] = [];
+      if (POINTS_PROMISES.some((promise) => promise.test(text))) kinds.push("points");
+      if (CARD_PROMISES.some((promise) => promise.test(text))) kinds.push("card");
+      if (kinds.length > 0) {
+        const asks = on(node)
+          .filter((condition) => condition.yes)
+          .map((condition) => condition.asks);
         const question = (QUESTIONS[file.name] ?? []).includes(text);
-        found.push({ file: file.name, text, gated: gated(node), question });
+        found.push({ file: file.name, text, kinds, asks, gated: asks.length > 0, question });
       }
     }
     ts.forEachChild(node, visit);

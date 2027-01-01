@@ -60,14 +60,19 @@ rather than from the first list. No one but the agent has checked that reading.
   English, French and Spanish.
 - A new mention in a new file fails until someone reads that file.
 - In the 20 files that do not read the switch, every text that names the programs is pinned word for word
-  (`reviewed-texts.ts`). In the 17 that read it, a fingerprint of those texts is pinned. A sentence added or
-  reworded in either kind fails until someone reads it again.
+  (`reviewed-texts.ts`). In the 17 that read it, every text the switch decides and every text that names a
+  program is pinned word for word too, under the state in which the code shows it: a program on, a program
+  off, or both. A sentence added, reworded, or moved out of its condition fails until someone reads it again.
+- Today the 13 customer files hold 176 such texts: 40 show only when the switch says yes, 55 only when it says
+  no, 42 whatever it says, and 39 are names only the code reads (keys, paths, search tags). A second lock keeps
+  a sentence that says a program runs out of every state but "on", and a "not yet" sentence out of "on".
 - Statement by statement, `promise-gating.test.ts` looks for the wordings of a promise (keep, earn, get,
   collect or redeem points or rewards; buy, send or order a gift card) in the three languages, and fails
   unless each one sits in the branch of a condition on the switch taken only when the switch says yes. Today
   it finds 22 such texts in 7 files: 20 sit behind the switch, and the other 2 are the question of a help
-  entry whose answer follows the switch. A promise worded another way is not seen by this check: the pinned
-  texts above are what stops it.
+  entry whose answer follows the switch. The condition must also ask the right question: points stand behind
+  rewards or one of its two account conditions, the sale of a card behind gift cards. A promise worded another
+  way is not seen by this check: the pins above, which hold every text with its state, are what stops it.
 - Each of the 13 customer files that read the switch is rendered, or loaded, by a test that sets the switch
   off and on. A fourteenth fails until a test does the same for it.
 
@@ -93,6 +98,13 @@ too:
 Whether each one is true today is the owner's to say: the home tile is true if PPP gives gift cards at the
 counter now. No wording was changed. To make one follow the switch, the tile is hidden, or the program words
 are dropped from the description, while the program is off. That adds no wording; it needs Matt's yes.
+
+In the 13 files that read the switch, the 42 texts that show whatever it says were read one by one on
+2027-01-01. They are page titles, section and category names, the link to the gift-card page, the questions of
+two help entries, the privacy answer ("where applicable, track rewards") and the notices that no card is sold
+online ("Preview only. No payment is collected and no gift card is sent."). Each is true with a program on and
+with it off. One is the owner's to look at: the signed-in account titles its rewards section "Your rewards
+progress" and shows no progress under it, on or off. It is `main`'s wording and was not changed.
 
 One sentence to re-read when a program is switched on: `src/routes/franchise.tsx` says loyalty and account
 services "are not yet fully available", in three languages.

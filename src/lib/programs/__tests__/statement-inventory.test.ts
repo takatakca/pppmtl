@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { READER_FINGERPRINTS, REVIEWED_TEXTS } from "./reviewed-texts";
+import { READER_STATEMENTS, REVIEWED_TEXTS } from "./reviewed-texts";
+import { statementsIn } from "./switch-conditions";
 import {
   INTERNAL_READERS,
   PROGRAM_WORDS,
@@ -132,14 +133,67 @@ describe("every text that names the programs is pinned", () => {
     }
   });
 
-  it("in each file that reads the switch: a fingerprint of those texts", () => {
+  it("in each file that reads the switch: every text, under the state in which the code shows it", () => {
     const readers = [...found.customerReaders, ...found.internalReaders].sort();
-    expect(Object.keys(READER_FINGERPRINTS).sort()).toEqual(readers);
+    expect(Object.keys(READER_STATEMENTS).sort()).toEqual(readers);
     for (const name of readers) {
-      // On a mismatch: read the texts that name the programs in this file, check each one still follows
-      // the switch, then pin the fingerprint printed here.
-      expect(`${name} ${found.fingerprintOf(name)}`).toBe(`${name} ${READER_FINGERPRINTS[name]}`);
+      // On a mismatch: read the text that changed or moved, check that it is true in the state where it now
+      // shows, then update its list in reviewed-texts.ts.
+      const shown = statementsIn({ name, text: found.textOf(name) });
+      expect({ [name]: shown }).toEqual({ [name]: READER_STATEMENTS[name] });
     }
+  });
+
+  it("knows every state a text is filed under", () => {
+    const states = new Set(
+      Object.values(READER_STATEMENTS).flatMap((byState) => Object.keys(byState)),
+    );
+    const known = [
+      "always",
+      "code",
+      "rewards on",
+      "rewards off",
+      "gift cards on",
+      "gift cards off",
+      "points in account",
+      "no points in account",
+      "direct orders earn points",
+      "direct orders earn no points",
+    ];
+    expect(Array.from(states).filter((state) => !known.includes(state))).toEqual([]);
+  });
+
+  /**
+   * The pins above are exact, so this is a second lock on the two wordings that must never change sides,
+   * even by someone who updates a pin without reading it. English, French and Spanish.
+   */
+  const SAYS_IT_RUNS =
+    /\b(is active|sont actives|(?<!no )está activo|are available|sont offertes|(?<!no )están disponibles|are here|sont là|ya están aquí)\b/i;
+  const SAYS_NOT_YET =
+    /not active yet|pas encore acti|aún no está activo|in preparation|en préparation|en preparación|being prepared|being built|are coming|s'en viennent|llegan pronto|on the way|vienen pronto/i;
+  const SAYS_YES = ["rewards on", "gift cards on"];
+
+  it("says a program runs only where the switch says it is on, and 'not yet' never there", () => {
+    const misplaced: string[] = [];
+    for (const name of found.customerReaders) {
+      for (const [state, texts] of Object.entries(READER_STATEMENTS[name] ?? {})) {
+        for (const text of texts) {
+          if (SAYS_IT_RUNS.test(text) && !SAYS_YES.includes(state))
+            misplaced.push(`${state}: ${text}`);
+          if (SAYS_NOT_YET.test(text) && SAYS_YES.includes(state))
+            misplaced.push(`${state}: ${text}`);
+        }
+      }
+    }
+    expect(misplaced).toEqual([]);
+  });
+
+  it("has sentences of both kinds to check", () => {
+    const texts = found.customerReaders.flatMap((name) =>
+      Object.values(READER_STATEMENTS[name] ?? {}).flat(),
+    );
+    expect(texts.filter((text) => SAYS_IT_RUNS.test(text)).length).toBeGreaterThanOrEqual(10);
+    expect(texts.filter((text) => SAYS_NOT_YET.test(text)).length).toBeGreaterThanOrEqual(15);
   });
 
   it("a comment-only file holds no text that names the programs", () => {

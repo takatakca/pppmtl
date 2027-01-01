@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { QUESTIONS, findPromises, promisesIn } from "./promise-gating";
+import { QUESTIONS, RIGHT_QUESTIONS, findPromises, promisesIn } from "./promise-gating";
 
 /**
  * Statement by statement, not file by file: every text that promises points, rewards or the sale of a gift
@@ -24,6 +24,20 @@ describe("every promise sits behind the switch, statement by statement", () => {
       .filter((entry) => !entry.gated && !entry.question)
       .map((entry) => `${entry.file}: ${entry.text}`);
     expect(loose).toEqual([]);
+  });
+
+  it("puts each of them behind the right question: points behind rewards, a card sale behind gift cards", () => {
+    const wrong = all
+      .filter((entry) => !entry.question)
+      .filter((entry) =>
+        entry.kinds.some(
+          (kind) => !entry.asks.some((asked) => RIGHT_QUESTIONS[kind].includes(asked)),
+        ),
+      )
+      .map(
+        (entry) => `${entry.file}: ${entry.text} (behind: ${entry.asks.join(", ") || "nothing"})`,
+      );
+    expect(wrong).toEqual([]);
   });
 
   it("keeps the list of plain questions exact", () => {
@@ -78,6 +92,32 @@ describe("the check itself", () => {
       `const c = "Compra una tarjeta de regalo";`,
     ].join("\n");
     expect(check(code).map((entry) => entry.gated)).toEqual([false, false, false]);
+  });
+
+  it("names the question that stands in front of a promise", () => {
+    const code = [
+      `const cards = programState("giftCards");`,
+      `const a = cards.active && "Buy a gift card online";`,
+      `const b = accountShowsRewards() ? "Keep your points" : "";`,
+      `const c = directOrdersEarnPoints() ? "Earn points today" : "";`,
+      `const d = !accountShowsRewards() ? "" : "Keep your rewards";`,
+    ].join("\n");
+    expect(check(code).map((entry) => entry.asks)).toEqual([
+      ["giftCards"],
+      ["points in account"],
+      ["direct orders earn points"],
+      ["points in account"],
+    ]);
+  });
+
+  it("sees a card sale that stands behind the rewards program, the wrong question", () => {
+    const code = [
+      `const rewards = programState("rewards");`,
+      `const a = rewards.active && "Buy a gift card online";`,
+    ].join("\n");
+    const [entry] = check(code);
+    expect(entry?.kinds).toEqual(["card"]);
+    expect(entry?.asks).toEqual(["rewards"]);
   });
 
   it("does not take a sentence that says a sale is unavailable for an offer", () => {

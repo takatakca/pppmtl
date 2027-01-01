@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -154,13 +153,6 @@ export function namingTexts(file: SourceFile): string[] {
   return texts;
 }
 
-/** A short fingerprint of those texts, in order: it changes when one is added, removed or reworded. */
-export const fingerprint = (file: SourceFile): string =>
-  createHash("sha256")
-    .update(JSON.stringify(namingTexts(file)))
-    .digest("hex")
-    .slice(0, 16);
-
 const OTHER_TEXT = /\.(tsx?|m?js|json|html|txt|xml|webmanifest|md|css|svg)$/;
 
 function readText(dir: string): SourceFile[] {
@@ -200,8 +192,6 @@ export interface Inventory {
   textOf: (name: string) => string;
   /** The texts of one file that name the programs. */
   namingTextsOf: (name: string) => string[];
-  /** The fingerprint of those texts. */
-  fingerprintOf: (name: string) => string;
 }
 
 export function inventory(): Inventory {
@@ -236,6 +226,5 @@ export function inventory(): Inventory {
     }),
     textOf: (name) => fileOf(name).text,
     namingTextsOf: (name) => namingTexts(fileOf(name)),
-    fingerprintOf: (name) => fingerprint(fileOf(name)),
   };
 }
